@@ -62,4 +62,15 @@ public class OrderPlacementTests {
 		page.selectSelectCustomizedItems();
 		page.confirmAndSubmitOrder(true);
 	}
+	
+	@Test
+	public void RTSS_T546_Void_Items() {
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectCoke();
+		page.clickRemoveItemButton();
+		page.confirmAndSubmitOrder(true);
+	}
 }

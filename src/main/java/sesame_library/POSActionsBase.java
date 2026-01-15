@@ -1101,6 +1101,15 @@ public class POSActionsBase {
 		}
 	}
 
+	public void clickRemoveItemButton() {
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
+	}
+
 	/*
 	 * BBI-T817 - Tender with Gift Card
 	 */
