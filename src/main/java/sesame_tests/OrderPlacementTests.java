@@ -36,7 +36,7 @@ public class OrderPlacementTests {
 	}
 
 	@Test
-	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() throws InterruptedException {
+	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -45,11 +45,21 @@ public class OrderPlacementTests {
 	}
 	
 	@Test
-	public void RTSS_T453_Make_Meal_Selection() throws InterruptedException {
+	public void RTSS_T453_Make_Meal_Selection() {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectBigMacMeal();
+		page.confirmAndSubmitOrder(true);
+	}
+	
+	@Test
+	public void RTSS_T491_Smart_Grill_Remove_Items() {
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectSelectCustomizedItems();
 		page.confirmAndSubmitOrder(true);
 	}
 }

@@ -1047,7 +1047,7 @@ public class POSActionsBase {
 	}
 
 	/*
-	 * BBI-T9 Order Any Single Drink Product
+	 * BBI-T9 Order Coke
 	 */
 	public void selectCoke() {
 		// ActionHelper.waitAndClick(new
@@ -1062,7 +1062,19 @@ public class POSActionsBase {
 	}
 
 	/*
-	 * BBI-T9 Order Any Single Drink Product
+	 * BBI-T9 Order Big Mac Sandwic
+	 */
+	public void selectBigMac() {
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMac"))), "Clicked on Big Mac");
+	}
+
+	/*
+	 * BBI-T9 Order Big Mac Meal
 	 */
 	public void selectBigMacMeal() {
 		try {
@@ -1073,8 +1085,22 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMacMeal"))), "Clicked on Big Mac Meal");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.selectDrinkText"))), "Clicked on Select Drink");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))), "Clicked on Coke in Meal Selection");
-
 	}
+
+	public void selectSelectCustomizedItems() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeMacSauce"))), "Clicked on Select Mac Sauce");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeOnion"))), "Clicked on Select Onion");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeLettuce"))), "Clicked on Select Lettuce");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizePickle"))), "Clicked on Select Pickle");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeSalt"))), "Clicked on Select Salt");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeMacBun"))), "Clicked on Select Big Mac Bun");
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
+
 	/*
 	 * BBI-T817 - Tender with Gift Card
 	 */
