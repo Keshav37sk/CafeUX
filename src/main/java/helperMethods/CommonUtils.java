@@ -1,0 +1,470 @@
+package helperMethods;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Properties;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import com.microsoft.playwright.APIRequestContext;
+import com.microsoft.playwright.APIResponse;
+import com.microsoft.playwright.Playwright;
+
+import actions.McdPage;
+
+public class CommonUtils {
+	private Properties prop;
+	private static final String DEFAULT_STORE_DB_PATH = "D:\\NewPos61\\PosData\\store-db.xml";
+	private static final String DEFAULT_NAMES_DB_PATH = "D:\\NewPos61\\PosData\\names-db.xml";
+	private static final ObjectMapper objectMapper = new ObjectMapper();
+	private static final ObjectNode featureJson = objectMapper.createObjectNode(); // Make public static
+	private JSONObject namesDbCache = null;
+	String language = "English";
+	PlaywrightManager playwrightManager = PlaywrightManager.getInstance();
+	private static String mobileOrderInjectionPath;
+
+	public CommonUtils(Properties prop) {
+		this.prop = prop;
+	}
+
+	public String returnID(String input) {
+		if (input.equalsIgnoreCase("enter")) {
+			return prop.getProperty("fc.numpadEnter");
+		} else {
+			return replaceParamValues("numpadBtn", input);
+		}
+	}
+
+	public String replaceParamValues(String configParamValue, String paramValues) {
+		String locatorTemplate = prop.getProperty(configParamValue);
+		String finalLocator = locatorTemplate.replace("{0}", paramValues);
+		return finalLocator;
+	}
+
+	/**
+	 * Parses the store-db.xml configuration file and populates the featureJson
+	 * object with boolean values. The keys in featureJson are constructed as
+	 * "type_section_name" based on the XML structure.
+	 *
+	 * @throws IOException if there is an error reading the XML file
+	 */
+	public static void parseStoreDBConfig() throws IOException {
+		featureJson.removeAll(); // Clear previous data
+
+		File file = checkFileExists(DEFAULT_STORE_DB_PATH, "STORE_DB_PATH", "Store db.xml");
+
+		XmlMapper xmlMapper = new XmlMapper();
+		JsonNode root = xmlMapper.readTree(file);
+
+		JsonNode configurations = root.path("Configurations").path("Configuration");
+		if (!configurations.isArray()) {
+			configurations = objectMapper.createArrayNode().add(configurations);
+		}
+
+		for (JsonNode config : configurations) {
+			String type = config.path("type").asText();
+			JsonNode sections = config.path("Section");
+			if (!sections.isArray()) {
+				sections = objectMapper.createArrayNode().add(sections);
+			}
+
+			for (JsonNode section : sections) {
+				String sectionName = section.path("name").asText();
+				JsonNode parameters = section.path("Parameter");
+				if (!parameters.isArray()) {
+					parameters = objectMapper.createArrayNode().add(parameters);
+				}
+
+				for (JsonNode param : parameters) {
+					String name = param.path("name").asText();
+					String value = param.path("value").asText();
+
+					if ("true".equalsIgnoreCase(value) || "false".equalsIgnoreCase(value)) {
+						String key = buildKey(type, sectionName, name);
+						featureJson.put(key, Boolean.parseBoolean(value));
+					}
+				}
+			}
+		}
+
+	}
+
+	private static String buildKey(String type, String section, String name) {
+		return String.join("_", type, section, name);
+	}
+
+	/**
+	 * Returns the featureJson object containing parsed configuration data. This
+	 * method is static to allow access without instantiating CommonUtils.
+	 *
+	 * @return ObjectNode containing the parsed feature configuration
+	 */
+	public static ObjectNode getFeatureJson() {
+		return featureJson;
+	}
+
+	/**
+	 * Reads the names database XML file and extracts product names for the
+	 * specified language.
+	 * 
+	 * @param dbLanguage the language to extract (e.g., "English")
+	 * @return a JSONObject containing product name arrays for the language
+	 */
+	public static JSONObject parseNamesDB(String dbLanguage) {
+		JSONObject jsonObject = new JSONObject();
+		try {
+			File fXmlFile = checkFileExists(DEFAULT_NAMES_DB_PATH, "NAMES_DB_PATH", "Names db.xml");
+
+			// Parsing the XML file
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(fXmlFile);
+			doc.getDocumentElement().normalize();
+
+			NodeList languageList = doc.getElementsByTagName("Language");
+
+			for (int i = 0; i < languageList.getLength(); i++) {
+				Element langElement = (Element) languageList.item(i);
+				String name = langElement.getAttribute("name");
+
+				if (name.equals(dbLanguage)) {
+					NodeList productList = langElement.getElementsByTagName("ProductName");
+					JSONArray productArray = new JSONArray();
+
+					for (int j = 0; j < productList.getLength(); j++) {
+						Element productElement = (Element) productList.item(j);
+						JSONObject product = new JSONObject();
+
+						NodeList childNodes = productElement.getChildNodes();
+						for (int k = 0; k < childNodes.getLength(); k++) {
+							Node childNode = childNodes.item(k);
+							if (childNode.getNodeType() == Node.ELEMENT_NODE) {
+								Element childElement = (Element) childNode;
+								product.put(childElement.getTagName(), childElement.getTextContent());
+							}
+						}
+						productArray.put(product);
+					}
+					jsonObject.put(name, productArray);
+					//reportAssert(true, "Added " + productArray.length() + " products for language: " + name, null);
+				}
+			}
+		} catch (Exception e) {
+			//reportAssert(false, "Exception while reading names DB: " + e.getMessage(), null);
+			e.printStackTrace();
+		}
+		return jsonObject;
+	}
+
+	/**
+	 * Reads the names db XML file and caches the result for subsequent calls.
+	 * 
+	 * @param dbLanguage the language to extract (e.g., "English")
+	 * @return a JSONObject containing product name arrays for the language
+	 */
+	public JSONObject readNamesDB(String dbLanguage) {
+		if (namesDbCache == null) {
+			namesDbCache = CommonUtils.parseNamesDB(dbLanguage);
+		}
+		return namesDbCache;
+	}
+
+	public boolean isBackgroundColorMatching(McdPage page, String selector, String expectedColor) {
+		String backgroundColor = page.getByLocator(selector)
+				.evaluate("element => getComputedStyle(element).backgroundColor").toString();
+		return normalizeColor(backgroundColor).equalsIgnoreCase(normalizeColor(expectedColor));
+	}
+
+	private static String normalizeColor(String color) {
+		if (color.startsWith("rgb")) {
+			String[] rgbValues = color.replaceAll("[^0-9,]", "").split(",");
+			int r = Integer.parseInt(rgbValues[0].trim());
+			int g = Integer.parseInt(rgbValues[1].trim());
+			int b = Integer.parseInt(rgbValues[2].trim());
+			return String.format("#%02x%02x%02x", r, g, b);
+		}
+		return color.trim();
+	}
+
+	public static File checkFileExists(String defaultFilePath, String envVariable, String fileName) throws IOException {
+		File file = new File(defaultFilePath);
+		if (!file.exists()) {
+			String envPath = System.getenv(envVariable);
+			if (envPath != null && !envPath.isEmpty()) {
+				file = new File(envPath);
+			}
+		}
+
+		if (!file.exists()) {
+			//reportAssert(false, fileName + " not found at path: " + file.getAbsolutePath(), null);
+			return null;
+		}
+
+		//reportAssert(true, "File found at: " + file.getAbsolutePath(), null);
+		return file;
+	}
+
+	/**
+	 * Reads a file from the specified path and returns its content as a String.
+	 *
+	 * @param fileName the path to the file
+	 * @return the content of the file as a String
+	 * @throws IOException if an error occurs while reading the file
+	 */
+	public static String readFile(String fileName, String envVariable) throws IOException {
+		checkFileExists(fileName, "envVariable", "Txt File");
+		// Read the file content and return it as a String
+		return new String(Files.readAllBytes(Paths.get(fileName)));
+	}
+
+	/**
+	 * Retrieves an API response by constructing a URL using the provided property
+	 * keys to make the GET request
+	 * 
+	 * @param baseUrl   the key to retrieve the base URL from the properties file
+	 * @param serviceId the key to retrieve the service number from the properties
+	 *                  file
+	 * @return APIResponse the response from the GET request to the constructed URL
+	 */
+	public APIResponse getApiUrl(String baseUrl, String serviceId) {
+		PlaywrightManager.getInstance().startPlaywrightSession();
+		Playwright playwright = PlaywrightManager.getInstance().getSessionManager().getSession();
+		APIRequestContext context = playwright.request().newContext();
+		String baseURL = prop.getProperty(baseUrl);
+		String serviceID = prop.getProperty(serviceId);
+		String url = baseURL + serviceID;
+		return context.get(url);
+	}
+
+	/**
+	 * Pauses the execution for the specified number of milliseconds.
+	 *
+	 * @param milliseconds The duration to wait in milliseconds.
+	 *
+	 */
+	public void waitForMilliseconds(int milliseconds) {
+		try {
+			Thread.sleep(milliseconds);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * Deletes a file at the specified path.
+	 * 
+	 * @param filePath the path to the file to be deleted
+	 */
+	public void deleteFile(String filePath) {
+		File file = new File(filePath);
+
+		if (file.exists()) {
+			if (file.delete()) {
+				//reportAssert(true, file + "deleted successfully ", null);
+			} else {
+				//reportAssert(false, file + "failed to delete file " + file.getAbsolutePath(), null);
+			}
+		} else {
+			//reportAssert(true, "File not found, no need to delete: " + file.getAbsolutePath(), null);
+		}
+	}
+
+	/**
+	 * Returns the absolute path to the specified XML file located in the
+	 * mobileOrderInjectionPath directory. This method checks if the
+	 * mobileOrderInjectionPath is set and not empty, then attempts to locate the
+	 * file with the given fileName in that directory. If the file is not found or
+	 * the path is not set, an IOException is thrown.
+	 *
+	 * @param fileName The name of the XML file to find within the
+	 *                 mobileOrderInjectionPath directory.
+	 * @return The absolute path to the specified XML file as a String.
+	 * @throws IOException If mobileOrderInjectionPath is not set or the file is not
+	 *                     found in the directory.
+	 */
+	public String findXmlFilePath(String fileName) throws IOException {
+		if (mobileOrderInjectionPath == null || mobileOrderInjectionPath.trim().isEmpty()) {
+			throw new IOException("mobileOrderInjectionPath is not set. Please set it before using this method.");
+		}
+		File file = new File(mobileOrderInjectionPath, fileName);
+		if (!file.exists()) {
+			throw new java.io.FileNotFoundException("XML file not found: " + file.getAbsolutePath());
+		}
+		return file.getAbsolutePath();
+	}
+
+	/**
+	 *
+	 * @return The value of the storeId parameter, or null if not found or error
+	 *         occurs.
+	 */
+	public String getStoreIdFromStoreDB() {
+		try {
+			File file = new File(DEFAULT_STORE_DB_PATH);
+			if (!file.exists()) {
+				return null;
+			}
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(file);
+			doc.getDocumentElement().normalize();
+			NodeList nodeList = doc.getElementsByTagName("StoreId");
+			if (nodeList.getLength() > 0) {
+				return nodeList.item(0).getTextContent();
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/**
+	 * Fetches the product code from names-db.xml where DTName matches the given
+	 * value.
+	 *
+	 * @param dtName The DTName to search for (e.g., "Big Mac")
+	 * @return The product code as a String, or null if not found
+	 */
+	public String getProductCodeByDTName(String dtName) {
+		try {
+			File file = new File(DEFAULT_NAMES_DB_PATH);
+			if (!file.exists())
+				return null;
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(file);
+			doc.getDocumentElement().normalize();
+			NodeList productList = doc.getElementsByTagName("ProductName");
+			for (int i = 0; i < productList.getLength(); i++) {
+				Element product = (Element) productList.item(i);
+				NodeList dtNameList = product.getElementsByTagName("DTName");
+				if (dtNameList.getLength() > 0) {
+					String name = dtNameList.item(0).getTextContent();
+					if (dtName.equals(name)) {
+						NodeList codeList = product.getElementsByTagName("ProductCode");
+						if (codeList.getLength() > 0) {
+							return codeList.item(0).getTextContent();
+						}
+					}
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/**
+	 * Copies the specified XML template file from the mobileOrderInjectionPath
+	 * directory to a temporary location. The method locates the template file using
+	 * {@link #findXmlFilePath(String)}, copies it to the system's temp directory as
+	 * "temp.xml", and returns the absolute path to the copied file. If the source
+	 * file cannot be found or copied, an IOException is thrown.
+	 *
+	 * @param templateFileName The name of the XML template file to copy.
+	 * @return The absolute path to the copied temporary XML file.
+	 * @throws IOException If the source file cannot be found or copied.
+	 */
+	public String copyOrderXmlTemplateToTemp(String templateFileName) throws IOException {
+		String templatePath = findXmlFilePath(templateFileName);
+		String tempDir = System.getProperty("java.io.tmpdir");
+		String tempFilePath = tempDir + File.separator + "temp.xml";
+		Files.copy(Paths.get(templatePath), Paths.get(tempFilePath), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+		return tempFilePath;
+	}
+
+	public void setMobileOrderInjectionPath(String path) {
+		mobileOrderInjectionPath = path;
+	}
+
+	/**
+	 * Fetches the value of the 'port' parameter from store-db.xml under
+	 * <Adaptor type="foe.xmlrpc" startonload="true"> and <Section name="main">.
+	 * 
+	 * @return the port value as String, or null if not found or error occurs
+	 */
+	public String getPortFromStoreDB() {
+		try {
+			File file = new File(DEFAULT_STORE_DB_PATH);
+			if (!file.exists()) {
+				return null;
+			}
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(file);
+			doc.getDocumentElement().normalize();
+
+			NodeList adaptorList = doc.getElementsByTagName("Adaptor");
+			for (int i = 0; i < adaptorList.getLength(); i++) {
+				Element adaptor = (Element) adaptorList.item(i);
+				if ("foe.xmlrpc".equals(adaptor.getAttribute("type"))
+						&& "true".equals(adaptor.getAttribute("startonload"))) {
+					NodeList sectionList = adaptor.getElementsByTagName("Section");
+					for (int j = 0; j < sectionList.getLength(); j++) {
+						Element section = (Element) sectionList.item(j);
+						if ("main".equals(section.getAttribute("name"))) {
+							NodeList paramList = section.getElementsByTagName("Parameter");
+							for (int k = 0; k < paramList.getLength(); k++) {
+								Element param = (Element) paramList.item(k);
+								if ("port".equals(param.getAttribute("name"))) {
+									return param.getAttribute("value");
+								}
+							}
+						}
+					}
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/**
+	 * Validates a CSS property of an element located by XPath against an expected
+	 * value. Supports HEX to RGB conversion for color properties.
+	 *
+	 * @param page          Playwright Page instance
+	 * @param xpath         XPath of the element
+	 * @param property      CSS property name (e.g., "border-color", "color",
+	 *                      "background-color")
+	 * @param expectedValue Expected value (can be HEX like "#FF0000" or RGB like
+	 *                      "rgb(255, 0, 0)")
+	 * @return true if matches, false otherwise
+	 */
+	public boolean validateCssProperty(McdPage page, String xpath, String property, String expectedValue) {
+		// Get computed CSS property value
+		String actualValue = page.getByLocator(xpath)
+				.evaluate("el => window.getComputedStyle(el)[\"" + property + "\"]").toString();
+
+		// If expected value is HEX, convert to RGB
+		if (expectedValue.startsWith("#")) {
+			expectedValue = hexToRgb(expectedValue);
+		}
+		System.out.println("Actual: " + actualValue + " | Expected: " + expectedValue);
+		return actualValue.equals(expectedValue);
+	}
+
+	// Convert HEX to RGB format
+	private static String hexToRgb(String hex) {
+		hex = hex.replace("#", "");
+		int r = Integer.parseInt(hex.substring(0, 2), 16);
+		int g = Integer.parseInt(hex.substring(2, 4), 16);
+		int b = Integer.parseInt(hex.substring(4, 6), 16);
+		return String.format("rgb(%d, %d, %d)", r, g, b);
+	}
+}

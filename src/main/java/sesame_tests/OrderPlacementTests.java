@@ -1,0 +1,46 @@
+package sesame_tests;
+
+import java.io.FileInputStream;
+import java.util.Properties;
+
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+import actions.McdPage;
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
+import sesame_library.PlaywrightManager;
+
+public class OrderPlacementTests {
+	String FILE_PATH = "src/main/resources/configProperties/us.properties";
+	Properties prop = new Properties();
+	PlaywrightManager playwrightManager;
+	McdPage page;
+	String market = "US";
+
+	@BeforeSuite
+	public void setupEnv() {
+		try {
+			prop.load(new FileInputStream(FILE_PATH));
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	@BeforeTest
+	public void setUp() {
+		playwrightManager = PlaywrightManager.getInstance();
+		playwrightManager.startPlaywrightSession();
+		page = PlaywrightManager.getInstance().getPage();
+	}
+
+	@Test
+	public void placeCokeOrder() throws InterruptedException {
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectCoke();
+		page.confirmAndSubmitOrder(true);
+	}
+}

@@ -1,0 +1,335 @@
+package helperMethods;
+
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
+
+import java.util.function.Supplier;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.WaitForSelectorState;
+
+import actions.McdLocator;
+import config.ExecutionParameters;
+import lombok.Getter;
+
+/**
+ * Utility class providing common Playwright actions with retry and logging
+ * support. Supports click, fill, text retrieval, and assertion operations on
+ * McdLocator elements. Implements singleton pattern for shared configuration.
+ */
+public class ActionHelper {
+
+	private static final Logger LOGGER = Logger.getLogger(ActionHelper.class.getName());
+
+	private static int defaultTimeout = 15000;
+	private static int retryTimeout = 10000;
+	private static int maxRetries = 3;
+	@Getter
+	private static final ActionHelper instance = new ActionHelper();
+
+	/**
+	 * Private constructor to enforce singleton pattern.
+	 */
+	private ActionHelper() {
+		// Prevent instantiation
+	}
+
+	/**
+	 * Gets the default timeout for actions.
+	 * 
+	 * @return default timeout in milliseconds
+	 */
+	public int getDefaultTimeout() {
+		return defaultTimeout;
+	}
+
+	/**
+	 * Sets the default timeout for actions.
+	 * 
+	 * @param defaultTimeout timeout in milliseconds
+	 */
+	public static void setDefaultTimeout(int defaultTimeout) {
+		ActionHelper.defaultTimeout = defaultTimeout;
+	}
+
+	/**
+	 * Gets the retry timeout for actions.
+	 * 
+	 * @return retry timeout in milliseconds
+	 */
+	public int getRetryTimeout() {
+		return retryTimeout;
+	}
+
+	/**
+	 * Sets the retry timeout for actions.
+	 * 
+	 * @param retryTimeout timeout in milliseconds
+	 */
+	public static void setRetryTimeout(int retryTimeout) {
+		ActionHelper.retryTimeout = retryTimeout;
+	}
+
+	/**
+	 * Gets the maximum number of retries for actions.
+	 * 
+	 * @return max retries
+	 */
+	public int getMaxRetries() {
+		return maxRetries;
+	}
+
+	/**
+	 * Sets the maximum number of retries for actions.
+	 * 
+	 * @param maxRetries number of retries
+	 */
+	public void setMaxRetries(int maxRetries) {
+		ActionHelper.maxRetries = maxRetries;
+	}
+
+	// --- Action Methods ---
+
+	/**
+	 * Retrieves the text content from the given locator, with retries and logging.
+	 * 
+	 * @param locator     McdLocator to get text from
+	 * @param description Description for logging
+	 * @return Text content of the locator
+	 */
+	public static String getText(McdLocator locator, String description) {
+		try {
+			return retryAction(() -> {
+				String text = locator.textContent();
+				LOGGER.info("Text from " + description + ": " + text);
+				return text;
+			}, description);
+		} catch (Exception e) {
+			LOGGER.log(Level.WARNING, "Primary locator failed for " + description + ": " + e.getMessage());
+			if (config.ExecutionParameters.geminiLocatorHandling) {
+				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
+				LOGGER.info("gemini locator is " + geminiLocator.isVisible());
+				String text = geminiLocator.textContent();
+				LOGGER.info("Clicked on (Gemini): " + description);
+				return text;
+			}
+			return null;
+		}
+	}
+
+	/**
+	 * Waits for the locator to be visible and clicks it, with retries and logging.
+	 * If the primary locator fails, it attempts to use an AI-generated fallback
+	 * locator.
+	 * 
+	 * @param locator     McdLocator to click
+	 * @param description Description for logging
+	 */
+	public static void waitAndClick(McdLocator locator, String description) {
+		try {
+			retryAction(() -> {
+				locator.click();
+				LOGGER.info("Clicked on: " + description);
+				return null;
+			}, description + " (Primary)");
+		} catch (Exception e) {
+			LOGGER.log(Level.WARNING, "Primary locator failed for " + description + ": " + e.getMessage());
+			if (config.ExecutionParameters.geminiLocatorHandling) {
+				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
+				LOGGER.info("gemini locator is " + geminiLocator.isVisible());
+				geminiLocator.click();
+				LOGGER.info("Clicked on (Gemini): " + description);
+			}
+		}
+	}
+
+	/**
+	 * Waits for the locator to be visible and clicks it with a specified timeout,
+	 * with retries and logging. If the primary locator fails, it attempts to use an
+	 * AI-generated fallback locator.
+	 * 
+	 * @param locator     McdLocator to click
+	 * @param description Description for logging
+	 * @param timeoutMs   Timeout in milliseconds
+	 */
+	public static void waitAndClickOptionsTimeout(McdLocator locator, String description, int timeoutMs) {
+		try {
+			Locator.ClickOptions clickOptions = new Locator.ClickOptions().setTimeout(timeoutMs);
+			locator.click(clickOptions);
+			LOGGER.info("Clicked on: " + description + " with timeout: " + timeoutMs + "ms");
+		} catch (Exception e) {
+			LOGGER.log(Level.WARNING, "Primary locator failed for " + description + ": " + e.getMessage());
+			if (ExecutionParameters.geminiLocatorHandling) {
+				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
+				LOGGER.info("gemini locator is " + geminiLocator.isVisible());
+				Locator.ClickOptions clickOptions = new Locator.ClickOptions().setTimeout(timeoutMs);
+				geminiLocator.click(clickOptions);
+				LOGGER.info("Clicked on (Gemini): " + description + " with timeout: " + timeoutMs + "ms");
+			}
+		}
+	}
+
+	/**
+	 * Waits for the locator to be visible and asserts it is visible, with retries
+	 * and logging.
+	 * 
+	 * @param locator     McdLocator to check
+	 * @param description Description for logging and assertion message
+	 */
+	public static void waitAndAssertTrue(McdLocator locator, String description) {
+		checkLocatorNotNull(locator);
+		Boolean isVisible = retryAction(() -> {
+			waitForVisibleInternal(locator, retryTimeout);
+			boolean visible = locator.isVisible();
+			if (visible)
+				LOGGER.info(description + " is visible. Proceeding...");
+			return visible;
+		}, description);
+		assertTrue(Boolean.TRUE.equals(isVisible), description + " not visible after " + maxRetries + " attempts");
+	}
+
+	/**
+	 * Waits for the locator to be visible and fills it with the given value, with
+	 * retries and logging. If the primary locator fails, it attempts to use an
+	 * AI-generated fallback locator.
+	 * 
+	 * @param locator     McdLocator to fill
+	 * @param value       Value to fill
+	 * @param description Description for logging
+	 */
+	public static void waitAndFill(McdLocator locator, String value, String description) {
+		String fillValue = value.trim();
+		try {
+			retryAction(() -> {
+				locator.fill(fillValue);
+				LOGGER.info("Filled " + description + " with value: " + fillValue);
+				return null;
+			}, description + " (Gemini)");
+		} catch (Exception e) {
+			LOGGER.log(Level.WARNING, "Primary locator failed for " + description + ": " + e.getMessage());
+			if (config.ExecutionParameters.geminiLocatorHandling) {
+				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
+				LOGGER.info("geminilocator is " + geminiLocator);
+
+				geminiLocator.fill(fillValue);
+				LOGGER.info("Filled (Gemini) " + description + " with value: " + fillValue);
+
+			}
+		}
+	}
+
+	/**
+	 * Waits for the locator to be visible, with retries and logging. Throws
+	 * RuntimeException if not visible after retries.
+	 * 
+	 * @param locator     McdLocator to check
+	 * @param description Description for logging and error message
+	 */
+	public static void waitForVisible(McdLocator locator, String description) {
+		checkLocatorNotNull(locator);
+		Boolean isVisible = retryAction(() -> {
+			waitForVisibleInternal(locator, defaultTimeout);
+			boolean visible = locator.isVisible();
+			if (visible)
+				LOGGER.info(description + " is visible");
+			return visible;
+		}, description);
+		if (!Boolean.TRUE.equals(isVisible)) {
+			throw new RuntimeException(description + " not visible after " + maxRetries + " attempts");
+		}
+	}
+
+	/**
+	 * Waits for the locator to be visible and asserts its text equals the expected
+	 * value, with retries and logging.
+	 * 
+	 * @param locator      McdLocator to check
+	 * @param expectedText Expected text value
+	 * @param description  Description for logging and assertion message
+	 */
+	public static void waitAndAssertEquals(McdLocator locator, String expectedText, String description) {
+		checkLocatorNotNull(locator);
+		String actualText = retryAction(() -> {
+			waitForVisibleInternal(locator, defaultTimeout);
+			String text = locator.textContent();
+			LOGGER.info("Text from " + description + ": " + text);
+			return text;
+		}, description);
+		/**
+		 * Replaces all non-breaking space characters (\u00A0) with regular space
+		 * characters (" "). In HTML, &nbsp; is rendered as a non-breaking space, which
+		 * is not the same as a regular space. This ensures consistency.
+		 */
+		assertEquals(actualText.replace("\u00A0", " ").trim().replaceAll("\\s+", " "), expectedText,
+				description + " - Text does not match");
+	}
+
+	/**
+	 * Waits for the locator to be visible within the specified timeout.
+	 * 
+	 * @param locator McdLocator to wait for
+	 * @param timeout Timeout in milliseconds
+	 */
+	public static void waitForVisibleInternal(McdLocator locator, int timeout) {
+		locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(timeout));
+	}
+
+	/**
+	 * Retries the given action up to maxRetries times, with logging and delay
+	 * between attempts.
+	 * 
+	 * @param action      Supplier action to retry
+	 * @param description Description for logging
+	 * @param <T>         Return type
+	 * @return Result of the action
+	 */
+	private static <T> T retryAction(Supplier<T> action, String description) {
+		int attempt = 0;
+		while (attempt < maxRetries) {
+			try {
+				return action.get();
+			} catch (Exception e) {
+				LOGGER.log(Level.WARNING,
+						"Attempt " + (attempt + 1) + " for '" + description + "' failed: " + e.getMessage(), e);
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException ie) {
+					Thread.currentThread().interrupt();
+				}
+			}
+			attempt++;
+		}
+		throw new RuntimeException(
+				"Failed to perform action on '" + description + "' after " + maxRetries + " attempts");
+	}
+
+	/**
+	 * Checks that the locator is not null.
+	 * 
+	 * @param locator McdLocator to check
+	 */
+	private static void checkLocatorNotNull(McdLocator locator) {
+		if (locator == null) {
+			throw new IllegalArgumentException("Locator must not be null.");
+		}
+	}
+
+	/**
+	 * Checks if the element represented by the locator is visible. Logs the
+	 * visibility status and returns true if visible, false otherwise.
+	 * 
+	 * @param locator McdLocator to check visibility
+	 * @return true if the element is visible, false otherwise
+	 */
+	public static boolean checkForElementVisibility(Locator locator) {
+		try {
+			locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+			boolean visible = locator.isVisible();
+			return visible;
+		} catch (Exception e) {
+			return false;
+		}
+	}
+}
