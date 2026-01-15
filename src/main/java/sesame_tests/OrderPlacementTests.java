@@ -36,11 +36,20 @@ public class OrderPlacementTests {
 	}
 
 	@Test
-	public void placeCokeOrder() throws InterruptedException {
+	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() throws InterruptedException {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectCoke();
+		page.confirmAndSubmitOrder(true);
+	}
+	
+	@Test
+	public void RTSS_T453_Make_Meal_Selection() throws InterruptedException {
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMacMeal();
 		page.confirmAndSubmitOrder(true);
 	}
 }

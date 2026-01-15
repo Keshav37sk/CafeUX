@@ -1062,6 +1062,20 @@ public class POSActionsBase {
 	}
 
 	/*
+	 * BBI-T9 Order Any Single Drink Product
+	 */
+	public void selectBigMacMeal() {
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMacMeal"))), "Clicked on Big Mac Meal");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.selectDrinkText"))), "Clicked on Select Drink");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))), "Clicked on Coke in Meal Selection");
+
+	}
+	/*
 	 * BBI-T817 - Tender with Gift Card
 	 */
 	public void selectGiftCard(String giftCard) {
