@@ -41,7 +41,7 @@ public class OrderPlacementTests {
 
 	@Test
 	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() {
-		LOGGER.info("Starting RTSS-T445 & T489");
+		LOGGER.info("Starting RTSS-T445 & T489 Ordering and RMHC RoundUP");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -51,7 +51,7 @@ public class OrderPlacementTests {
 
 	@Test
 	public void RTSS_T453_Make_Meal_Selection() {
-		LOGGER.info("Starting RTSS-T453");
+		LOGGER.info("Starting RTSS-T453 Make Meal Selection");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -61,7 +61,7 @@ public class OrderPlacementTests {
 
 	@Test
 	public void RTSS_T491_Smart_Grill_Remove_Items() {
-		LOGGER.info("Starting RTSS-T491");
+		LOGGER.info("Starting RTSS-T491 Smart Grill Remove Items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -72,7 +72,7 @@ public class OrderPlacementTests {
 
 	@Test
 	public void RTSS_T546_Void_Items() {
-		LOGGER.info("Starting RTSS-T546");
+		LOGGER.info("Starting RTSS-T546 Void Items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -84,7 +84,7 @@ public class OrderPlacementTests {
 
 	@Test
 	public void RTSS_T451_Modify_After_Total() {
-		LOGGER.info("Starting RTSS-T451");
+		LOGGER.info("Starting RTSS-T451 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -101,7 +101,7 @@ public class OrderPlacementTests {
 
 	@Test
 	public void RTSS_T543_Multi_Order() {
-		LOGGER.info("Starting RTSS-T543");
+		LOGGER.info("Starting RTSS-T543 Multi-Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
