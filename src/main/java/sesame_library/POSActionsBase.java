@@ -284,7 +284,20 @@ public class POSActionsBase {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Submit Order");
+	}
 
+	public void continueToPayementAndConfirm(boolean enableRMHC) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+		if (enableRMHC) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+		// TODO update sleep to wait on Total to become $0.00
+		try {
+			Thread.sleep(10000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
 	}
 
 	/**
@@ -1047,18 +1060,61 @@ public class POSActionsBase {
 	}
 
 	/*
+	 * BBI-T9 Navigate to Order Recall
+	 */
+	public void navigateToOrderRecall() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
+
+	/*
+	 * BBI-T9 Navigate to Order Taking
+	 */
+	public void navigateToOrderTaking() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
+
+	/*
 	 * BBI-T9 Order Coke
 	 */
 	public void selectCoke() {
-		// ActionHelper.waitAndClick(new
-		// McdLocator(page.getByLocator(prop.getProperty("dt.drink"))), "Clicked on
-		// drink");
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.coke"))), "Clicked on coke");
+	}
+
+	/**
+	 * list counter starts at 1
+	 * 
+	 * @param orderNum
+	 */
+	public void selectModifyOrderDT(int orderNum) {
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton") + "[" + orderNum + "]")),
+				"Clicked on modify order: " + orderNum);
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
 	}
 
 	/*

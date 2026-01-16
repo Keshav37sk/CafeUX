@@ -73,4 +73,34 @@ public class OrderPlacementTests {
 		page.clickRemoveItemButton();
 		page.confirmAndSubmitOrder(true);
 	}
+	
+	@Test
+	public void RTSS_T451_Modify_After_Total() {
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectCoke();
+		page.clickRemoveItemButton();
+		page.confirmAndSubmitOrder(true);
+		
+		page.navigateToOrderRecall();
+		page.selectModifyOrderDT(1);
+		page.selectCoke();
+		page.continueToPayementAndConfirm(false);
+		page.navigateToOrderTaking();
+	}
+	
+	@Test
+	public void RTSS_T543_Multi_Order() {
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectCoke();
+		page.clickRemoveItemButton();
+		page.confirmAndSubmitOrder(true);
+		
+		//TODO
+	}
 }
