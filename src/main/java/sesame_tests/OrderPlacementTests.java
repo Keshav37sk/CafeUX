@@ -3,10 +3,11 @@ package sesame_tests;
 import java.io.FileInputStream;
 import java.util.Properties;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-import org.testng.log4testng.Logger;
 
 import actions.McdPage;
 import helperMethods.ActionHelper;
@@ -16,7 +17,7 @@ import sesame_library.PlaywrightManager;
 
 public class OrderPlacementTests {
 	String FILE_PATH = "src/main/resources/configProperties/us.properties";
-	Logger log = Logger.getLogger(ActionHelper.class);
+	Logger log = LoggerFactory.getLogger(ActionHelper.class);
 
 	Properties prop = new Properties();
 	PlaywrightManager playwrightManager;

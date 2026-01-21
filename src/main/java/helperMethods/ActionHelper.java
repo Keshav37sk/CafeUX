@@ -4,8 +4,9 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
 import java.util.function.Supplier;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -21,7 +22,7 @@ import lombok.Getter;
  */
 public class ActionHelper {
 
-	private static final Logger LOGGER = Logger.getLogger(ActionHelper.class.getName());
+	private static final Logger log = LoggerFactory.getLogger(ActionHelper.class);
 
 	private static int defaultTimeout = 15000;
 	private static int retryTimeout = 10000;
@@ -103,16 +104,16 @@ public class ActionHelper {
 		try {
 			return retryAction(() -> {
 				String text = locator.textContent();
-				LOGGER.info("Text from " + description + ": " + text);
+				log.info("Text from " + description + ": " + text);
 				return text;
 			}, description);
 		} catch (Exception e) {
-			LOGGER.log(Level.WARNING, "Primary locator failed for " + description + ": " + e.getMessage());
+			log.error("Primary locator failed for " + description + ": " + e.getMessage());
 			if (config.ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				LOGGER.info("gemini locator is " + geminiLocator.isVisible());
+				log.info("gemini locator is " + geminiLocator.isVisible());
 				String text = geminiLocator.textContent();
-				LOGGER.info("Clicked on (Gemini): " + description);
+				log.info("Clicked on (Gemini): " + description);
 				return text;
 			}
 			return null;
@@ -131,16 +132,16 @@ public class ActionHelper {
 		try {
 			retryAction(() -> {
 				locator.click();
-				LOGGER.info("Clicked on: " + description);
+				log.info("Clicked on: " + description);
 				return null;
 			}, description + " (Primary)");
 		} catch (Exception e) {
-			LOGGER.log(Level.WARNING, "Primary locator failed for " + description + ": " + e.getMessage());
+			log.error("Primary locator failed for " + description + ": " + e.getMessage());
 			if (config.ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				LOGGER.info("gemini locator is " + geminiLocator.isVisible());
+				log.info("gemini locator is " + geminiLocator.isVisible());
 				geminiLocator.click();
-				LOGGER.info("Clicked on (Gemini): " + description);
+				log.info("Clicked on (Gemini): " + description);
 			}
 		}
 	}
@@ -158,15 +159,15 @@ public class ActionHelper {
 		try {
 			Locator.ClickOptions clickOptions = new Locator.ClickOptions().setTimeout(timeoutMs);
 			locator.click(clickOptions);
-			LOGGER.info("Clicked on: " + description + " with timeout: " + timeoutMs + "ms");
+			log.info("Clicked on: " + description + " with timeout: " + timeoutMs + "ms");
 		} catch (Exception e) {
-			LOGGER.log(Level.WARNING, "Primary locator failed for " + description + ": " + e.getMessage());
+			log.error("Primary locator failed for " + description + ": " + e.getMessage());
 			if (ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				LOGGER.info("gemini locator is " + geminiLocator.isVisible());
+				log.info("gemini locator is " + geminiLocator.isVisible());
 				Locator.ClickOptions clickOptions = new Locator.ClickOptions().setTimeout(timeoutMs);
 				geminiLocator.click(clickOptions);
-				LOGGER.info("Clicked on (Gemini): " + description + " with timeout: " + timeoutMs + "ms");
+				log.info("Clicked on (Gemini): " + description + " with timeout: " + timeoutMs + "ms");
 			}
 		}
 	}
@@ -184,7 +185,7 @@ public class ActionHelper {
 			waitForVisibleInternal(locator, retryTimeout);
 			boolean visible = locator.isVisible();
 			if (visible)
-				LOGGER.info(description + " is visible. Proceeding...");
+				log.info(description + " is visible. Proceeding...");
 			return visible;
 		}, description);
 		assertTrue(Boolean.TRUE.equals(isVisible), description + " not visible after " + maxRetries + " attempts");
@@ -204,17 +205,17 @@ public class ActionHelper {
 		try {
 			retryAction(() -> {
 				locator.fill(fillValue);
-				LOGGER.info("Filled " + description + " with value: " + fillValue);
+				log.info("Filled " + description + " with value: " + fillValue);
 				return null;
 			}, description + " (Gemini)");
 		} catch (Exception e) {
-			LOGGER.log(Level.WARNING, "Primary locator failed for " + description + ": " + e.getMessage());
+			log.error("Primary locator failed for " + description + ": " + e.getMessage());
 			if (config.ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				LOGGER.info("geminilocator is " + geminiLocator);
+				log.info("geminilocator is " + geminiLocator);
 
 				geminiLocator.fill(fillValue);
-				LOGGER.info("Filled (Gemini) " + description + " with value: " + fillValue);
+				log.info("Filled (Gemini) " + description + " with value: " + fillValue);
 
 			}
 		}
@@ -233,7 +234,7 @@ public class ActionHelper {
 			waitForVisibleInternal(locator, defaultTimeout);
 			boolean visible = locator.isVisible();
 			if (visible)
-				LOGGER.info(description + " is visible");
+				log.info(description + " is visible");
 			return visible;
 		}, description);
 		if (!Boolean.TRUE.equals(isVisible)) {
@@ -254,7 +255,7 @@ public class ActionHelper {
 		String actualText = retryAction(() -> {
 			waitForVisibleInternal(locator, defaultTimeout);
 			String text = locator.textContent();
-			LOGGER.info("Text from " + description + ": " + text);
+			log.info("Text from " + description + ": " + text);
 			return text;
 		}, description);
 		/**
@@ -262,8 +263,7 @@ public class ActionHelper {
 		 * characters (" "). In HTML, &nbsp; is rendered as a non-breaking space, which
 		 * is not the same as a regular space. This ensures consistency.
 		 */
-		assertEquals(actualText.replace("\u00A0", " ").trim().replaceAll("\\s+", " "), expectedText,
-				description + " - Text does not match");
+		assertEquals(actualText.replace("\u00A0", " ").trim().replaceAll("\\s+", " "), expectedText, description + " - Text does not match");
 	}
 
 	/**
@@ -291,8 +291,7 @@ public class ActionHelper {
 			try {
 				return action.get();
 			} catch (Exception e) {
-				LOGGER.log(Level.WARNING,
-						"Attempt " + (attempt + 1) + " for '" + description + "' failed: " + e.getMessage(), e);
+				log.error("Attempt " + (attempt + 1) + " for '" + description + "' failed: " + e.getMessage(), e);
 				try {
 					Thread.sleep(1000);
 				} catch (InterruptedException ie) {
@@ -301,8 +300,7 @@ public class ActionHelper {
 			}
 			attempt++;
 		}
-		throw new RuntimeException(
-				"Failed to perform action on '" + description + "' after " + maxRetries + " attempts");
+		throw new RuntimeException("Failed to perform action on '" + description + "' after " + maxRetries + " attempts");
 	}
 
 	/**

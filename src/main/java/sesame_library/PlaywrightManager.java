@@ -1,16 +1,17 @@
 package sesame_library;
 
+import java.nio.file.Path;
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import actions.McdPage;
 import browser.BrowserType;
 import lombok.Getter;
 import managers.BrowserManager;
 import managers.SessionManager;
 import options.LaunchOptionsBuilder;
-
-import java.nio.file.Path;
-import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * Singleton class to manage Playwright sessions and provide a shared McdPage
@@ -19,7 +20,7 @@ import java.util.logging.Logger;
  * session, and providing access to the McdPage instance.
  */
 public class PlaywrightManager {
-	private static final Logger LOGGER = Logger.getLogger(PlaywrightManager.class.getName());
+	private static final Logger log = LoggerFactory.getLogger(PlaywrightManager.class);
 	private static PlaywrightManager instance;
 	private SessionManager sessionManager;
 	private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
@@ -54,7 +55,7 @@ public class PlaywrightManager {
 	public synchronized void startPlaywrightSession() {
 		if (!sessionStarted) {
 			try {
-				LOGGER.info("Starting new Playwright session...");
+				log.info("Starting new Playwright session...");
 				sessionManager.createSession();
 				BrowserManager browserManager = new BrowserManager();
 				browserManager.createBrowser(sessionManager.getSession(), BrowserType.CHROMIUM, new LaunchOptionsBuilder().setHeadless(false)
@@ -63,14 +64,14 @@ public class PlaywrightManager {
 				);
 				page = new McdPage(browserManager.getBrowser());
 				sessionStarted = true;
-				LOGGER.info("Playwright session started.");
+				log.info("Playwright session started.");
 			} catch (Exception e) {
-				LOGGER.log(Level.SEVERE, "Failed to start Playwright session: " + e.getMessage(), e);
+				log.error("Failed to start Playwright session: " + e.getMessage(), e);
 				sessionStarted = false;
 				page = null;
 			}
 		} else {
-			LOGGER.info("Reusing existing Playwright session.");
+			log.info("Reusing existing Playwright session.");
 		}
 	}
 
@@ -83,9 +84,9 @@ public class PlaywrightManager {
 			try {
 				page.closeContext();
 				sessionManager.closeSession();
-				LOGGER.info("Playwright session closed.");
+				log.info("Playwright session closed.");
 			} catch (Exception e) {
-				LOGGER.log(Level.WARNING, "Error while closing Playwright session: " + e.getMessage(), e);
+				log.error("Error while closing Playwright session: " + e.getMessage(), e);
 			} finally {
 				sessionStarted = false;
 				page = null;

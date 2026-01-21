@@ -8,7 +8,8 @@ import java.util.Map;
 import java.util.Properties;
 
 import org.json.JSONObject;
-import org.testng.log4testng.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -34,7 +35,7 @@ import wayStation.WaystationFactory;
  */
 public class POSActionsBase {
 	private CommonUtils commonUtils;
-	private static Logger log = Logger.getLogger(POSActionsBase.class);
+	private static Logger log = LoggerFactory.getLogger(POSActionsBase.class);
 	McdPage page;
 	Properties prop;
 	String nodeName = "";
