@@ -3,6 +3,9 @@ package helperMethods;
 import java.nio.file.Path;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import actions.McdPage;
 import browser.BrowserType;
 import lombok.Getter;
@@ -17,8 +20,10 @@ import options.LaunchOptionsBuilder;
  * session, and providing access to the McdPage instance.
  */
 public class PlaywrightManager {
+	private static final Logger log = LoggerFactory.getLogger(PlaywrightManager.class);
 	private static PlaywrightManager instance;
 	private SessionManager sessionManager;
+	private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 
 	@Getter
 	protected McdPage page;
@@ -50,24 +55,23 @@ public class PlaywrightManager {
 	public synchronized void startPlaywrightSession() {
 		if (!sessionStarted) {
 			try {
-				LoggerHelper.info("Starting new Playwright session...");
+				log.info("Starting new Playwright session...");
 				sessionManager.createSession();
-				String chromiumPath = "C:\\Program Files\\Chromium\\chrome.exe";
 				BrowserManager browserManager = new BrowserManager();
 				browserManager.createBrowser(sessionManager.getSession(), BrowserType.CHROMIUM, new LaunchOptionsBuilder().setHeadless(false)
-						.setExecutablePath(Path.of(chromiumPath)).setArgs(List.of("--enable-blink-features=HTMLImports")).build()
+						.setExecutablePath(Path.of(chromiumPath)).setArgs(List.of("--disable-web-security")).build()
 
 				);
 				page = new McdPage(browserManager.getBrowser());
 				sessionStarted = true;
-				LoggerHelper.info("Playwright session started.");
+				log.info("Playwright session started.");
 			} catch (Exception e) {
-				LoggerHelper.error("Failed to start Playwright session: " + e.getMessage());
+				log.error("Failed to start Playwright session: " + e.getMessage(), e);
 				sessionStarted = false;
 				page = null;
 			}
 		} else {
-			LoggerHelper.info("Reusing existing Playwright session.");
+			log.info("Reusing existing Playwright session.");
 		}
 	}
 
@@ -80,9 +84,9 @@ public class PlaywrightManager {
 			try {
 				page.closeContext();
 				sessionManager.closeSession();
-				LoggerHelper.info("Playwright session closed.");
+				log.info("Playwright session closed.");
 			} catch (Exception e) {
-				LoggerHelper.error("Error while closing Playwright session: " + e.getMessage());
+				log.error("Error while closing Playwright session: " + e.getMessage(), e);
 			} finally {
 				sessionStarted = false;
 				page = null;

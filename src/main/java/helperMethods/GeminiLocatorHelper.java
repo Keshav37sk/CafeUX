@@ -1,11 +1,10 @@
 package helperMethods;
 
+import java.util.logging.Logger;
+
 import actions.McdLocator;
 import actions.McdPage;
 import element.webLocatorHandler;
-import mcd.ai.engine.GeminiCaller;
-
-import java.util.logging.Logger;
 
 /**
  * A utility class for handling AI locator generation and fallback mechanisms.

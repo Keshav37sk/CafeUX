@@ -13,7 +13,6 @@ import java.util.Properties;
  * Standard lib that can be extended later for other markets
  */
 public class PlaywrightLib {
-
     private static String FILE_PATH = "src/main/resources/configProperties/canada.properties";
 
     public Page page;

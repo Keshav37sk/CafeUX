@@ -9,9 +9,9 @@ import org.testng.annotations.Test;
 
 import actions.McdPage;
 import helperMethods.LoggerHelper;
+import helperMethods.PlaywrightManager;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
-import sesame_library.PlaywrightManager;
 
 public class OrderPlacementTests {
 	String FILE_PATH = "src/main/resources/configProperties/us.properties";
