@@ -5,9 +5,6 @@ import static org.testng.Assert.assertTrue;
 
 import java.util.function.Supplier;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
@@ -21,9 +18,6 @@ import lombok.Getter;
  * McdLocator elements. Implements singleton pattern for shared configuration.
  */
 public class ActionHelper {
-
-	private static final Logger log = LoggerFactory.getLogger(ActionHelper.class);
-
 	private static int defaultTimeout = 15000;
 	private static int retryTimeout = 10000;
 	private static int maxRetries = 3;
@@ -104,16 +98,16 @@ public class ActionHelper {
 		try {
 			return retryAction(() -> {
 				String text = locator.textContent();
-				log.info("Text from " + description + ": " + text);
+				LoggerHelper.info("Text from " + description + ": " + text);
 				return text;
 			}, description);
 		} catch (Exception e) {
-			log.error("Primary locator failed for " + description + ": " + e.getMessage());
+			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
 			if (config.ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				log.info("gemini locator is " + geminiLocator.isVisible());
+				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
 				String text = geminiLocator.textContent();
-				log.info("Clicked on (Gemini): " + description);
+				LoggerHelper.info("Clicked on (Gemini): " + description);
 				return text;
 			}
 			return null;
@@ -132,16 +126,16 @@ public class ActionHelper {
 		try {
 			retryAction(() -> {
 				locator.click();
-				log.info("Clicked on: " + description);
+				LoggerHelper.info("Clicked on: " + description);
 				return null;
 			}, description + " (Primary)");
 		} catch (Exception e) {
-			log.error("Primary locator failed for " + description + ": " + e.getMessage());
+			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
 			if (config.ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				log.info("gemini locator is " + geminiLocator.isVisible());
+				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
 				geminiLocator.click();
-				log.info("Clicked on (Gemini): " + description);
+				LoggerHelper.info("Clicked on (Gemini): " + description);
 			}
 		}
 	}
@@ -159,15 +153,15 @@ public class ActionHelper {
 		try {
 			Locator.ClickOptions clickOptions = new Locator.ClickOptions().setTimeout(timeoutMs);
 			locator.click(clickOptions);
-			log.info("Clicked on: " + description + " with timeout: " + timeoutMs + "ms");
+			LoggerHelper.info("Clicked on: " + description + " with timeout: " + timeoutMs + "ms");
 		} catch (Exception e) {
-			log.error("Primary locator failed for " + description + ": " + e.getMessage());
+			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
 			if (ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				log.info("gemini locator is " + geminiLocator.isVisible());
+				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
 				Locator.ClickOptions clickOptions = new Locator.ClickOptions().setTimeout(timeoutMs);
 				geminiLocator.click(clickOptions);
-				log.info("Clicked on (Gemini): " + description + " with timeout: " + timeoutMs + "ms");
+				LoggerHelper.info("Clicked on (Gemini): " + description + " with timeout: " + timeoutMs + "ms");
 			}
 		}
 	}
@@ -185,7 +179,7 @@ public class ActionHelper {
 			waitForVisibleInternal(locator, retryTimeout);
 			boolean visible = locator.isVisible();
 			if (visible)
-				log.info(description + " is visible. Proceeding...");
+				LoggerHelper.info(description + " is visible. Proceeding...");
 			return visible;
 		}, description);
 		assertTrue(Boolean.TRUE.equals(isVisible), description + " not visible after " + maxRetries + " attempts");
@@ -205,17 +199,17 @@ public class ActionHelper {
 		try {
 			retryAction(() -> {
 				locator.fill(fillValue);
-				log.info("Filled " + description + " with value: " + fillValue);
+				LoggerHelper.info("Filled " + description + " with value: " + fillValue);
 				return null;
 			}, description + " (Gemini)");
 		} catch (Exception e) {
-			log.error("Primary locator failed for " + description + ": " + e.getMessage());
+			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
 			if (config.ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				log.info("geminilocator is " + geminiLocator);
+				LoggerHelper.info("geminilocator is " + geminiLocator);
 
 				geminiLocator.fill(fillValue);
-				log.info("Filled (Gemini) " + description + " with value: " + fillValue);
+				LoggerHelper.info("Filled (Gemini) " + description + " with value: " + fillValue);
 
 			}
 		}
@@ -234,7 +228,7 @@ public class ActionHelper {
 			waitForVisibleInternal(locator, defaultTimeout);
 			boolean visible = locator.isVisible();
 			if (visible)
-				log.info(description + " is visible");
+				LoggerHelper.info(description + " is visible");
 			return visible;
 		}, description);
 		if (!Boolean.TRUE.equals(isVisible)) {
@@ -255,7 +249,7 @@ public class ActionHelper {
 		String actualText = retryAction(() -> {
 			waitForVisibleInternal(locator, defaultTimeout);
 			String text = locator.textContent();
-			log.info("Text from " + description + ": " + text);
+			LoggerHelper.info("Text from " + description + ": " + text);
 			return text;
 		}, description);
 		/**
@@ -291,7 +285,7 @@ public class ActionHelper {
 			try {
 				return action.get();
 			} catch (Exception e) {
-				log.error("Attempt " + (attempt + 1) + " for '" + description + "' failed: " + e.getMessage(), e);
+				LoggerHelper.error("Attempt " + (attempt + 1) + " for '" + description + "' failed: " + e.getMessage());
 				try {
 					Thread.sleep(1000);
 				} catch (InterruptedException ie) {

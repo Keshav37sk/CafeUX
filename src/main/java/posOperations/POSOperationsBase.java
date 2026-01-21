@@ -4,19 +4,17 @@ import static org.testng.Assert.assertTrue;
 
 import java.util.Properties;
 
-import org.testng.log4testng.Logger;
-
 import actions.McdLocator;
 import actions.McdPage;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 
 /**
  * Unified class to control both Front Counter and Drive Through operations.
  */
 public class POSOperationsBase {
-	private static final Logger LOGGER = Logger.getLogger(POSOperationsBase.class);
 	McdPage page;
 	Properties prop;
 	private final CommonUtils commonUtils;
@@ -27,7 +25,7 @@ public class POSOperationsBase {
 	 * @param prop Property object
 	 */
 	public POSOperationsBase(Properties prop) {
-		LOGGER.info("Initializing POSOperations");
+		LoggerHelper.info("Initializing POSOperations");
 		this.page = PlaywrightManager.getInstance().getPage();
 		this.prop = prop;
 		this.commonUtils = new CommonUtils(prop);
@@ -53,7 +51,7 @@ public class POSOperationsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))),
 				"Password Numpad 3");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(returnID("enter"))), "Password Enter");
-		LOGGER.info("Clicked on 'Enter' button");
+		LoggerHelper.info("Clicked on 'Enter' button");
 	}
 
 	/**
@@ -66,33 +64,33 @@ public class POSOperationsBase {
 	public void loginCashier(String loginTypeProperty, boolean isFrontCounter) {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.cashierBtn"))),
 				"Log In Cashier Button", 3000);
-		LOGGER.info("Clicked on 'Log In Cashier' button");
+		LoggerHelper.info("Clicked on 'Log In Cashier' button");
 		if (!isFrontCounter && loginTypeProperty.length() > 0) {
 			ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.registerPopUpMsg"))),
 					"Register type selection popup not visible");
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(loginTypeProperty))),
 					"Register Type Selection");
 		} else {
-			LOGGER.info("Cashier Login Prompt Not Visible");
+			LoggerHelper.info("Cashier Login Prompt Not Visible");
 		}
-		LOGGER.info("Enter Employee Time card Number");
+		LoggerHelper.info("Enter Employee Time card Number");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))), "Numpad 3 Button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(returnID("enter"))), "Enter Button");
-		LOGGER.info("Clicked on 'Enter' button");
+		LoggerHelper.info("Clicked on 'Enter' button");
 		if (isFrontCounter || ("cs.loginType".equals(loginTypeProperty) && loginTypeProperty.length() > 0)) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))),
 					"Numpad Enter");
-			LOGGER.info("Clicked on 'Numpad Enter' button");
+			LoggerHelper.info("Clicked on 'Numpad Enter' button");
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))),
 				"Yes Button");
-		LOGGER.info("Clicked on 'Yes' button");
+		LoggerHelper.info("Clicked on 'Yes' button");
 		// TSEError Popup is not coming for DE market in latest October Package
 		// handleTSEErrorPopUp();
 		if (!isFrontCounter) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))),
 					"Back Button");
-			LOGGER.info("Clicked on 'Back' button");
+			LoggerHelper.info("Clicked on 'Back' button");
 		}
 	}
 
@@ -101,7 +99,7 @@ public class POSOperationsBase {
 	 * button and verifies the logout confirmation popup.
 	 */
 	public void logoutFrontCounterCashier() {
-		LOGGER.info("Logout Front Counter Cashier");
+		LoggerHelper.info("Logout Front Counter Cashier");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierDrawerChange"))),
 				"Cashier Drawer Change");
 		assertTrue(page.getByText("Confirm logout for cashier:").isVisible(),
@@ -113,7 +111,7 @@ public class POSOperationsBase {
 	 * button, drink button, and takeout button.
 	 */
 	public void selectProductWithDrink() {
-		LOGGER.info("Selecting product with drink");
+		LoggerHelper.info("Selecting product with drink");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.product"))), "Product Button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.drink"))), "Drink Button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.takeout"))), "Takeout Button");
@@ -125,7 +123,7 @@ public class POSOperationsBase {
 	 * without a bag.
 	 */
 	public void selectTakeOutWithOutBag() {
-		LOGGER.info("Selecting takeout without bag");
+		LoggerHelper.info("Selecting takeout without bag");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.noBag"))), "No Bag Button");
 	}
 
@@ -134,7 +132,7 @@ public class POSOperationsBase {
 	 * button and confirms the pop-up.
 	 */
 	public void selectCheckOutWithExactChange() {
-		LOGGER.info("Checking out with exact change");
+		LoggerHelper.info("Checking out with exact change");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.checkOutExactAmount"))),
 				"Check Out Exact Amount");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.popWindowOkButon"))),
@@ -148,7 +146,7 @@ public class POSOperationsBase {
 	 * @param itemName The name of the item to select.
 	 */
 	public void selectItem(String itemName) {
-		LOGGER.info("Selecting item: " + itemName);
+		LoggerHelper.info("Selecting item: " + itemName);
 		// You may implement logic here to dynamically select an item.
 	}
 
@@ -250,7 +248,7 @@ public class POSOperationsBase {
 	public void clickManagerReports() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.managerReportButton"))),
 				"Manager Report Button");
-		LOGGER.info("Clicked on Manager Report button");
+		LoggerHelper.info("Clicked on Manager Report button");
 		// reportAssert(true, "Clicked on Manager Report button", page.screenshot());
 	}
 
@@ -263,7 +261,7 @@ public class POSOperationsBase {
 		ActionHelper.waitAndClick(
 				new McdLocator(page.getByLocator(prop.getProperty("pos.accumulatedCashReportButton"))),
 				"Accumulated Cash Report Button");
-		LOGGER.info("Clicked on Accumulated Cash Report button");
+		LoggerHelper.info("Clicked on Accumulated Cash Report button");
 		// reportAssert(true, "Clicked on Accumulated Cash Report button",
 		// page.screenshot());
 	}
@@ -282,7 +280,7 @@ public class POSOperationsBase {
 				15000);
 		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty(locatorNameInProp))),
 				description);
-		LOGGER.info("Validated " + locatorNameInProp);
+		LoggerHelper.info("Validated " + locatorNameInProp);
 		// reportAssert(true, "Validated " + locatorNameInProp + " visibility",
 		// page.screenshot());
 	}
@@ -294,7 +292,7 @@ public class POSOperationsBase {
 	public void clickNumPadEnterButton() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))),
 				"Numpad Enter clicked");
-		LOGGER.info("Numpad enter clicked");
+		LoggerHelper.info("Numpad enter clicked");
 		// reportAssert(true, "Numpad enter clicked", page.screenshot());
 	}
 }
