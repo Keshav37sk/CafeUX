@@ -28,8 +28,10 @@ import actions.McdPage;
 
 public class CommonUtils {
 	private Properties prop;
-	private static final String DEFAULT_STORE_DB_PATH = "D:\\NewPos61\\PosData\\store-db.xml";
-	private static final String DEFAULT_NAMES_DB_PATH = "D:\\NewPos61\\PosData\\names-db.xml";
+	private static final String DEFAULT_STORE_DB_PATH = "C:\\bundles\\sesame_next\\PosData\\store-db.xml";
+	private static final String DEFAULT_NAMES_DB_PATH = "C:\\bundles\\sesame_next\\PosData\\names-db.xml";
+//	private static final String DEFAULT_STORE_DB_PATH = "D:\\NewPos61\\PosData\\store-db.xml";
+//	private static final String DEFAULT_NAMES_DB_PATH = "D:\\NewPos61\\PosData\\names-db.xml";
 	private static final ObjectMapper objectMapper = new ObjectMapper();
 	private static final ObjectNode featureJson = objectMapper.createObjectNode(); // Make public static
 	private JSONObject namesDbCache = null;
@@ -127,7 +129,7 @@ public class CommonUtils {
 	public static JSONObject parseNamesDB(String dbLanguage) {
 		JSONObject jsonObject = new JSONObject();
 		try {
-			File fXmlFile = checkFileExists(DEFAULT_NAMES_DB_PATH, "NAMES_DB_PATH", "Names db.xml");
+			File fXmlFile = checkFileExists(DEFAULT_NAMES_DB_PATH, "NAMES_DB_PATH", "Names-db.xml");
 
 			// Parsing the XML file
 			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();

@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-import java.util.logging.Logger;
 
 import org.json.JSONObject;
+import org.testng.log4testng.Logger;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -17,6 +17,7 @@ import actions.McdLocator;
 import actions.McdPage;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
+import helperMethods.ReadSalesPanel;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import mcd.core.loggers.LogManager;
@@ -33,6 +34,7 @@ import wayStation.WaystationFactory;
  */
 public class POSActionsBase {
 	private CommonUtils commonUtils;
+	private static Logger log = Logger.getLogger(POSActionsBase.class);
 	McdPage page;
 	Properties prop;
 	String nodeName = "";
@@ -770,7 +772,7 @@ public class POSActionsBase {
 //		String formattedSkim = performSkim.enterSkimAmount();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))), "Enter Button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))), "Skim Confirm Button");
-		Logger.getLogger("Amount is skimmed successfully");
+		log.info("Amount is skimmed successfully");
 //		performSkim.readSkimReceipt(formattedSkim);
 	}
 
@@ -1352,5 +1354,10 @@ public class POSActionsBase {
 	public void verifyPOSLoaded() {
 		McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty("fc.managerButton")));
 		ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
+	}
+
+	public JSONObject extractSalesPanelData() {
+		ReadSalesPanel panels = new ReadSalesPanel(page, prop);
+		return panels.getMappedSalesPanelData("English");
 	}
 }
