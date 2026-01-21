@@ -11,6 +11,14 @@
 		<maven.compiler.source>22</maven.compiler.source>
 		<maven.compiler.target>22</maven.compiler.target>
 	</properties>
+	
+	<repositories>
+		<repository>
+			<id>github</id>
+			<url>https://maven.pkg.github.com/mceng-org/McPlay</url>
+		</repository>
+	</repositories>
+	
 	<dependencies>
 		<dependency>
 			<groupId>org.testng</groupId>
@@ -30,7 +38,7 @@
 		<dependency>
 			<groupId>mcd.qa.automation</groupId>
 			<artifactId>mcplay</artifactId>
-			<version>2.1.1-Dev-SNAPSHOT</version>
+			<version>2.2.1</version>
 			<type>pom</type>
 		</dependency>
 		<dependency>
