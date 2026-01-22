@@ -13,7 +13,7 @@ import helperMethods.PlaywrightManager;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
-public class OrderPlacementTests {
+public class DTOrderTests {
 	String FILE_PATH = "src/main/resources/configProperties/us.properties";
 	Properties prop = new Properties();
 	PlaywrightManager playwrightManager;
