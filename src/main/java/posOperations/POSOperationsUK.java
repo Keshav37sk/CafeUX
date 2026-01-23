@@ -93,7 +93,7 @@ public class POSOperationsUK extends POSOperationsBase {
      */
     @Override
     public void receiptPopUp(String receiptType) {
-        ActionHelper.waitForVisible(new McdLocator(page.getByText(prop.getProperty("pos.receiptPopUp"))), "Receipt Popup ");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("pos.receiptPopUp"))), "Receipt Popup ", true);
         if (receiptType.equalsIgnoreCase("Yes")) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.buttonYes"))), "Full Receipt is Required");
         } else if (receiptType.equalsIgnoreCase("No")) {

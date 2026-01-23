@@ -28,8 +28,8 @@ import actions.McdPage;
 
 public class CommonUtils {
 	private Properties prop;
-	private static final String DEFAULT_STORE_DB_PATH = "C:\\bundles\\sesame_next\\PosData\\store-db.xml";
-	private static final String DEFAULT_NAMES_DB_PATH = "C:\\bundles\\sesame_next\\PosData\\names-db.xml";
+	private static final String DEFAULT_STORE_DB_PATH = "C:\\bundles\\sesame-next\\PosData\\store-db.xml";
+	private static final String DEFAULT_NAMES_DB_PATH = "C:\\bundles\\sesame-next\\PosData\\names-db.xml";
 //	private static final String DEFAULT_STORE_DB_PATH = "D:\\NewPos61\\PosData\\store-db.xml";
 //	private static final String DEFAULT_NAMES_DB_PATH = "D:\\NewPos61\\PosData\\names-db.xml";
 	private static final ObjectMapper objectMapper = new ObjectMapper();

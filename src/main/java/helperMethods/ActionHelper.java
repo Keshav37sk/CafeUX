@@ -18,6 +18,7 @@ import lombok.Getter;
  * McdLocator elements. Implements singleton pattern for shared configuration.
  */
 public class ActionHelper {
+	private static int elementTimeout = 5000;
 	private static int defaultTimeout = 15000;
 	private static int retryTimeout = 10000;
 	private static int maxRetries = 3;
@@ -125,6 +126,7 @@ public class ActionHelper {
 	public static void waitAndClick(McdLocator locator, String description) {
 		try {
 			retryAction(() -> {
+				locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(elementTimeout));
 				locator.click();
 				LoggerHelper.info("Clicked on: " + description);
 				return null;
@@ -221,18 +223,19 @@ public class ActionHelper {
 	 * 
 	 * @param locator     McdLocator to check
 	 * @param description Description for logging and error message
+	 * @param visibility TODO
 	 */
-	public static void waitForVisible(McdLocator locator, String description) {
+	public static void waitForSpecifiedVisibility(McdLocator locator, String description, boolean visibility) {
 		checkLocatorNotNull(locator);
 		Boolean isVisible = retryAction(() -> {
 			waitForVisibleInternal(locator, defaultTimeout);
 			boolean visible = locator.isVisible();
-			if (visible)
-				LoggerHelper.info(description + " is visible");
+			if (visible == visibility)
+				LoggerHelper.info(description);
 			return visible;
 		}, description);
-		if (!Boolean.TRUE.equals(isVisible)) {
-			throw new RuntimeException(description + " not visible after " + maxRetries + " attempts");
+		if (!isVisible) {
+			throw new RuntimeException(description + " failed after " + maxRetries + " attempts");
 		}
 	}
 
@@ -320,6 +323,15 @@ public class ActionHelper {
 			locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
 			boolean visible = locator.isVisible();
 			return visible;
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
+	public static boolean checkForElementVisibility(McdLocator locator) {
+		try {
+			locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+			return locator.isVisible();
 		} catch (Exception e) {
 			return false;
 		}

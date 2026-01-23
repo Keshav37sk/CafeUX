@@ -110,6 +110,5 @@ public class DTOrderTests {
 		page.selectMultiOrder();
 		page.selectCoke();
 		page.confirmAndSubmitOrder(false);
-
 	}
 }

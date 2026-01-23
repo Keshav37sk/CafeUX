@@ -1,5 +1,6 @@
 package helperMethods;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Properties;
 
@@ -9,6 +10,7 @@ import org.json.JSONObject;
 import com.microsoft.playwright.Locator;
 
 import actions.McdPage;
+import posOperations.SalesPanelInfo;
 
 public class ReadSalesPanel {
 	McdPage page;
@@ -26,11 +28,10 @@ public class ReadSalesPanel {
 	 * @param language the language for product names (e.g., "English")
 	 * @return a JSONObject containing mapped sales panel data
 	 */
-	public JSONObject getMappedSalesPanelData(String language) {
-		JSONObject salesPanelData = getSalesPanelData();
-		JSONObject dbNames = CommonUtils.parseNamesDB(language);
-		mapOrderItemsWithLongNames(salesPanelData, dbNames, language);
-		return salesPanelData;
+	public SalesPanelInfo getMappedSalesPanelData(String language) {
+		return getSalesPanelData();
+//		JSONObject dbNames = CommonUtils.parseNamesDB(language);
+//		mapOrderItemsWithLongNames(salesPanelData, dbNames, language);
 	}
 
 	/**
@@ -86,31 +87,18 @@ public class ReadSalesPanel {
 	 * 
 	 * @return a JSONObject containing arrays of order and tender items
 	 */
-	public JSONObject getSalesPanelData() {
-//		String html = page.content();
-//		System.out.println(html);
+	public SalesPanelInfo getSalesPanelData() {
+		Locator element = page.getByHasTextWithTag("div", prop.getProperty("dt.salePanelOrderNum"));
+		String orderInfo = element.allInnerTexts().get(0);
+		//TODO might need to retry in case not all values are extracted
+		return parseOrderInfo(orderInfo);
+	}
 
-		Locator items = page.getByLocator(prop.getProperty("dt.order-items-list"));
-		List<String> temp = items.allInnerTexts();
-		for (String str : temp) {
-			System.out.println(str);
-		}
-//		List<Locator> items = page.getByRole(AriaRole.LISTITEM).all();
-//		for (Locator loc : items) {
-//			List<String> temp = loc.allInnerTexts();
-//			System.out.println(temp.get(0));
-//		}
-
-//		reportAssert(true, "Extracting order items from sales panel...", null);
-//		JSONArray orderItemsArray = extractItems(prop.getProperty("dt.order-items-list"));
-//		reportAssert(true, "Extracting tender items from sales panel...", null);
-//		JSONArray tenderItemsArray = extractItems(prop.getProperty("dt.totalSalesPanel"));
-
-		JSONObject salesPanelData = new JSONObject();
-		// salesPanelData.put("orderItems", orderItemsArray);
-		// salesPanelData.put("totalSale", tenderItemsArray);
-
-		return salesPanelData;
+	private SalesPanelInfo parseOrderInfo(String input) {
+		HashMap<String, String> parsedValues = new HashMap<String, String>();
+		String[] values = input.split("\n");
+		SalesPanelInfo info = new SalesPanelInfo(input);
+		return info;
 	}
 
 	/**
@@ -121,14 +109,13 @@ public class ReadSalesPanel {
 	 * @return a JSONArray of extracted items with name and price
 	 */
 	private JSONArray extractItems(String itemSelector) {
-//		reportAssert(true, "Extracting items using selector: " + itemSelector, null);
-		List<Locator> items = page.getByLocator(itemSelector).all();
-		// Locator items = page.getByRole(AriaRole.LISTITEM);
-		// Locator names = items.locator(prop.getProperty("dt.salesPanelItems"));
-		for (Locator loc : items) {
-			List<String> temp = loc.allInnerTexts();
-			System.out.println(temp.get(0));
+//		reportAssert(true, "Extracting items using selector: " + itemSelector, null)
+		Locator element = page.getByHasTextWithTag("div", itemSelector);
+		List<String> temp = element.allInnerTexts();
+		for (String str : temp) {
+			System.out.println("Here it is: " + str);
 		}
+
 //		List<String> temp = items.allInnerTexts();
 //		System.out.println(temp.get(0));
 //		Locator prices = items.locator(prop.getProperty("pos.price"));

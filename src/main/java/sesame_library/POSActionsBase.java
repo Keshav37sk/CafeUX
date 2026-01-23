@@ -28,6 +28,7 @@ import posOperations.POSOperationsBase;
 import posOperations.POSValidation;
 import posOperations.PosConstants;
 import posOperations.PosOperationFactory;
+import posOperations.SalesPanelInfo;
 import wayStation.WaystationBase;
 import wayStation.WaystationFactory;
 
@@ -284,31 +285,22 @@ public class POSActionsBase {
 	 */
 	public void confirmAndSubmitOrder(boolean enableRMHC) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true);
+
 		if (enableRMHC) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed", false);
+			page.reload();
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Submit Order");
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm back to order taking menu", true);
 	}
 
 	public void continueToPayementAndConfirm(boolean enableRMHC) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
-		try {
-			Thread.sleep(10000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+
 		if (enableRMHC) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
+			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC", 10000);
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
 		// TODO update sleep to wait on Total to become $0.00
@@ -1068,14 +1060,16 @@ public class POSActionsBase {
 	}
 
 	/*
-	 * BBI-T9 Order Any Single Drink Product
+	 * BBI Select Lane in DT
 	 */
 	public void selectLane(String laneInfo) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is visible", true);
 		if (laneInfo.equalsIgnoreCase("Lane 1")) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Clicked on lane 1");
 		} else {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))), "Clicked on lane 2");
 		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is not visible", false);
 	}
 
 	/*
@@ -1084,11 +1078,8 @@ public class POSActionsBase {
 	public void navigateToOrderRecall() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
-		try {
-			Thread.sleep(1000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.orderRecallText"))),
+				"Confirm navigated to Order Recall screen", true);
 	}
 
 	/*
@@ -1097,31 +1088,18 @@ public class POSActionsBase {
 	public void navigateToOrderTaking() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
-		try {
-			Thread.sleep(1000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen",
+				true);
 	}
 
 	/*
 	 * BBI-T9 Order Coke
 	 */
 	public void selectCoke() {
-		try {
-			Thread.sleep(1000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.coke"))), "Clicked on coke");
 	}
 
 	public void selectMultiOrder() {
-		try {
-			Thread.sleep(1000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on multi-order button");
 	}
 
@@ -1358,7 +1336,7 @@ public class POSActionsBase {
 		ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
 	}
 
-	public JSONObject extractSalesPanelData() {
+	public SalesPanelInfo extractSalesPanelData() {
 		ReadSalesPanel panels = new ReadSalesPanel(page, prop);
 		return panels.getMappedSalesPanelData("English");
 	}
