@@ -88,9 +88,27 @@ public class ReadSalesPanel {
 	 * @return a JSONObject containing arrays of order and tender items
 	 */
 	public SalesPanelInfo getSalesPanelData() {
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
 		Locator element = page.getByHasTextWithTag("div", prop.getProperty("dt.salePanelOrderNum"));
 		String orderInfo = element.allInnerTexts().get(0);
-		//TODO might need to retry in case not all values are extracted
+		String[] temp = orderInfo.split("\n");
+		if (!orderInfo.contains("Total") || !orderInfo.contains("Submit Order") || temp[0].length() <= 7) {
+//			page.reload();
+			try {
+				Thread.sleep(5000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			element = page.getByHasTextWithTag("div", prop.getProperty("dt.salePanelOrderNum"));
+			orderInfo = element.allInnerTexts().get(0);
+		}
+
+		LoggerHelper.info("Sales Panel Data:  " + orderInfo);
+
 		return parseOrderInfo(orderInfo);
 	}
 
@@ -101,36 +119,23 @@ public class ReadSalesPanel {
 		return info;
 	}
 
-	/**
-	 * Extracts items from the page using the specified selector
-	 * 
-	 * @param itemSelector the CSS selector for the items, div.order-item or
-	 *                     div.tender-item
-	 * @return a JSONArray of extracted items with name and price
-	 */
-	private JSONArray extractItems(String itemSelector) {
-//		reportAssert(true, "Extracting items using selector: " + itemSelector, null)
-		Locator element = page.getByHasTextWithTag("div", itemSelector);
-		List<String> temp = element.allInnerTexts();
-		for (String str : temp) {
-			System.out.println("Here it is: " + str);
-		}
-
-//		List<String> temp = items.allInnerTexts();
-//		System.out.println(temp.get(0));
-//		Locator prices = items.locator(prop.getProperty("pos.price"));
-//		int count = Math.min(names.count(), prices.count());
-		JSONArray itemsArray = new JSONArray();
-//		for (int i = 0; i < count; i++) {
-//			String name = names.nth(i).textContent().replace('\u00A0', ' ').trim();
-//			String price = prices.nth(i).textContent().trim();
-//			JSONObject item = new JSONObject();
-//			item.put("name", name);
-//			item.put("price", price);
-//			itemsArray.put(item);
+//	/**
+//	 * Extracts items from the page using the specified selector
+//	 * 
+//	 * @param itemSelector the CSS selector for the items, div.order-item or
+//	 *                     div.tender-item
+//	 * @return a JSONArray of extracted items with name and price
+//	 */
+//	private JSONArray extractItems(String itemSelector) {
+//		Locator element = page.getByHasTextWithTag("div", itemSelector);
+//		List<String> temp = element.allInnerTexts();
+//		for (String str : temp) {
+//			System.out.println("Here it is: " + str);
 //		}
-		return itemsArray;
-	}
+//
+//		JSONArray itemsArray = new JSONArray();
+//		return itemsArray;
+//	}
 
 	/**
 	 * Retrieves the price value for a given item name from a JSON array.

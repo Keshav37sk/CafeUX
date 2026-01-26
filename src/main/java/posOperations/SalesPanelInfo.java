@@ -15,10 +15,9 @@ public class SalesPanelInfo {
 		String[] item = new String[3];
 		int index = 0;
 		for (String str : split) {
-			System.out.println("Here it is: " + str);
 			// parses the order #
 			if (str.contains("Order #")) {
-				setOrderNum(Integer.valueOf(str.substring(str.indexOf("#") + 1)));
+				setOrderNum(Integer.valueOf(str.substring(str.indexOf("#") + 1, str.indexOf("#") + 3)));
 				// parses which lane and use laneNum as the break check for each product item
 			} else if (str.contains("Lane")) {
 				laneNum = str.split(" ")[1];
@@ -45,12 +44,15 @@ public class SalesPanelInfo {
 				item = new String[3];
 				index = 0;
 				// Found Submit Order, so store the previous entry "Total"
-			} else if (str.contains("Submit Order") || str.contains("Continue to Payment")) {
+			} else if (str.contains("Submit Order") || str.contains("Continue to Payment") || str.contains("Submit Multi-Order")) {
 				setTotal(Double.valueOf(item[1].substring(item[1].indexOf("$") + 1)));
 				item = new String[3];
 				index = 0;
 				// Iterate through each product item
 			} else {
+				if (str.contains("Meal")) {
+					item = new String[6];
+				}
 				item[index] = str;
 				index++;
 			}
@@ -61,16 +63,16 @@ public class SalesPanelInfo {
 		return orderNum;
 	}
 
-	public void setOrderNum(int orderNum) {
-		this.orderNum = orderNum;
+	public void setOrderNum(int newOrderNum) {
+		orderNum = newOrderNum;
 	}
 
 	public ArrayList<String[]> getProducts() {
 		return products;
 	}
 
-	public void setProducts(ArrayList<String[]> products) {
-		this.products = products;
+	public void setProducts(ArrayList<String[]> newProducts) {
+		products = newProducts;
 	}
 
 	public void addProducts(String[] product) {
@@ -81,23 +83,23 @@ public class SalesPanelInfo {
 		return subtotal;
 	}
 
-	public void setSubtotal(double subtotal) {
-		this.subtotal = subtotal;
+	public void setSubtotal(double newSubtotal) {
+		subtotal = newSubtotal;
 	}
 
 	public double getTax() {
 		return tax;
 	}
 
-	public void setTax(double tax) {
-		this.tax = tax;
+	public void setTax(double newTax) {
+		tax = newTax;
 	}
 
 	public double getTotal() {
 		return total;
 	}
 
-	public void setTotal(double total) {
-		this.total = total;
+	public void setTotal(double newTotal) {
+		total = newTotal;
 	}
 }

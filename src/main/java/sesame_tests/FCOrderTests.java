@@ -90,7 +90,7 @@ public class FCOrderTests {
 		page.confirmAndSubmitOrder(true);
 
 		page.navigateToOrderRecall();
-		page.selectModifyOrderDT(1);
+		page.selectModifyOrderDT();
 		page.selectCoke();
 		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTaking();

@@ -223,15 +223,17 @@ public class ActionHelper {
 	 * 
 	 * @param locator     McdLocator to check
 	 * @param description Description for logging and error message
-	 * @param visibility TODO
+	 * @param visibility  visibility of the element
+	 * @return boolean true if state match
 	 */
 	public static void waitForSpecifiedVisibility(McdLocator locator, String description, boolean visibility) {
 		checkLocatorNotNull(locator);
 		Boolean isVisible = retryAction(() -> {
 			waitForVisibleInternal(locator, defaultTimeout);
 			boolean visible = locator.isVisible();
-			if (visible == visibility)
+			if (visible == visibility) {
 				LoggerHelper.info(description);
+			}
 			return visible;
 		}, description);
 		if (!isVisible) {

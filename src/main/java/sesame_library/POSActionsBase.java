@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 import actions.McdLocator;
@@ -45,6 +46,7 @@ public class POSActionsBase {
 	String market;
 	POSOperationsBase posOps;
 	POSValidation posValid;
+	SalesPanelInfo panelInfo;
 //    verifySkimOperation performSkim;
 
 	public POSActionsBase(Properties prop, String market) {
@@ -290,25 +292,60 @@ public class POSActionsBase {
 		if (enableRMHC) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed", false);
-			page.reload();
 		}
+		panelInfo = extractSalesPanelData();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Submit Order");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm back to order taking menu", true);
 	}
 
+	/**
+	 * Payment with exact cash
+	 * 
+	 * @param enableRMHC
+	 */
 	public void continueToPayementAndConfirm(boolean enableRMHC) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true);
 
 		if (enableRMHC) {
-			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC", 10000);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed", false);
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
 		}
+
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-		// TODO update sleep to wait on Total to become $0.00
 		try {
 			Thread.sleep(10000);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
+	}
+
+	/**
+	 * select RMHC during the checkout
+	 */
+	public void enableRMHC() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed", false);
+		try {
+			Thread.sleep(10000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * Select payWithExactCash
+	 */
+	public void payWithExactCash() {
+		String zeroTotal = "Total: $0.00";
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true);
+
 	}
 
 	/**
@@ -1069,6 +1106,7 @@ public class POSActionsBase {
 		} else {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))), "Clicked on lane 2");
 		}
+
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is not visible", false);
 	}
 
@@ -1108,14 +1146,16 @@ public class POSActionsBase {
 	 * 
 	 * @param orderNum
 	 */
-	public void selectModifyOrderDT(int orderNum) {
-		try {
-			Thread.sleep(1000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton") + "[" + orderNum + "]")),
-				"Clicked on modify order: " + orderNum);
+	public void selectModifyOrderDT() {
+//		int orderNum = panelInfo.getOrderNum();
+//		try {
+//			Thread.sleep(1000);
+//		} catch (InterruptedException e) {
+//			e.printStackTrace();
+//		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))), "Clicked on modify order");
+//		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton") + "[" + orderNum + "]")), "Clicked on modify order");
+
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
@@ -1123,8 +1163,26 @@ public class POSActionsBase {
 		}
 	}
 
+	/**
+	 * list counter starts at 1
+	 * 
+	 * @param orderNum
+	 */
+	public void selectContinueToPaymentDT() {
+		int num = panelInfo.getOrderNum();
+		String orderNum = "";
+		if (num < 10) {
+			orderNum = "Order #0" + num;
+		} else {
+			orderNum = "Order #" + num;
+		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true);
+	}
+
 	/*
-	 * BBI-T9 Order Big Mac Sandwic
+	 * BBI-T9 Order Big Mac Sandwich
 	 */
 	public void selectBigMac() {
 		try {

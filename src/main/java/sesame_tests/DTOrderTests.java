@@ -37,46 +37,19 @@ public class DTOrderTests {
 	}
 
 	@Test
-	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() {
-		LoggerHelper.info("Starting RTSS-T445 & T489 Ordering and RMHC RoundUP");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectCoke();
-		page.confirmAndSubmitOrder(true);
-	}
-
-	@Test
-	public void RTSS_T453_Make_Meal_Selection() {
-		LoggerHelper.info("Starting RTSS-T453 Make Meal Selection");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMacMeal();
-		page.confirmAndSubmitOrder(true);
-	}
-
-	@Test
-	public void RTSS_T491_Smart_Grill_Remove_Items() {
-		LoggerHelper.info("Starting RTSS-T491 Smart Grill Remove Items");
+	public void CTRT100222_DT_PlaceOrderWithOTCS() {
+		LoggerHelper.info("Starting CTR100222 Place Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectBigMac();
-		page.selectSelectCustomizedItems();
 		page.confirmAndSubmitOrder(true);
-	}
 
-	@Test
-	public void RTSS_T546_Void_Items() {
-		LoggerHelper.info("Starting RTSS-T546 Void Items");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.selectCoke();
-		page.clickRemoveItemButton();
-		page.confirmAndSubmitOrder(true);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.enableRMHC();
+		page.payWithExactCash();
+		page.navigateToOrderTaking();
 	}
 
 	@Test
@@ -90,9 +63,72 @@ public class DTOrderTests {
 		page.confirmAndSubmitOrder(true);
 
 		page.navigateToOrderRecall();
-		page.selectModifyOrderDT(1);
+		page.selectModifyOrderDT();
 		page.selectCoke();
 		page.continueToPayementAndConfirm(false);
+		page.navigateToOrderTaking();
+	}
+
+	@Test
+	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() {
+		LoggerHelper.info("Starting RTSS-T445 & T489 Ordering and RMHC RoundUP");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTaking();
+	}
+
+	@Test
+	public void RTSS_T453_Make_Meal_Selection() {
+		LoggerHelper.info("Starting RTSS-T453 Make Meal Selection");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMacMeal();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTaking();
+	}
+
+	@Test
+	public void RTSS_T491_Smart_Grill_Remove_Items() {
+		LoggerHelper.info("Starting RTSS-T491 Smart Grill Remove Items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectSelectCustomizedItems();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTaking();
+	}
+
+	@Test
+	public void RTSS_T546_Void_Items() {
+		LoggerHelper.info("Starting RTSS-T546 Void Items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectCoke();
+		page.clickRemoveItemButton();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
 		page.navigateToOrderTaking();
 	}
 
@@ -110,5 +146,11 @@ public class DTOrderTests {
 		page.selectMultiOrder();
 		page.selectCoke();
 		page.confirmAndSubmitOrder(false);
+
+		//TODO need a different way to clean up multi-test
+//		page.navigateToOrderRecall();
+//		page.selectContinueToPaymentDT();
+//		page.payWithExactCash();
+//		page.navigateToOrderTaking();
 	}
 }
