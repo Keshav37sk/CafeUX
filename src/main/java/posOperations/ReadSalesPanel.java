@@ -1,4 +1,4 @@
-package helperMethods;
+package posOperations;
 
 import java.util.HashMap;
 import java.util.List;
@@ -10,7 +10,7 @@ import org.json.JSONObject;
 import com.microsoft.playwright.Locator;
 
 import actions.McdPage;
-import posOperations.SalesPanelInfo;
+import helperMethods.LoggerHelper;
 
 public class ReadSalesPanel {
 	McdPage page;

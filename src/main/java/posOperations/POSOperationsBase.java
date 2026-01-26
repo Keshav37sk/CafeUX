@@ -25,7 +25,6 @@ public class POSOperationsBase {
 	 * @param prop Property object
 	 */
 	public POSOperationsBase(Properties prop) {
-		LoggerHelper.info("Initializing POSOperations");
 		this.page = PlaywrightManager.getInstance().getPage();
 		this.prop = prop;
 		this.commonUtils = new CommonUtils(prop);

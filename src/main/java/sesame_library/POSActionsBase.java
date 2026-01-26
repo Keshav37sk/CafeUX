@@ -12,7 +12,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 import actions.McdLocator;
@@ -20,7 +19,6 @@ import actions.McdPage;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
-import helperMethods.ReadSalesPanel;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import mcd.core.loggers.LogManager;
@@ -29,6 +27,7 @@ import posOperations.POSOperationsBase;
 import posOperations.POSValidation;
 import posOperations.PosConstants;
 import posOperations.PosOperationFactory;
+import posOperations.ReadSalesPanel;
 import posOperations.SalesPanelInfo;
 import wayStation.WaystationBase;
 import wayStation.WaystationFactory;
