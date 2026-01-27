@@ -330,9 +330,9 @@ public class ActionHelper {
 		}
 	}
 
-	public static boolean checkForElementVisibility(McdLocator locator) {
+	public static boolean checkForElementVisibility(McdLocator locator, int timeout) {
 		try {
-			locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+			locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(timeout));
 			return locator.isVisible();
 		} catch (Exception e) {
 			return false;

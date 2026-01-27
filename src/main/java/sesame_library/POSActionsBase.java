@@ -266,6 +266,36 @@ public class POSActionsBase {
 	}
 
 	/**
+	 * close out all orders in POS and in DT
+	 */
+	public void cleanUp() {
+		String zeroTotal = "Total: $0.00";
+
+		// Clearing order from DT
+		launchURL("OT");
+		// Check if it's in the product selection stage
+		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+		}
+
+		// Check if it's in the order confirmation stage
+		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Submit Order")), 2000)) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+		}
+
+		// Clearing the orders in Recall Screen
+		navigateToOrderRecall();
+		List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+		while (allLocators.size() > 0) {
+			ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+			ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+			navigateToOrderRecall();
+			allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+		}
+	}
+
+	/**
 	 * BBI-T4 Take out and pay mobile order
 	 */
 	public void takeoutAndPayMobileOrder() {
@@ -309,19 +339,9 @@ public class POSActionsBase {
 		if (enableRMHC) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed", false);
-			try {
-				Thread.sleep(1000);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
-			}
 		}
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-		try {
-			Thread.sleep(10000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 	}
 
 	/**

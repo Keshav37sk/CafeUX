@@ -3,10 +3,10 @@ package sesame_tests;
 import java.io.FileInputStream;
 import java.util.Properties;
 
+import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Test;
 
-import actions.McdPage;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import sesame_library.POSActionsBase;
@@ -16,7 +16,6 @@ public class DTOrderTests {
 	String FILE_PATH = "src/main/resources/configProperties/us.properties";
 	Properties prop = new Properties();
 	PlaywrightManager playwrightManager;
-	McdPage page;
 	String market = "US";
 
 	@BeforeSuite(groups = { "sanity" })
@@ -25,12 +24,18 @@ public class DTOrderTests {
 			prop.load(new FileInputStream(FILE_PATH));
 			playwrightManager = PlaywrightManager.getInstance();
 			playwrightManager.startPlaywrightSession();
-			page = PlaywrightManager.getInstance().getPage();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 
+	@AfterTest(groups = { "sanity" })
+	public void cleanTest() {
+		LoggerHelper.info("Cleaning up tests");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.cleanUp();
+	}
+	
 	@Test(groups = { "sanity" })
 	public void CTRT100222_DT_PlaceOrderWithOTCS() {
 		LoggerHelper.info("Starting CTR100222 Place Order");
