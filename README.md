@@ -1,0 +1,5 @@
+Vlab:
+  https://mcdcorp.awsapps.com/start/#/?tab=accounts
+  https://mcd-tools.atlassian.net/wiki/spaces/POSF/pages/316014800/Accessing+VLABs+via+AppStream+Step-by-Step+Guide
+Execution Instruction:
+  https://mcd-tools.atlassian.net/wiki/spaces/DOC/pages/1348436468/Sesame+Next+Automation
