@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="FC Order Sanity">
+	<listeners>
+		<listener class-name="testNG.RetryListener"></listener>
+	</listeners>
+	<test name="FC Order Sanity">
+		<groups>
+			<run>
+				<include name="sanity" />
+			</run>
+		</groups>
+
+		<classes>
+			<class name="sesame_tests.FCOrderTests" />
+		</classes>
+	</test>
+</suite>

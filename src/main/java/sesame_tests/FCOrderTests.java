@@ -37,8 +37,8 @@ public class FCOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void CTRT100431_FC_TakeoutOrder() {
-		LoggerHelper.info("Starting CTR-100431 Place Take Out Order");
+	public void CTR_T100431_FC_TakeoutOrder() {
+		LoggerHelper.info("Starting CTR-T100431 Place Take Out Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectTakeout();

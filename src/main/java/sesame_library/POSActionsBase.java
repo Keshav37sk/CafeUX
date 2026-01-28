@@ -404,7 +404,6 @@ public class POSActionsBase {
 				"Clicked on Exact Cash button");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)),
 				"Confirm Total is zeroed out", true);
-
 	}
 
 	/**
@@ -1451,8 +1450,11 @@ public class POSActionsBase {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
+		String voidItems = "Voided Items";
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))),
 				"Clicked on Remove Item");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(voidItems)), "Confirm Void Items Present",
+				true);
 	}
 
 	/*

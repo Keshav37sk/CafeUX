@@ -37,7 +37,7 @@ public class DTOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void CTRT100222_DT_PlaceOrderWithOTCS() {
+	public void CTR_T100222_DT_PlaceOrderWithOTCS() {
 		LoggerHelper.info("Starting CTR100222 Place Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -116,8 +116,8 @@ public class DTOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void RTSS_T546_Void_Items() {
-		LoggerHelper.info("Starting RTSS-T546 Void Items");
+	public void CTR_T100272_Void_Items() {
+		LoggerHelper.info("Starting CTR-T100272 Void Items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
