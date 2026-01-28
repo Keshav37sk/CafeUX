@@ -49,7 +49,7 @@ public class DTOrderTests {
 		page.selectContinueToPaymentDT();
 		page.enableRMHC();
 		page.payWithExactCash();
-		page.navigateToOrderTaking();
+		page.navigateToOrderTakingDT();
 	}
 
 	@Test(groups = { "sanity" })
@@ -66,7 +66,7 @@ public class DTOrderTests {
 		page.selectModifyOrderDT();
 		page.selectCoke();
 		page.continueToPayementAndConfirm(false);
-		page.navigateToOrderTaking();
+		page.navigateToOrderTakingDT();
 	}
 
 	@Test(groups = { "sanity" })
@@ -81,7 +81,7 @@ public class DTOrderTests {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
-		page.navigateToOrderTaking();
+		page.navigateToOrderTakingDT();
 	}
 
 	@Test(groups = { "" })
@@ -96,7 +96,7 @@ public class DTOrderTests {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
-		page.navigateToOrderTaking();
+		page.navigateToOrderTakingDT();
 	}
 
 	@Test(groups = { "sanity" })
@@ -112,7 +112,7 @@ public class DTOrderTests {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
-		page.navigateToOrderTaking();
+		page.navigateToOrderTakingDT();
 	}
 
 	@Test(groups = { "sanity" })
@@ -129,7 +129,7 @@ public class DTOrderTests {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
-		page.navigateToOrderTaking();
+		page.navigateToOrderTakingDT();
 	}
 
 	@Test(groups = { "sanity" })
