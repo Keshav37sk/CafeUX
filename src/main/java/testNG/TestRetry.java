@@ -6,7 +6,7 @@ import org.testng.ITestResult;
 import helperMethods.LoggerHelper;
 
 public class TestRetry implements IRetryAnalyzer {
-	private static final int maxTry = 3;
+	private static final int maxTry = 2;
 	private int count = 0;
 
 	@Override

@@ -333,6 +333,8 @@ public class POSActionsBase {
 	 * @param enableRMHC
 	 */
 	public void continueToPayementAndConfirm(boolean enableRMHC) {
+		String zeroTotal = "Total: $0.00";
+
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true);
 
@@ -342,6 +344,7 @@ public class POSActionsBase {
 		}
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
 	}
 
 	/**
