@@ -35,7 +35,7 @@ public class DTOrderTests {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.cleanUp();
 	}
-	
+
 	@Test(groups = { "sanity" })
 	public void CTRT100222_DT_PlaceOrderWithOTCS() {
 		LoggerHelper.info("Starting CTR100222 Place Order");
@@ -132,25 +132,19 @@ public class DTOrderTests {
 		page.navigateToOrderTaking();
 	}
 
-//		@Test(groups = { "sanity" })
-//	public void RTSS_T543_Multi_Order() {
-//		LoggerHelper.info("Starting RTSS-T543 Multi-Order");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("OT");
-//		page.selectLane("Lane 1");
-//		page.selectBigMac();
-//		page.selectCoke();
-//		page.confirmAndSubmitOrder(true);
-//
-//		page.selectLane("Lane 1");
-//		page.selectMultiOrder();
-//		page.selectCoke();
-//		page.confirmAndSubmitOrder(false);
+	@Test(groups = { "sanity" })
+	public void RTSS_T543_Multi_Order() {
+		LoggerHelper.info("Starting RTSS-T543 Multi-Order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectCoke();
+		page.confirmAndSubmitOrder(true);
 
-	// TODO need a different way to clean up multi-test
-//		page.navigateToOrderRecall();
-//		page.selectContinueToPaymentDT();
-//		page.payWithExactCash();
-//		page.navigateToOrderTaking();
-//	}
+		page.selectLane("Lane 1");
+		page.selectMultiOrder();
+		page.selectCoke();
+		page.confirmAndSubmitOrder(false);
+	}
 }
