@@ -1024,6 +1024,12 @@ public class POSActionsBase {
 				"Numpad Enter clicked");
 	}
 
+	public void clickBackArrowButton() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))),
+				"Back Arrow Button clicked");
+	}
+
+
 	/**
 	 * BBI-T4222 Validates general information displayed on the KVS (Kitchen Video
 	 * System) screen Validate elements corresponding to: - KVS order number - KVS

@@ -48,4 +48,23 @@ public class FCOrderTests {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = { "sanity" })
+	public void CTR_T100442_Modify_After_Total_FC() {
+		LoggerHelper.info("Starting CTR-T100442 Modify After Total FC");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectCoke();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		//Go Back to modify order
+		page.clickBackArrowButton();
+		//Add additional Item
+		page.selectBigMac();
+		page.selectContinueToPaymentFC();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+
 }
