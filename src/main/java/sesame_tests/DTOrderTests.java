@@ -53,8 +53,8 @@ public class DTOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void RTSS_T451_Modify_After_Total() {
-		LoggerHelper.info("Starting RTSS-T451 Modify After Total");
+	public void CTR_T100442_Modify_After_Total() {
+		LoggerHelper.info("Starting CTR-T100442 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -70,8 +70,8 @@ public class DTOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() {
-		LoggerHelper.info("Starting RTSS-T445 & T489 Ordering and RMHC RoundUP");
+	public void CTR_T100508_Ordering_RMHC_RoundUP_DT() {
+		LoggerHelper.info("Starting CTR-T100508 Ordering and RMHC RoundUP");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -85,8 +85,8 @@ public class DTOrderTests {
 	}
 
 	@Test(groups = { "" })
-	public void RTSS_T453_Make_Meal_Selection() {
-		LoggerHelper.info("Starting RTSS-T453 Make Meal Selection");
+	public void CTR_T100445_Make_Change_Meal_Selection() {
+		LoggerHelper.info("Starting CTR-T100445 Make/Change Meal Selection");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -133,8 +133,8 @@ public class DTOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void RTSS_T543_Multi_Order() {
-		LoggerHelper.info("Starting RTSS-T543 Multi-Order");
+	public void CTR_T100269_Multi_Order() {
+		LoggerHelper.info("Starting CTR-T100269 Multi-Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
