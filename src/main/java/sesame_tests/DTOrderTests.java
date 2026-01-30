@@ -35,89 +35,89 @@ public class DTOrderTests {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.cleanUp();
 	}
-	
-//	@Test(groups = { "sanity" })
-//	public void CTRT100222_DT_PlaceOrderWithOTCS() {
-//		LoggerHelper.info("Starting CTR100222 Place Order");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("OT");
-//		page.selectLane("Lane 1");
-//		page.selectBigMac();
-//		page.confirmAndSubmitOrder(true);
-//
-//		page.navigateToOrderRecall();
-//		page.selectContinueToPaymentDT();
-//		page.enableRMHC();
-//		page.payWithExactCash();
-//		page.navigateToOrderTaking();
-//	}
-//
-//	@Test(groups = { "sanity" })
-//	public void RTSS_T451_Modify_After_Total() {
-//		LoggerHelper.info("Starting RTSS-T451 Modify After Total");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("OT");
-//		page.selectLane("Lane 1");
-//		page.selectBigMac();
-//		page.selectCoke();
-//		page.confirmAndSubmitOrder(true);
-//
-//		page.navigateToOrderRecall();
-//		page.selectModifyOrderDT();
-//		page.selectCoke();
-//		page.continueToPayementAndConfirm(false);
-//		page.navigateToOrderTaking();
-//	}
-//
-//	@Test(groups = { "sanity" })
-//	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() {
-//		LoggerHelper.info("Starting RTSS-T445 & T489 Ordering and RMHC RoundUP");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("OT");
-//		page.selectLane("Lane 1");
-//		page.selectBigMac();
-//		page.confirmAndSubmitOrder(true);
-//
-//		page.navigateToOrderRecall();
-//		page.selectContinueToPaymentDT();
-//		page.payWithExactCash();
-//		page.navigateToOrderTaking();
-//	}
-//
-//	@Test(groups = { "" })
-//	public void RTSS_T453_Make_Meal_Selection() {
-//		LoggerHelper.info("Starting RTSS-T453 Make Meal Selection");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("OT");
-//		page.selectLane("Lane 1");
-//		page.selectBigMacMeal();
-//		page.confirmAndSubmitOrder(true);
-//
-//		page.navigateToOrderRecall();
-//		page.selectContinueToPaymentDT();
-//		page.payWithExactCash();
-//		page.navigateToOrderTaking();
-//	}
-//
-//	@Test(groups = { "sanity" })
-//	public void RTSS_T491_Smart_Grill_Remove_Items() {
-//		LoggerHelper.info("Starting RTSS-T491 Smart Grill Remove Items");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("OT");
-//		page.selectLane("Lane 1");
-//		page.selectBigMac();
-//		page.selectSelectCustomizedItems();
-//		page.confirmAndSubmitOrder(true);
-//
-//		page.navigateToOrderRecall();
-//		page.selectContinueToPaymentDT();
-//		page.payWithExactCash();
-//		page.navigateToOrderTaking();
-//	}
 
 	@Test(groups = { "sanity" })
-	public void RTSS_T546_Void_Items() {
-		LoggerHelper.info("Starting RTSS-T546 Void Items");
+	public void CTR_T100222_DT_PlaceOrderWithOTCS() {
+		LoggerHelper.info("Starting CTR100222 Place Order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.enableRMHC();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100442_Modify_After_Total() {
+		LoggerHelper.info("Starting CTR-T100442 Modify After Total");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectCoke();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectModifyOrderDT();
+		page.selectCoke();
+		page.continueToPayementAndConfirm(false);
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100508_Ordering_RMHC_RoundUP_DT() {
+		LoggerHelper.info("Starting CTR-T100508 Ordering and RMHC RoundUP");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "" })
+	public void CTR_T100445_Make_Change_Meal_Selection() {
+		LoggerHelper.info("Starting CTR-T100445 Make/Change Meal Selection");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMacMeal();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "sanity" })
+	public void RTSS_T491_Smart_Grill_Remove_Items() {
+		LoggerHelper.info("Starting RTSS-T491 Smart Grill Remove Items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectSelectCustomizedItems();
+		page.confirmAndSubmitOrder(true);
+
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100272_Void_Items() {
+		LoggerHelper.info("Starting CTR-T100272 Void Items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -129,28 +129,22 @@ public class DTOrderTests {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
-		page.navigateToOrderTaking();
+		page.navigateToOrderTakingDT();
 	}
 
-//		@Test(groups = { "sanity" })
-//	public void RTSS_T543_Multi_Order() {
-//		LoggerHelper.info("Starting RTSS-T543 Multi-Order");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("OT");
-//		page.selectLane("Lane 1");
-//		page.selectBigMac();
-//		page.selectCoke();
-//		page.confirmAndSubmitOrder(true);
-//
-//		page.selectLane("Lane 1");
-//		page.selectMultiOrder();
-//		page.selectCoke();
-//		page.confirmAndSubmitOrder(false);
+	@Test(groups = { "sanity" })
+	public void CTR_T100269_Multi_Order() {
+		LoggerHelper.info("Starting CTR-T100269 Multi-Order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.selectCoke();
+		page.confirmAndSubmitOrder(true);
 
-	// TODO need a different way to clean up multi-test
-//		page.navigateToOrderRecall();
-//		page.selectContinueToPaymentDT();
-//		page.payWithExactCash();
-//		page.navigateToOrderTaking();
-//	}
+		page.selectLane("Lane 1");
+		page.selectMultiOrder();
+		page.selectCoke();
+		page.confirmAndSubmitOrder(false);
+	}
 }

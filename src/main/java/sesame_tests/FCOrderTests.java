@@ -3,11 +3,10 @@ package sesame_tests;
 import java.io.FileInputStream;
 import java.util.Properties;
 
+import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-import actions.McdPage;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import sesame_library.POSActionsBase;
@@ -17,99 +16,55 @@ public class FCOrderTests {
 	String FILE_PATH = "src/main/resources/configProperties/us.properties";
 	Properties prop = new Properties();
 	PlaywrightManager playwrightManager;
-	McdPage page;
 	String market = "US";
 
-	@BeforeSuite
+	@BeforeSuite(groups = { "sanity" })
 	public void setupEnv() {
 		try {
 			prop.load(new FileInputStream(FILE_PATH));
+			playwrightManager = PlaywrightManager.getInstance();
+			playwrightManager.startPlaywrightSession();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 
-	@BeforeTest
-	public void setUp() {
-		playwrightManager = PlaywrightManager.getInstance();
-		playwrightManager.startPlaywrightSession();
-		page = PlaywrightManager.getInstance().getPage();
+	@AfterTest(groups = { "sanity" })
+	public void cleanTest() {
+		LoggerHelper.info("Cleaning up tests");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.cleanUp();
 	}
 
-	@Test
-	public void RTSS_T445_T489_Ordering_RMHC_RoundUP_DT() {
-		LoggerHelper.info("Starting RTSS-T445 & T489 Ordering and RMHC RoundUP");
+	@Test(groups = { "sanity" })
+	public void CTR_T100431_FC_TakeoutOrder() {
+		LoggerHelper.info("Starting CTR-T100431 Place Take Out Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectCoke();
-		page.confirmAndSubmitOrder(true);
-	}
-
-	@Test
-	public void RTSS_T453_Make_Meal_Selection() {
-		LoggerHelper.info("Starting RTSS-T453 Make Meal Selection");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMacMeal();
-		page.confirmAndSubmitOrder(true);
-	}
-
-	@Test
-	public void RTSS_T491_Smart_Grill_Remove_Items() {
-		LoggerHelper.info("Starting RTSS-T491 Smart Grill Remove Items");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
+		page.launchURL("FC");
+		page.selectTakeout();
 		page.selectBigMac();
-		page.selectSelectCustomizedItems();
-		page.confirmAndSubmitOrder(true);
+		page.selectContinueToPaymentFC();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 
-	@Test
-	public void RTSS_T546_Void_Items() {
-		LoggerHelper.info("Starting RTSS-T546 Void Items");
+	@Test(groups = { "sanity" })
+	public void CTR_T100442_Modify_After_Total_FC() {
+		LoggerHelper.info("Starting CTR-T100442 Modify After Total FC");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
+		page.launchURL("FC");
 		page.selectBigMac();
 		page.selectCoke();
-		page.clickRemoveItemButton();
-		page.confirmAndSubmitOrder(true);
-	}
-
-	@Test
-	public void RTSS_T451_Modify_After_Total() {
-		LoggerHelper.info("Starting RTSS-T451 Modify After Total");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		//Go Back to modify order
+		page.clickBackArrowButton();
+		//Add additional Item
 		page.selectBigMac();
-		page.selectCoke();
-		page.confirmAndSubmitOrder(true);
-
-		page.navigateToOrderRecall();
-		page.selectModifyOrderDT();
-		page.selectCoke();
-		page.continueToPayementAndConfirm(false);
-		page.navigateToOrderTaking();
+		page.selectContinueToPaymentFC();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 
-	@Test
-	public void RTSS_T543_Multi_Order() {
-		LoggerHelper.info("Starting RTSS-T543 Multi-Order");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.selectCoke();
-		page.confirmAndSubmitOrder(true);
 
-		page.selectLane("Lane 1");
-		page.selectMultiOrder();
-		page.selectCoke();
-		page.confirmAndSubmitOrder(false);
-
-	}
 }
