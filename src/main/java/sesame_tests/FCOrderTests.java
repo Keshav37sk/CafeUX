@@ -3,12 +3,14 @@ package sesame_tests;
 import java.io.FileInputStream;
 import java.util.Properties;
 
-import org.testng.annotations.AfterTest;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Test;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import mcd.mobile.config.ExecutionParameters;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
@@ -24,20 +26,28 @@ public class FCOrderTests {
 			prop.load(new FileInputStream(FILE_PATH));
 			playwrightManager = PlaywrightManager.getInstance();
 			playwrightManager.startPlaywrightSession();
+			LoggerHelper.createReport("FC Automation", "FC-Auto");
+			ExecutionParameters.aiLocatorHandling = false;
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 
-	@AfterTest(groups = { "sanity" })
+	@AfterMethod(groups = { "sanity" })
 	public void cleanTest() {
 		LoggerHelper.info("Cleaning up tests");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.cleanUp();
 	}
 
+	@AfterSuite(groups = { "sanity" })
+	public void finishSuite() {
+		LoggerHelper.generateReport();
+	}
+
 	@Test(groups = { "sanity" })
 	public void CTR_T100431_FC_TakeoutOrder() {
+		LoggerHelper.setTestName("CTR-T100431");
 		LoggerHelper.info("Starting CTR-T100431 Place Take Out Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
@@ -50,6 +60,7 @@ public class FCOrderTests {
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100442_Modify_After_Total_FC() {
+		LoggerHelper.setTestName("CTR-T100442");
 		LoggerHelper.info("Starting CTR-T100442 Modify After Total FC");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
@@ -57,16 +68,18 @@ public class FCOrderTests {
 		page.selectCoke();
 		page.selectTakeout();
 		page.selectContinueToPaymentFC();
-		//Go Back to modify order
+		// Go Back to modify order
 		page.clickBackArrowButton();
-		//Add additional Item
+		// Add additional Item
 		page.selectBigMac();
 		page.selectContinueToPaymentFC();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
 	@Test(groups = { "sanity" })
-	public void  CTR_T100448_Void_Item() throws InterruptedException {
+	public void CTR_T100448_Void_Item() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100272");
 		LoggerHelper.info("Starting CTR-T100272 Void Items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
@@ -81,7 +94,8 @@ public class FCOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void  CTR_T100278_NoTax_OrderAction() throws InterruptedException {
+	public void CTR_T100278_NoTax_OrderAction() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100278");
 		LoggerHelper.info("Starting CTR-T100278 No TaxOrder Action");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");

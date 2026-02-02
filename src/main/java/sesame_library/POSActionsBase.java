@@ -49,12 +49,13 @@ public class POSActionsBase {
 	SalesPanelInfo panelInfo;
 //    verifySkimOperation performSkim;
 
-	public POSActionsBase(Properties prop, String market) {
-		this.prop = prop;
-		this.page = PlaywrightManager.getInstance().getPage();
-		this.commonUtils = new CommonUtils(prop);
-		this.posOps = PosOperationFactory.getInstance(prop, market);
-		this.market = market;
+	public POSActionsBase(Properties inProp, String inMarket) {
+		prop = inProp;
+		market = inMarket;
+		page = PlaywrightManager.getInstance().getPage();
+		commonUtils = new CommonUtils(prop);
+		posOps = PosOperationFactory.getInstance(prop, market);
+//		log = LoggerFactory.getLogger(POSActionsBase.class);
 		posValid = new POSValidation(prop);
 	}
 
@@ -115,8 +116,7 @@ public class POSActionsBase {
 			if (nodeName.toUpperCase().contains("FC") || nodeName.toUpperCase().contains("DLV")) {
 				posOps.loginCashier("", true);
 			} else {
-				String loginType = (nodeName.toUpperCase().contains("OT") ? "ot.loginType"
-						: (nodeName.toUpperCase().contains("CS") ? "cs.loginType" : ""));
+				String loginType = (nodeName.toUpperCase().contains("OT") ? "ot.loginType" : (nodeName.toUpperCase().contains("CS") ? "cs.loginType" : ""));
 				posOps.loginCashier(loginType, false);
 			}
 		} else {
@@ -136,23 +136,20 @@ public class POSActionsBase {
 
 		for (int i = 1; i <= 3; i++) {
 			if (nodeName.contains("fc")) {
-				CashDrawerState = RestAssured.given().header("Content-Type", "application/json")
-						.body(constantsFC.getCashdrawerClosePayload()).post(constantsFC.getCashdrawerCloseUrl());
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+						.post(constantsFC.getCashdrawerCloseUrl());
 			} else if (nodeName.contains("ot")) {
-				PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"),
-						prop.getProperty("pos2.baseUrl"));
-				CashDrawerState = RestAssured.given().header("Content-Type", "application/json")
-						.body(constantsOT.getCashdrawerClosePayload()).post(constantsOT.getCashdrawerCloseUrl());
+				PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+						.post(constantsOT.getCashdrawerCloseUrl());
 			} else if (nodeName.contains("cs")) {
-				PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"),
-						prop.getProperty("pos3.baseUrl"));
-				CashDrawerState = RestAssured.given().header("Content-Type", "application/json")
-						.body(constantsCS.getCashdrawerClosePayload()).post(constantsCS.getCashdrawerCloseUrl());
+				PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+						.post(constantsCS.getCashdrawerCloseUrl());
 			} else if (nodeName.contains("dlv")) {
-				PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"),
-						prop.getProperty("pos4.baseUrl"));
-				CashDrawerState = RestAssured.given().header("Content-Type", "application/json")
-						.body(constantsDLV.getCashdrawerClosePayload()).post(constantsDLV.getCashdrawerCloseUrl());
+				PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+						.post(constantsDLV.getCashdrawerCloseUrl());
 			}
 			JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
 			if (jn.get("state").equals("opened")) {
@@ -172,32 +169,29 @@ public class POSActionsBase {
 
 		if (nodeName.contains("fc")) {
 			LogManager.logDebug(POSActionsBase.class.getName(), "FC cashdrawer login status " + jn.get("state"));
-			CashDrawerState = RestAssured.given().header("Content-Type", "application/json")
-					.body(constantsFC.getCashdrawerClosePayload()).post(constantsFC.getCashdrawerCloseUrl());
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+					.post(constantsFC.getCashdrawerCloseUrl());
 			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
 			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
 		} else if (nodeName.contains("ot")) {
-			PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"),
-					prop.getProperty("pos2.baseUrl"));
+			PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
 			LogManager.logDebug(POSActionsBase.class.getName(), "OT cashdrawer login status " + jn.get("state"));
-			CashDrawerState = RestAssured.given().header("Content-Type", "application/json")
-					.body(constantsOT.getCashdrawerClosePayload()).post(constantsOT.getCashdrawerCloseUrl());
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+					.post(constantsOT.getCashdrawerCloseUrl());
 			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
 			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
 		} else if (nodeName.contains("cs")) {
-			PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"),
-					prop.getProperty("pos3.baseUrl"));
+			PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
 			LogManager.logDebug(POSActionsBase.class.getName(), "CS cashdrawer login status " + jn.get("state"));
-			CashDrawerState = RestAssured.given().header("Content-Type", "application/json")
-					.body(constantsCS.getCashdrawerClosePayload()).post(constantsCS.getCashdrawerCloseUrl());
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+					.post(constantsCS.getCashdrawerCloseUrl());
 			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
 			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
 		} else if (nodeName.contains("dlv")) {
-			PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"),
-					prop.getProperty("pos4.baseUrl"));
+			PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
 			LogManager.logDebug(POSActionsBase.class.getName(), "DLV cashdrawer login status " + jn.get("state"));
-			CashDrawerState = RestAssured.given().header("Content-Type", "application/json")
-					.body(constantsDLV.getCashdrawerClosePayload()).post(constantsDLV.getCashdrawerCloseUrl());
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+					.post(constantsDLV.getCashdrawerCloseUrl());
 			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
 			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
 		}
@@ -226,22 +220,16 @@ public class POSActionsBase {
 	public void recallHDOrder(MCDMobileActionEngine appActionEngine, String orderID) {
 		String orderNum = orderID.split("#")[1];
 		String orderCode = orderNum.substring(0, 4);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"Special Functions Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "Special Functions Button");
 		// reportAssert(true, "Clicked on Special Functions Button", page.screenshot());
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.getDeliveryOrderButton"))),
-				"Clicked on Recall Delivery Order Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.getDeliveryOrderButton"))), "Clicked on Recall Delivery Order Button");
 		// reportAssert(true, "Clicked on Get Delivery Order Button",
 		// page.screenshot());
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.hdOrder", orderCode))),
-				"Clicked on Delivery Order");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.hdOrder", orderCode))), "Clicked on Delivery Order");
 		commonUtils.waitForMilliseconds(10000);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOrder"))),
-				"Clicked on Recall Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOrder"))), "Clicked on Recall Button");
 		// reportAssert(true, "Clicked on Recall Button", page.screenshot());
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.deliveryButton"))),
-				"Delivery Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.deliveryButton"))), "Delivery Button");
 		// reportAssert(true, "Clicked on Delivery Button", page.screenshot());
 
 	}
@@ -286,27 +274,24 @@ public class POSActionsBase {
 		String zeroTotal = "Total: $0.00";
 
 		// Clearing order from DT
+		LoggerHelper.info("Clearing orders from DT");
 		launchURL("OT");
 		// Check if it's in the product selection stage
-		if (ActionHelper.checkForElementVisibility(
-				new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-					"Confirm Order");
+		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
 		}
-
 		// Check if it's in the order confirmation stage
 		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Submit Order")), 2000)) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-					"Confirm Order");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
 		}
 
+		LoggerHelper.info("Clearing orders from OT");
 		// Clearing the orders in Recall Screen
 		navigateToOrderRecall();
 		List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 		while (allLocators.size() > 0) {
 			ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))),
-					"Clicked on Exact Cash button");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
 			ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
 			navigateToOrderRecall();
 			allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
@@ -318,15 +303,12 @@ public class POSActionsBase {
 	 */
 	public void takeoutAndPayMobileOrder() {
 		selectExactCash();
-		String orderTotal = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.OrderTotal"))),
-				"Order Total");
-		String tendered = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.CashTendered"))),
-				"Cash Tendered");
+		String orderTotal = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.OrderTotal"))), "Order Total");
+		String tendered = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.CashTendered"))), "Cash Tendered");
 		if (!tendered.equals(orderTotal)) {
 			throw new AssertionError("Tendered mismatch! Expected: " + orderTotal + ", Found: " + tendered);
 		}
-		String change = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.Change"))),
-				"Change");
+		String change = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.Change"))), "Change");
 		if (!change.equals("0.00")) {
 			throw new AssertionError("Expected Change: 0.00 but Found: " + change);
 		}
@@ -336,23 +318,16 @@ public class POSActionsBase {
 	 * BBI- Submit the order
 	 */
 	public void confirmAndSubmitOrder(boolean enableRMHC) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				"Confirm Order");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))),
-				"Confirm RMHC button is present", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true, 0);
 
 		if (enableRMHC) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))),
-					"Enable RMHC");
-			ActionHelper.waitForSpecifiedVisibility(
-					new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed",
-					false);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed", false, 0);
 		}
 		panelInfo = extractSalesPanelData();
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				"Submit Order");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))),
-				"Confirm back to order taking menu", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Submit Order");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm back to order taking menu", true, 0);
 	}
 
 	/**
@@ -363,21 +338,15 @@ public class POSActionsBase {
 	public void continueToPayementAndConfirm(boolean enableRMHC) {
 		String zeroTotal = "Total: $0.00";
 
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				"Confirm Order");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))),
-				"Confirm RMHC button is present", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true, 0);
 
 		if (enableRMHC) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))),
-					"Enable RMHC");
-			ActionHelper.waitForSpecifiedVisibility(
-					new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed",
-					false);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed", false, 0);
 		}
 
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))),
-				"Clicked on Exact Cash button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
 		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
 	}
 
@@ -385,12 +354,9 @@ public class POSActionsBase {
 	 * select RMHC during the checkout
 	 */
 	public void enableRMHC() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))),
-				"Enable RMHC");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))),
-				"Confirm RMHC is pressed", false);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
 		try {
-			Thread.sleep(10000);
+			Thread.sleep(5000);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
@@ -401,10 +367,8 @@ public class POSActionsBase {
 	 */
 	public void payWithExactCash() {
 		String zeroTotal = "Total: $0.00";
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))),
-				"Clicked on Exact Cash button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)),
-				"Confirm Total is zeroed out", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 	}
 
 	/**
@@ -430,8 +394,7 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "123")
 	 */
 	public void eatInOrder(String tableNumber) {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.eatInTotal"))),
-				"Eat-In Total Button", 3000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.eatInTotal"))), "Eat-In Total Button", 3000);
 		this.enterTableNumber(tableNumber);
 	}
 
@@ -444,23 +407,19 @@ public class POSActionsBase {
 	public void enterTableNumber(String tableNumber) {
 		for (int i = 0; i < tableNumber.length(); i++) {
 			char digit = tableNumber.charAt(i);
-			ActionHelper.waitAndClick(
-					new McdLocator(page
-							.getByLocator(commonUtils.replaceParamValues("pos.tableNumber", String.valueOf(digit)))),
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.tableNumber", String.valueOf(digit)))),
 					"Table Number '" + digit + "'");
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.enterButton"))),
-				"Enter Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.enterButton"))), "Enter Button");
 	}
 
 	/**
 	 * BBI-T481 clearChoice
 	 */
 	public void clearChoice(String choice) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.clearChoice"))),
-				"Clear Choice Button");
-		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.smartReminder"))),
-				prop.getProperty("pos.missingChoiceMsg"), "Smart Reminder message is not as expected.");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.clearChoice"))), "Clear Choice Button");
+		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.smartReminder"))), prop.getProperty("pos.missingChoiceMsg"),
+				"Smart Reminder message is not as expected.");
 		// reportAssert(true, "Smart Reminder message is as expected",
 		// page.screenshot());
 	}
@@ -469,20 +428,16 @@ public class POSActionsBase {
 	 * BBI-T10, BBI-T3 Takeout on POS
 	 */
 	public void takeOutTotal() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.takeOut"))),
-				"Take-out Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.takeOut"))), "Take-out Button");
 	}
 
 	/**
 	 * BBI-T562 overringOrder
 	 */
 	public void overringOrder() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"special Function Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.overring"))),
-				"Overring Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))),
-				"Cashier Confirmation Yes Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "special Function Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.overring"))), "Overring Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))), "Cashier Confirmation Yes Button");
 		posOps.managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
 		// reportAssert(true, "Order is Voided successfully", page.screenshot());
 	}
@@ -491,8 +446,7 @@ public class POSActionsBase {
 	 * BBI-T511 Clear grill
 	 */
 	public void clearGrill() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.clearGrill"))),
-				" Clear Grill Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.clearGrill"))), " Clear Grill Button");
 		// reportAssert(true, "Grill item is cleared from sales panel",
 		// page.screenshot());
 	}
@@ -516,15 +470,12 @@ public class POSActionsBase {
 	 */
 	public void promoItem(String text, String quantity) {
 		selectProductFromSalesPanel(text);
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.quantity", quantity))),
-				"Quantity " + quantity);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.quantity", quantity))), "Quantity " + quantity);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.promoItem"))), "Promo Item");
 		if (Integer.parseInt(quantity) > 2) {
 			posOps.managerAuthentication("pos.promoQtyMgrIdMsg", "pos.managerPwdMsg");
 		}
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(quantity + "P")),
-				"Promo was not applied on item.");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(quantity + "P")), "Promo was not applied on item.");
 		// reportAssert(true, "Promo item was performed", page.screenshot());
 	}
 
@@ -532,8 +483,7 @@ public class POSActionsBase {
 	 * BBI-T7 Store Order
 	 */
 	public void storeOrder() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.StoreOrder"))),
-				"Store Order Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.StoreOrder"))), "Store Order Button");
 		// reportAssert(true, "Store order was performed", page.screenshot());
 	}
 
@@ -541,11 +491,9 @@ public class POSActionsBase {
 	 * BBI-T878 Verify Outage PopUp
 	 */
 	public void verifyOutagePopUp() {
-		String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.popUpMsg"))),
-				"PopUp Message");
+		String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.popUpMsg"))), "PopUp Message");
 		// reportAssert(true, "PopUp Message is: " + message, page.screenshot());
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.okButton"))),
-				"Pop Up Ok Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.okButton"))), "Pop Up Ok Button");
 		// reportAssert(true, "Clicked on Pop Up Ok Button", page.screenshot());
 	}
 
@@ -557,15 +505,11 @@ public class POSActionsBase {
 	 */
 
 	public void promoOrder(String checkoutType) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"Clicked on 'Special function' button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.promoOrder"))),
-				"Clicked on 'Promo Order' button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "Clicked on 'Special function' button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.promoOrder"))), "Clicked on 'Promo Order' button");
 		// Manager Authentication
 		this.posOps.managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
-		ActionHelper.waitAndClick(
-				new McdLocator(page
-						.getByLocator(commonUtils.replaceParamValues("pos.promoType", String.valueOf(checkoutType)))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.promoType", String.valueOf(checkoutType)))),
 				"checkoutType '" + checkoutType + "'");
 		// reportAssert(true, "Promo order was performed", page.screenshot());
 	}
@@ -578,17 +522,12 @@ public class POSActionsBase {
 	 */
 	public void reprintReceiptAndConfirm(String podType) {
 		launchURL(podType);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"special Function Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.reprintReceipt"))),
-				"RE_PRINT_RECEIPT' Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.selectReceiptPopup"))),
-				"selectReceiptPopup Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "special Function Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.reprintReceipt"))), "RE_PRINT_RECEIPT' Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.selectReceiptPopup"))), "selectReceiptPopup Button");
 		// reportAssert(true, "Receipt generated successfully", page.screenshot());
-		ActionHelper.waitAndClickOptionsTimeout(
-				new McdLocator(page.getByLocator(prop.getProperty("pos.saveCustomerReceipt"))), "Save Button", 5000);
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ReturnToPos"))),
-				"return Button", 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.saveCustomerReceipt"))), "Save Button", 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ReturnToPos"))), "return Button", 5000);
 		// reportAssert(true, "Reprint Receipt and Confirm performed successfully",
 		// page.screenshot());
 	}
@@ -598,16 +537,14 @@ public class POSActionsBase {
 	 */
 	public void tenderWithNextDollar() {
 		page.navigate(baseURL);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.nextDollarButton"))),
-				"'Next Dollar Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.nextDollarButton"))), "'Next Dollar Button");
 	}
 
 	/**
 	 * BBI-T940 RMHC Variable Amount
 	 */
 	public void rmhcVariableAmount() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))),
-				"'RMHC Roundup'  Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "'RMHC Roundup'  Button");
 		// reportAssert(true, " The 'RMHC' applied amount should be displayed on sales
 		// panel", page.screenshot());
 
@@ -617,16 +554,14 @@ public class POSActionsBase {
 	 * BBI-T3932 RMHC NoThanks
 	 */
 	public void selectRMHCNoThanks() throws InterruptedException {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.RMHCNoThanks"))),
-				"'RMHC no Thanks'  Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.RMHCNoThanks"))), "'RMHC no Thanks'  Button");
 	}
 
 	/**
 	 * BBI-T22 ModifyOrder
 	 */
 	public void selectModifyOrder() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ModifyOrder"))),
-				"Modify Order  Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ModifyOrder"))), "Modify Order  Button");
 	}
 
 	/**
@@ -650,8 +585,7 @@ public class POSActionsBase {
 	 */
 	public void serveOrder(String monitor) {
 		// reportAssert(true, "Serve the Order", page.screenshot());
-		PosConstants serveConstants = new PosConstants(prop.getProperty(monitor + ".node"),
-				prop.getProperty("baseUrl"));
+		PosConstants serveConstants = new PosConstants(prop.getProperty(monitor + ".node"), prop.getProperty("baseUrl"));
 		// Response kvsResponse = RestAssured.given().header("Content-Type",
 		// "application/json")
 		// .body(serveConstants.servePayload(monitor)).post(serveConstants.serveUrl(monitor));
@@ -666,8 +600,7 @@ public class POSActionsBase {
 	 * BBI-T363 payOrderWithFixedAmountButton
 	 */
 	public void selectExactCash() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))),
-				"ExactCash Performed");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))), "ExactCash Performed");
 	}
 
 	/**
@@ -676,8 +609,7 @@ public class POSActionsBase {
 	public void addLegacyGrill() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.Grill"))), "Grill button");
 		commonUtils.waitForMilliseconds(5000);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.american_Cheese"))),
-				"American cheese button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.american_Cheese"))), "American cheese button");
 		commonUtils.waitForMilliseconds(5000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.GrillDone"))), "Done button");
 		// reportAssert(true, "grill item is added to sales panel", page.screenshot());
@@ -695,11 +627,8 @@ public class POSActionsBase {
 	 */
 	public void addDiscountIsAppliedWithPercentDiscountButton(String Discount, String Amount) {
 		rmhcVariableAmount(); // BBI-T1859
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.DiscountMenu"))),
-				"Discount Menu");
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.DiscountType", Discount))),
-				"Discount Amount");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.DiscountMenu"))), "Discount Menu");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.DiscountType", Discount))), "Discount Amount");
 		// reportAssert(true, "Clicked on '% Discount' button", page.screenshot());
 		posOps.managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
 		// If the discount is not a predefined 10% discount, enter the custom amount
@@ -709,28 +638,22 @@ public class POSActionsBase {
 			// button
 			for (int i = 0; i < Amount.length(); i++) {
 				char digit = Amount.charAt(i);
-				ActionHelper.waitAndClick(
-						new McdLocator(
-								page.getByLocator(commonUtils.replaceParamValues("numpadBtn", String.valueOf(digit)))),
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("numpadBtn", String.valueOf(digit)))),
 						"Discount '" + digit + "'");
 			}
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpadEnter"))),
-					"Enter Button");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpadEnter"))), "Enter Button");
 			handleRMHCPopup();
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ReturnButton"))),
-					"Clicked on return Button");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ReturnButton"))), "Clicked on return Button");
 		}
 	}
 
 	public void eatinOkButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.eatinOkPopup"))),
-				"EatIn ok button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.eatinOkPopup"))), "EatIn ok button");
 		// reportAssert(true, "EatIn table number ok button", page.screenshot());
 	}
 
 	public void printPreviewReturn() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.printPreviewReturnBtn"))),
-				"Clicked on 'Print Preview Return' button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.printPreviewReturnBtn"))), "Clicked on 'Print Preview Return' button");
 	}
 
 	/**
@@ -746,7 +669,6 @@ public class POSActionsBase {
 		// page.screenshot());
 	}
 
-
 	/**
 	 * Selects the specified COD (Cash on Delivery) type on the POS interface.
 	 * Supports 'COD_1' and 'COD_2' as valid types. Clicks the corresponding button
@@ -755,9 +677,7 @@ public class POSActionsBase {
 	 * @param codType The COD type to select (either "COD_1" or "COD_2")
 	 */
 	public void selectCOD(String codType) {
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.button", codType))),
-				codType.replace("_", " "));
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.button", codType))), codType.replace("_", " "));
 		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.codMsgLocator"))),
 				commonUtils.replaceParamValues("pos.codMsg", codType.replace("_", " ")), "COD Type");
 	}
@@ -768,10 +688,8 @@ public class POSActionsBase {
 	 * displayed.
 	 */
 	public void clickOnLoyaltyOfferButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.loyaltyOffer"))),
-				"Clicked On Loyalty Offer Button");
-		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))),
-				prop.getProperty("pos.recallMobileOrderMsg"),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.loyaltyOffer"))), "Clicked On Loyalty Offer Button");
+		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))), prop.getProperty("pos.recallMobileOrderMsg"),
 				"Recall Mobile Order: By Code message not displayed correctly.");
 	}
 
@@ -781,13 +699,10 @@ public class POSActionsBase {
 	 * applied.
 	 */
 	public void payWithCrewMeal() {
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.crewMeal"))),
-				"Crew Meal button was not displayed");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.crewMeal"))),
-				"Clicked on 'Crew Meal' button");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.crewMeal"))), "Crew Meal button was not displayed");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.crewMeal"))), "Clicked on 'Crew Meal' button");
 		posOps.managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText("Employee Meal")),
-				"Crew Meal was not applied on item.");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText("Employee Meal")), "Crew Meal was not applied on item.");
 		// reportAssert(true, "Crew meal is applied successfully", page.screenshot());
 	}
 
@@ -797,10 +712,8 @@ public class POSActionsBase {
 	 * displayed.
 	 */
 	public void recallMobileOrder() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMobileOderButton"))),
-				"Recall Mobile Order");
-		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))),
-				prop.getProperty("pos.recallMobileOrderMsg"),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMobileOderButton"))), "Recall Mobile Order");
+		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))), prop.getProperty("pos.recallMobileOrderMsg"),
 				"Recall Mobile Order: By Code message not displayed correctly.");
 	}
 
@@ -811,8 +724,7 @@ public class POSActionsBase {
 	 * sales panel.
 	 */
 	public void recallOrderOnCS() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallButton"))),
-				"Clicked on 'Recall' button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallButton"))), "Clicked on 'Recall' button");
 		// reportAssert(true, "Clicked on Recall Button", page.screenshot());
 	}
 
@@ -822,12 +734,9 @@ public class POSActionsBase {
 	 */
 	public void logoutCashier() {
 		posOps.gotoManagerMenu();
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierDrawerChange"))),
-				"Cashier Drawer Change");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.logoutMsg"))),
-				"Cashier Logout Confirmation Popup");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))),
-				"Clicked on Cashier Logout Yes Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierDrawerChange"))), "Cashier Drawer Change");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.logoutMsg"))), "Cashier Logout Confirmation Popup");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))), "Clicked on Cashier Logout Yes Button");
 	}
 
 	/**
@@ -836,22 +745,15 @@ public class POSActionsBase {
 	 * Product Outage Mode is turned On and item is kept in Outage
 	 */
 	public void addItemInOutageMode(String outageProduct) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"special Function Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.productOutage"))),
-				"Product Outage Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "special Function Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.productOutage"))), "Product Outage Button");
 		posOps.managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.outageModeOnMsg"))),
-				"Pos Outage Message");
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.outageProduct", outageProduct))),
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.outageModeOnMsg"))), "Pos Outage Message");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.outageProduct", outageProduct))),
 				"Product in Outage " + outageProduct);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.exitOutage"))),
-				"Exit Pos Outage Mode");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.saveButton"))),
-				"Clicked on Save Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))),
-				"Clicked on return Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.exitOutage"))), "Exit Pos Outage Mode");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.saveButton"))), "Clicked on Save Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "Clicked on return Button");
 	}
 
 	/**
@@ -861,24 +763,19 @@ public class POSActionsBase {
 	 * @param code The mobile order code to be entered for recall
 	 */
 	public void recallMobileOrderByOfferCode(String code) {
-		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))),
-				prop.getProperty("pos.recallMobileOrderMsg"),
+		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))), prop.getProperty("pos.recallMobileOrderMsg"),
 				"Recall Mobile Order: By Code message not displayed correctly.");
 		for (int i = 0; i < code.length(); i++) {
 			commonUtils.waitForMilliseconds(5000);
 			char latter = code.charAt(i);
 			ActionHelper.waitAndClickOptionsTimeout(
-					new McdLocator(page.getByLocator(
-							commonUtils.replaceParamValues("pos.keyBoardButton", String.valueOf(latter)))),
-					"Entered '" + latter + "'", 1000);
+					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.keyBoardButton", String.valueOf(latter)))), "Entered '" + latter + "'",
+					1000);
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.refreshButton"))),
-				"Clicked on Refresh Button");
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", code.toUpperCase()))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.refreshButton"))), "Clicked on Refresh Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", code.toUpperCase()))),
 				"Selected the product with code :: " + code);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOrder"))),
-				"Clicked on Recall Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOrder"))), "Clicked on Recall Button");
 	}
 
 	/**
@@ -886,20 +783,14 @@ public class POSActionsBase {
 	 * parameter name of the product to be removed from outage mode
 	 */
 	public void removeItemInOutageMode(String outageProduct) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"special Function Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.productOutage"))),
-				"Product Outage Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "special Function Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.productOutage"))), "Product Outage Button");
 		posOps.managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.outageProduct", outageProduct))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.outageProduct", outageProduct))),
 				"Product in Outage " + outageProduct);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.exitOutage"))),
-				"Outage Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.saveButton"))),
-				"Outage Save Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))),
-				"return Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.exitOutage"))), "Outage Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.saveButton"))), "Outage Save Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "return Button");
 		// reportAssert(true, "Removed product from outage successfully",
 		// page.screenshot());
 	}
@@ -909,8 +800,7 @@ public class POSActionsBase {
 	 * removed from outage mode
 	 */
 	public void assertOutageItemIn(String outageProduct) {
-		ActionHelper.waitAndAssertTrue(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.unavailableItem", outageProduct))),
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.unavailableItem", outageProduct))),
 				"Product in Outage " + outageProduct);
 		// reportAssert(true, "product in outage is displayed in salespanel",
 		// page.screenshot());
@@ -926,10 +816,8 @@ public class POSActionsBase {
 		posOps.gotoManagerMenu();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.skim"))), "Skim Button");
 //		String formattedSkim = performSkim.enterSkimAmount();
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))),
-				"Enter Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))),
-				"Skim Confirm Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))), "Enter Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))), "Skim Confirm Button");
 		log.info("Amount is skimmed successfully");
 //		performSkim.readSkimReceipt(formattedSkim);
 	}
@@ -938,8 +826,7 @@ public class POSActionsBase {
 	 * BBI-T363 payOrderWithDebitOrCreditCard Behavior exists in CA Market
 	 */
 	public void tenderTheOrderWithDebitOrCreditCard() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.DebitAndCreditCard"))),
-				"Debit and Credit Card Payment Performed");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.DebitAndCreditCard"))), "Debit and Credit Card Payment Performed");
 		String expectedChangeValue = "0.00";
 		// String actualChangeValue = ActionHelper.getText(
 		// new McdLocator(page.getByLocator(prop.getProperty("pos.changeValueRead"))),
@@ -954,19 +841,15 @@ public class POSActionsBase {
 	 * Order" button is displayed and clicks it to finalize the order.
 	 */
 	public void finishMobileOrder() {
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.finishMobileOrder"))),
-				"Finish Order Button was not displayed");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.finishMobileOrder"))),
-				"Clicked On Finish Order Button");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.finishMobileOrder"))), "Finish Order Button was not displayed");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.finishMobileOrder"))), "Clicked On Finish Order Button");
 	}
 
 	/**
 	 * BBI-T28 Assert Product Not In Outage.
 	 */
 	public void assertProductNotInOutage(String nonOutageProduct) {
-		ActionHelper.waitAndAssertTrue(
-				new McdLocator(
-						page.getByLocator(commonUtils.replaceParamValues("pos.productNotInOutage", nonOutageProduct))),
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.productNotInOutage", nonOutageProduct))),
 				"Product Not In Outage " + nonOutageProduct);
 	}
 
@@ -976,14 +859,11 @@ public class POSActionsBase {
 	 * clicks the recall image to proceed.
 	 */
 	public void imageRecall() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.imageRecall"))),
-				"Image Recall Button");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.recallByPreview"))),
-				"Recall By Preview Screen is displayed");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.imageRecall"))), "Image Recall Button");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.recallByPreview"))), "Recall By Preview Screen is displayed");
 		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.carImage"))),
 				"Car Image is displayed in Recall By Preview Screen");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallByPreview"))),
-				"Clicked on Recall Image");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallByPreview"))), "Clicked on Recall Image");
 	}
 
 	/**
@@ -995,17 +875,13 @@ public class POSActionsBase {
 		posOps.gotoManagerMenu();
 		posOps.clickManagerReports();
 		posOps.clickAccumulatedCashReports();
-		posOps.validateElementVisible("pos.enterReportDateTextLocator",
-				"Please enter the report date (ddMMyyyy) displayed");
+		posOps.validateElementVisible("pos.enterReportDateTextLocator", "Please enter the report date (ddMMyyyy) displayed");
 		posOps.clickNumPadEnterButton();
 		posOps.validateElementVisible("pos.dtAccumulatedCashReportCashierField", "Cashier Field was not displayed");
 		posOps.validateElementVisible("pos.dtAccumulatedCashReportOverringField", "Overring Field was not displayed");
-		posOps.validateElementVisible("pos.dtAccumulatedCashReportDifferenceField",
-				"Difference Field was not displayed");
-		posOps.validateElementVisible("pos.dtAccumulatedCashReportTAXABLESalesField",
-				"TAXABLE Sales Field was not displayed");
-		posOps.validateElementVisible("pos.dtAccumulatedCashReportPRODUCTSalesField",
-				"PRODUCT Sales Field was not displayed");
+		posOps.validateElementVisible("pos.dtAccumulatedCashReportDifferenceField", "Difference Field was not displayed");
+		posOps.validateElementVisible("pos.dtAccumulatedCashReportTAXABLESalesField", "TAXABLE Sales Field was not displayed");
+		posOps.validateElementVisible("pos.dtAccumulatedCashReportPRODUCTSalesField", "PRODUCT Sales Field was not displayed");
 	}
 
 	/**
@@ -1013,15 +889,12 @@ public class POSActionsBase {
 	 * the properties file and waits for the element to be clickable.
 	 */
 	public void clickBackButtonToVisitMenuScreen() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))),
-				"Numpad Enter clicked");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))), "Numpad Enter clicked");
 	}
 
 	public void clickBackArrowButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))),
-				"Back Arrow Button clicked");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "Back Arrow Button clicked");
 	}
-
 
 	/**
 	 * BBI-T4222 Validates general information displayed on the KVS (Kitchen Video
@@ -1041,8 +914,7 @@ public class POSActionsBase {
 		posOps.validateElementVisible("kvs.orderID", "KVS order number validated");
 
 		String expectedProductNameInMonitor;
-		if (("DLVP".equalsIgnoreCase(monitorName) || "DLVR".equalsIgnoreCase(monitorName))
-				&& dataRecords.containsKey("expectedProductNameInDlv")) {
+		if (("DLVP".equalsIgnoreCase(monitorName) || "DLVR".equalsIgnoreCase(monitorName)) && dataRecords.containsKey("expectedProductNameInDlv")) {
 			expectedProductNameInMonitor = String.valueOf(dataRecords.get("expectedProductNameInDlv"));
 		} else if ("FCX".equalsIgnoreCase(monitorName) && dataRecords.containsKey("expectedProductNameInFcx")) {
 			expectedProductNameInMonitor = String.valueOf(dataRecords.get("expectedProductNameInFcx"));
@@ -1050,16 +922,12 @@ public class POSActionsBase {
 			expectedProductNameInMonitor = String.valueOf(dataRecords.get("expectedProductNameInKvs"));
 		}
 
-		ActionHelper.waitAndAssertTrue(
-				new McdLocator(page.getByLocator(
-						commonUtils.replaceParamValues("kvs.productNameOnCell", expectedProductNameInMonitor))),
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productNameOnCell", expectedProductNameInMonitor))),
 				"KVS product name validated");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(
-				commonUtils.replaceParamValues("kvs.productQuantityOnCell", dataRecords.get("quantity").toString()))),
+		ActionHelper.waitAndAssertTrue(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", dataRecords.get("quantity").toString()))),
 				"KVS product quantity validated");
-		String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP"))
-				? "kvs.orderCompleteStatus"
-				: "kvs.orderStatus";
+		String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvs.orderStatus";
 		posOps.validateElementVisible(orderStatus, "KVS Paid tag validated");
 		posOps.validateElementVisible("kvs.timerVisibilityOnCell", "KVS Timer validated");
 	}
@@ -1070,10 +938,8 @@ public class POSActionsBase {
 	 * with the POS flow.
 	 */
 	public void pressEnterButtonOnPOSScreen() {
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.enterButtonOnPOS"))),
-				"Verify Enter button visible");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.enterButtonOnPOS"))),
-				"Clicked on enter button");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.enterButtonOnPOS"))), "Verify Enter button visible");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.enterButtonOnPOS"))), "Clicked on enter button");
 	}
 
 	/**
@@ -1087,13 +953,10 @@ public class POSActionsBase {
 		// This parameter may be used in other markets where recalling the order from
 		// POS requires the driveThruCode.
 		clickOnLoyaltyOfferButton();
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderCode"))),
-				"Order Code Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderCode"))), "Order Code Button");
 		commonUtils.waitForMilliseconds(2000);
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.recallButton"))),
-				"Verify Recall button visible");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.recallButton"))),
-				"Recall Button");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.recallButton"))), "Verify Recall button visible");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.recallButton"))), "Recall Button");
 		finishMobileOrder();
 		pressEnterButtonOnPOSScreen();
 	}
@@ -1104,12 +967,9 @@ public class POSActionsBase {
 	 * displayed.
 	 */
 	public void selectLoyaltyOfferButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.selectCOD"))),
-				"Clicked on COD");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.loyaltyOffer"))),
-				"Clicked On Loyalty Offer Button");
-		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))),
-				prop.getProperty("pos.recallMobileOrderMsg"),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.selectCOD"))), "Clicked on COD");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.loyaltyOffer"))), "Clicked On Loyalty Offer Button");
+		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))), prop.getProperty("pos.recallMobileOrderMsg"),
 				"Recall Mobile Order: By Code message not displayed correctly.");
 	}
 
@@ -1118,8 +978,7 @@ public class POSActionsBase {
 	 * it will navigate to mainscreen.
 	 */
 	public void clickCancelButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.cancelButtonRecall"))),
-				"Clicked on cancel button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.cancelButtonRecall"))), "Clicked on cancel button");
 	}
 
 	public JSONObject readCustReceipt(String podType) {
@@ -1168,35 +1027,26 @@ public class POSActionsBase {
 	}
 
 	public void recallDeliveryOrder(String code) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"Special Functions Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "Special Functions Button");
 		// reportAssert(true, "Clicked on Special Functions Button", page.screenshot());
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.getDeliveryOrderButton"))),
-				"Clicked on Recall Delivery Order Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.getDeliveryOrderButton"))), "Clicked on Recall Delivery Order Button");
 		// reportAssert(true, "Clicked on Get Delivery Order Button",
 		// page.screenshot());
 		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOdr"))),
-				prop.getProperty("pos.recallDeliveryOrderMsg"),
-				"Recall Delivery Order message not displayed correctly.");
+				prop.getProperty("pos.recallDeliveryOrderMsg"), "Recall Delivery Order message not displayed correctly.");
 
-		ActionHelper.waitAndClickOptionsTimeout(
-				new McdLocator(page.getByLocator(prop.getProperty("pos.refreshDeliveryButton"))),
-				"Clicked on Refresh Button", 3000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.refreshDeliveryButton"))), "Clicked on Refresh Button",
+				3000);
 
-		ActionHelper.waitAndClick(
-				new McdLocator(
-						page.getByLocator(commonUtils.replaceParamValues("pos.deliveryProduct", code.toUpperCase()))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.deliveryProduct", code.toUpperCase()))),
 				"Selected the product with code :: " + code);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOrder"))),
-				"Clicked on Recall Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOrder"))), "Clicked on Recall Button");
 		// reportAssert(true, "Clicked on Recall Button", page.screenshot());
 	}
 
 	public void finishDeliveryOrder() {
 
-		ActionHelper.waitAndClickOptionsTimeout(
-				new McdLocator(page.getByLocator(prop.getProperty("fc.deliveryButton"))), "Clicked On Delivery Button",
-				10000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("fc.deliveryButton"))), "Clicked On Delivery Button", 10000);
 		// reportAssert(true, "Clicked on Delivery Button", page.screenshot());
 	}
 
@@ -1213,17 +1063,12 @@ public class POSActionsBase {
 	 */
 	public void validateOverringReceipt(String podType) {
 		launchURL(podType);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"special Function Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.reprintReceipt"))),
-				"RE_PRINT_RECEIPT' Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.selectReceiptPopup"))),
-				"selectReceiptPopup Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "special Function Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.reprintReceipt"))), "RE_PRINT_RECEIPT' Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.selectReceiptPopup"))), "selectReceiptPopup Button");
 		posOps.validateElementVisible("pos.overringOrder", "OVERRING field has been validated in receipt");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.saveCustomerReceipt"))),
-				"Save Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ReturnToPos"))),
-				"return Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.saveCustomerReceipt"))), "Save Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ReturnToPos"))), "return Button");
 		// reportAssert(true, "Reprint Receipt and Confirm performed successfully",
 		// page.screenshot());
 	}
@@ -1232,12 +1077,9 @@ public class POSActionsBase {
 		commonUtils.waitForMilliseconds(5000);
 		String systemRcptPopup = prop.getProperty("pos.systemRcptPopUpMsg");
 		if (page.getByText(systemRcptPopup).isVisible()) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.okButton"))),
-					"Reciept Popup button");
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad8"))),
-					"Clicked on Numpad recipt number");
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpadEnter"))),
-					"Clicked on Numpad Enter button");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.okButton"))), "Reciept Popup button");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad8"))), "Clicked on Numpad recipt number");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpadEnter"))), "Clicked on Numpad Enter button");
 		}
 	}
 
@@ -1253,14 +1095,11 @@ public class POSActionsBase {
 	 * BBI-T709 POS - Pay with Partial Payment
 	 */
 	public void partialPayment(String couponType) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.CouponMenu"))),
-				"Clicked on coupon menu");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.CouponMenu"))), "Clicked on coupon menu");
 		if (couponType.equalsIgnoreCase("couponB")) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.CouponB"))),
-					"Clicked on CouponB");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.CouponB"))), "Clicked on CouponB");
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ReturnButton"))),
-				"Clicked on return Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ReturnButton"))), "Clicked on return Button");
 		selectExactCash();
 	}
 
@@ -1269,12 +1108,9 @@ public class POSActionsBase {
 	 */
 	public void selectEVMWithUpcharge() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.meal"))), "EVM meal Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.hamburger"))),
-				"Clicked on Hamburger Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.large"))),
-				"Clicked on large Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.coke"))),
-				"Clicked on coke Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.hamburger"))), "Clicked on Hamburger Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.large"))), "Clicked on large Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.coke"))), "Clicked on coke Button");
 		takeOutTotal();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.toy"))), "Selected toy");
 	}
@@ -1283,56 +1119,45 @@ public class POSActionsBase {
 	 * BBI Select Lane in DT
 	 */
 	public void selectLane(String laneInfo) {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))),
-				"Confirm Select Lane is visible", true);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is visible", true, 0);
 		if (laneInfo.equalsIgnoreCase("Lane 1")) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))),
-					"Clicked on lane 1");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Clicked on lane 1");
 		} else {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))),
-					"Clicked on lane 2");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))), "Clicked on lane 2");
 		}
 
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))),
-				"Confirm Select Lane is not visible", false);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is not visible", false, 0);
 	}
 
 	public void selectTakeout() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
-				"Clicked on Takeout");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Clicked on Takeout");
 	}
 
 	/*
 	 * BBI-T9 Navigate to Order Recall
 	 */
 	public void navigateToOrderRecall() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
-				"Clicked on side nav menu");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))),
-				"Clicked on order recall button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.orderRecallText"))),
-				"Confirm navigated to Order Recall screen", true);
+				"Confirm navigated to Order Recall screen", true, 2000);
 	}
 
 	public void navigateToOrderTakingFC() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
-				"Clicked on side nav menu");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))),
-				"Clicked on order taking button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
-				"Confirm navigated to Order Taking screen", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Confirm navigated to Order Taking screen",
+				true, 0);
 	}
 
 	/*
 	 * BBI-T9 Navigate to Order Taking
 	 */
 	public void navigateToOrderTakingDT() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
-				"Clicked on side nav menu");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))),
-				"Clicked on order taking button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))),
-				"Confirm navigated to Order Taking screen", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen",
+				true, 0);
 	}
 
 	/*
@@ -1343,13 +1168,11 @@ public class POSActionsBase {
 	}
 
 	public void selectMultiOrder() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))),
-				"Clicked on multi-order button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on multi-order button");
 	}
 
 	public void selectModifyOrderDT() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))),
-				"Clicked on modify order");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))), "Clicked on modify order");
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
@@ -1364,8 +1187,7 @@ public class POSActionsBase {
 	 */
 	public void selectContinueToPaymentFC() {
 
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				"Click Continue to Payment");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click Continue to Payment");
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
@@ -1373,7 +1195,6 @@ public class POSActionsBase {
 		}
 		panelInfo = extractSalesPanelData();
 	}
-
 
 	public void selectContinueToPaymentDT() {
 		int num = panelInfo.getOrderNum();
@@ -1383,12 +1204,9 @@ public class POSActionsBase {
 		} else {
 			orderNum = "Order #" + num;
 		}
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)),
-				"Check orderNum is present", true);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
-				"Continue to Payment");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))),
-				"Confirm RMHC button is present", true);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true, 0);
 	}
 
 	/*
@@ -1400,19 +1218,17 @@ public class POSActionsBase {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMac"))),
-				"Clicked on Big Mac");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMac"))), "Clicked on Big Mac");
 	}
+
 	public void selectQuarterPounderWithCheese() {
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.quarterPounderWithCheese"))),
-				"Clicked on Quarter Pounder With Cheese");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.quarterPounderWithCheese"))), "Clicked on Quarter Pounder With Cheese");
 	}
-
 
 	/*
 	 * BBI-T9 Order Big Mac Meal
@@ -1423,27 +1239,18 @@ public class POSActionsBase {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMacMeal"))),
-				"Clicked on Big Mac Meal");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.selectDrinkText"))),
-				"Clicked on Select Drink");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))),
-				"Clicked on Coke in Meal Selection");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMacMeal"))), "Clicked on Big Mac Meal");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.selectDrinkText"))), "Clicked on Select Drink");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))), "Clicked on Coke in Meal Selection");
 	}
 
 	public void selectSelectCustomizedItems() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeMacSauce"))),
-				"Clicked on Select Mac Sauce");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeOnion"))),
-				"Clicked on Select Onion");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeLettuce"))),
-				"Clicked on Select Lettuce");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizePickle"))),
-				"Clicked on Select Pickle");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeSalt"))),
-				"Clicked on Select Salt");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeMacBun"))),
-				"Clicked on Select Big Mac Bun");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeMacSauce"))), "Clicked on Select Mac Sauce");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeOnion"))), "Clicked on Select Onion");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeLettuce"))), "Clicked on Select Lettuce");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizePickle"))), "Clicked on Select Pickle");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeSalt"))), "Clicked on Select Salt");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.custmizeMacBun"))), "Clicked on Select Big Mac Bun");
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
@@ -1458,30 +1265,25 @@ public class POSActionsBase {
 			e.printStackTrace();
 		}
 		String voidItems = "Voided Items";
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))),
-				"Clicked on Remove Item");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(voidItems)), "Confirm Void Items Present",
-				true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(voidItems)), "Confirm Void Items Present", true, 0);
 	}
 
 	public void voidItem(String productName) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))),
-				"void/Remove Item button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "void/Remove Item button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
-				"Selected "+ productName + " From Order Item List");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.voidedItemInSalesPanel",productName))),
-				"Voided "+ productName + " From Order Item List", true);
+				"Selected " + productName + " From Order Item List");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.voidedItemInSalesPanel", productName))),
+				"Voided " + productName + " From Order Item List", true, 0);
 	}
 
 	/*
 	 * BBI-T817 - Tender with Gift Card
 	 */
 	public void selectGiftCard(String giftCard) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.CouponMenu"))),
-				"Clicked on coupon menu button");
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.giftCard", giftCard))),
-				giftCard.replace("_", " "));
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.CouponMenu"))), "Clicked on coupon menu button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.giftCard", giftCard))), giftCard.replace("_", " "));
 	}
 
 	/*
@@ -1499,8 +1301,7 @@ public class POSActionsBase {
 		String popupText = "The order includes a RMHC donation and the donation cannot be promo'd. Please select \"OK\" to proceed or \"Cancel\" to cancel the operation";
 		if (page.getByText(popupText).isVisible()) {
 			// Click OK button
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmchPopupOkBtn"))),
-					"RMHC Popup OK Button");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmchPopupOkBtn"))), "RMHC Popup OK Button");
 
 			// If you want to click Cancel instead, use:
 			// ActionHelper.waitAndClick(new
@@ -1513,23 +1314,17 @@ public class POSActionsBase {
 	 * BBI-T683 POS - Recall Delivery order
 	 */
 	public void posRecallDeliveryOrder() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
-				"Special Functions Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "Special Functions Button");
 		// reportAssert(true, "Clicked on Special Functions Button", page.screenshot());
-		ActionHelper.waitAndClickOptionsTimeout(
-				new McdLocator(page.getByLocator(prop.getProperty("pos.getDeliveryOrderButton"))),
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.getDeliveryOrderButton"))),
 				"Clicked on Recall Delivery Order Button", 3000);
 		// reportAssert(true, "Clicked on Get Delivery Order Button",
 		// page.screenshot());
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.hdOrder"))),
-				"Clicked on Delivery Order", 3000);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOrder"))),
-				"Clicked on Recall Button");
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.hdOrder"))), "Clicked on Delivery Order", 3000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallMblOrder"))), "Clicked on Recall Button");
 		// reportAssert(true, "Clicked on Recall Button", page.screenshot());
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.okButton"))),
-				"Clicked on Ok Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.deliveryButton"))),
-				"Clicked on Delivery Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.okButton"))), "Clicked on Ok Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.deliveryButton"))), "Clicked on Delivery Button");
 	}
 
 	/**
@@ -1612,8 +1407,7 @@ public class POSActionsBase {
 	 * Validate border color of cell on KVS Monitor
 	 */
 	public void validateBorderColorOfCell() {
-		boolean isMatch = commonUtils.validateCssProperty(page, prop.getProperty("kvs.orderCell"), "border-color",
-				prop.getProperty("kvs.expectedCellColor"));
+		boolean isMatch = commonUtils.validateCssProperty(page, prop.getProperty("kvs.orderCell"), "border-color", prop.getProperty("kvs.expectedCellColor"));
 		// reportAssert(isMatch, "Border color is matching." + isMatch,
 		// page.screenshot());
 	}
@@ -1659,10 +1453,11 @@ public class POSActionsBase {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList",productName))),
-				"Selected "+ productName + " From Order Item List",10000);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct",productName))),
-				"Check Current Panel ordered Item", true);
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", productName))),
+				"Selected " + productName + " From Order Item List", 10000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))),
+				"Check Current Panel ordered Item", true, 0);
 	}
 
 	public void clickOnNoTax() {
@@ -1671,14 +1466,12 @@ public class POSActionsBase {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxBtn"))),
-				"Clicked on No Tax Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxBtn"))), "Clicked on No Tax Button");
 
 		managerAuthentication();
 
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))),
-				"Confirm Tax Amount should be $0.00", true);
-
+				"Confirm Tax Amount should be $0.00", true, 0);
 
 	}
 
@@ -1688,18 +1481,18 @@ public class POSActionsBase {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG","Please enter Manager Number to authorize this operation."))),
-				"Manager Number Authorize message", true);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
-				"Clicked on Numpad button 3");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))),
-				"Clicked on Numpad button Enter");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG","Please enter Manager Password to authorize this operation."))),
-				"Manager Password Authorize message", true);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
-				"Clicked on Numpad button 3");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))),
-				"Clicked on Numpad button Enter");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(
+						commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", "Please enter Manager Number to authorize this operation."))),
+				"Manager Number Authorize message", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(
+						commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", "Please enter Manager Password to authorize this operation."))),
+				"Manager Password Authorize message", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 
 	}
 

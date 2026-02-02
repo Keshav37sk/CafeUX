@@ -3,7 +3,8 @@ package sesame_tests;
 import java.io.FileInputStream;
 import java.util.Properties;
 
-import org.testng.annotations.AfterTest;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Test;
 
@@ -24,21 +25,28 @@ public class DTOrderTests {
 			prop.load(new FileInputStream(FILE_PATH));
 			playwrightManager = PlaywrightManager.getInstance();
 			playwrightManager.startPlaywrightSession();
+			LoggerHelper.createReport("DT Automation", "DT-Auto");
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 
-	@AfterTest(groups = { "sanity" })
+	@AfterMethod(groups = { "sanity" })
 	public void cleanTest() {
 		LoggerHelper.info("Cleaning up tests");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.cleanUp();
 	}
 
+	@AfterSuite(groups = { "sanity" })
+	public void finishSuite() {
+		LoggerHelper.generateReport();
+	}
+
 	@Test(groups = { "sanity" })
 	public void CTR_T100222_DT_PlaceOrderWithOTCS() {
-		LoggerHelper.info("Starting CTR100222 Place Order");
+		LoggerHelper.setTestName("CTR-T100222");
+		LoggerHelper.info("Starting CTR-T100222 Place Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -54,6 +62,7 @@ public class DTOrderTests {
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100442_Modify_After_Total() {
+		LoggerHelper.setTestName("CTR-T100442");
 		LoggerHelper.info("Starting CTR-T100442 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -71,6 +80,7 @@ public class DTOrderTests {
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100508_Ordering_RMHC_RoundUP_DT() {
+		LoggerHelper.setTestName("CTR-T100508");
 		LoggerHelper.info("Starting CTR-T100508 Ordering and RMHC RoundUP");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -86,6 +96,7 @@ public class DTOrderTests {
 
 	@Test(groups = { "" })
 	public void CTR_T100445_Make_Change_Meal_Selection() {
+		LoggerHelper.setTestName("CTR-T100445");
 		LoggerHelper.info("Starting CTR-T100445 Make/Change Meal Selection");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -101,6 +112,7 @@ public class DTOrderTests {
 
 	@Test(groups = { "sanity" })
 	public void RTSS_T491_Smart_Grill_Remove_Items() {
+		LoggerHelper.setTestName("RTSS-T491");
 		LoggerHelper.info("Starting RTSS-T491 Smart Grill Remove Items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -116,6 +128,7 @@ public class DTOrderTests {
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100272_Void_Items() {
+		LoggerHelper.setTestName("CTR-T100272");
 		LoggerHelper.info("Starting CTR-T100272 Void Items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -130,9 +143,9 @@ public class DTOrderTests {
 		page.navigateToOrderTakingDT();
 	}
 
-
 	@Test(groups = { "sanity" })
 	public void CTR_T100269_Multi_Order() {
+		LoggerHelper.setTestName("CTR-T100269");
 		LoggerHelper.info("Starting CTR-T100269 Multi-Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -148,6 +161,7 @@ public class DTOrderTests {
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100475_NoTax_OrderAction() {
+		LoggerHelper.setTestName("CTR-T100475");
 		LoggerHelper.info("Starting CTR-T100475 NoTax Order Action");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
