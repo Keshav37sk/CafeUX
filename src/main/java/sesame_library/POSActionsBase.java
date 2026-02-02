@@ -18,6 +18,7 @@ import actions.McdLocator;
 import actions.McdPage;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
@@ -745,14 +746,6 @@ public class POSActionsBase {
 		// page.screenshot());
 	}
 
-	/**
-	 * BBI-T20 Handles Void Item on the POS screen.
-	 */
-	public void voidItem() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.voidItem"))),
-				"voidItem button");
-		// reportAssert(true, "Order is voided successfully", page.screenshot());
-	}
 
 	/**
 	 * Selects the specified COD (Cash on Delivery) type on the POS interface.
@@ -1354,11 +1347,6 @@ public class POSActionsBase {
 				"Clicked on multi-order button");
 	}
 
-	/**
-	 * list counter starts at 1
-	 * 
-	 * @param orderNum
-	 */
 	public void selectModifyOrderDT() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))),
 				"Clicked on modify order");
@@ -1372,18 +1360,21 @@ public class POSActionsBase {
 	/**
 	 * list counter starts at 1
 	 * 
-	 * @param orderNum
+	 *
 	 */
 	public void selectContinueToPaymentFC() {
+
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 				"Click Continue to Payment");
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		panelInfo = extractSalesPanelData();
 	}
 
-	/**
-	 * list counter starts at 1
-	 * 
-	 * @param orderNum
-	 */
+
 	public void selectContinueToPaymentDT() {
 		int num = panelInfo.getOrderNum();
 		String orderNum = "";
@@ -1412,6 +1403,16 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMac"))),
 				"Clicked on Big Mac");
 	}
+	public void selectQuarterPounderWithCheese() {
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.quarterPounderWithCheese"))),
+				"Clicked on Quarter Pounder With Cheese");
+	}
+
 
 	/*
 	 * BBI-T9 Order Big Mac Meal
@@ -1461,6 +1462,15 @@ public class POSActionsBase {
 				"Clicked on Remove Item");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(voidItems)), "Confirm Void Items Present",
 				true);
+	}
+
+	public void voidItem(String productName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))),
+				"void/Remove Item button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
+				"Selected "+ productName + " From Order Item List");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.voidedItemInSalesPanel",productName))),
+				"Voided "+ productName + " From Order Item List", true);
 	}
 
 	/*
@@ -1642,4 +1652,55 @@ public class POSActionsBase {
 		ReadSalesPanel panels = new ReadSalesPanel(page, prop);
 		return panels.getMappedSalesPanelData("English");
 	}
+
+	public void selectProductFromOrderItemList(String productName) {
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList",productName))),
+				"Selected "+ productName + " From Order Item List",10000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct",productName))),
+				"Check Current Panel ordered Item", true);
+	}
+
+	public void clickOnNoTax() {
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxBtn"))),
+				"Clicked on No Tax Button");
+
+		managerAuthentication();
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))),
+				"Confirm Tax Amount should be $0.00", true);
+
+
+	}
+
+	public void managerAuthentication() {
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG","Please enter Manager Number to authorize this operation."))),
+				"Manager Number Authorize message", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
+				"Clicked on Numpad button 3");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))),
+				"Clicked on Numpad button Enter");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG","Please enter Manager Password to authorize this operation."))),
+				"Manager Password Authorize message", true);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
+				"Clicked on Numpad button 3");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))),
+				"Clicked on Numpad button Enter");
+
+	}
+
 }

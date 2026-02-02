@@ -108,7 +108,6 @@ public class DTOrderTests {
 		page.selectBigMac();
 		page.selectSelectCustomizedItems();
 		page.confirmAndSubmitOrder(true);
-
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
@@ -125,12 +124,12 @@ public class DTOrderTests {
 		page.selectCoke();
 		page.clickRemoveItemButton();
 		page.confirmAndSubmitOrder(true);
-
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100269_Multi_Order() {
@@ -141,10 +140,25 @@ public class DTOrderTests {
 		page.selectBigMac();
 		page.selectCoke();
 		page.confirmAndSubmitOrder(true);
-
 		page.selectLane("Lane 1");
 		page.selectMultiOrder();
 		page.selectCoke();
 		page.confirmAndSubmitOrder(false);
 	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100475_NoTax_OrderAction() {
+		LoggerHelper.info("Starting CTR-T100475 NoTax Order Action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(true);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.clickOnNoTax();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
 }
