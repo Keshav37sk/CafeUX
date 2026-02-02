@@ -2,6 +2,8 @@ package posOperations;
 
 import java.util.ArrayList;
 
+import helperMethods.LoggerHelper;
+
 public class SalesPanelInfo {
 	int orderNum = 0;
 	ArrayList<String[]> products = new ArrayList<String[]>();
@@ -10,11 +12,21 @@ public class SalesPanelInfo {
 	double total = 0.0;
 
 	public SalesPanelInfo(String orderInfo) {
+		LoggerHelper.info("Parsing Sales Panel Data - Full Input: " + orderInfo);
+		System.out.println("============ STARTING PARSING ============");
 		String laneNum = "";
 		String[] split = orderInfo.split("\n");
 		String[] item = new String[3];
 		int index = 0;
 		for (String str : split) {
+			LoggerHelper.info("Processing line: [" + str + "] | Current index: " + index + " | item array: " + java.util.Arrays.toString(item));
+
+			// Skip empty or blank lines
+			if (str == null || str.trim().isEmpty()) {
+				LoggerHelper.info(">> Skipping empty line");
+				continue;
+			}
+
 			// parses the order #
 			if (str.contains("Order #")) {
 				setOrderNum(Integer.valueOf(str.substring(str.indexOf("#") + 1, str.indexOf("#") + 3)));
@@ -28,26 +40,78 @@ public class SalesPanelInfo {
 				}
 				item = new String[3];
 				index = 0;
-				// Found Subtotal text, so set the last known item
-			} else if (str.contains("Subtotal")) {
-				addProducts(item);
-				item = new String[3];
-				index = 0;
-				// Found Tax field, so store the previous entry "Subtotal"
-			} else if (str.contains("Tax")) {
-				setSubtotal(Double.valueOf(item[1].substring(item[1].indexOf("$") + 1)));
-				item = new String[3];
-				index = 0;
-				// Found Total field, so store the previous entry "Tax"
-			} else if (str.contains("Total")) {
-				setTax(Double.valueOf(item[0].substring(item[0].indexOf("$") + 1)));
-				item = new String[3];
-				index = 0;
-				// Found Submit Order, so store the previous entry "Total"
-			} else if (str.contains("Submit Order") || str.contains("Continue to Payment") || str.contains("Submit Multi-Order")) {
-				setTotal(Double.valueOf(item[1].substring(item[1].indexOf("$") + 1)));
-				item = new String[3];
-				index = 0;
+			// Found Subtotal text, so set the last known item
+		} else if (str.contains("Subtotal")) {
+			System.out.println(">> Found 'Subtotal' in line: [" + str + "]");
+			addProducts(item);
+			// Check if subtotal value is on the same line
+			if (str.contains("$")) {
+				double parsedSubtotal = Double.parseDouble(str.substring(str.indexOf("$") + 1).trim());
+				setSubtotal(parsedSubtotal);
+				System.out.println(">> Parsed Subtotal from SAME line: " + parsedSubtotal);
+				LoggerHelper.info("Parsed Subtotal from same line: " + parsedSubtotal);
+			}
+			item = new String[3];
+			index = 0;
+		// Found Tax field, so store the previous entry "Subtotal"
+	} else if (str.contains("Tax")) {
+		System.out.println(">> Found 'Tax' in line: [" + str + "], item[0]=" + item[0]);
+		LoggerHelper.info("Found Tax line. str: [" + str + "], item[0]: " + item[0]);
+		// Check if tax value is on the same line
+		if (str.contains("$")) {
+			double parsedTax = Double.parseDouble(str.substring(str.indexOf("$") + 1).trim());
+			setTax(parsedTax);
+			System.out.println(">> Parsed Tax from SAME line: " + parsedTax);
+			LoggerHelper.info("Parsed Tax from same line: " + parsedTax);
+		} else if (item[0] != null && item[0].contains("$")) {
+			// Otherwise, parse from previous line (item[0] is the subtotal value)
+			double parsedSubtotal = Double.parseDouble(item[0].substring(item[0].indexOf("$") + 1));
+			setSubtotal(parsedSubtotal);
+			System.out.println(">> Parsed Subtotal from PREVIOUS line (item[0]): " + parsedSubtotal);
+			LoggerHelper.info("Successfully parsed Subtotal from item[0]: " + parsedSubtotal);
+		} else {
+			System.out.println(">> Could NOT parse Subtotal");
+			LoggerHelper.info("Could not parse Subtotal - item[0] is null or doesn't contain $");
+		}
+		item = new String[3];
+		index = 0;
+		// Found Total field, so store the previous entry "Tax"
+	} else if (str.contains("Total")) {
+		System.out.println(">> Found 'Total' in line: [" + str + "], item[0]=" + item[0]);
+		LoggerHelper.info("Found Total line. str: [" + str + "], item[0]: " + item[0]);
+		// Check if total value is on the same line
+		if (str.contains("$")) {
+			double parsedTotal = Double.parseDouble(str.substring(str.indexOf("$") + 1).trim());
+			setTotal(parsedTotal);
+			System.out.println(">> Parsed Total from SAME line: " + parsedTotal);
+			LoggerHelper.info("Parsed Total from same line: " + parsedTotal);
+		} else if (item[0] != null && item[0].contains("$")) {
+			// Otherwise, parse from previous line (item[0] is the tax value)
+			double parsedTax = Double.parseDouble(item[0].substring(item[0].indexOf("$") + 1));
+			setTax(parsedTax);
+			System.out.println(">> Parsed Tax from PREVIOUS line (item[0]): " + parsedTax);
+			LoggerHelper.info("Successfully parsed Tax from item[0]: " + parsedTax);
+		} else {
+			System.out.println(">> Could NOT parse Tax");
+			LoggerHelper.info("Could not parse Tax - item[0] is null or doesn't contain $");
+		}
+		item = new String[3];
+		index = 0;
+		// Found Submit Order, so store the previous entry "Total"
+	} else if (str.contains("Submit Order") || str.contains("Continue to Payment") || str.contains("Submit Multi-Order")) {
+		System.out.println(">> Found Submit/Continue button in line: [" + str + "], item[0]=" + item[0]);
+		LoggerHelper.info("Found Submit/Continue line. item[0]: " + item[0]);
+		if (item[0] != null && item[0].contains("$")) {
+			double parsedTotal = Double.parseDouble(item[0].substring(item[0].indexOf("$") + 1));
+			setTotal(parsedTotal);
+			System.out.println(">> Parsed Total from PREVIOUS line (item[0]): " + parsedTotal);
+			LoggerHelper.info("Successfully parsed Total from item[0]: " + parsedTotal);
+		} else {
+			System.out.println(">> Could NOT parse Total");
+			LoggerHelper.info("Could not parse Total - item[0] is null or doesn't contain $");
+		}
+		item = new String[3];
+		index = 0;
 				// Iterate through each product item
 			} else {
 				if (str.contains("Meal")) {
@@ -57,6 +121,21 @@ public class SalesPanelInfo {
 				index++;
 			}
 		}
+
+		// If we finished parsing and Total is still 0.0, check if item[0] has a value (the last total amount)
+		if (total == 0.0 && item[0] != null && item[0].contains("$")) {
+			double parsedTotal = Double.parseDouble(item[0].substring(item[0].indexOf("$") + 1));
+			setTotal(parsedTotal);
+			System.out.println(">> Parsed Total at end of parsing from item[0]: " + parsedTotal);
+			LoggerHelper.info("Parsed Total at end of parsing from item[0]: " + parsedTotal);
+		}
+
+		LoggerHelper.info("Parsing Complete - Subtotal: " + subtotal + ", Tax: " + tax + ", Total: " + total);
+		System.out.println("============ PARSING COMPLETE ============");
+		System.out.println("Subtotal: " + subtotal);
+		System.out.println("Tax: " + tax);
+		System.out.println("Total: " + total);
+		System.out.println("==========================================");
 	}
 
 	public int getOrderNum() {

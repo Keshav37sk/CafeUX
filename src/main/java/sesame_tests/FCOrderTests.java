@@ -65,6 +65,31 @@ public class FCOrderTests {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = { "sanity" })
+	public void  CTR_T100448_Void_Item() throws InterruptedException {
+		LoggerHelper.info("Starting CTR-T100272 Void Items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectQuarterPounderWithCheese();
+		page.selectProductFromOrderItemList("Big Mac");
+		page.voidItem("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
-
+	@Test(groups = { "sanity" })
+	public void  CTR_T100278_NoTax_OrderAction() throws InterruptedException {
+		LoggerHelper.info("Starting CTR-T100278 No TaxOrder Action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		page.clickOnNoTax();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
