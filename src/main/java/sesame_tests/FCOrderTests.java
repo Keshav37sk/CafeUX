@@ -46,9 +46,8 @@ public class FCOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void CTR_T100431_FC_TakeoutOrder() {
-		LoggerHelper.setTestName("CTR-T100431");
-		LoggerHelper.info("Starting CTR-T100431 Place Take Out Order");
+	public void CTR_T100431_TakeoutOrder() {
+		LoggerHelper.setTestName("CTR-T100431 FC Takeout Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectTakeout();
@@ -59,9 +58,8 @@ public class FCOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void CTR_T100442_Modify_After_Total_FC() {
-		LoggerHelper.setTestName("CTR-T100442");
-		LoggerHelper.info("Starting CTR-T100442 Modify After Total FC");
+	public void CTR_T100442_Modify_After_Total() {
+		LoggerHelper.setTestName("CTR-T100442 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
@@ -79,8 +77,7 @@ public class FCOrderTests {
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100448_Void_Item() throws InterruptedException {
-		LoggerHelper.setTestName("CTR-T100272");
-		LoggerHelper.info("Starting CTR-T100272 Void Items");
+		LoggerHelper.setTestName("CTR-T100272 Void Item");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
@@ -95,8 +92,7 @@ public class FCOrderTests {
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100278_NoTax_OrderAction() throws InterruptedException {
-		LoggerHelper.setTestName("CTR-T100278");
-		LoggerHelper.info("Starting CTR-T100278 No TaxOrder Action");
+		LoggerHelper.setTestName("CTR-T100278 No Tax OrderAction");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();

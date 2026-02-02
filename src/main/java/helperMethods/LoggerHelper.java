@@ -46,6 +46,7 @@ public class LoggerHelper {
 	
 	public static void setTestName(String inTestName) {
 		test = extent.createTest(inTestName);
+		info("Starting " + inTestName);
 	}
 
 	public static void info(String msg) {
