@@ -1222,11 +1222,6 @@ public class POSActionsBase {
 	}
 
 	public void selectQuarterPounderWithCheese() {
-		try {
-			Thread.sleep(1000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.quarterPounderWithCheese"))), "Clicked on Quarter Pounder With Cheese");
 	}
 
@@ -1496,4 +1491,19 @@ public class POSActionsBase {
 
 	}
 
+	public void clickOrderHeaderMenuButton() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), "Clicked on the 3 dots next to myM button on the Sales Panel");
+	}
+
+	public void clickEditOrderButton() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.editOrderButton"))), "Clicked on Edit Order Button");
+	}
+
+	public void selectFirstItemFromOrderList() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))), "First Item From Order List clicked");
+	}
+
+	public void clickRemoveMealButton() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove Meal Button clicked");
+	}
 }

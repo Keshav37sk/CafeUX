@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="8a84499b-ebf0-4e3f-9367-1208fc88f83f" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/main/java/sesame_library/POSActionsBase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sesame_library/POSActionsBase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/sesame_tests/FCOrderTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sesame_tests/FCOrderTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/configProperties/us.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/configProperties/us.properties" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sudeep-paudyal_mcdcorp&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/mceng-org/CafeUX.git&quot;,
+    &quot;accountId&quot;: &quot;ec440dd0-a0dc-4193-8e63-824599607a61&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="39AnhGcPeRcZYzWDt0NZmP9v7oS" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.CafeUX [clean].executor": "Run",
+    "Maven.CafeUX [install].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "TestNG.C:/CafeUX/TestSuites/us/FCSmoke.xml.executor": "Run",
+    "TestNG.FCOrderTests.CTR_T100224_Modify_After_Total_FC.executor": "Run",
+    "git-widget-placeholder": "sp0203"
+  }
+}]]></component>
+  <component name="RunManager" selected="TestNG.C:/CafeUX/TestSuites/us/FCSmoke.xml">
+    <configuration name="C:/CafeUX/TestSuites/us/FCSmoke.xml" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="CafeUX" />
+      <option name="SUITE_NAME" value="$PROJECT_DIR$/TestSuites/us/FCSmoke.xml" />
+      <option name="TEST_OBJECT" value="SUITE" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="FCOrderTests.CTR_T100224_Modify_After_Total_FC" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="CafeUX" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="sesame_tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="sesame_tests" />
+      <option name="MAIN_CLASS_NAME" value="sesame_tests.FCOrderTests" />
+      <option name="METHOD_NAME" value="CTR_T100224_Modify_After_Total_FC" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="TestNG.C:/CafeUX/TestSuites/us/FCSmoke.xml" />
+        <item itemvalue="TestNG.FCOrderTests.CTR_T100224_Modify_After_Total_FC" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="8a84499b-ebf0-4e3f-9367-1208fc88f83f" name="Changes" comment="" />
+      <created>1770147860363</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1770147860363</updated>
+    </task>
+    <servers />
+  </component>
+</project>
