@@ -5,9 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8a84499b-ebf0-4e3f-9367-1208fc88f83f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/main/java/sesame_library/POSActionsBase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sesame_library/POSActionsBase.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/sesame_tests/FCOrderTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sesame_tests/FCOrderTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/configProperties/us.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/configProperties/us.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
