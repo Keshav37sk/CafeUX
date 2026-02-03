@@ -1205,7 +1205,7 @@ public class POSActionsBase {
 			orderNum = "Order #" + num;
 		}
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))), "Continue to Payment");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true, 0);
 	}
 
@@ -1218,7 +1218,7 @@ public class POSActionsBase {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.bigMac"))), "Clicked on Big Mac");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMac"))), "Clicked on Big Mac");
 	}
 
 	public void selectQuarterPounderWithCheese() {
