@@ -394,26 +394,16 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "123")
 	 */
 	public void eatInOrder(String tableNumber) {
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
+				"Eat-In Button", true, 0);
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
 				"Eat-In Button", 3000);
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				"Setect Table Tag", true, 0);
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 				"Setect Table Tag", 3000);
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 
 		this.enterTableNumber(tableNumber);
 	}
@@ -428,19 +418,10 @@ public class POSActionsBase {
 
 		enterNumberOnNumPad(tableNumber);
 
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
-
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
+				"Confirm Tag Id", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
 				"Confirm Tag Id");
-		try {
-			Thread.sleep(3000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 	}
 
 	/**
@@ -1536,11 +1517,10 @@ public class POSActionsBase {
 	public  void enterNumberOnNumPad(String number) {
 		for (int i = 0; i < number.length(); i++) {
 			char digit = number.charAt(i);
-			try {
-				Thread.sleep(3000);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
-			}
+
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("esameUX.numPadButtons", String.valueOf(digit)))),
+					"Table Number '" + digit + "'", true, 0);
+
 
 			ActionHelper.waitAndClick(
 					new McdLocator(page
