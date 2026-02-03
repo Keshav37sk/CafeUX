@@ -115,7 +115,7 @@ public class FCOrderTests {
 		page.addDiscountIsAppliedWithPercentDiscountButton("Percent_10");
 		page.cashierButton();
 		page.selectExactCash();
-		page.selectBackButton();
+		page.clickBackArrowButton();
 
 		// Second order with custom percent discount
 		page.selectBigMac();
@@ -124,6 +124,6 @@ public class FCOrderTests {
 		page.addDiscountIsAppliedWithPercentDiscountButton("Percent_Custom");
 		page.cashierButton();
 		page.selectExactCash();
-		page.selectBackButton();
+		page.clickBackArrowButton();
 	}
 }

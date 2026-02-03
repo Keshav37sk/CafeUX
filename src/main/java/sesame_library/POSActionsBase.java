@@ -1529,10 +1529,5 @@ public class POSActionsBase {
 
 	}
 
-	public void selectBackButton(){
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))),
-				"Click on back button");
-
-	}
 
 }
