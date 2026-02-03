@@ -167,4 +167,22 @@ public class DTOrderTests {
 		page.navigateToOrderTakingDT();
 	}
 
+    @Test(groups = { "sanity" })
+    public void CTR_T100487_DT_Tendering_Options_Validation_Cash() {
+        LoggerHelper.setTestName("CTR-T100487 DT-Tendering Options Validation: Cash");
+        LoggerHelper.info("Starting CTR_T100487 DT-Tendering Options Validation: Cash");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.selectBigMac();
+        page.confirmAndSubmitOrder(false);
+
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }

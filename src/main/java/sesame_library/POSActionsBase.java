@@ -1130,7 +1130,7 @@ public class POSActionsBase {
 	}
 
 	public void selectTakeout() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Clicked on Takeout");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Click on Takeout");
 	}
 
 	/*
@@ -1496,4 +1496,32 @@ public class POSActionsBase {
 
 	}
 
+    /*
+     * Select Daypart
+     */
+    public void selectDaypart(String daypart) {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.lunch", daypart))),
+                "Click on "+ daypart +" Button");
+    }
+
+    /*
+     * Select Category
+     */
+    public void selectCategory(String category) {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))),
+                "Click on" + category+ "Button");
+
+    }
 }
