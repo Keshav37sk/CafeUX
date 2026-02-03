@@ -893,7 +893,7 @@ public class POSActionsBase {
 	}
 
 	public void clickBackArrowButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "Back Arrow Button clicked");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
 	}
 
 	/**
