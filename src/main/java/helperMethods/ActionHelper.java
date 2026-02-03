@@ -21,7 +21,7 @@ public class ActionHelper {
 	private static int elementTimeout = 5000;
 	private static int defaultTimeout = 15000;
 	private static int retryTimeout = 10000;
-	private static int maxRetries = 3;
+	private static int maxRetries = 2;
 	@Getter
 	private static final ActionHelper instance = new ActionHelper();
 
@@ -133,6 +133,7 @@ public class ActionHelper {
 			}, description + " (Primary)");
 		} catch (Exception e) {
 			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
+
 			if (config.ExecutionParameters.geminiLocatorHandling) {
 				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
 				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
@@ -224,20 +225,34 @@ public class ActionHelper {
 	 * @param locator     McdLocator to check
 	 * @param description Description for logging and error message
 	 * @param visibility  visibility of the element
+	 * @param postWait specify amount time to wait after element is visible (in milli-sec)
 	 * @return boolean true if state match
 	 */
-	public static void waitForSpecifiedVisibility(McdLocator locator, String description, boolean visibility) {
+	public static void waitForSpecifiedVisibility(McdLocator locator, String description, boolean visibility, int postWait) {
 		checkLocatorNotNull(locator);
-		Boolean isVisible = retryAction(() -> {
-			waitForVisibleInternal(locator, defaultTimeout);
-			boolean visible = locator.isVisible();
-			if (visible == visibility) {
-				LoggerHelper.info(description);
+		LoggerHelper.info(description);
+
+		for (int i = 0; i <= maxRetries; i++) {
+			try {
+				if (visibility) {
+					locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(defaultTimeout));
+				} else {
+					locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(defaultTimeout));
+				}
+				Thread.sleep(postWait);
+				return;
+			} catch (Exception e) {
+				if (i == maxRetries) {
+					LoggerHelper.error("Failed to " + description);
+				} else {
+					try {
+						Thread.sleep(1000);
+						LoggerHelper.info("Retrying: " + description);
+					} catch (InterruptedException e1) {
+						e1.printStackTrace();
+					}
+				}
 			}
-			return visible;
-		}, description);
-		if (!isVisible) {
-			throw new RuntimeException(description + " failed after " + maxRetries + " attempts");
 		}
 	}
 

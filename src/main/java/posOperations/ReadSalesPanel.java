@@ -108,6 +108,9 @@ public class ReadSalesPanel {
 		}
 
 		LoggerHelper.info("Sales Panel Data:  " + orderInfo);
+		System.out.println("============ RAW SALES PANEL DATA ============");
+		System.out.println(orderInfo);
+		System.out.println("==============================================");
 
 		return parseOrderInfo(orderInfo);
 	}

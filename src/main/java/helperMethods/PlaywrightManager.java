@@ -59,9 +59,19 @@ public class PlaywrightManager {
 				log.info("Starting new Playwright session...");
 				sessionManager.createSession();
 				BrowserManager browserManager = new BrowserManager();
-				browserManager.createBrowser(sessionManager.getSession(), BrowserType.CHROMIUM, new LaunchOptionsBuilder().setHeadless(false)
-						.setExecutablePath(Path.of(chromiumPath)).setArgs(List.of("--disable-web-security")).build()
-
+				browserManager.createBrowser(sessionManager.getSession(), BrowserType.CHROMIUM,
+						new LaunchOptionsBuilder()
+							.setHeadless(false)
+							.setExecutablePath(Path.of(chromiumPath))
+							.setArgs(List.of(
+								"--disable-web-security",
+								"--start-fullscreen",
+								"--disable-features=IsolateOrigins,site-per-process",
+								"--force-device-scale-factor=1",
+								"--disable-infobars",
+								"--no-default-browser-check"
+							))
+							.build()
 				);
 				page = new McdPage(browserManager.getBrowser());
 				sessionStarted = true;
