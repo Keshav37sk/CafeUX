@@ -35,7 +35,7 @@ public class DTOrderTests {
 	public void cleanTest() {
 		LoggerHelper.info("Cleaning up tests");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp();
+		page.cleanUp("OT");
 	}
 
 	@AfterSuite(groups = { "sanity" })
@@ -50,11 +50,10 @@ public class DTOrderTests {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectBigMac();
-		page.confirmAndSubmitOrder(true);
+		page.confirmAndSubmitOrder(false);
 
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
-		page.enableRMHC();
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
@@ -91,13 +90,14 @@ public class DTOrderTests {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "" })
+	@Test(groups = { "sanity" })
 	public void CTR_T100445_Make_Change_Meal_Selection() {
 		LoggerHelper.setTestName("CTR-T100445 Make Change Meal Selection");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.selectBigMacMeal();
+		page.selectBigMac();
+		page.makeMeal();
 		page.confirmAndSubmitOrder(true);
 
 		page.navigateToOrderRecall();
