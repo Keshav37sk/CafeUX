@@ -33,77 +33,77 @@ public class FCOrderTests {
 		}
 	}
 
-//	@AfterMethod(groups = { "sanity" })
-//	public void cleanTest() {
-//		LoggerHelper.info("Cleaning up tests");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.cleanUp();
-//	}
-//
-//	@AfterSuite(groups = { "sanity" })
-//	public void finishSuite() {
-//		LoggerHelper.generateReport();
-//	}
-//
-//	@Test(groups = { "sanity" })
-//	public void CTR_T100431_TakeoutOrder() {
-//		LoggerHelper.setTestName("CTR-T100431 FC Takeout Order");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("FC");
-//		page.selectTakeout();
-//		page.selectBigMac();
-//		page.selectContinueToPaymentFC();
-//		page.payWithExactCash();
-//		page.navigateToOrderTakingFC();
-//	}
-//
-//	@Test(groups = { "sanity" })
-//	public void  CTR_T100224_Modify_After_Total_FC() {
-//		LoggerHelper.setTestName("CTR-T100224 Modify After Total");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("FC");
-//		page.selectBigMacMeal();
-//		page.selectTakeout();
-//		page.selectContinueToPaymentFC();
-//		page.clickOrderHeaderMenuButton();
-//		page.clickEditOrderButton();
-//		page.selectQuarterPounderWithCheese();
-//		page.selectCoke();
-//		page.selectFirstItemFromOrderList();
-//		page.clickRemoveMealButton();
-//		page.managerAuthentication();
-//		page.selectContinueToPaymentFC();
-//		page.payWithExactCash();
-//		page.navigateToOrderTakingFC();
-//	}
-//
-//	@Test(groups = { "sanity" })
-//	public void CTR_T100448_Void_Item() throws InterruptedException {
-//		LoggerHelper.setTestName("CTR-T100272 Void Item");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("FC");
-//		page.selectBigMac();
-//		page.selectQuarterPounderWithCheese();
-//		page.selectProductFromOrderItemList("Big Mac");
-//		page.voidItem("Big Mac");
-//		page.selectTakeout();
-//		page.selectContinueToPaymentFC();
-//		page.payWithExactCash();
-//		page.navigateToOrderTakingFC();
-//	}
-//
-//	@Test(groups = { "sanity" })
-//	public void CTR_T100278_NoTax_OrderAction() throws InterruptedException {
-//		LoggerHelper.setTestName("CTR-T100278 No Tax OrderAction");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.launchURL("FC");
-//		page.selectBigMac();
-//		page.selectTakeout();
-//		page.selectContinueToPaymentFC();
-//		page.clickOnNoTax();
-//		page.payWithExactCash();
-//		page.navigateToOrderTakingFC();
-//	}
+	@AfterMethod(groups = { "sanity" })
+	public void cleanTest() {
+		LoggerHelper.info("Cleaning up tests");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.cleanUp();
+	}
+
+	@AfterSuite(groups = { "sanity" })
+	public void finishSuite() {
+		LoggerHelper.generateReport();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100431_TakeoutOrder() {
+		LoggerHelper.setTestName("CTR-T100431 FC Takeout Order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectTakeout();
+		page.selectBigMac();
+		page.selectContinueToPaymentFC();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "sanity" })
+	public void  CTR_T100224_Modify_After_Total_FC() {
+		LoggerHelper.setTestName("CTR-T100224 Modify After Total");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMacMeal();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		page.clickOrderHeaderMenuButton();
+		page.clickEditOrderButton();
+		page.selectQuarterPounderWithCheese();
+		page.selectCoke();
+		page.selectFirstItemFromOrderList();
+		page.clickRemoveMealButton();
+		page.managerAuthentication();
+		page.selectContinueToPaymentFC();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100448_Void_Item() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100272 Void Item");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectQuarterPounderWithCheese();
+		page.selectProductFromOrderItemList("Big Mac");
+		page.voidItem("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100278_NoTax_OrderAction() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100278 No Tax OrderAction");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		page.clickOnNoTax();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
 	@Test(groups = { "sanity" })
 	public void  CTR_T100223_Order_For_Breakfast_With_And_Without_Customization_FC() {

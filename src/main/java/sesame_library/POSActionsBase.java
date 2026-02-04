@@ -1537,6 +1537,5 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmTableTagId"))),
 				"Confirm Table Tag Id");
 	}
-
 }
 
