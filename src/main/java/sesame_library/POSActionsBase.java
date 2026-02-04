@@ -1607,10 +1607,10 @@ public class POSActionsBase {
 		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 				2000);
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				"Setect Table Tag", 3000);
+				"Confirm Submit Order", 3000);
 		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))), "User On Table Tab Screen");
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))),
-				"Setect Table Tag", 3000);
+				"No Table Service", 3000);
 		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen");
 	}
 }
