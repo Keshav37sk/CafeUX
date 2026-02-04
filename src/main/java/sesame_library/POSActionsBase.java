@@ -1506,4 +1506,37 @@ public class POSActionsBase {
 	public void clickRemoveMealButton() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove Meal Button clicked");
 	}
+
+	public void selectBreakfastMenu() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu"))), "Breakfast Menu clicked");
+	}
+
+	public void clickAddAndSelectButter() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.addButton"))), "Add Button clicked");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.addButter"))), "Add Butter clicked");
+	}
+
+	public void selectEggMcMuffin() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.eggMcMuffin"))), "Egg McMuffin selected");
+	}
+
+	public void selectSausageMcMuffinWithEgg() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.sausageMcMuffinWithEgg"))), "Sausage McMuffin with egg selected");
+	}
+
+	public void selectEatIn() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn"))),
+				"Eat In Button Clicked");
+	}
+
+	public void enterTableTag() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.selectTableTag"))),
+				"Table Tag Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.selectTableTagIdOne"))),
+				"Select Table Tag ID One Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmTableTagId"))),
+				"Confirm Table Tag Id");
+	}
+
 }
+
