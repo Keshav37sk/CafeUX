@@ -394,8 +394,17 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "123")
 	 */
 	public void eatInOrder(String tableNumber) {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.eatInTotal"))), "Eat-In Total Button", 3000);
-		this.enterTableNumber(tableNumber);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
+				"Eat-In Button", 3000);
+
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In");
+
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				2000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				"Setect Table Tag", 3000);
+
+        enterTableNumber(tableNumber);
 	}
 
 	/**
@@ -405,12 +414,14 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "123")
 	 */
 	public void enterTableNumber(String tableNumber) {
-		for (int i = 0; i < tableNumber.length(); i++) {
-			char digit = tableNumber.charAt(i);
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.tableNumber", String.valueOf(digit)))),
-					"Table Number '" + digit + "'");
-		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.enterButton"))), "Enter Button");
+
+		enterNumberOnNumPad(tableNumber);
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
+				"Confirm Tag Id", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
+				"Confirm Tag Id");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen");
 	}
 
 	/**
@@ -893,7 +904,7 @@ public class POSActionsBase {
 	}
 
 	public void clickBackArrowButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "Back Arrow Button clicked");
 	}
 
 	/**
@@ -1538,7 +1549,7 @@ public class POSActionsBase {
 	 * @param number The number to be entered on the numpad as a String (e.g., "123", "50.00")
 	 */
 	public  void enterNumberOnNumPad(String number) {
-		for (int i = 0; i < number.length(); i++) {
+        for (int i = 0; i < number.length(); i++) {
 			char digit = number.charAt(i);
 			ActionHelper.waitAndClick(
 					new McdLocator(page

@@ -102,4 +102,28 @@ public class FCOrderTests {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100232_DiscountValidation() {
+		LoggerHelper.info("Starting CTR_T100232_DiscountValidation");
+		// First order with 10% discount
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		page.addDiscountIsAppliedWithPercentDiscountButton("Percent_10");
+		page.cashierButton();
+		page.selectExactCash();
+		page.clickBackArrowButton();
+
+		// Second order with custom percent discount
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC();
+		page.addDiscountIsAppliedWithPercentDiscountButton("Percent_Custom");
+		page.cashierButton();
+		page.selectExactCash();
+		page.clickBackArrowButton();
+	}
 }
