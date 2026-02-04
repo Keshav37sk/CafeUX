@@ -102,7 +102,8 @@ public class FCOrderTests {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
-    
+
+	
     @Test(groups = { "sanity" })
     public void CTR_T100232_DiscountValidation() {
         LoggerHelper.info("Starting CTR_T100232_DiscountValidation");
