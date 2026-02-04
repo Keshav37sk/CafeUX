@@ -138,4 +138,16 @@ public class FCOrderTests {
 		page.payWithCashAmount("574");
 		page.extractSalesPanelData();
 	}
+
+	@Test
+	public void CTR_T100436_Eat_In_Order_Without_Table_Service_FC() {
+		LoggerHelper.setTestName("CTR-T100221 FC - Eat in Order without Table service");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectSelectCustomizedItems();
+		page.eatInWithoutTableService();
+		page.payWithCashAmount("574");
+		page.extractSalesPanelData();
+	}
 }

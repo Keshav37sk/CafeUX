@@ -1592,4 +1592,25 @@ public class POSActionsBase {
 
     }
 
+	/**
+	 * Processes an eat-in order without table service.
+	 * This method performs the following steps:
+	 *   Clicks the eat-in button
+	 *   Verifies the eat-in status is displayed
+	 *   Confirms the order submission
+	 *   Selects the "No Table Service" option
+	 */
+	public void eatInWithoutTableService(){
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
+				"Eat-In Button", 3000);
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In");
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				2000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				"Setect Table Tag", 3000);
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))), "User On Table Tab Screen");
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))),
+				"Setect Table Tag", 3000);
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen");
+	}
 }
