@@ -167,6 +167,64 @@ public class DTOrderTests {
 		page.navigateToOrderTakingDT();
 	}
 
+	@Test(groups = { "sanity" })
+	public void CTR_T100450_DiscountValidation(){
+		LoggerHelper.setTestName("CTR-T100450 DiscountValidation");
+		LoggerHelper.info("Starting CTR_T100450_DiscountValidation");
+		// First order with 10% discount
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.addDiscountIsAppliedWithPercentDiscountButton("Percent_10");
+		page.cashierButton();
+		page.selectExactCash();
+		page.navigateToOrderTakingDT();
+
+		// Second order with custom percent discount
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.addDiscountIsAppliedWithPercentDiscountButton("Percent_Custom");
+		page.cashierButton();
+		page.selectExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100484_AmountDiscountValidation(){
+		LoggerHelper.info("Starting CTR_T100450_DiscountValidation");
+		// First order with 10% discount
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.AmountDiscountValidation("Fixed_1");
+		page.cashierButton();
+		page.selectExactCash();
+		page.navigateToOrderTakingDT();
+
+		// Second order with custom percent discount
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.AmountDiscountValidation("Cash_Custom");
+		page.cashierButton();
+		page.selectExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+
 	@Test
 	public void CTR_T100280_Recall_On_DT_Order_From_Register__Recall() {
 		LoggerHelper.setTestName("CTR-T100280 DT - Recall on DT Order from Register 13 (Image Recall/Recall)");
