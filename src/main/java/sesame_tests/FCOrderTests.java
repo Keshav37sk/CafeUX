@@ -126,4 +126,25 @@ public class FCOrderTests {
         page.selectExactCash();
         page.clickBackArrowButton();
     }
+
+    @Test(groups = { "sanity" })
+    public void CTR_T100287_FC_Tendering_Options_Validation_Cash() {
+        LoggerHelper.setTestName("CTR-T100287 FC-Tendering Options Validation: Cash");
+        LoggerHelper.info("Starting CTR_T100287 FC-Tendering Options Validation: Cash");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.selectBigMac();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC();
+        page.payWithExactCash();
+        page.clickBackArrowButton();
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.selectBigMac();
+        page.eatInOrder("5");
+        page.payWithDollarCash("10");
+        page.clickBackArrowButton();
+    }
 }

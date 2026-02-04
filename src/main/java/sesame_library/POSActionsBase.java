@@ -1588,8 +1588,19 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))), "Confirm "+category+" button is present", true, 1000);
         ActionHelper.waitAndClick(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))),
-                "Click on" + category+ "Button");
+                "Click on " + category+ " Button");
 
+    }
+
+    /**
+     * Select payWith Dollars value under cash section and verifies the expected message is
+     * 	 displayed.
+     */
+    public void payWithDollarCash(String dollar) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))), "Confirm $ "+dollar+" button is present", true, 1000);
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))),
+                "Click on $ " + dollar + " Button");
     }
 
 }
