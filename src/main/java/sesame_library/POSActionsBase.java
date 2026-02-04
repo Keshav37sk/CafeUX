@@ -893,7 +893,7 @@ public class POSActionsBase {
 	}
 
 	public void clickBackArrowButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "Back Arrow Button clicked");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
 	}
 
 	/**
@@ -1495,5 +1495,39 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 
 	}
+
+	/**
+	 * Applies a percent discount using the specified discount type.
+	 * If the discount is not "Percent_10", it enters a custom amount ("50") using the numpad.
+	 * Finally, it performs manager authentication.
+	 *
+	 * @param Discount The type of percent discount to apply (e.g., "Percent_10", "Percent_20", etc.)
+	 */
+	public void addDiscountIsAppliedWithPercentDiscountButton(String Discount) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
+				"Click on discount button");
+		ActionHelper.waitAndClick(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
+				"Select Discount Type");
+		// If not the default 10% discount, enter a custom amount
+		if (!"Percent_10".equals(Discount)) {
+			ActionHelper.waitAndClick(
+					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
+					"Custom Discount");
+			// Enter the custom discount amount using the numpad
+			this.enterNumberOnNumPad("50");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))),
+					"Enter confrimDiscount Button");
+		}
+		managerAuthentication();
+	}
+
+
+	public void cashierButton(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))),
+				"Click on cashier button");
+
+	}
+
 
 }
