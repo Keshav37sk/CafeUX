@@ -196,6 +196,20 @@ public class DTOrderTests {
 		page.navigateToOrderTakingDT();
 	}
 
+	@Test
+	public void CTR_T100280_Recall_On_DT_Order_From_Register__Recall() {
+		LoggerHelper.setTestName("CTR-T100280 DT - Recall on DT Order from Register 13 (Image Recall/Recall)");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(true);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
     @Test(groups = { "sanity" })
     public void CTR_T100487_DT_Tendering_Options_Validation_Cash() {
         LoggerHelper.setTestName("CTR-T100487 DT-Tendering Options Validation: Cash");
@@ -213,5 +227,4 @@ public class DTOrderTests {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-
 }
