@@ -112,14 +112,31 @@ public class SalesPanelInfo {
 		}
 		item = new String[3];
 		index = 0;
-				// Iterate through each product item
-			} else {
-				if (str.contains("Meal")) {
-					item = new String[6];
+			// Iterate through each product item
+		} else {
+			// Dynamically resize array if it contains "Meal" and current size is less than 6
+			if (str.contains("Meal") && item.length < 6) {
+				String[] newItem = new String[6];
+				// Copy existing data
+				for (int i = 0; i < index && i < item.length; i++) {
+					newItem[i] = item[i];
 				}
-				item[index] = str;
-				index++;
+				item = newItem;
+				LoggerHelper.info("Resized item array to 6 for Meal product");
 			}
+
+			// Safety check: Ensure array has space before assignment
+			if (index >= item.length) {
+				String[] newItem = new String[item.length + 3];
+				// Copy existing data using System.arraycopy for better performance
+				System.arraycopy(item, 0, newItem, 0, item.length);
+				item = newItem;
+				LoggerHelper.info("Resized item array from " + (item.length - 3) + " to " + item.length + " at index " + index);
+			}
+
+			item[index] = str;
+			index++;
+		}
 		}
 
 		// If we finished parsing and Total is still 0.0, check if item[0] has a value (the last total amount)
