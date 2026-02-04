@@ -394,8 +394,17 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "123")
 	 */
 	public void eatInOrder(String tableNumber) {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.eatInTotal"))), "Eat-In Total Button", 3000);
-		this.enterTableNumber(tableNumber);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
+				"Eat-In Button", 3000);
+
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In");
+
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				2000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				"Setect Table Tag", 3000);
+
+        enterTableNumber(tableNumber);
 	}
 
 	/**
@@ -405,12 +414,14 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "123")
 	 */
 	public void enterTableNumber(String tableNumber) {
-		for (int i = 0; i < tableNumber.length(); i++) {
-			char digit = tableNumber.charAt(i);
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.tableNumber", String.valueOf(digit)))),
-					"Table Number '" + digit + "'");
-		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.enterButton"))), "Enter Button");
+
+		enterNumberOnNumPad(tableNumber);
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
+				"Confirm Tag Id", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
+				"Confirm Tag Id");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen");
 	}
 
 	/**
@@ -893,7 +904,7 @@ public class POSActionsBase {
 	}
 
 	public void clickBackArrowButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "Back Arrow Button clicked");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
 	}
 
 	/**
@@ -1506,4 +1517,89 @@ public class POSActionsBase {
 	public void clickRemoveMealButton() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove Meal Button clicked");
 	}
+	/**
+	 * Applies a percent discount using the specified discount type.
+	 * If the discount is not "Percent_10", it enters a custom amount ("50") using the numpad.
+	 * Finally, it performs manager authentication.
+	 *
+	 * @param Discount The type of percent discount to apply (e.g., "Percent_10", "Percent_20", etc.)
+	 */
+	public void addDiscountIsAppliedWithPercentDiscountButton(String Discount) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
+				"Click on discount button");
+		ActionHelper.waitAndClick(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
+				"Select Discount Type");
+		// If not the default 10% discount, enter a custom amount
+		if (!"Percent_10".equals(Discount)) {
+			ActionHelper.waitAndClick(
+					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
+					"Custom Discount");
+			// Enter the custom discount amount using the numpad
+			this.enterNumberOnNumPad("50");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))),
+					"Enter confrimDiscount Button");
+		}
+		managerAuthentication();
+	}
+
+
+	public void cashierButton(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))),
+				"Click on cashier button");
+
+	}
+
+
+
+	/**
+	 * Enters a number using the on-screen numpad by clicking each digit sequentially.
+	 * Each digit is clicked with a 3-second delay between clicks.
+	 *
+	 * @param number The number to be entered on the numpad as a String (e.g., "123", "50.00")
+	 */
+	public  void enterNumberOnNumPad(String number) {
+        for (int i = 0; i < number.length(); i++) {
+			char digit = number.charAt(i);
+			ActionHelper.waitAndClick(
+					new McdLocator(page
+							.getByLocator(commonUtils.replaceParamValues("sesameUX.numPadButtons", String.valueOf(digit)))),
+					"Table Number '" + digit + "'");
+		}
+	}
+
+	/**
+	 * Completes a cash payment by entering a specific amount using the numpad and confirming the payment.
+	 * This method is used when paying with a custom cash amount (as opposed to exact cash).
+	 *
+	 * @param amount The cash amount to be entered and paid (e.g., "50", "100.00")
+	 */
+	public void payWithCashAmount(String amount){
+		enterNumberOnNumPad(amount);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))),
+				"Confirm Amount");
+
+	}
+
+    /*
+     * Select Daypart
+     */
+    public void selectDaypart(String daypart) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.lunch", daypart))), "Confirm "+daypart+" button is present", true, 1000);
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.lunch", daypart))),
+                "Click on "+ daypart +" Button");
+    }
+
+    /*
+     * Select Category
+     */
+    public void selectCategory(String category) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))), "Confirm "+category+" button is present", true, 1000);
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))),
+                "Click on" + category+ "Button");
+
+    }
+
 }
