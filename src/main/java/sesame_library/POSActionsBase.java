@@ -1570,4 +1570,26 @@ public class POSActionsBase {
 				"Confirm Amount");
 
 	}
+
+    /*
+     * Select Daypart
+     */
+    public void selectDaypart(String daypart) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.lunch", daypart))), "Confirm "+daypart+" button is present", true, 1000);
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.lunch", daypart))),
+                "Click on "+ daypart +" Button");
+    }
+
+    /*
+     * Select Category
+     */
+    public void selectCategory(String category) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))), "Confirm "+category+" button is present", true, 1000);
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))),
+                "Click on" + category+ "Button");
+
+    }
+
 }
