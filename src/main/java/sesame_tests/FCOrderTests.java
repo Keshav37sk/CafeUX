@@ -126,4 +126,16 @@ public class FCOrderTests {
         page.selectExactCash();
         page.clickBackArrowButton();
     }
+
+	@Test
+	public void CTR_T100221_Eat_In_With_Table_Service_FC() {
+		LoggerHelper.setTestName("CTR-T100221 FC - Eat in with Table service");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectSelectCustomizedItems();
+		page.eatInOrder("10");
+		page.payWithCashAmount("574");
+		page.extractSalesPanelData();
+	}
 }
