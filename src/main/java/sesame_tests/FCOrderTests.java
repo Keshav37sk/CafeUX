@@ -153,4 +153,28 @@ public class FCOrderTests {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test
+	public void CTR_T100221_Eat_In_With_Table_Service_FC() {
+		LoggerHelper.setTestName("CTR-T100221 FC - Eat in with Table service");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectContinueToPaymentFC(false);
+		page.eatInOrder("10");
+		page.payWithCashAmount("574");
+		page.extractSalesPanelData();
+	}
+
+	@Test
+	public void CTR_T100436_Eat_In_Order_Without_Table_Service_FC() {
+		LoggerHelper.setTestName("CTR-T100221 FC - Eat in Order without Table service");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectContinueToPaymentFC(false);
+		page.eatInWithoutTableService();
+		page.payWithCashAmount("574");
+		page.extractSalesPanelData();
+	}
 }
