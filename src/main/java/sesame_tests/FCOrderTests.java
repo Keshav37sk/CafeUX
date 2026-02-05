@@ -198,4 +198,30 @@ public class FCOrderTests {
         page.payWithDollarCash("10");
         page.clickBackArrowButton();
     }
+
+	@Test(groups = { "sanity" })
+	public void  CTR_T100277_CrewMeal_OrderAction() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100277 Crew Meal Order Action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnCrewMeal();
+	}
+
+	@Test(groups = { "sanity" })
+	public void  CTR_T100228_ManagerMeal_OrderAction() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100228 Manager Meal Order Action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+
 }
