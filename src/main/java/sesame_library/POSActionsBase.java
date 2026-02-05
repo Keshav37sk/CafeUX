@@ -1849,4 +1849,9 @@ public class POSActionsBase {
 	}
 
 
+	public void clickRemoveItemAndValidateMessage() {
+		String message = "The order must contain at least 1 item. Please add another item before removing this one.";
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(message)), "Confirm order must contain at least 1 item Message displayed", true, 0);
+	}
 }

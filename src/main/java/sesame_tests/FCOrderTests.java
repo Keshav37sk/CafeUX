@@ -233,5 +233,17 @@ public class FCOrderTests {
 		page.payWithCashAmount();
 	}
 
+    @Test(groups = { "sanity" })
+    public void CTR_T100291_RemoveItem_Atleast1Item_Message_Validation_FC() {
+        LoggerHelper.setTestName("Starting CTR-T100291 Remove Item and Atleast 1 Item Message Validation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectTakeout();
+        page.selectBigMac();
+        page.clickRemoveItemAndValidateMessage();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 
 }
