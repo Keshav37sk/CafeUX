@@ -32,6 +32,9 @@ import posOperations.ReadSalesPanel;
 import posOperations.SalesPanelInfo;
 import wayStation.WaystationBase;
 import wayStation.WaystationFactory;
+import posOperations.ReadRecallOrderPage;
+import posOperations.RecallOrderInfo;
+
 
 /**
  * domain class that wraps base functions as keywords
@@ -48,6 +51,7 @@ public class POSActionsBase {
 	POSValidation posValid;
 	SalesPanelInfo panelInfo;
 //    verifySkimOperation performSkim;
+	RecallOrderInfo recallOrderInfo;
 
 	public POSActionsBase(Properties inProp, String inMarket) {
 		prop = inProp;
@@ -270,31 +274,53 @@ public class POSActionsBase {
 	/**
 	 * close out all orders in POS and in DT
 	 */
-	public void cleanUp() {
+	public void cleanUp(String node) {
 		String zeroTotal = "Total: $0.00";
 
-		// Clearing order from DT
-		LoggerHelper.info("Clearing orders from DT");
-		launchURL("OT");
-		// Check if it's in the product selection stage
-		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
-		}
-		// Check if it's in the order confirmation stage
-		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Submit Order")), 2000)) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
-		}
 
-		LoggerHelper.info("Clearing orders from OT");
-		// Clearing the orders in Recall Screen
-		navigateToOrderRecall();
-		List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
-		while (allLocators.size() > 0) {
-			ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-			ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+		LoggerHelper.info("Clearing orders from " + node);
+		launchURL(node);
+		// Clearing order from DT
+		if(node.equalsIgnoreCase("OT")) {
+			// Check if it's in the product selection stage
+			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+			}
+			// Check if it's in the order confirmation stage
+			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Submit Order")), 2000)) {
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+			}
+
+			LoggerHelper.info("Clearing orders from OT");
+			// Clearing the orders in Recall Screen
 			navigateToOrderRecall();
-			allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+			List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+			while (allLocators.size() > 0) {
+				ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+				ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+				navigateToOrderRecall();
+				allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+			}
+		}
+		// Clearing order from FC
+		if(node.equalsIgnoreCase("FC")){
+			LoggerHelper.info("Clearing orders from " + node);
+			//to check if TakeOut/EatIn is not selected
+			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Select Channel")), 2000)) {
+				selectTakeout();
+			}
+			//if continue to payment button is visible click on it
+			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Continue to Payment");
+			}
+			//Tendering the order with exact cash and clicking on Back button since after disabling Cash drawer, the page is not returning back to Order Taking screen
+			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), 2000)) {
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+				ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+				clickBackArrowButton();
+			}
+
 		}
 	}
 
@@ -1196,13 +1222,17 @@ public class POSActionsBase {
 	 * 
 	 *
 	 */
-	public void selectContinueToPaymentFC() {
+	public void selectContinueToPaymentFC(boolean enableRMHC) {
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click Continue to Payment");
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
+		}
+		if (enableRMHC) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Click on RMHC rounup");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))), "Confirm RMHC is selected", true, 1000);
 		}
 		panelInfo = extractSalesPanelData();
 	}
@@ -1216,6 +1246,7 @@ public class POSActionsBase {
 			orderNum = "Order #" + num;
 		}
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
+		extractRecallOrderInfo();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true, 0);
 	}
@@ -1550,8 +1581,6 @@ public class POSActionsBase {
 
 	}
 
-
-
 	/**
 	 * Enters a number using the on-screen numpad by clicking each digit sequentially.
 	 * Each digit is clicked with a 3-second delay between clicks.
@@ -1602,6 +1631,19 @@ public class POSActionsBase {
 
     }
 
+	public RecallOrderInfo extractRecallOrderInfo() {
+		ReadRecallOrderPage recallInfo = new ReadRecallOrderPage(page, prop);
+		return recallInfo.getRecallOrderInfo();
+	}
+
+	public void makeMeal(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))),
+				"Clicked on Make A Meal");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.selectDrinkText"))),
+				"Clicked on Select Drink");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))),
+				"Clicked on Coke in Meal Selection");
+	}
 	/**
 	 * Processes an eat-in order without table service.
 	 * This method performs the following steps:
