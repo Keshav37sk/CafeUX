@@ -423,7 +423,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
 				"Eat-In Button", 3000);
 
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 0);
 
 		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 				2000);
@@ -1593,15 +1593,32 @@ public class POSActionsBase {
 	}
 
 	/**
-	 * Completes a cash payment by entering a specific amount using the numpad and confirming the payment.
+	 * Completes a cash payment by automatically getting the total from SalesPanelInfo,
+	 * entering it using the numpad, and confirming the payment.
+	 */
+	public void payWithCashAmount(){
+		payWithCashAmount("");
+	}
+
+	/**
+	 * Completes a cash payment by entering a specific amount using the numpad
+
+	 and confirming the payment.
 	 * This method is used when paying with a custom cash amount (as opposed to exact cash).
 	 *
-	 * @param amount The cash amount to be entered and paid (e.g., "50", "100.00")
+	 * @param amount The cash amount to be entered and paid (e.g., "50", "100.00").
+	 *               If null or empty, the total from SalesPanelInfo will be used automatically.
 	 */
 	public void payWithCashAmount(String amount){
+		// If amount is not provided, get the total from SalesPanelInfo
+		if (amount.trim().isEmpty()) {
+			SalesPanelInfo salesPanelInfo = extractSalesPanelData();
+			amount = String.valueOf(salesPanelInfo.getTotal()).replace(".","");
+		}
 		enterNumberOnNumPad(amount);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))),
 				"Confirm Amount");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true, 3000);
 
 	}
 
@@ -1674,11 +1691,13 @@ public class POSActionsBase {
     }
 
 	public void selectPremiumRoastCoffee() {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("dt.smallPremiumRoastCoffee"))), "Clicked on small Decaf Coffee",2000);
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.smallPremiumRoastCoffee"))), 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("dt.smallPremiumRoastCoffee"))), "Clicked on small Prime Roast Coffee",5000);
 	}
 
 	public void selectDecafCafe() {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("dt.smallDecafCoffee"))), "Clicked on small Decaf Coffee",1000);
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.smallDecafCoffee"))), 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("dt.smallDecafCoffee"))), "Clicked on small Decaf Coffee",5000);
 	}
 
 	public void clickOnCrewMeal() {
@@ -1803,12 +1822,22 @@ public class POSActionsBase {
 
 	public void selectCustomization(String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
 		// Click on customization type (e.g., "Add")
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Clicked on Select " + customizationType);
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization TYpe"+ customizationType,5000);
 
-		// Select each customization option and validate
+        // Select each customization option and validate
 		for (String option : customizationOptions) {
 			// Click on the customization option
+			ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))),5000);
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Clicked on Select " + option);
+  			//Check if Element is disappeared or if not then +1 count should be visible on current panel
+			if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
+				ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option))), "Condiments are visible " + option + " With Quantity 1", true, 5000);
+			} else if (!(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible())) {
+				LoggerHelper.info("Selected option " + option + " is not visible under selected state, validating quantity 1 is displayed on current panel");
+			} else {
+				LoggerHelper.error("Selected option is not visible under selected state and quantity 1 is also not displayed on current panel");
+			}
 
 			// Validation : Verify the option appears in Sales Panel under the product
 			String customizedItemName = customizationTypeOnSalesPanel + " " + option;

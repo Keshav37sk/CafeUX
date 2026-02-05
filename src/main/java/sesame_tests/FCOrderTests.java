@@ -160,9 +160,8 @@ public class FCOrderTests {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
-		page.selectContinueToPaymentFC(false);
 		page.eatInOrder("10");
-		page.payWithCashAmount("574");
+		page.payWithCashAmount();
 		page.extractSalesPanelData();
 	}
 
@@ -172,9 +171,8 @@ public class FCOrderTests {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
-		page.selectContinueToPaymentFC(false);
 		page.eatInWithoutTableService();
-		page.payWithCashAmount("574");
+		page.payWithCashAmount();
 		page.extractSalesPanelData();
 	}
 
@@ -221,6 +219,18 @@ public class FCOrderTests {
 		page.clickOnManagerMeal();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100267_McCafe_With_Without_Customization() {
+		LoggerHelper.setTestName("CTR-T100471 McCafe With Without Customization");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectPremiumRoastCoffee();
+		page.selectCustomization("Add", "ADD","Cream","Sugar");
+		page.selectDecafCafe();
+		page.eatInOrder("05");
+		page.payWithCashAmount();
 	}
 
 
