@@ -229,6 +229,21 @@ public class DTOrderTests {
     }
 
 	@Test(groups = { "sanity" })
+	public void CTR_T100471_McCafe_With_Without_Customization() {
+		LoggerHelper.setTestName("CTR-T100471 McCafe With Without Customization");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectPremiumRoastCoffee();
+		page.selectCustomization("Add", "ADD","Cream","Sugar");
+		page.selectDecafCafe();
+		page.confirmAndSubmitOrder(true);
+    page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+    page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
 	public void CTR_T100490_RemoveItem_Atleast1Item_Message_Validation_DT() {
 		LoggerHelper.setTestName("Starting CTR-T100291 Remove Item and Atleast 1 Item Message Validation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);

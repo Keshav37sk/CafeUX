@@ -160,9 +160,8 @@ public class FCOrderTests {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
-		page.selectContinueToPaymentFC(false);
 		page.eatInOrder("10");
-		page.payWithCashAmount("574");
+		page.payWithCashAmount();
 		page.extractSalesPanelData();
 	}
 
@@ -172,9 +171,8 @@ public class FCOrderTests {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
-		page.selectContinueToPaymentFC(false);
 		page.eatInWithoutTableService();
-		page.payWithCashAmount("574");
+		page.payWithCashAmount();
 		page.extractSalesPanelData();
 	}
 
@@ -198,6 +196,43 @@ public class FCOrderTests {
         page.payWithDollarCash("10");
         page.clickBackArrowButton();
     }
+
+	@Test(groups = { "sanity" })
+	public void  CTR_T100277_CrewMeal_OrderAction() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100277 Crew Meal Order Action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnCrewMeal();
+	}
+
+	@Test(groups = { "sanity" })
+	public void  CTR_T100228_ManagerMeal_OrderAction() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100228 Manager Meal Order Action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100267_McCafe_With_Without_Customization() {
+		LoggerHelper.setTestName("CTR-T100471 McCafe With Without Customization");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectPremiumRoastCoffee();
+		page.selectCustomization("Add", "ADD","Cream","Sugar");
+		page.selectDecafCafe();
+		page.eatInOrder("05");
+		page.payWithCashAmount();
+	}
+
     @Test(groups = { "sanity" })
     public void CTR_T100291_RemoveItem_Atleast1Item_Message_Validation_FC() {
         LoggerHelper.setTestName("Starting CTR-T100291 Remove Item and Atleast 1 Item Message Validation");

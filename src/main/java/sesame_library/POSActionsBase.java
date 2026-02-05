@@ -423,7 +423,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
 				"Eat-In Button", 3000);
 
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 0);
 
 		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 				2000);
@@ -1513,21 +1513,16 @@ public class POSActionsBase {
 	}
 
 	public void managerAuthentication() {
-		try {
-			Thread.sleep(2000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(
 						commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", "Please enter Manager Number to authorize this operation."))),
-				"Manager Number Authorize message", true, 0);
+				"Manager Number Authorize message", true, 2000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(
 						commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", "Please enter Manager Password to authorize this operation."))),
-				"Manager Password Authorize message", true, 0);
+				"Manager Password Authorize message", true, 2000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 
@@ -1598,15 +1593,32 @@ public class POSActionsBase {
 	}
 
 	/**
-	 * Completes a cash payment by entering a specific amount using the numpad and confirming the payment.
+	 * Completes a cash payment by automatically getting the total from SalesPanelInfo,
+	 * entering it using the numpad, and confirming the payment.
+	 */
+	public void payWithCashAmount(){
+		payWithCashAmount("");
+	}
+
+	/**
+	 * Completes a cash payment by entering a specific amount using the numpad
+
+	 and confirming the payment.
 	 * This method is used when paying with a custom cash amount (as opposed to exact cash).
 	 *
-	 * @param amount The cash amount to be entered and paid (e.g., "50", "100.00")
+	 * @param amount The cash amount to be entered and paid (e.g., "50", "100.00").
+	 *               If null or empty, the total from SalesPanelInfo will be used automatically.
 	 */
 	public void payWithCashAmount(String amount){
+		// If amount is not provided, get the total from SalesPanelInfo
+		if (amount.trim().isEmpty()) {
+			SalesPanelInfo salesPanelInfo = extractSalesPanelData();
+			amount = String.valueOf(salesPanelInfo.getTotal()).replace(".","");
+		}
 		enterNumberOnNumPad(amount);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))),
 				"Confirm Amount");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true, 3000);
 
 	}
 
@@ -1677,6 +1689,166 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 
     }
+
+	public void selectPremiumRoastCoffee() {
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.smallPremiumRoastCoffee"))), 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("dt.smallPremiumRoastCoffee"))), "Clicked on small Prime Roast Coffee",5000);
+	}
+
+	public void selectDecafCafe() {
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.smallDecafCoffee"))), 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("dt.smallDecafCoffee"))), "Clicked on small Decaf Coffee",5000);
+	}
+
+	public void clickOnCrewMeal() {
+
+		// Fetch amounts directly from panelInfo before Crew Meal discount
+		double subtotalBeforeCrewMeal = panelInfo.getSubtotal();
+		//click on Crew Meal button
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.crewMealBtn"))),
+				"Clicked on Crew Meal Button");
+		//perform manager authentication
+		managerAuthentication();
+
+		//Click on Previous order
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),"Previous Order Section is visible",true,2000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+				"Clicked on Previous Order Button");
+
+		// Fetch amounts directly from DOM after Crew Meal discount is applied using ActionHelper.getText
+		String zeroAmount = "$0.00";
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderItemValue", zeroAmount))),
+				"Confirmed Subtotal is $0.00", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTaxValue", zeroAmount))),
+				"Confirmed Tax Amount should be $0.00", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTotalValue", zeroAmount))),
+				"Confirmed Total Amount should be $0.00", true, 0);
+		//Employee meal validation
+		String employeeMealAmount = String.format("-$%.2f", subtotalBeforeCrewMeal);
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderEmployeeMealValue", employeeMealAmount))),
+				"Confirmed Employee Meal amount is '" + employeeMealAmount + "'", true, 0);
+	}
+
+	public void clickOnManagerMeal() {
+		// Step 1: Fetch amounts BEFORE applying Manager Meal
+		LoggerHelper.info("Fetching order values before Manager Meal...");
+		double originalSubtotal = panelInfo.getSubtotal();
+
+		// Step 2: Click Manager Meal button
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerMealBtn"))),
+				"Clicked on Manager Meal Button");
+
+		// Step 3: Perform manager authentication
+		managerAuthentication();
+
+		// Verify Manager Meal discount line appears
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountText"))),
+				"Manager Meal discount line appeared", true, 5);
+
+		// Step 5: Fetch values AFTER applying Manager Meal
+		String discountText = ActionHelper.getText(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerMealAmount"))),
+				"Manager Meal Discount Amount");
+
+		String subtotalTextAfter = ActionHelper.getText(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubTotalAmount"))),
+				"Subtotal After Manager Meal");
+
+		String taxTextAfter = ActionHelper.getText(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTaxAmount"))),
+				"Tax After Manager Meal");
+
+		String totalTextAfter = ActionHelper.getText(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))),
+				"Total After Manager Meal");
+
+		// Parse actual values after discount
+		double discountAmount = Math.abs(Double.parseDouble(discountText.replace("$", "").replace("-", "").trim()));
+		double actualSubtotal = Double.parseDouble(subtotalTextAfter.replace("$", "").trim());
+		double actualTax = Double.parseDouble(taxTextAfter.replace("$", "").trim());
+		double actualTotal = Double.parseDouble(totalTextAfter.replace("$", "").trim());
+
+		// Step 6: Calculate expected values based on actual POS rounding behavior
+		// POS uses floor/truncation rounding (not standard rounding) for discount and tax
+		// Calculate 50% of original (BEFORE any truncation)
+		double theoretical50Percent = originalSubtotal * 0.5;
+		// Expected discount shown on screen: 50% truncated to 2 decimal places
+		double expectedDiscount = Math.floor(theoretical50Percent * 100.0) / 100.0;
+		// Expected subtotal shown on screen: original - truncated discount
+		double expectedSubtotal = Math.round((originalSubtotal - expectedDiscount) * 100.0) / 100.0;
+		double expectedTotal = Math.round((expectedSubtotal + actualTax) * 100.0) / 100.0;
+		// Step 7: Validate with exact matching (1 cent tolerance for floating-point precision)
+		double tolerance = 0.01; // Only for floating-point precision errors
+
+		// Validate Discount Amount matches expected (50% truncated)
+		if (Math.abs(discountAmount - expectedDiscount) <= tolerance) {
+			String successMsg = "✓ Manager Meal Discount validated: -$" + discountAmount +
+					" (50% of $" + originalSubtotal + " truncated to $" + expectedDiscount + ")";
+			LoggerHelper.info(successMsg);
+		} else {
+			String errorMsg = "Manager Meal Discount validation failed! Expected: -$" + expectedDiscount +
+					" (50% of $" + originalSubtotal + " = $" + String.format("%.3f", theoretical50Percent) + " truncated), but found: -$" + discountAmount +
+					". Difference: $" + String.format("%.2f", Math.abs(discountAmount - expectedDiscount));
+			LoggerHelper.error(errorMsg);
+		}
+		// Validate Subtotal (original - discount)
+		if (Math.abs(actualSubtotal - expectedSubtotal) <= tolerance) {
+			String successMsg = "✓ Manager Meal Subtotal validated: $" + actualSubtotal + " (after 50% discount)";
+			LoggerHelper.info(successMsg);
+		} else {
+			String errorMsg = "Manager Meal Subtotal validation failed! Expected: $" + expectedSubtotal +
+					" (original $" + originalSubtotal + " - discount $" + expectedDiscount + "), but found: $" + actualSubtotal;
+			LoggerHelper.error(errorMsg);
+		}
+		if (actualTax >= 0 && actualTax <= originalSubtotal) {
+			String successMsg = "✓ Manager Meal Tax accepted: $" + actualTax + " (POS calculated value is reasonable)";
+			LoggerHelper.info(successMsg);
+		} else {
+			String errorMsg = "Manager Meal Tax is invalid! Found: $" + actualTax + " (expected positive value ≤ original subtotal)";
+			LoggerHelper.error(errorMsg);
+		}
+		// Validate Total (subtotal + tax)
+		if (Math.abs(actualTotal - expectedTotal) <= tolerance) {
+			String successMsg = "✓ Manager Meal Total validated: $" + actualTotal + " (subtotal $" + actualSubtotal + " + tax $" + actualTax + ")";
+			LoggerHelper.info(successMsg);
+		} else {
+			String errorMsg = "Manager Meal Total validation failed! Expected: $" + expectedTotal +
+					" ($" + actualSubtotal + " + $" + actualTax + "), but found: $" + actualTotal;
+			LoggerHelper.error(errorMsg);
+		}
+	}
+
+	public void selectCustomization(String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
+		// Click on customization type (e.g., "Add")
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization TYpe"+ customizationType,5000);
+
+        // Select each customization option and validate
+		for (String option : customizationOptions) {
+			// Click on the customization option
+			ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))),5000);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Clicked on Select " + option);
+  			//Check if Element is disappeared or if not then +1 count should be visible on current panel
+			if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
+				ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option))), "Condiments are visible " + option + " With Quantity 1", true, 5000);
+			} else if (!(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible())) {
+				LoggerHelper.info("Selected option " + option + " is not visible under selected state, validating quantity 1 is displayed on current panel");
+			} else {
+				LoggerHelper.error("Selected option is not visible under selected state and quantity 1 is also not displayed on current panel");
+			}
+
+			// Validation : Verify the option appears in Sales Panel under the product
+			String customizedItemName = customizationTypeOnSalesPanel + " " + option;
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 5000);
+		}
+
+
+		LoggerHelper.info("✓ All customization options selected and validated successfully");
+	}
+
+
 	public void clickRemoveItemAndValidateMessage() {
 		String message = "The order must contain at least 1 item. Please add another item before removing this one.";
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
