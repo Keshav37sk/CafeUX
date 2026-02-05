@@ -58,18 +58,20 @@ public class FCOrderTests {
 	}
 
 	@Test(groups = { "sanity" })
-	public void CTR_T100442_Modify_After_Total() {
-		LoggerHelper.setTestName("CTR-T100442 Modify After Total");
+	public void  CTR_T100224_Modify_After_Total_FC() {
+		LoggerHelper.setTestName("CTR-T100224 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectBigMac();
-		page.selectCoke();
+		page.selectBigMacMeal();
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
-		// Go Back to modify order
-		page.clickBackArrowButton();
-		// Add additional Item
-		page.selectBigMac();
+		page.clickOrderHeaderMenuButton();
+		page.clickEditOrderButton();
+		page.selectQuarterPounderWithCheese();
+		page.selectCoke();
+		page.selectFirstItemFromOrderList();
+		page.clickRemoveMealButton();
+		page.managerAuthentication();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
