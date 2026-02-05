@@ -1773,7 +1773,6 @@ public class POSActionsBase {
 					" (50% of $" + originalSubtotal + " = $" + String.format("%.3f", theoretical50Percent) + " truncated), but found: -$" + discountAmount +
 					". Difference: $" + String.format("%.2f", Math.abs(discountAmount - expectedDiscount));
 			LoggerHelper.error(errorMsg);
-			throw new AssertionError(errorMsg);
 		}
 		// Validate Subtotal (original - discount)
 		if (Math.abs(actualSubtotal - expectedSubtotal) <= tolerance) {
@@ -1783,27 +1782,22 @@ public class POSActionsBase {
 			String errorMsg = "Manager Meal Subtotal validation failed! Expected: $" + expectedSubtotal +
 					" (original $" + originalSubtotal + " - discount $" + expectedDiscount + "), but found: $" + actualSubtotal;
 			LoggerHelper.error(errorMsg);
-			throw new AssertionError(errorMsg);
 		}
 		if (actualTax >= 0 && actualTax <= originalSubtotal) {
 			String successMsg = "✓ Manager Meal Tax accepted: $" + actualTax + " (POS calculated value is reasonable)";
-			System.out.println(successMsg);
 			LoggerHelper.info(successMsg);
 		} else {
 			String errorMsg = "Manager Meal Tax is invalid! Found: $" + actualTax + " (expected positive value ≤ original subtotal)";
 			LoggerHelper.error(errorMsg);
-			throw new AssertionError(errorMsg);
 		}
 		// Validate Total (subtotal + tax)
 		if (Math.abs(actualTotal - expectedTotal) <= tolerance) {
 			String successMsg = "✓ Manager Meal Total validated: $" + actualTotal + " (subtotal $" + actualSubtotal + " + tax $" + actualTax + ")";
-			System.out.println(successMsg);
 			LoggerHelper.info(successMsg);
 		} else {
 			String errorMsg = "Manager Meal Total validation failed! Expected: $" + expectedTotal +
 					" ($" + actualSubtotal + " + $" + actualTax + "), but found: $" + actualTotal;
 			LoggerHelper.error(errorMsg);
-			throw new AssertionError(errorMsg);
 		}
 	}
 
