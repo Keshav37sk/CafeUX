@@ -37,7 +37,7 @@ public class FCOrderTests {
 	public void cleanTest() {
 		LoggerHelper.info("Cleaning up tests");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp();
+		page.cleanUp("FC");
 	}
 
 	@AfterSuite(groups = { "sanity" })
@@ -52,25 +52,27 @@ public class FCOrderTests {
 		page.launchURL("FC");
 		page.selectTakeout();
 		page.selectBigMac();
-		page.selectContinueToPaymentFC();
+		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "sanity" })
-	public void CTR_T100442_Modify_After_Total() {
-		LoggerHelper.setTestName("CTR-T100442 Modify After Total");
+	public void  CTR_T100224_Modify_After_Total_FC() {
+		LoggerHelper.setTestName("CTR-T100224 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectBigMac();
-		page.selectCoke();
+		page.selectBigMacMeal();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC();
-		// Go Back to modify order
-		page.clickBackArrowButton();
-		// Add additional Item
-		page.selectBigMac();
-		page.selectContinueToPaymentFC();
+		page.selectContinueToPaymentFC(false);
+		page.clickOrderHeaderMenuButton();
+		page.clickEditOrderButton();
+		page.selectQuarterPounderWithCheese();
+		page.selectCoke();
+		page.selectFirstItemFromOrderList();
+		page.clickRemoveMealButton();
+		page.managerAuthentication();
+		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -85,7 +87,7 @@ public class FCOrderTests {
 		page.selectProductFromOrderItemList("Big Mac");
 		page.voidItem("Big Mac");
 		page.selectTakeout();
-		page.selectContinueToPaymentFC();
+		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -97,7 +99,7 @@ public class FCOrderTests {
 		page.launchURL("FC");
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC();
+		page.selectContinueToPaymentFC(false);
 		page.clickOnNoTax();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
@@ -111,7 +113,7 @@ public class FCOrderTests {
         page.launchURL("FC");
         page.selectBigMac();
         page.selectTakeout();
-        page.selectContinueToPaymentFC();
+        page.selectContinueToPaymentFC(false);
         page.addDiscountIsAppliedWithPercentDiscountButton("Percent_10");
         page.cashierButton();
         page.selectExactCash();
@@ -120,12 +122,37 @@ public class FCOrderTests {
         // Second order with custom percent discount
         page.selectBigMac();
         page.selectTakeout();
-        page.selectContinueToPaymentFC();
+        page.selectContinueToPaymentFC(false);
         page.addDiscountIsAppliedWithPercentDiscountButton("Percent_Custom");
         page.cashierButton();
         page.selectExactCash();
         page.clickBackArrowButton();
     }
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100226_Make_Change_Meal() {
+		LoggerHelper.setTestName("CTR-T100226 Make Change Meal Selection");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectTakeout();
+		page.selectBigMac();
+		page.makeMeal();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100263_RMHC_Donation() {
+		LoggerHelper.setTestName("Starting CTR-T100263 RMHC Donation");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectTakeout();
+		page.selectBigMac();
+		page.selectContinueToPaymentFC(true);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
     @Test(groups = { "sanity" })
     public void CTR_T100287_FC_Tendering_Options_Validation_Cash() {
@@ -137,7 +164,7 @@ public class FCOrderTests {
         page.selectCategory("Sandwiches");
         page.selectBigMac();
         page.selectTakeout();
-        page.selectContinueToPaymentFC();
+        page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.clickBackArrowButton();
         page.selectDaypart("Lunch");
