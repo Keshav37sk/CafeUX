@@ -159,7 +159,7 @@ public class DTOrderTests {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectBigMac();
-		page.confirmAndSubmitOrder(true);
+		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.clickOnNoTax();
@@ -203,7 +203,7 @@ public class DTOrderTests {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectBigMac();
-		page.confirmAndSubmitOrder(true);
+		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
@@ -227,4 +227,20 @@ public class DTOrderTests {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100490_RemoveItem_Atleast1Item_Message_Validation_DT() {
+		LoggerHelper.setTestName("Starting CTR-T100291 Remove Item and Atleast 1 Item Message Validation");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.clickRemoveItemAndValidateMessage();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+
+	}
 }
