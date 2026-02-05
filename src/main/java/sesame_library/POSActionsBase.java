@@ -1663,4 +1663,18 @@ public class POSActionsBase {
 				"No Table Service", 3000);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen", true, 0);
 	}
+
+    /**
+     * Select payWith Dollars value under cash section and verifies the expected message is
+     * 	 displayed.
+     */
+    public void payWithDollarCash(String dollar) {
+        String zeroTotal = "Total: $0.00";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))), "Confirm $ "+dollar+" button is present", true, 1000);
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))),
+                "Click on $ " + dollar + " Button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+
+    }
 }
