@@ -12,6 +12,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 import actions.McdLocator;
@@ -34,7 +36,6 @@ import wayStation.WaystationBase;
 import wayStation.WaystationFactory;
 import posOperations.ReadRecallOrderPage;
 import posOperations.RecallOrderInfo;
-
 
 /**
  * domain class that wraps base functions as keywords
@@ -277,7 +278,6 @@ public class POSActionsBase {
 	public void cleanUp(String node) {
 		String zeroTotal = "Total: $0.00";
 
-
 		LoggerHelper.info("Clearing orders from " + node);
 		launchURL(node);
 		// Clearing order from DT
@@ -298,14 +298,14 @@ public class POSActionsBase {
 			while (allLocators.size() > 0) {
 				ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
 				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-				ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+				ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
 				navigateToOrderRecall();
 				allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			}
 		}
+		
 		// Clearing order from FC
 		if(node.equalsIgnoreCase("FC")){
-			LoggerHelper.info("Clearing orders from " + node);
 			//to check if TakeOut/EatIn is not selected
 			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Select Channel")), 2000)) {
 				selectTakeout();
@@ -320,7 +320,6 @@ public class POSActionsBase {
 				ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
 				clickBackArrowButton();
 			}
-
 		}
 	}
 
@@ -636,6 +635,7 @@ public class POSActionsBase {
 	/**
 	 * BBI-T363 payOrderWithFixedAmountButton
 	 */
+	@Deprecated
 	public void selectExactCash() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))), "ExactCash Performed");
 	}
@@ -1168,6 +1168,7 @@ public class POSActionsBase {
 
 	public void selectTakeout() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Clicked on Takeout");
+//		ActionHelper.verifyElementisSelected(new McdLocator(page.getByText(prop.getProperty("fc.TakeOut"))), "Confirm Take Out button is selecteds", true, 0);
 	}
 
 	/*
@@ -1516,13 +1517,13 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(
 						commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", "Please enter Manager Number to authorize this operation."))),
-				"Manager Number Authorize message", true, 2000);
+				"Manager Number Authorize message", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(
 						commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", "Please enter Manager Password to authorize this operation."))),
-				"Manager Password Authorize message", true, 2000);
+				"Manager Password Authorize message", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 
@@ -1656,6 +1657,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))),
 				"Clicked on Coke in Meal Selection");
 	}
+	
 	/**
 	 * Processes an eat-in order without table service.
 	 * This method performs the following steps:

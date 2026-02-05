@@ -62,8 +62,8 @@ public class FCOrderTests {
 		LoggerHelper.setTestName("CTR-T100224 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectBigMacMeal();
 		page.selectTakeout();
+		page.selectBigMacMeal();
 		page.selectContinueToPaymentFC(false);
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
@@ -116,7 +116,7 @@ public class FCOrderTests {
         page.selectContinueToPaymentFC(false);
         page.addDiscountIsAppliedWithPercentDiscountButton("Percent_10");
         page.cashierButton();
-        page.selectExactCash();
+        page.payWithExactCash();
         page.clickBackArrowButton();
 
         // Second order with custom percent discount
@@ -125,7 +125,7 @@ public class FCOrderTests {
         page.selectContinueToPaymentFC(false);
         page.addDiscountIsAppliedWithPercentDiscountButton("Percent_Custom");
         page.cashierButton();
-        page.selectExactCash();
+        page.payWithExactCash();
         page.clickBackArrowButton();
     }
 
