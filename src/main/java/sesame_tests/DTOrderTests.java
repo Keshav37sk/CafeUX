@@ -181,7 +181,7 @@ public class DTOrderTests {
         page.selectContinueToPaymentDT();
         page.addDiscountIsAppliedWithPercentDiscountButton("Percent_10");
         page.cashierButton();
-        page.selectExactCash();
+        page.payWithExactCash();
         page.navigateToOrderTakingDT();
 
         // Second order with custom percent discount
@@ -192,7 +192,7 @@ public class DTOrderTests {
         page.selectContinueToPaymentDT();
         page.addDiscountIsAppliedWithPercentDiscountButton("Percent_Custom");
         page.cashierButton();
-        page.selectExactCash();
+        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 
