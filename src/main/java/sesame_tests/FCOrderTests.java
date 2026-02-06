@@ -246,4 +246,18 @@ public class FCOrderTests {
         page.navigateToOrderTakingFC();
     }
 
+	@Test
+	public void CTR_T100266_FC_Order_Lunch_Or_Dinner_Items_With_And_Without_Customizations() {
+		LoggerHelper.setTestName("CTR-T100266 FC - Order lunch/dinner items with and without customizations");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectCustomization("Add", "EXTRA","Mac Sauce","Pickle");
+		page.selectQuarterPounderWithCheese();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithCashAmount("1246");
+		page.extractSalesPanelData();
+	}
+
 }
