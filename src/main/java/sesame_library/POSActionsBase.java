@@ -1520,6 +1520,8 @@ public class POSActionsBase {
 
 	public void selectBreakfastMenu() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu"))), "Breakfast Menu clicked");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu")).getByText("Breakfast")),
+				"Breakfast Menu displayed");
 	}
 
 	public void clickAddAndSelectButter() {
@@ -1538,15 +1540,20 @@ public class POSActionsBase {
 	public void selectEatIn() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn"))),
 				"Eat In Button Clicked");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn")).getByText("Eat In")),
+				"Eat In option is displayed");
+
 	}
 
 	public void enterTableTag() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.selectTableTag"))),
 				"Table Tag Button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.selectTableTagIdOne"))),
-				"Select Table Tag ID One Button");
+				"Select Table Tag Id 1");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmTableTagId"))),
 				"Confirm Table Tag Id");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.tagId")).getByText("1")),
+				"Tag Id displayed");
 	}
 	/**
 	 * Applies a percent discount using the specified discount type.
@@ -1632,6 +1639,25 @@ public class POSActionsBase {
                 "Click on" + category+ "Button");
 
     }
+
+	public void clickPromoItemsButton() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))),
+				"Clicked on Promo Items Button");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))),
+				"Promo selection header select the items you want to promo is displayed");
+	}
+
+	public void selectFirstPromoItemList() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.firstPromoItemList"))),
+				"Selected first promo item from the list");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))),
+				"Clicked on confirm promo item selection button");
+	}
+
+	public void validatePromoPriceTag(){
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+				"1 Promo item added confirmation is displayed");
+	}
 
 }
 
