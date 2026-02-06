@@ -259,4 +259,20 @@ public class DTOrderTests {
         page.navigateToOrderTakingDT();
 
     }
+
+    @Test(groups = { "sanity" })
+    public void CTR_T100483_Coupon_Validation_DT() {
+        LoggerHelper.setTestName("Starting CTR-T100483 Coupon Validation - DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectBigMac();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.addCoupon("Coupon A");;
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }

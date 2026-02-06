@@ -1552,8 +1552,9 @@ public class POSActionsBase {
 	 * @param Discount The type of percent discount to apply (e.g., "Percent_10", "Percent_20", etc.)
 	 */
 	public void addDiscountIsAppliedWithPercentDiscountButton(String Discount) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
-				"Click on discount button");
+		//ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
+		//		"Click on discount button");
+        clickDiscountButton();
 		ActionHelper.waitAndClick(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
 				"Select Discount Type");
@@ -1856,4 +1857,27 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(message)), "Confirm order must contain at least 1 item Message displayed", true, 0);
 	}
+
+    public void clickDiscountButton(){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
+                "Click on discount button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountMenuTitle"))),
+                "Confirm Discount Menu Title is present", true, 0);
+
+    }
+
+    public void addCoupon(String couponName) {
+        clickDiscountButton();
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.couponName", couponName))),
+                "Select Coupon " + couponName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", couponName))),
+                "Confirm Coupon " + couponName + " is applied on Sales Panel", true, 0);
+
+        String discountAmount = "-$";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountWithCoupon", discountAmount))),
+                "Confirm Discount Amount with Coupon is applied on Sales Panel", true, 2000);
+        String couponMessage = couponName + " applied.";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(couponMessage)), "Confirm Coupon " + couponName + " applied" + " message is displayed", true, 0);
+    }
+
 }
