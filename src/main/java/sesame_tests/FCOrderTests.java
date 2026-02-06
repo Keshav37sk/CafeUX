@@ -40,10 +40,10 @@ public class FCOrderTests {
 		page.cleanUp("FC");
 	}
 
-    @AfterSuite(groups = {"sanity"})
-    public void finishSuite() {
-        LoggerHelper.generateReport();
-    }
+	@AfterSuite(groups = { "sanity" })
+	public void finishSuite() {
+		LoggerHelper.generateReport();
+	}
 
 	@Test(groups = { "sanity" })
 	public void CTR_T100431_TakeoutOrder() {
