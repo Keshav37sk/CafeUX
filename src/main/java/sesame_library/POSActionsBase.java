@@ -1506,7 +1506,7 @@ public class POSActionsBase {
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxBtn"))), "Clicked on No Tax Button");
 
-        callmanagerAuthentication("basicAuthentication");
+        callManagerAuthentication("basicAuthentication");
 
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))),
 				"Confirm Tax Amount should be $0.00", true, 0);
@@ -1567,7 +1567,7 @@ public class POSActionsBase {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))),
 					"Enter confrimDiscount Button");
 		}
-        callmanagerAuthentication("basicAuthentication");
+        callManagerAuthentication("basicAuthentication");
 	}
 
 
@@ -1710,7 +1710,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.crewMealBtn"))),
 				"Clicked on Crew Meal Button");
 		//perform manager authentication
-        callmanagerAuthentication("basicAuthentication");
+        callManagerAuthentication("basicAuthentication");
 
 		//Click on Previous order
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),"Previous Order Section is visible",true,2000);
@@ -1742,7 +1742,7 @@ public class POSActionsBase {
 				"Clicked on Manager Meal Button");
 
 		// Step 3: Perform manager authentication
-        callmanagerAuthentication("basicAuthentication");
+        callManagerAuthentication("basicAuthentication");
 
 		// Verify Manager Meal discount line appears
 		ActionHelper.waitForSpecifiedVisibility(
@@ -1871,7 +1871,7 @@ public class POSActionsBase {
         }
     }
 
-        public void callmanagerAuthentication(String functionality) {
+        public void callManagerAuthentication(String functionality) {
             switch (functionality) {
                 case "basicAuthentication":
                     managerAuthentication("Please enter Manager Number to authorize this operation.",
