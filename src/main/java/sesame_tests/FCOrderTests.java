@@ -387,6 +387,20 @@ public class FCOrderTests {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+    @Test(groups = { "sanity" })
+    public void CTR_T100284_Coupon_Validation_FC() {
+        LoggerHelper.setTestName("Starting CTR-T100284 Coupon Validation - FC");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectTakeout();
+        page.selectBigMac();
+        page.selectContinueToPaymentFC(false);
+        page.addCoupon("Coupon A");;
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
 }
 
 
