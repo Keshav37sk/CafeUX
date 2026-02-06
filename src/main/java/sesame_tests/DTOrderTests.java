@@ -260,6 +260,28 @@ public class DTOrderTests {
 
     }
 
+    @Test(groups = {"sanity"})
+    public void CTR_T100489_DT_Tendering_Options_Validation_HALO_HILO() {
+        LoggerHelper.setTestName("CTR-T100489 DT-Tendering Options Validation HALO/HIL");
+        LoggerHelper.info("Starting CTR_T100489 DT-Tendering Options Validation HALO/HILO");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.productQuantity("55");
+        page.selectBigMac();
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.selectExactCash();
+        page.callManagerAuthentication("basicAuthentication");
+        page.clickBackArrowButton();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = { "sanity" })
     public void CTR_T100483_Coupon_Validation_DT() {
         LoggerHelper.setTestName("Starting CTR-T100483 Coupon Validation - DT");
