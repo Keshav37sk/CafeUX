@@ -1520,8 +1520,8 @@ public class POSActionsBase {
 
 	public void selectBreakfastMenu() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu"))), "Breakfast Menu clicked");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu")).getByText("Breakfast")),
-				"Breakfast Menu displayed");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu")).getByText("Breakfast")),
+				"Breakfast Menu displayed", true, 1000);
 	}
 
 	public void clickAddAndSelectButter() {
@@ -1540,8 +1540,8 @@ public class POSActionsBase {
 	public void selectEatIn() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn"))),
 				"Eat In Button Clicked");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn")).getByText("Eat In")),
-				"Eat In option is displayed");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn")).getByText("Eat In")),
+				"Eat In option is displayed", true, 1000);
 
 	}
 
@@ -1552,8 +1552,8 @@ public class POSActionsBase {
 				"Select Table Tag Id 1");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmTableTagId"))),
 				"Confirm Table Tag Id");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.tagId")).getByText("1")),
-				"Tag Id displayed");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.tagId")).getByText("1")),
+				"Tag Id displayed", true, 1000);
 	}
 	/**
 	 * Applies a percent discount using the specified discount type.
@@ -1643,8 +1643,8 @@ public class POSActionsBase {
 	public void clickPromoItemsButton() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))),
 				"Clicked on Promo Items Button");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))),
-				"Promo selection header select the items you want to promo is displayed");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))),
+				"Promo selection header select the items you want to promo is displayed", true, 0);
 	}
 
 	public void selectFirstPromoItemList() {
@@ -1655,8 +1655,8 @@ public class POSActionsBase {
 	}
 
 	public void validatePromoPriceTag(){
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
-				"1 Promo item added confirmation is displayed");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+				"1 Promo item added confirmation is displayed", true, 0 );
 	}
 
 }

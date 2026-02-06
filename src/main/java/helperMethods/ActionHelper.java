@@ -176,6 +176,7 @@ public class ActionHelper {
 	 * @param locator     McdLocator to check
 	 * @param description Description for logging and assertion message
 	 */
+	@Deprecated
 	public static void waitAndAssertTrue(McdLocator locator, String description) {
 		checkLocatorNotNull(locator);
 		Boolean isVisible = retryAction(() -> {
