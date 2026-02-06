@@ -1850,10 +1850,36 @@ public class POSActionsBase {
 		LoggerHelper.info("✓ All customization options selected and validated successfully");
 	}
 
-
 	public void clickRemoveItemAndValidateMessage() {
 		String message = "The order must contain at least 1 item. Please add another item before removing this one.";
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(message)), "Confirm order must contain at least 1 item Message displayed", true, 0);
 	}
+
+    /**
+     *
+     *  Select Quantity of product to be entered (e.g., "123")
+     */
+    public  void productQuantity(String number) {
+        for (int i = 0; i < number.length(); i++) {
+            char digit = number.charAt(i);
+            ActionHelper.waitAndClick(
+                    new McdLocator(page
+                            .getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))),
+                    "Product Quantity '" + digit + "'");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))), "Confirm quantity number "+digit+" is present", true, 0);
+        }
+    }
+
+    public void managerAuthenticationHILOHALO() {
+        String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authantication Message");
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG",message))),
+                "Manager Number Authorize message", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+    }
 }

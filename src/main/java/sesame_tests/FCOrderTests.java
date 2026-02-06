@@ -246,4 +246,22 @@ public class FCOrderTests {
         page.navigateToOrderTakingFC();
     }
 
+    @Test(groups = { "sanity" })
+    public void CTR_T100290_FC_Tendering_Options_Validation_HALO_HILO() {
+        LoggerHelper.setTestName("CTR-T100290 FC-Tendering Options Validation HALO/HILO");
+        LoggerHelper.info("Starting CTR_T100290 FC-Tendering Options Validation HALO/HILO");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.productQuantity("55");
+        page.selectBigMac();
+        page.managerAuthenticationHILOHALO();
+        page.managerAuthenticationHILOHALO();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.selectExactCash();
+        page.managerAuthenticationHILOHALO();
+        page.clickBackArrowButton();
+    }
 }
