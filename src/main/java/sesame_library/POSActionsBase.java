@@ -303,7 +303,7 @@ public class POSActionsBase {
 				allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			}
 		}
-		
+
 		// Clearing order from FC
 		if(node.equalsIgnoreCase("FC")){
 			//to check if TakeOut/EatIn is not selected
@@ -446,7 +446,7 @@ public class POSActionsBase {
 				"Confirm Tag Id", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
 				"Confirm Tag Id");
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen", true, 0);
 	}
 
 	/**
@@ -1544,6 +1544,44 @@ public class POSActionsBase {
 	public void clickRemoveMealButton() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove Meal Button clicked");
 	}
+
+	public void selectBreakfastMenu() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu"))), "Breakfast Menu clicked");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu")).getByText("Breakfast")),
+				"Breakfast Menu displayed", true, 0);
+	}
+
+	public void clickAddAndSelectButter() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.addButton"))), "Add Button clicked");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.addButter"))), "Add Butter clicked");
+	}
+
+	public void selectEggMcMuffin() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.eggMcMuffin"))), "Egg McMuffin selected");
+	}
+
+	public void selectSausageMcMuffinWithEgg() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.sausageMcMuffinWithEgg"))), "Sausage McMuffin with egg selected");
+	}
+
+	public void selectEatIn() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn"))),
+				"Eat In Button Clicked");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn")).getByText("Eat In")),
+				"Eat In option is displayed", true, 0);
+
+	}
+
+	public void enterTableTag() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.selectTableTag"))),
+				"Table Tag Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.selectTableTagIdOne"))),
+				"Select Table Tag Id 1");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmTableTagId"))),
+				"Confirm Table Tag Id");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.tagId")).getByText("1")),
+				"Tag Id displayed", true, 0);
+	}
 	/**
 	 * Applies a percent discount using the specified discount type.
 	 * If the discount is not "Percent_10", it enters a custom amount ("50") using the numpad.
@@ -1643,6 +1681,25 @@ public class POSActionsBase {
 
     }
 
+	public void clickPromoItemsButton() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))),
+				"Clicked on Promo Items Button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))),
+				"Promo selection header select the items you want to promo is displayed", true, 0);
+	}
+
+	public void selectFirstPromoItemList() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.firstPromoItemList"))),
+				"Selected first promo item from the list");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))),
+				"Clicked on confirm promo item selection button");
+	}
+
+	public void validatePromoPriceTag(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+				"1 Promo item added confirmation is displayed", true, 0);
+	}
+
 	public RecallOrderInfo extractRecallOrderInfo() {
 		ReadRecallOrderPage recallInfo = new ReadRecallOrderPage(page, prop);
 		return recallInfo.getRecallOrderInfo();
@@ -1656,7 +1713,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))),
 				"Clicked on Coke in Meal Selection");
 	}
-	
+
 	/**
 	 * Processes an eat-in order without table service.
 	 * This method performs the following steps:
@@ -1915,3 +1972,5 @@ public class POSActionsBase {
     }
 
 }
+
+
