@@ -1552,8 +1552,7 @@ public class POSActionsBase {
 	 * @param Discount The type of percent discount to apply (e.g., "Percent_10", "Percent_20", etc.)
 	 */
 	public void addDiscountIsAppliedWithPercentDiscountButton(String Discount) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
-				"Click on discount button");
+        clickDiscountButton();
 		ActionHelper.waitAndClick(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
 				"Select Discount Type");
@@ -1710,7 +1709,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.crewMealBtn"))),
 				"Clicked on Crew Meal Button");
 		//perform manager authentication
-        callManagerAuthentication("basicAuthentication");
+		callManagerAuthentication("basicAuthentication");
 
 		//Click on Previous order
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),"Previous Order Section is visible",true,2000);
@@ -1742,7 +1741,7 @@ public class POSActionsBase {
 				"Clicked on Manager Meal Button");
 
 		// Step 3: Perform manager authentication
-        callManagerAuthentication("basicAuthentication");
+		callManagerAuthentication("basicAuthentication");
 
 		// Verify Manager Meal discount line appears
 		ActionHelper.waitForSpecifiedVisibility(
@@ -1850,6 +1849,7 @@ public class POSActionsBase {
 		LoggerHelper.info("✓ All customization options selected and validated successfully");
 	}
 
+
 	public void clickRemoveItemAndValidateMessage() {
 		String message = "The order must contain at least 1 item. Please add another item before removing this one.";
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
@@ -1871,26 +1871,47 @@ public class POSActionsBase {
         }
     }
 
-        public void callManagerAuthentication(String functionality) {
-            switch (functionality) {
-                case "basicAuthentication":
-                    managerAuthentication("Please enter Manager Number to authorize this operation.",
-                            "Please enter Manager Password to authorize this operation.");
-                    break;
-                case "authenticationHALOHILO":
-                    String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authantication Message");
+    public void callManagerAuthentication(String functionality) {
+        switch (functionality) {
+            case "basicAuthentication":
+                managerAuthentication("Please enter Manager Number to authorize this operation.",
+                        "Please enter Manager Password to authorize this operation.");
+                break;
+            case "authenticationHALOHILO":
+                String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authantication Message");
 
-                    managerAuthentication(message, "Please enter Manager Password to authorize this operation.");
-                    break;
-                case "authenticationPromoItem":
-                    //TODO
-                    break;
-                case "authenticationPromoOrder":
-                    //TODO
-                    break;
-                default:
-                    throw new IllegalArgumentException("Invalid functionality: " + functionality);
-            }
+                managerAuthentication(message, "Please enter Manager Password to authorize this operation.");
+                break;
+            case "authenticationPromoItem":
+                //TODO
+                break;
+            case "authenticationPromoOrder":
+                //TODO
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid functionality: " + functionality);
         }
+    }
+    public void clickDiscountButton(){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
+                "Click on discount button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountMenuTitle"))),
+                "Confirm Discount Menu Title is present", true, 0);
+
+    }
+
+    public void addCoupon(String couponName) {
+        clickDiscountButton();
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.couponName", couponName))),
+                "Select Coupon " + couponName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", couponName))),
+                "Confirm Coupon " + couponName + " is applied on Sales Panel", true, 0);
+
+        String discountAmount = "-$";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountWithCoupon", discountAmount))),
+                "Confirm Discount Amount with Coupon is applied on Sales Panel", true, 2000);
+        String couponMessage = couponName + " applied.";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(couponMessage)), "Confirm Coupon " + couponName + " applied" + " message is displayed", true, 0);
+    }
 
 }
