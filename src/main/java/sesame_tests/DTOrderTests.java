@@ -297,4 +297,23 @@ public class DTOrderTests {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "sanity" })
+    public void CTR_T100449_Promo_Item_Validation_DT() {
+        LoggerHelper.setTestName("Starting CTR-T100449,GATRT- 15360 Promo Item Validation - DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectBigMac();
+        page.selectQuarterPounderWithCheese();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectFirstPromoItemList();
+        page.validatePromoPriceTag();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
