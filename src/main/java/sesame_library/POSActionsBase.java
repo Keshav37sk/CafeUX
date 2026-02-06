@@ -1552,8 +1552,6 @@ public class POSActionsBase {
 	 * @param Discount The type of percent discount to apply (e.g., "Percent_10", "Percent_20", etc.)
 	 */
 	public void addDiscountIsAppliedWithPercentDiscountButton(String Discount) {
-		//ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
-		//		"Click on discount button");
         clickDiscountButton();
 		ActionHelper.waitAndClick(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
