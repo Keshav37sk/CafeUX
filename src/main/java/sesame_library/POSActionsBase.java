@@ -1506,28 +1506,28 @@ public class POSActionsBase {
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxBtn"))), "Clicked on No Tax Button");
 
-		managerAuthentication();
+        callManagerAuthentication("basicAuthentication");
 
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))),
 				"Confirm Tax Amount should be $0.00", true, 0);
 
 	}
 
-	public void managerAuthentication() {
-		ActionHelper.waitForSpecifiedVisibility(
-				new McdLocator(page.getByLocator(
-						commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", "Please enter Manager Number to authorize this operation."))),
-				"Manager Number Authorize message", true, 0);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
-		ActionHelper.waitForSpecifiedVisibility(
-				new McdLocator(page.getByLocator(
-						commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", "Please enter Manager Password to authorize this operation."))),
-				"Manager Password Authorize message", true, 0);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+    public void managerAuthentication(String UserNameMessage,String passwordMessage ) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", UserNameMessage))),
+                "Manager Number Authorize message", true, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", passwordMessage))),
+                "Manager Password Authorize message", true, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 
-	}
+    }
 
 	public void clickOrderHeaderMenuButton() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), "Clicked on the 3 dots next to myM button on the Sales Panel");
@@ -1567,7 +1567,7 @@ public class POSActionsBase {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))),
 					"Enter confrimDiscount Button");
 		}
-		managerAuthentication();
+        callManagerAuthentication("basicAuthentication");
 	}
 
 
@@ -1710,7 +1710,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.crewMealBtn"))),
 				"Clicked on Crew Meal Button");
 		//perform manager authentication
-		managerAuthentication();
+        callManagerAuthentication("basicAuthentication");
 
 		//Click on Previous order
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),"Previous Order Section is visible",true,2000);
@@ -1742,7 +1742,7 @@ public class POSActionsBase {
 				"Clicked on Manager Meal Button");
 
 		// Step 3: Perform manager authentication
-		managerAuthentication();
+        callManagerAuthentication("basicAuthentication");
 
 		// Verify Manager Meal discount line appears
 		ActionHelper.waitForSpecifiedVisibility(
@@ -1850,10 +1850,47 @@ public class POSActionsBase {
 		LoggerHelper.info("✓ All customization options selected and validated successfully");
 	}
 
-
 	public void clickRemoveItemAndValidateMessage() {
 		String message = "The order must contain at least 1 item. Please add another item before removing this one.";
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(message)), "Confirm order must contain at least 1 item Message displayed", true, 0);
 	}
+
+    /**
+     *
+     *  Select Quantity of product to be entered (e.g., "123")
+     */
+    public  void productQuantity(String number) {
+        for (int i = 0; i < number.length(); i++) {
+            char digit = number.charAt(i);
+            ActionHelper.waitAndClick(
+                    new McdLocator(page
+                            .getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))),
+                    "Product Quantity '" + digit + "'");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))), "Confirm quantity number "+digit+" is present", true, 0);
+        }
+    }
+
+        public void callManagerAuthentication(String functionality) {
+            switch (functionality) {
+                case "basicAuthentication":
+                    managerAuthentication("Please enter Manager Number to authorize this operation.",
+                            "Please enter Manager Password to authorize this operation.");
+                    break;
+                case "authenticationHALOHILO":
+                    String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authantication Message");
+
+                    managerAuthentication(message, "Please enter Manager Password to authorize this operation.");
+                    break;
+                case "authenticationPromoItem":
+                    //TODO
+                    break;
+                case "authenticationPromoOrder":
+                    //TODO
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid functionality: " + functionality);
+            }
+        }
+
 }
