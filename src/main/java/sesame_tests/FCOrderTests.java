@@ -71,7 +71,7 @@ public class FCOrderTests {
 		page.selectCoke();
 		page.selectFirstItemFromOrderList();
 		page.clickRemoveMealButton();
-		page.managerAuthentication();
+		page.callmanagerAuthentication("basicAuthentication");
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
@@ -256,12 +256,12 @@ public class FCOrderTests {
         page.selectCategory("Sandwiches");
         page.productQuantity("55");
         page.selectBigMac();
-        page.managerAuthenticationHILOHALO();
-        page.managerAuthenticationHILOHALO();
+        page.callmanagerAuthentication("authenticationHALOHILO");
+        page.callmanagerAuthentication("authenticationHALOHILO");
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.selectExactCash();
-        page.managerAuthenticationHILOHALO();
+        page.callmanagerAuthentication("basicAuthentication");
         page.clickBackArrowButton();
     }
 }
