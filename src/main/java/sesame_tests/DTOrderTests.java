@@ -144,13 +144,16 @@ public class DTOrderTests {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectBigMac();
-        page.selectCoke();
-        page.confirmAndSubmitOrder(true);
+        page.confirmAndSubmitOrder(false);
         page.selectLane("Lane 1");
         page.selectMultiOrder();
-        page.selectCoke();
+        page.selectQuarterPounderWithCheese();
         page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.checkOrderIncludeSlashMultiOrder();
+        page.navigateToOrderTakingDT();
     }
+
 
     @Test(groups = {"sanity"})
     public void CTR_T100475_NoTax_OrderAction() {

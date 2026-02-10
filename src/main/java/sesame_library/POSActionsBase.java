@@ -1205,9 +1205,10 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.coke"))), "Clicked on coke");
 	}
 
-	public void selectMultiOrder() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on multi-order button");
-	}
+    public void selectMultiOrder() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on multi-order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Confirm Multi-Order is displayed on SalesPannel", true, 1000);
+    }
 
 	public void selectModifyOrderDT() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))), "Clicked on modify order");
@@ -1556,11 +1557,14 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.addButter"))), "Add Butter clicked");
 	}
 
-	public void selectEggMcMuffin() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.eggMcMuffin"))), "Egg McMuffin selected");
-	}
+    public void selectEggMcMuffin() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eggMcMuffin"))), "Confirm Egg McMuffin is present",
+                true, 1000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eggMcMuffin"))), "Egg McMuffin selected",5000);
+    }
 
-	public void selectSausageMcMuffinWithEgg() {
+
+    public void selectSausageMcMuffinWithEgg() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.sausageMcMuffinWithEgg"))), "Sausage McMuffin with egg selected");
 	}
 
@@ -1972,6 +1976,45 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(couponMessage)), "Confirm Coupon " + couponName + " applied" + " message is displayed", true, 0);
     }
 
+    public void checkOrderIncludeSlashMultiOrder() {
+
+        Locator items =  page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
+        int count = items.count();
+        System.out.println("Total items: " + count);
+        for(int i=0;i<count;i++) {
+            String mutltiCount = String.valueOf(i);
+            System.out.println("Total mutltiCount: " + mutltiCount);
+            int num = panelInfo.getOrderNum();
+            String orderNum = "";
+            if (num < 10) {
+                orderNum = "Order #0" + num;
+            } else {
+                orderNum = "Order #" + num;
+            }
+            if(mutltiCount.equals("0")){
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrders", orderNum))), "Check orderNum " + orderNum + " is present", true, 1000);
+            }else {
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrders", orderNum + "/" + mutltiCount))), "Confirm slash is followed by sequence of Multi-Order number " + orderNum + "/" + mutltiCount + " is present", true, 0);
+            }
+        }
+        LoggerHelper.info("Clearing orders from OT");
+        String zeroTotal = "Total: $0.00";
+        navigateToOrderRecall();
+        List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all());
+        for (int i = 0; i < allLocators.size(); i++) {
+            ActionHelper.waitAndClick( new McdLocator(allLocators.get(i)),"Clearing orders in DT Recall menu" );
+            ActionHelper.waitAndClick( new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+            ActionHelper.checkForElementVisibility( new McdLocator(page.getByText(zeroTotal)), 10000);
+            navigateToOrderRecall();
+            allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+      }
+    }
+
+    public void selectSausageMcMuffin() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Confirm Sausage McMuffin is present",
+                true, 1000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Clicked on Sausage McMuffin",5000);
+    }
 	public void addAmountOrPercentDiscount(String discountAmountOrPercent, String...customAmountOrPercent) {
         // Click on Discount Button
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
