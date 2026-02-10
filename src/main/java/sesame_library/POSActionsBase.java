@@ -1558,7 +1558,8 @@ public class POSActionsBase {
 	}
 
     public void selectEggMcMuffin() {
-        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eggMcMuffin"))), 5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eggMcMuffin"))), "Confirm Egg McMuffin is present",
+                true, 1000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eggMcMuffin"))), "Egg McMuffin selected",5000);
     }
 
@@ -2010,7 +2011,8 @@ public class POSActionsBase {
     }
 
     public void selectSausageMcMuffin() {
-        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), 5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Confirm Sausage McMuffin is present",
+                true, 1000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Clicked on Sausage McMuffin",5000);
     }
 
