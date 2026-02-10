@@ -67,8 +67,9 @@ public class FCOrderTests {
 		page.selectContinueToPaymentFC(false);
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
+		page.selectBigMacMeal();
 		page.selectQuarterPounderWithCheese();
-		page.selectCoke();
+		page.makeMeal();
 		page.selectFirstItemFromOrderList();
 		page.clickRemoveMealButton();
 		page.callManagerAuthentication("authenticationHALOHILO");

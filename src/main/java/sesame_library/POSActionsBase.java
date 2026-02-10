@@ -1267,6 +1267,7 @@ public class POSActionsBase {
 
 	public void selectQuarterPounderWithCheese() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.quarterPounderWithCheese"))), "Clicked on Quarter Pounder With Cheese");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))),"Order header menu button is visible",	true, 2000);
 	}
 
 	/*
@@ -1531,22 +1532,23 @@ public class POSActionsBase {
     }
 
 	public void clickOrderHeaderMenuButton() {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))),"Order header menu button is visible",	true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), "Clicked on the 3 dots next to myM button on the Sales Panel");
 	}
 
 	public void clickEditOrderButton() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.editOrderButton"))), "Clicked on Edit Order Button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))),"Order list is visible",	true, 0);
 	}
 
 	public void selectFirstItemFromOrderList() {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))),"Order list is visible",	true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))), "First Item From Order List clicked");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))),"Remove Meal button is visible",	true, 0);
 	}
 
 	public void clickRemoveMealButton() {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))),"Remove Meal button is visible",	true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove Meal Button clicked");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))),
+				"Manager Authantication Message", true, 0);
 	}
 
 	public void selectBreakfastMenu() {
