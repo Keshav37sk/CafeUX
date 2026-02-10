@@ -71,7 +71,7 @@ public class FCOrderTests {
 		page.selectCoke();
 		page.selectFirstItemFromOrderList();
 		page.clickRemoveMealButton();
-		page.callManagerAuthentication("basicAuthentication");
+		page.callManagerAuthentication("authenticationHALOHILO");
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();

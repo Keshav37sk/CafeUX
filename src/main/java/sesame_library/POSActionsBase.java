@@ -1531,6 +1531,7 @@ public class POSActionsBase {
     }
 
 	public void clickOrderHeaderMenuButton() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))),"Order header menu button is visible",	true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), "Clicked on the 3 dots next to myM button on the Sales Panel");
 	}
 
@@ -1539,10 +1540,12 @@ public class POSActionsBase {
 	}
 
 	public void selectFirstItemFromOrderList() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))),"Order list is visible",	true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))), "First Item From Order List clicked");
 	}
 
 	public void clickRemoveMealButton() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))),"Remove Meal button is visible",	true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove Meal Button clicked");
 	}
 
