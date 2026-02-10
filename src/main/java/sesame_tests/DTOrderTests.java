@@ -167,35 +167,6 @@ public class DTOrderTests {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"sanity"})
-    public void CTR_T100450_DiscountValidation() {
-        LoggerHelper.setTestName("CTR-T100450 DiscountValidation");
-        LoggerHelper.info("Starting CTR_T100450_DiscountValidation");
-        // First order with 10% discount
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectBigMac();
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.addDiscountIsAppliedWithPercentDiscountButton("Percent_10");
-        page.cashierButton();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-
-        // Second order with custom percent discount
-        page.selectLane("Lane 1");
-        page.selectBigMac();
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.addDiscountIsAppliedWithPercentDiscountButton("Percent_Custom");
-        page.cashierButton();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
-
     @Test
     public void CTR_T100280_Recall_On_DT_Order_From_Register__Recall() {
         LoggerHelper.setTestName("CTR-T100280 DT - Recall on DT Order from Register 13 (Image Recall/Recall)");
@@ -316,4 +287,55 @@ public class DTOrderTests {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "sanity" })
+	public void CTR_T100285_FC_Amount_Discount_Validation() {
+		LoggerHelper.setTestName("CTR-T100285 FC-Amount Discount Validation");
+		LoggerHelper.info("Starting CTR-T100285 FC-Amount Discount Validation");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectCategory("Sandwiches");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.addAmountOrPercentDiscount("Fixed_1");
+		page.cashierButton();
+		page.payWithExactCash();
+		page.clickBackArrowButton();
+		//Custom amount discount
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.addAmountOrPercentDiscount("Cash_Custom","50");
+		page.cashierButton();
+		page.payWithExactCash();
+		page.clickBackArrowButton();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "sanity" })
+	public void CTR_T100232_FC_Percent_Discount_Validation() {
+		LoggerHelper.setTestName("CTR_T100232 FC Percent Discount Validation");
+		LoggerHelper.info("Starting CTR_T100232 FC Percent Discount Validation");
+		// First order with 10% discount
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.addAmountOrPercentDiscount("Percent_10");
+		page.cashierButton();
+		page.payWithExactCash();
+		page.clickBackArrowButton();
+		// Second order with custom percent discount
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.addAmountOrPercentDiscount("Percent_Custom","50");
+		page.cashierButton();
+		page.payWithExactCash();
+		page.clickBackArrowButton();
+		page.navigateToOrderTakingFC();
+	}
 }
