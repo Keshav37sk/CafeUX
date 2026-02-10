@@ -1880,13 +1880,15 @@ public class POSActionsBase {
 
 	public void selectCustomization(String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
 		// Click on customization type (e.g., "Add")
-		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), 5000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
+				"customize Type", true, 3000);
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization TYpe"+ customizationType,5000);
 
         // Select each customization option and validate
 		for (String option : customizationOptions) {
 			// Click on the customization option
-			ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))),5000);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))),
+					"customize Option", true, 5000);
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Clicked on Select " + option);
   			//Check if Element is disappeared or if not then +1 count should be visible on current panel
 			if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
@@ -1905,7 +1907,6 @@ public class POSActionsBase {
 
 		LoggerHelper.info("✓ All customization options selected and validated successfully");
 	}
-
 
 	public void clickRemoveItemAndValidateMessage() {
 		String message = "The order must contain at least 1 item. Please add another item before removing this one.";
