@@ -341,4 +341,25 @@ public class DTOrderTests {
 		page.clickBackArrowButton();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"sanity"})
+    public void CTR_T100439_Breakfast_Items_With_Without_Customization() {
+        LoggerHelper.setTestName("CTR-T100439 Breakfast Items With Without Customization");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Breakfast");
+        page.selectCategory("Sandwiches");
+        page.selectEggMcMuffin();
+        page.selectCustomization("Add", "EXTRA", "American Cheese", "Butter");
+        page.selectCategory("Sandwiches");
+        page.selectSausageMcMuffin();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.clickBackArrowButton();
+        page.navigateToOrderTakingDT();
+    }
+
 }

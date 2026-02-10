@@ -1681,7 +1681,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))), "Confirm "+category+" button is present", true, 1000);
         ActionHelper.waitAndClick(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sandwiches", category))),
-                "Click on" + category+ "Button");
+                "Click on " + category+ " Button");
 
     }
 
@@ -1886,7 +1886,7 @@ public class POSActionsBase {
 		// Click on customization type (e.g., "Add")
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
 				"customize Type", true, 3000);
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization TYpe"+ customizationType,5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization Tppe "+ customizationType,5000);
 
         // Select each customization option and validate
 		for (String option : customizationOptions) {
@@ -2015,6 +2015,7 @@ public class POSActionsBase {
                 true, 1000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Clicked on Sausage McMuffin",5000);
     }
+
 	public void addAmountOrPercentDiscount(String discountAmountOrPercent, String...customAmountOrPercent) {
         // Click on Discount Button
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
