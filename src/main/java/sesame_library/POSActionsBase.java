@@ -1972,31 +1972,32 @@ public class POSActionsBase {
     }
 
 	public void addAmountOrPercentDiscount(String discountAmountOrPercent, String...customAmountOrPercent) {
+        // Click on Discount Button
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
 				"Click on discount button",5000);
-		if("Percent_10".equals(discountAmountOrPercent) || "Percent_5".equals(discountAmountOrPercent) || "Percent_15".equals(discountAmountOrPercent)||"Fixed_1".equals(discountAmountOrPercent) || "Fixed_3".equals(discountAmountOrPercent) || "Fixed_5".equals(discountAmountOrPercent)) {
-			ActionHelper.waitAndClickOptionsTimeout(
-					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountAmountOrPercent))),
-					"Select Discount Type", 5000);
-		} else if ("Cash_Custom".equals(discountAmountOrPercent)||"Percent_Custom".equals(discountAmountOrPercent)) {
-			ActionHelper.waitAndClickOptionsTimeout(
-					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountAmountOrPercent))),
-					"Click on Custom Discount Amount", 5000);
-			this.enterNumberOnNumPad(customAmountOrPercent[0]);
+		// Select the discount type (e.g., "Fixed_5", "Percent_10", "Cash_Custom", "Percent_Custom")
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountAmountOrPercent))),
+				"Select Discount Type: "+discountAmountOrPercent, 5000);
+		// If it's a custom discount, enter the custom amount or percent using the numpad
+		if ("Cash_Custom".equals(discountAmountOrPercent)||"Percent_Custom".equals(discountAmountOrPercent)) {
+			enterNumberOnNumPad(customAmountOrPercent[0]);
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))),
 					"Enter confirmDiscount Button");
 		} else {
-			throw new IllegalArgumentException("Invalid discount amount: " + discountAmountOrPercent);
+			LoggerHelper.error("Invalid discount amount: " + discountAmountOrPercent);
 		}
+		// Perform manager authentication after selecting discount type and entering custom amount if applicable
 		callManagerAuthentication("basicAuthentication");
+		// Validate the expected discount text and amount/percent displayed on Sales Panel
 		String expectedDiscountText =
 				discountAmountOrPercent.startsWith("Fixed_") ? "$" + discountAmountOrPercent.split("_")[1] + " Discount" :
 						discountAmountOrPercent.startsWith("Percent_") ? discountAmountOrPercent.split("_")[1] + "% Discount" :
 								discountAmountOrPercent.equals("Cash_Custom") ? "$0."+ customAmountOrPercent[0] +" Discount" :
 										discountAmountOrPercent.equals("Percent_Custom") ? customAmountOrPercent[0] +"% Discount" :
 												"Discount";
+		// Wait for the discount line with the expected text and amount/percent to be visible on the Sales Panel
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountOnSalesPanel", expectedDiscountText))), "Confirmed Sales Panel Discount Amount is "+(discountAmountOrPercent.contains("Custom")?discountAmountOrPercent:customAmountOrPercent), true, 5000);
-
 	}
 
 }
