@@ -2015,6 +2015,34 @@ public class POSActionsBase {
                 true, 1000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Clicked on Sausage McMuffin",5000);
     }
+	public void addAmountOrPercentDiscount(String discountAmountOrPercent, String...customAmountOrPercent) {
+        // Click on Discount Button
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
+				"Click on discount button",5000);
+		// Select the discount type (e.g., "Fixed_5", "Percent_10", "Cash_Custom", "Percent_Custom")
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountAmountOrPercent))),
+				"Select Discount Type: "+discountAmountOrPercent, 5000);
+		// If it's a custom discount, enter the custom amount or percent using the numpad
+		if ("Cash_Custom".equals(discountAmountOrPercent)||"Percent_Custom".equals(discountAmountOrPercent)) {
+			enterNumberOnNumPad(customAmountOrPercent[0]);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))),
+					"Enter confirmDiscount Button");
+		} else {
+			LoggerHelper.error("Invalid discount amount: " + discountAmountOrPercent);
+		}
+		// Perform manager authentication after selecting discount type and entering custom amount if applicable
+		callManagerAuthentication("basicAuthentication");
+		// Validate the expected discount text and amount/percent displayed on Sales Panel
+		String expectedDiscountText =
+				discountAmountOrPercent.startsWith("Fixed_") ? "$" + discountAmountOrPercent.split("_")[1] + " Discount" :
+						discountAmountOrPercent.startsWith("Percent_") ? discountAmountOrPercent.split("_")[1] + "% Discount" :
+								discountAmountOrPercent.equals("Cash_Custom") ? "$0."+ customAmountOrPercent[0] +" Discount" :
+										discountAmountOrPercent.equals("Percent_Custom") ? customAmountOrPercent[0] +"% Discount" :
+												"Discount";
+		// Wait for the discount line with the expected text and amount/percent to be visible on the Sales Panel
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountOnSalesPanel", expectedDiscountText))), "Confirmed Sales Panel Discount Amount is "+(discountAmountOrPercent.contains("Custom")?discountAmountOrPercent:customAmountOrPercent), true, 5000);
+	}
 
 }
 
