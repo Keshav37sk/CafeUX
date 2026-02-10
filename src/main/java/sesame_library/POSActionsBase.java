@@ -1886,7 +1886,7 @@ public class POSActionsBase {
 		// Click on customization type (e.g., "Add")
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
 				"customize Type", true, 3000);
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization Tppe "+ customizationType,5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization Type "+ customizationType,5000);
 
         // Select each customization option and validate
 		for (String option : customizationOptions) {
