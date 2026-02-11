@@ -65,12 +65,12 @@ public class DTOrderTests {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectBigMac();
-        page.selectCoke();
         page.confirmAndSubmitOrder(true);
 
         page.navigateToOrderRecall();
         page.selectModifyOrderDT();
-        page.selectCoke();
+		page.selectQuarterPounderWithCheese();
+		page.voidItem("Big Mac");
         page.continueToPayementAndConfirm(false);
         page.navigateToOrderTakingDT();
     }
@@ -250,7 +250,7 @@ public class DTOrderTests {
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
-        page.selectExactCash();
+        page.payWithExactCash();
         page.callManagerAuthentication("basicAuthentication");
         page.clickBackArrowButton();
         page.navigateToOrderTakingDT();

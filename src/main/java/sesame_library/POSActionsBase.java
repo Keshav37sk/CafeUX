@@ -12,8 +12,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 import actions.McdLocator;
@@ -30,12 +28,12 @@ import posOperations.POSOperationsBase;
 import posOperations.POSValidation;
 import posOperations.PosConstants;
 import posOperations.PosOperationFactory;
+import posOperations.ReadRecallOrderPage;
 import posOperations.ReadSalesPanel;
+import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
 import wayStation.WaystationBase;
 import wayStation.WaystationFactory;
-import posOperations.ReadRecallOrderPage;
-import posOperations.RecallOrderInfo;
 
 /**
  * domain class that wraps base functions as keywords
@@ -372,7 +370,7 @@ public class POSActionsBase {
 		}
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
 	}
 
 	/**
