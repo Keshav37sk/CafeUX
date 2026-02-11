@@ -352,5 +352,4 @@ public class FCOrderTests {
 		page.payWithCashAmount("1246");
 		page.extractSalesPanelData();
 	}
-
 }

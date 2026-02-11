@@ -1237,6 +1237,7 @@ public class POSActionsBase {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))), "Confirm RMHC is selected", true, 1000);
 		}
 		panelInfo = extractSalesPanelData();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Exact cash button is present", true, 0);
 	}
 
 	public void selectContinueToPaymentDT() {
@@ -1267,7 +1268,7 @@ public class POSActionsBase {
 
 	public void selectQuarterPounderWithCheese() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.quarterPounderWithCheese"))), "Clicked on Quarter Pounder With Cheese");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))),"Order header menu button is visible",	true, 2000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))),"Order header menu button is visible",	true, 2000); //TO DO - Remove Hard Wait Later
 	}
 
 	/*
@@ -1281,7 +1282,7 @@ public class POSActionsBase {
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMacMeal"))), "Clicked on Big Mac Meal");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.selectDrinkText"))), "Clicked on Select Drink");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))), "Clicked on Coke in Meal Selection");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.coke"))), "Clicked on Coke in Meal Selection");
 	}
 
 	public void selectSelectCustomizedItems() {
@@ -1719,7 +1720,7 @@ public class POSActionsBase {
 				"Clicked on Make A Meal");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.selectDrinkText"))),
 				"Clicked on Select Drink");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.mealCoke"))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.coke"))),
 				"Clicked on Coke in Meal Selection");
 	}
 
