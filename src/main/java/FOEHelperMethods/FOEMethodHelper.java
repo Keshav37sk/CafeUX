@@ -210,11 +210,4 @@ public class FOEMethodHelper {
         }
         return currentDate;
     }
-//    public  void main(String[] args) {
-//        try {
-//            storeOrderFromStaging();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//    }
 }
