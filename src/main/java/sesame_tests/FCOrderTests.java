@@ -115,8 +115,7 @@ public class FCOrderTests {
         page.selectEggMcMuffin();
         page.clickAddAndSelectButter();
         page.selectSausageMcMuffinWithEgg();
-        page.selectEatIn();
-        page.enterTableTag();
+        page.eatInOrder("10");
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
