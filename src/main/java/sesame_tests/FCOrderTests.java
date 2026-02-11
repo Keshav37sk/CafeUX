@@ -35,9 +35,9 @@ public class FCOrderTests {
 
 	@AfterMethod(groups = { "sanity" })
 	public void cleanTest() {
-		LoggerHelper.info("Cleaning up tests");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp("FC");
+//		LoggerHelper.info("Cleaning up tests");
+//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+//		page.cleanUp("FC");
 	}
 
 	@AfterSuite(groups = { "sanity" })
@@ -114,8 +114,7 @@ public class FCOrderTests {
         page.selectEggMcMuffin();
         page.clickAddAndSelectButter();
         page.selectSausageMcMuffinWithEgg();
-        page.selectEatIn();
-        page.enterTableTag();
+        page.eatInOrder("10");
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
@@ -351,5 +350,7 @@ public class FCOrderTests {
 		page.payWithCashAmount("1246");
 		page.extractSalesPanelData();
 	}
+
+
 
 }

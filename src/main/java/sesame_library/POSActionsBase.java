@@ -419,13 +419,9 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "123")
 	 */
 	public void eatInOrder(String tableNumber) {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
-				"Eat-In Button", 3000);
-
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 0);
-
-		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				2000);
+		selectEatIn();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				"Select Table tag is visible", true, 5000);
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 				"Setect Table Tag", 3000);
 
@@ -1166,9 +1162,19 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is not visible", false, 0);
 	}
 
+
 	public void selectTakeout() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Clicked on Takeout");
-//		ActionHelper.verifyElementisSelected(new McdLocator(page.getByText(prop.getProperty("fc.TakeOut"))), "Confirm Take Out button is selecteds", true, 0);
+		if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
+			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+
+		} else if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
+			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+		} else {
+			LoggerHelper.info("Takeout Button is already selected as default");
+		}
 	}
 
 	/*
@@ -1524,7 +1530,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(
                         commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", passwordMessage))),
-                "Manager Password Authorize message", true, 2000);
+                "Manager Password Authorize message", true, 1000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 
@@ -1569,46 +1575,18 @@ public class POSActionsBase {
 	}
 
 	public void selectEatIn() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn"))),
-				"Eat In Button Clicked");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.eatIn")).getByText("Eat In")),
-				"Eat In option is displayed", true, 0);
-
-	}
-
-	public void enterTableTag() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.selectTableTag"))),
-				"Table Tag Button");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.selectTableTagIdOne"))),
-				"Select Table Tag Id 1");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmTableTagId"))),
-				"Confirm Table Tag Id");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.tagId")).getByText("1")),
-				"Tag Id displayed", true, 0);
-	}
-	/**
-	 * Applies a percent discount using the specified discount type.
-	 * If the discount is not "Percent_10", it enters a custom amount ("50") using the numpad.
-	 * Finally, it performs manager authentication.
-	 *
-	 * @param Discount The type of percent discount to apply (e.g., "Percent_10", "Percent_20", etc.)
-	 */
-	public void addDiscountIsAppliedWithPercentDiscountButton(String Discount) {
-        clickDiscountButton();
-		ActionHelper.waitAndClick(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
-				"Select Discount Type");
-		// If not the default 10% discount, enter a custom amount
-		if (!"Percent_10".equals(Discount)) {
-			ActionHelper.waitAndClick(
-					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))),
-					"Custom Discount");
-			// Enter the custom discount amount using the numpad
-			this.enterNumberOnNumPad("50");
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))),
-					"Enter confrimDiscount Button");
+		if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButton")).isVisible()) {
+			System.out.println(0);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButton"))), "Clicked on TakeOut Button");
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 5000);
+		} else if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()) {
+			System.out.println(1);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 0);
+		} else {
+			LoggerHelper.info("EatIn Button is already selected as default");
 		}
-        callManagerAuthentication("basicAuthentication");
 	}
 
 
@@ -1727,9 +1705,7 @@ public class POSActionsBase {
 	 *   Selects the "No Table Service" option
 	 */
 	public void eatInWithoutTableService(){
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
-				"Eat-In Button", 3000);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In is Selected", true, 0);
+		selectEatIn();
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 				"Confirm Submit Order", 3000);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))), "User On Table Tab Screen", true, 0);
@@ -1887,7 +1863,7 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
 				"customize Type", true, 3000);
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization Type "+ customizationType,5000);
-
+        commonUtils.waitForMilliseconds(2000);
         // Select each customization option and validate
 		for (String option : customizationOptions) {
 			// Click on the customization option
@@ -1992,7 +1968,7 @@ public class POSActionsBase {
                 orderNum = "Order #" + num;
             }
             if(mutltiCount.equals("0")){
-                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrders", orderNum))), "Check orderNum " + orderNum + " is present", true, 1000);
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrdersNum", orderNum))), "Check orderNum " + orderNum + " is present", true, 1000);
             }else {
                 ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrders", orderNum + "/" + mutltiCount))), "Confirm slash is followed by sequence of Multi-Order number " + orderNum + "/" + mutltiCount + " is present", true, 0);
             }
@@ -2017,7 +1993,7 @@ public class POSActionsBase {
     }
 
 	public void addAmountOrPercentDiscount(String discountAmountOrPercent, String...customAmountOrPercent) {
-        // Click on Discount Button
+		// Click on Discount Button
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))),
 				"Click on discount button",5000);
 		// Select the discount type (e.g., "Fixed_5", "Percent_10", "Cash_Custom", "Percent_Custom")
@@ -2029,20 +2005,19 @@ public class POSActionsBase {
 			enterNumberOnNumPad(customAmountOrPercent[0]);
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))),
 					"Enter confirmDiscount Button");
-		} else {
-			LoggerHelper.error("Invalid discount amount: " + discountAmountOrPercent);
 		}
 		// Perform manager authentication after selecting discount type and entering custom amount if applicable
 		callManagerAuthentication("basicAuthentication");
 		// Validate the expected discount text and amount/percent displayed on Sales Panel
 		String expectedDiscountText =
-				discountAmountOrPercent.startsWith("Fixed_") ? "$" + discountAmountOrPercent.split("_")[1] + " Discount" :
-						discountAmountOrPercent.startsWith("Percent_") ? discountAmountOrPercent.split("_")[1] + "% Discount" :
-								discountAmountOrPercent.equals("Cash_Custom") ? "$0."+ customAmountOrPercent[0] +" Discount" :
-										discountAmountOrPercent.equals("Percent_Custom") ? customAmountOrPercent[0] +"% Discount" :
+				discountAmountOrPercent.equals("Cash_Custom") ? "$0."+ customAmountOrPercent[0] +" Discount" :
+						discountAmountOrPercent.equals("Percent_Custom") ? customAmountOrPercent[0] +"% Discount" :
+								discountAmountOrPercent.startsWith("Fixed_") ? "$" + discountAmountOrPercent.split("_")[1] + " Discount" :
+										discountAmountOrPercent.startsWith("Percent_") ? discountAmountOrPercent.split("_")[1] + "% Discount" :
 												"Discount";
+		LoggerHelper.info("Expected Discount Text: " + expectedDiscountText);
 		// Wait for the discount line with the expected text and amount/percent to be visible on the Sales Panel
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountOnSalesPanel", expectedDiscountText))), "Confirmed Sales Panel Discount Amount is "+(discountAmountOrPercent.contains("Custom")?discountAmountOrPercent:customAmountOrPercent), true, 5000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountOnSalesPanel", expectedDiscountText))), "Confirmed Sales Panel Discount Amount is " +expectedDiscountText, true, 5000);
 	}
 
 }
