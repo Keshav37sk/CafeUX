@@ -1576,12 +1576,10 @@ public class POSActionsBase {
 
 	public void selectEatIn() {
 		if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButton")).isVisible()) {
-			System.out.println(0);
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButton"))), "Clicked on TakeOut Button");
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 5000);
 		} else if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()) {
-			System.out.println(1);
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 0);
 		} else {
