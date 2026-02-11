@@ -1,0 +1,118 @@
+<ProdInfo>
+    <Header Command="0" Version="2"/>
+    <Channel
+        name="GMA_PICKUP"
+        pointOfDistribution="PICKUP"
+        priceCode="TAKEOUT"
+        restaurantFulfillmentFlow="DRIVETHRU"
+        associatedCustomerID="22840000000768082" />
+    <Order
+        channelOrigin="McDonaldsMobile"
+        orderSrc="1"
+        podName="FOE0019"
+        localOrderKey="11d45490-4a3a-4234-99df-0cebc523a830"
+        shortCode="{shortCode}"
+        longCode="UU89G365"
+        customerType="1"
+        dcsId="22840000000768082"
+        customerId="80773604"
+        customerNickname="Test"
+        customerFirstName="Test"
+        customerLastName="Test"
+        TINNumber="Test"
+        TINName="Test"
+        TINAddress="Test"
+        TINPostalCode="Test"
+        TINEmail="Test"
+        isLoyaltyParticipant="true"
+        dyOptin="false"
+        orderType="Pickup"
+        paymentType="1"
+        vendor=""
+        vendorOrderID=""
+        tableServiceId=""
+        tableServiceZoneId=""
+        tableId=""
+        discountType="1"
+        discountId="0"
+        status="128"
+        type="1"
+        taxMode="0"
+        transactionKind="0"
+        totalAmount="5.79"
+        totalTax="0.49"
+        storeId="5153"
+        businessDate="{currentDate}"
+        saleDate="{currentDate}"
+        saleTime="170506"
+        pod="1"
+        remPod="1"
+        major="-1"
+        minor="-1"
+        trackStatus="0"
+        greeting=""
+        crossedBoundary="False"
+        multipleMenuType="true"
+        checkInData="0000005153010002"
+        hashDcsId="e3e2887f063ffa889c2221474290daa5b816bfa4837988239a8d4399952c4b39"
+        profanityDetectedOrCustomerOptedOut="N"
+        customerNameCryptoId="6"  >
+        <Item index="1">
+            <product unitPrice="5.79" upCharge="0.00" basePrice="5.79" code="7" qty="1"/>
+        </Item>
+        <Tender code="0" qty="1" value="6.28" isDonation="false">
+            <cashless
+                cardProv="Visa"
+                cardNum="Test"
+                expire="Test"
+                auth="FH9FCW8PBTZZ3M65"
+                printFlag=""
+                seqNo="Test"
+                account="Test"
+                GCBalance=""
+                TerminalId=""
+                ReferenceNumber=""
+                ResponseCode=""
+            />
+        </Tender>
+        <!-- <Promotions/> -->
+    </Order>
+    <CategoryHours>
+        <!-- <CategoryHour categoryId="1"> -->
+        <!-- <Weekday name="Sunday" enabled="true" startTime="04:00" endTime="10:29" /> -->
+        <!-- <Weekday name="Monday" enabled="true" startTime="04:00" endTime="10:29" /> -->
+        <!-- <Weekday name="Tuesday" enabled="true" startTime="04:00" endTime="10:29" /> -->
+        <!-- <Weekday name="Wednesday" enabled="true" startTime="04:00" endTime="10:29" /> -->
+        <!-- <Weekday name="Thursday" enabled="true" startTime="04:00" endTime="10:29" /> -->
+        <!-- <Weekday name="Friday" enabled="true" startTime="04:00" endTime="10:29" /> -->
+        <!-- <Weekday name="Saturday" enabled="true" startTime="04:00" endTime="10:29" /> -->
+        <!-- </CategoryHour> -->
+        <CategoryHour categoryId="2">
+            <Weekday name="Sunday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Monday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Tuesday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Wednesday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Thursday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Friday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Saturday" enabled="true" startTime="00:01" endTime="23:59"/>
+        </CategoryHour>
+        <!-- <CategoryHour categoryId="3"> -->
+        <!-- <Weekday name="Sunday" enabled="true" startTime="17:00" endTime="23:58" /> -->
+        <!-- <Weekday name="Monday" enabled="true" startTime="17:00" endTime="23:58" /> -->
+        <!-- <Weekday name="Tuesday" enabled="true" startTime="17:00" endTime="23:58" /> -->
+        <!-- <Weekday name="Wednesday" enabled="true" startTime="17:00" endTime="23:58" /> -->
+        <!-- <Weekday name="Thursday" enabled="true" startTime="17:00" endTime="23:58" /> -->
+        <!-- <Weekday name="Friday" enabled="true" startTime="17:00" endTime="23:58" /> -->
+        <!-- <Weekday name="Saturday" enabled="true" startTime="17:00" endTime="23:58" /> -->
+        <!-- </CategoryHour> -->
+        <!-- <CategoryHour categoryId="4"> -->
+        <!-- <Weekday name="Sunday" enabled="true" startTime="23:59" endTime="03:59" /> -->
+        <!-- <Weekday name="Monday" enabled="true" startTime="23:59" endTime="03:59" /> -->
+        <!-- <Weekday name="Tuesday" enabled="true" startTime="23:59" endTime="03:59" /> -->
+        <!-- <Weekday name="Wednesday" enabled="true" startTime="23:59" endTime="03:59" /> -->
+        <!-- <Weekday name="Thursday" enabled="true" startTime="23:59" endTime="03:59" /> -->
+        <!-- <Weekday name="Friday" enabled="true" startTime="23:59" endTime="03:59" /> -->
+        <!-- <Weekday name="Saturday" enabled="true" startTime="23:59" endTime="03:59" /> -->
+        <!-- </CategoryHour> -->
+    </CategoryHours>
+</ProdInfo>

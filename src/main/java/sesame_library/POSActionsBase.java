@@ -2,11 +2,13 @@ package sesame_library;
 
 import static org.testng.Assert.assertEquals;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
+import FOEHelperMethods.FOEMethodHelper;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,6 +55,7 @@ public class POSActionsBase {
 	SalesPanelInfo panelInfo;
 //    verifySkimOperation performSkim;
 	RecallOrderInfo recallOrderInfo;
+    String shortCode;
 
 	public POSActionsBase(Properties inProp, String inMarket) {
 		prop = inProp;
@@ -2018,6 +2021,92 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountOnSalesPanel", expectedDiscountText))), "Confirmed Sales Panel Discount Amount is " +expectedDiscountText, true, 5000);
 	}
 
+    public void injectMobileOrder(String orderType) throws IOException, InterruptedException {
+        if(orderType.toLowerCase().contains("store")){
+            FOEMethodHelper foeHelper  =  new FOEMethodHelper();
+            foeHelper.storeOrderFromStaging();
+        }
+        else if(orderType.toLowerCase().contains("transfer")){
+            FOEMethodHelper foeHelper  =  new FOEMethodHelper();
+            foeHelper.transferOrderFromStaging();
+        }
+         else {
+            LoggerHelper.error("Invalid order type for injection: " + orderType);
+        }
+    }
+
+    public void enterMobileCodeAndSubmitOrder() {
+
+        selectLane("Lane 1");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))),
+                "Click on Enter Mobile/Loyalty code button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
+                "Confirm Mobile Code Input Field is present", true, 0);
+
+        shortCode = FOEMethodHelper.getLastShortCode();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                "Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                "Clicked on mobile order code " + shortCode);
+        String customerName = "Test";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", customerName))),
+                "Confirm Mobile Order Customer Name is displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", shortCode))),
+                "Confirm 4 Digit Mobile Order Number is displayed", true, 0);
+        String product = "Qtr Cheese";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", product))),
+                "Confirm Product Name is displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+                "Confirm Mobile Order Button is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+                "Clicked on Confirm Mobile Order Button");
+    }
+
+    public void clickOnSubmitOrderAndValidate(){
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                  "Confirm mobile order code "+shortCode+" is present in Confirm Order Section", true, 0);
+        String customerName = "Test";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", customerName))),
+                  "Confirm Mobile Order Customer Name is displayed on Confirm Order Screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.taxAmountMobileOrder"))),
+                  "Confirm Tax Amount is displayed on Confirm Order Screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalAmountMobileOrder"))),
+                  "Confirm Total Amount is displayed on Confirm Order Screen", true, 0);
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+                  "Confirm Submit Order Button is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+                  "Clicked on Submit Order Button");
+    }
+
+    public void finalizeMobileOrderPaymentDT(){
+
+        extractRecallOrderInfo();
+        //Verify Order Number, Item, Tax, Total on Finalize Order Screen
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
+                "Confirm Finalize Order Button is present", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
+                "Click on Finalize Order");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderNumber"))),
+                "Confirm Finalize Order Number is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderItemPrice"))),
+                "Confirm Finalize Order Item Price is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderTax"))),
+                "Confirm Finalize Order Tax is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderTotal"))),
+                "Confirm Finalize Order Total is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderStatus"))),
+                "Confirm Finalize Order Status is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderPaymentMethod"))),
+                "Confirm Payment Method is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCancelButton"))),
+                "Confirm Finalize Order Cancel Button is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))),
+                "Confirm Finalize Order Button is present", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))),
+                "Clicked on Finalize Order button");
+    }
 }
 
 

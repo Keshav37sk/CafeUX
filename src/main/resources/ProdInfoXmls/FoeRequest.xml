@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><methodCall>
+    <methodName>{METHOD}</methodName>
+    <params>
+        <param>
+            <value>
+                <string>{TOKEN}</string>
+            </value>
+        </param>
+        <param>
+            <value>
+                <string>ID=6</string>
+            </value>
+        </param>
+        <param>
+            <value>
+                <base64>{DATA}</base64>
+            </value>
+        </param>
+    </params>
+</methodCall>
