@@ -292,7 +292,7 @@ public class DTOrderTests {
     }
 
     @Test(groups = {"sanity"})
-    public void CTR_T100450_DiscountValidation() {
+    public void CTR_T100450_DT_Percent_Discount_Validation() {
         LoggerHelper.setTestName("CTR-T100450 DT -Percent Discount Validation");
         LoggerHelper.info("Starting CTR_T100450 DT -Percent Discount Validation");
         // First order with 10% discount
@@ -321,7 +321,7 @@ public class DTOrderTests {
     }
 
     @Test(groups = {"sanity"})
-    public void CTR_T100484_Amount_DiscountValidation() {
+    public void CTR_T100484_DT_Amount_Discount_Validation() {
         LoggerHelper.setTestName("CTR-T100484 DT -Amount Discount Validation");
         LoggerHelper.info("Starting CTR_T100484 DT -Amount Discount Validation");
         // First order with 10% discount
