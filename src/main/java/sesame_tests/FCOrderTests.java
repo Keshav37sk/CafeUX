@@ -67,11 +67,12 @@ public class FCOrderTests {
 		page.selectContinueToPaymentFC(false);
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
+		page.selectBigMacMeal();
 		page.selectQuarterPounderWithCheese();
-		page.selectCoke();
+		page.makeMeal();
 		page.selectFirstItemFromOrderList();
 		page.clickRemoveMealButton();
-		page.callManagerAuthentication("basicAuthentication");
+		page.callManagerAuthentication("authenticationHALOHILO");
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
@@ -350,7 +351,4 @@ public class FCOrderTests {
 		page.payWithCashAmount("1246");
 		page.extractSalesPanelData();
 	}
-
-
-
 }
