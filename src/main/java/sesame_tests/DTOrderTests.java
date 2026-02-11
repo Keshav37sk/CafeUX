@@ -384,5 +384,4 @@ public class DTOrderTests {
         page.clickBackArrowButton();
         page.navigateToOrderTakingDT();
     }
-
 }
