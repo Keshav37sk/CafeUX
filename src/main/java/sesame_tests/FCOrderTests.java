@@ -62,8 +62,8 @@ public class FCOrderTests {
 		LoggerHelper.setTestName("CTR-T100224 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectTakeout();
 		page.selectBigMacMeal();
+		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
