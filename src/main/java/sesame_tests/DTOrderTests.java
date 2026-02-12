@@ -1,6 +1,7 @@
 package sesame_tests;
 
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.Properties;
 
 import org.testng.annotations.AfterMethod;
@@ -383,5 +384,21 @@ public class DTOrderTests {
         page.payWithExactCash();
         page.clickBackArrowButton();
         page.navigateToOrderTakingDT();
+    }
+
+
+    @Test(groups = { "sanity" })
+    public void CTR_T100252_DT_Mobile_Orders() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("Starting CTR-T100252 DT Mobile Orders");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+
     }
 }
