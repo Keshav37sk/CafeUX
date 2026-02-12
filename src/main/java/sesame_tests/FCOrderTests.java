@@ -179,13 +179,13 @@ public class FCOrderTests {
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
-        page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
         page.selectDaypart("Lunch");
         page.selectCategory("Sandwiches");
         page.selectBigMac();
         page.eatInOrder("5");
         page.payWithDollarCash("10");
-        page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
     }
 
 	@Test(groups = { "sanity" })
@@ -253,7 +253,7 @@ public class FCOrderTests {
         page.selectContinueToPaymentFC(false);
         page.selectExactCash();
         page.callManagerAuthentication("basicAuthentication");
-        page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
     }
 
     @Test(groups = {"sanity"})
@@ -301,7 +301,7 @@ public class FCOrderTests {
 		page.addAmountOrPercentDiscount("Fixed_1");
 		page.cashierButton();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
 		//Custom amount discount
 		page.selectBigMac();
 		page.selectTakeout();
@@ -309,8 +309,7 @@ public class FCOrderTests {
 		page.addAmountOrPercentDiscount("Cash_Custom","50");
 		page.cashierButton();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
-		page.navigateToOrderTakingFC();
+        page.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "sanity" })
@@ -326,7 +325,7 @@ public class FCOrderTests {
 		page.addAmountOrPercentDiscount("Percent_10");
 		page.cashierButton();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
 		// Second order with custom percent discount
 		page.selectBigMac();
 		page.selectTakeout();
@@ -334,8 +333,7 @@ public class FCOrderTests {
 		page.addAmountOrPercentDiscount("Percent_Custom","50");
 		page.cashierButton();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
-		page.navigateToOrderTakingFC();
+        page.navigateToOrderTakingFC();
 	}
 
 	@Test

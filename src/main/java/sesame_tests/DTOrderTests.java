@@ -250,7 +250,7 @@ public class DTOrderTests {
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
-        page.payWithExactCash();
+        page.selectExactCash();
         page.callManagerAuthentication("basicAuthentication");
         page.clickBackArrowButton();
         page.navigateToOrderTakingDT();
