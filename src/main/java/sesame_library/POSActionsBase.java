@@ -319,7 +319,7 @@ public class POSActionsBase {
 			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), 2000)) {
 				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
 				ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
-				clickBackArrowButton();
+                navigateToOrderTakingFC();
 			}
 		}
 	}
@@ -1165,7 +1165,8 @@ public class POSActionsBase {
 
 
 	public void selectTakeout() {
-		if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+		commonUtils.waitForMilliseconds(3000);
+        if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
 			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
@@ -1527,13 +1528,13 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(
                         commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", UserNameMessage))),
-                "Manager Number Authorize message", true, 2000);
+                "Manager Number Authorize message", true, 3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(
                         commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", passwordMessage))),
-                "Manager Password Authorize message", true, 1000);
+                "Manager Password Authorize message", true, 3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Clicked on Numpad button 3");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
 
@@ -1868,7 +1869,7 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
 				"customize Type", true, 3000);
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization Type "+ customizationType,5000);
-        commonUtils.waitForMilliseconds(2000);
+        commonUtils.waitForMilliseconds(5000);
         // Select each customization option and validate
 		for (String option : customizationOptions) {
 			// Click on the customization option
@@ -1921,6 +1922,7 @@ public class POSActionsBase {
                         "Please enter Manager Password to authorize this operation.");
                 break;
             case "authenticationHALOHILO":
+                commonUtils.waitForMilliseconds(2000);
                 String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authantication Message");
 
                 managerAuthentication(message, "Please enter Manager Password to authorize this operation.");
@@ -2024,6 +2026,15 @@ public class POSActionsBase {
 		// Wait for the discount line with the expected text and amount/percent to be visible on the Sales Panel
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountOnSalesPanel", expectedDiscountText))), "Confirmed Sales Panel Discount Amount is " +expectedDiscountText, true, 5000);
 	}
+
+
+	public void discountConfirmationAlert() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountConfirmationAlert"))),
+				"$3 discount applied.", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountAmount", "-$3.00"))), "Confirm Order total reflects the discounted amount is displayed on SalesPannel", true, 1000);
+
+	}
+
 
     public void injectMobileOrder(String orderType) throws IOException, InterruptedException {
         if(orderType.toLowerCase().contains("store")){
