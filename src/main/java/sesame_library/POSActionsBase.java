@@ -2022,6 +2022,15 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountAmountOnSalesPanel", expectedDiscountText))), "Confirmed Sales Panel Discount Amount is " +expectedDiscountText, true, 5000);
 	}
 
+
+	public void discountConfirmationAlert() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountConfirmationAlert"))),
+				"$3 discount applied.", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountAmount", "-$3.00"))), "Confirm Order total reflects the discounted amount is displayed on SalesPannel", true, 1000);
+
+	}
+
+
 }
 
 

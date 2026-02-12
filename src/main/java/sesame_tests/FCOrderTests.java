@@ -351,4 +351,20 @@ public class FCOrderTests {
 		page.payWithCashAmount("1246");
 		page.extractSalesPanelData();
 	}
+
+	@Test(groups = {"sanity"})
+	public void CTR_T86925_FC_Discount_displays_confirmation_alert() {
+		LoggerHelper.setTestName("CTR-T86925 FC-discount updates the order and displays confirmation alert");
+		LoggerHelper.info("Starting CTR-T86925 FC-discount updates the order and displays confirmation alert");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.addAmountOrPercentDiscount("Fixed_3");
+		page.discountConfirmationAlert();
+		page.cashierButton();
+		page.payWithExactCash();
+	}
+
 }
