@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import helperMethods.LoggerHelper;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -70,9 +71,8 @@ public class FOEMethodHelper {
         // Read the XML file from resources/ProdInfoXmls
         String resourcePath = "ProdInfoXmls/" + xmlFileName;
         try (InputStream inputStream = FOEMethodHelper.class.getClassLoader().getResourceAsStream(resourcePath)) {
-            System.out.println("inputStream: " + inputStream);
             if (inputStream == null) {
-                throw new FileNotFoundException("File not found in resources: " + resourcePath);
+                LoggerHelper.error("File not found in resources: " + resourcePath);
             }
             normalOrderData = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
         }
@@ -84,8 +84,6 @@ public class FOEMethodHelper {
 
         // Encipher the Base64 encoded data
         String encipheredData = encipherBase64(base64EncodedData);
-
-        System.out.println("Enciphered Base64 Data:\n" + encipheredData);
 
         // Send the enciphered data to the FOE request helper
         FOERequestHelper.sendFoeRequest(methodName, encipheredData);
@@ -146,17 +144,17 @@ public class FOEMethodHelper {
         String resourcePath = "ProdInfoXmls/" + xmlFileName;
         java.net.URL url = FOEMethodHelper.class.getClassLoader().getResource(resourcePath);
         if (url == null) {
-            throw new RuntimeException("Resource not found: " + resourcePath);
+            LoggerHelper.error("Resource not found: " + resourcePath);
         }
         return new File(url.getPath()).getAbsolutePath();
     }
 
-    public String updateShortCode(String xmlFilePath) throws IOException {
+    public String updateShortCode(String xmlFilePath)  {
         // Only use DocumentBuilderFactory for XML parsing
         helperMethods.CommonUtils utils = new helperMethods.CommonUtils(new java.util.Properties());
         String randomKey = String.valueOf(utils.generateFourDigitRandomNumber());
         lastShortCode = randomKey;
-        System.out.println("Generated shortCode: " + randomKey); // Debug line
+        LoggerHelper.info("Generated shortCode: " + randomKey);
         try {
             DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
@@ -165,7 +163,7 @@ public class FOEMethodHelper {
 
             NodeList orderNodes = doc.getElementsByTagName("Order");
             if (orderNodes.getLength() == 0) {
-                throw new IOException("<Order> block not found in XML");
+                LoggerHelper.error("<Order> block not found in XML");
             }
             Element orderElement = (Element) orderNodes.item(0);
             orderElement.setAttribute("shortCode", randomKey);
@@ -176,12 +174,12 @@ public class FOEMethodHelper {
             StreamResult result = new StreamResult(new File(xmlFilePath));
             transformer.transform(source, result);
         } catch (Exception e) {
-            throw new IOException("Failed to update shortCode in XML: " + e.getMessage(), e);
+            LoggerHelper.error("Failed to update shortCode in XML: " + e.getMessage());
         }
         return randomKey;
     }
 
-    public  String updateSaleDate(String xmlFilePath) throws IOException {
+    public  String updateSaleDate(String xmlFilePath)  {
 
         helperMethods.CommonUtils utils = new helperMethods.CommonUtils(new java.util.Properties());
         String currentDate = String.valueOf(utils.getCurrentDateString());
@@ -194,7 +192,7 @@ public class FOEMethodHelper {
 
             NodeList orderNodes = doc.getElementsByTagName("Order");
             if (orderNodes.getLength() == 0) {
-                throw new IOException("<Order> block not found in XML");
+                LoggerHelper.error("<Order> block not found in XML");
             }
             Element orderElement = (Element) orderNodes.item(0);
             orderElement.setAttribute("saleDate", currentDate);
@@ -206,7 +204,7 @@ public class FOEMethodHelper {
             StreamResult result = new StreamResult(xmlFilePath);
             transformer.transform(source, result);
         } catch (Exception e) {
-            throw new IOException("Failed to update saleDate in XML: " + e.getMessage(), e);
+            LoggerHelper.error("Failed to update saleDate in XML: " + e.getMessage());
         }
         return currentDate;
     }

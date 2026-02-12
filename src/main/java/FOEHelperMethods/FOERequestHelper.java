@@ -5,9 +5,11 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Random;
+import java.util.logging.Logger;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
+import helperMethods.LoggerHelper;
 import org.apache.commons.text.StringEscapeUtils;
 import org.xml.sax.InputSource;
 
@@ -24,19 +26,19 @@ public class FOERequestHelper {
         int attempt = 0;
         // Validate inputs
         if (FOEMethod == null || FOEMethod.isEmpty()) {
-            throw new IllegalArgumentException("FOE Method cannot be null or empty.");
+            LoggerHelper.error("FOE Method cannot be null or empty.");
         }
         //Read the XML template file
         String xmlTemplate = loadXmlFile("FoeRequest.xml");
         if (xmlTemplate.isEmpty()) {
-            throw new FileNotFoundException("XML template file not found or is empty.");
+            LoggerHelper.error("XML template file not found or is empty.");
         }
 
         // Set the body values in the XML template
         String body = setBodyValues(xmlTemplate, FOEMethod, encodedData);
-        System.out.println("Request Body:\n---\n" + body + "\n---");
+        LoggerHelper.info("Request Body:\n---\n" + body + "\n---");
         if (!isValidXml(body)) {
-            System.err.println("Invalid XML format in request body.");
+            LoggerHelper.error("Invalid XML format in request body.");
             return;
         }
 
@@ -61,13 +63,13 @@ public class FOERequestHelper {
             int responseCode = connection.getResponseCode();
             String responseBody = readResponse(connection);
 
-            System.out.println("Response Code: " + responseCode);
-            System.out.println("Response Body:\n" + responseBody);
+            LoggerHelper.info( "Response Code: " + responseCode);
+            LoggerHelper.info("Response Body:\n" + responseBody);
 
             if (responseCode == 200 && !responseBody.contains("<fault>")) {
                 return;
             } else if (attempt < maxRetries) {
-                System.out.println("Retrying request, attempt " + attempt);
+                LoggerHelper.info("Retrying request, attempt " + attempt);
                 String newToken = String.valueOf(new Random().nextInt(90000000) + 10000000);
                 body = String.format(xmlTemplate, newToken, encodedData);
                 Thread.sleep(1000);
@@ -86,7 +88,7 @@ public class FOERequestHelper {
         String resourcePath = "/ProdInfoXmls/" + fileName;
         InputStream inputStream = FOERequestHelper.class.getResourceAsStream(resourcePath);
         if (inputStream == null) {
-            throw new FileNotFoundException("Resource not found: " + resourcePath);
+            LoggerHelper.error("Resource not found: " + resourcePath);
         }
         try (inputStream) {
             return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8).trim();
@@ -99,7 +101,6 @@ public class FOERequestHelper {
      */
     private static String setBodyValues(String bodyTemplate, String foeMethod, String encipheredData) {
         int token = new Random().nextInt(90000000) + 10000000;
-        System.out.println("Generated Token: " + token);
 
         return bodyTemplate
                 .replace("{METHOD}", foeMethod)
@@ -120,7 +121,7 @@ public class FOERequestHelper {
             builder.parse(new InputSource(new StringReader(xmlContent)));
             return true;
         } catch (Exception e) {
-            System.err.println("XML Validation Error: " + e.getMessage());
+            LoggerHelper.error("XML Validation Error: " + e.getMessage());
             return false;
         }
     }
