@@ -71,7 +71,7 @@ public class DTOrderTests {
         page.navigateToOrderRecall();
         page.selectModifyOrderDT();
 		page.selectQuarterPounderWithCheese();
-		page.voidItem("Big Mac");
+		page.voidItem("Quarter Pounder with Cheese");
         page.continueToPayementAndConfirm(false);
         page.navigateToOrderTakingDT();
     }
