@@ -393,8 +393,9 @@ public class DTOrderTests {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder");
         page.launchURL("OT");
+        page.selectLane("Lane 1");
         page.enterMobileCodeAndSubmitOrder();
-        page.clickOnSubmitOrderAndValidate();
+        page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();

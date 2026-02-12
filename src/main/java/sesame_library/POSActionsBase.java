@@ -2041,7 +2041,6 @@ public class POSActionsBase {
 
     public void enterMobileCodeAndSubmitOrder() {
 
-        selectLane("Lane 1");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))),
                 "Click on Enter Mobile/Loyalty code button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
@@ -2066,7 +2065,7 @@ public class POSActionsBase {
                 "Clicked on Confirm Mobile Order Button");
     }
 
-    public void clickOnSubmitOrderAndValidate(){
+    public void submitMobileOrderAndValidate(){
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
                   "Confirm mobile order code "+shortCode+" is present in Confirm Order Section", true, 0);
