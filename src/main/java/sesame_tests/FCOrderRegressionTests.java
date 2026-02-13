@@ -44,7 +44,7 @@ public class FCOrderRegressionTests {
 		LoggerHelper.generateReport();
 	}
 
-	@Test
+	@Test(groups = {"regression"})
 	public void CTR_T87315() {
 		LoggerHelper.setTestName("CTR-T87315 - [SES-23273] Verify Table Tag selection does not appear before clicking Eat-In button");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);

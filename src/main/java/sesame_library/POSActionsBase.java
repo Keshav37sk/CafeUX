@@ -420,6 +420,9 @@ public class POSActionsBase {
      * @param tableNumber The table number to be entered (e.g., "123")
      */
     public void eatInOrder(String tableNumber) {
+        // Verify that Confirm Submit Order button is NOT visible before clicking Eat-In
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+                "Confirm Submit Order button should not be visible", false, 3000);
         selectEatIn();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
                 "Select Table tag is visible", true, 5000);
@@ -1877,6 +1880,8 @@ public class POSActionsBase {
                     "customize Option", true, 5000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Clicked on Select " + option);
             //Check if Element is disappeared or if not then +1 count should be visible on current panel
+            //TODO as we'll need to remove this once POS performance improves
+            commonUtils.waitForMilliseconds(3000);
             if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
                 ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option))), "Condiments are visible " + option + " With Quantity 1", true, 5000);
             } else if (!(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible())) {
