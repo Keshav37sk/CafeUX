@@ -253,7 +253,6 @@ public class DTOrderTests {
         page.selectContinueToPaymentDT();
         page.selectExactCash();
         page.callManagerAuthentication("basicAuthentication");
-        page.clickBackArrowButton();
         page.navigateToOrderTakingDT();
     }
 
