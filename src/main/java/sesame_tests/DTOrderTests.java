@@ -1,6 +1,7 @@
 package sesame_tests;
 
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.Properties;
 
 import org.testng.annotations.AfterMethod;
@@ -70,7 +71,7 @@ public class DTOrderTests {
         page.navigateToOrderRecall();
         page.selectModifyOrderDT();
 		page.selectQuarterPounderWithCheese();
-		page.voidItem("Big Mac");
+		page.voidItem("Quarter Pounder with Cheese");
         page.continueToPayementAndConfirm(false);
         page.navigateToOrderTakingDT();
     }
@@ -250,7 +251,7 @@ public class DTOrderTests {
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
-        page.payWithExactCash();
+        page.selectExactCash();
         page.callManagerAuthentication("basicAuthentication");
         page.clickBackArrowButton();
         page.navigateToOrderTakingDT();
@@ -383,5 +384,21 @@ public class DTOrderTests {
         page.payWithExactCash();
         page.clickBackArrowButton();
         page.navigateToOrderTakingDT();
+    }
+
+
+    @Test(groups = { "sanity" })
+    public void CTR_T100252_DT_Mobile_Orders() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("Starting CTR-T100252 DT Mobile Orders");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+
     }
 }

@@ -62,8 +62,8 @@ public class FCOrderTests {
 		LoggerHelper.setTestName("CTR-T100224 Modify After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectTakeout();
 		page.selectBigMacMeal();
+		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
@@ -179,13 +179,13 @@ public class FCOrderTests {
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
-        page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
         page.selectDaypart("Lunch");
         page.selectCategory("Sandwiches");
         page.selectBigMac();
         page.eatInOrder("5");
         page.payWithDollarCash("10");
-        page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
     }
 
 	@Test(groups = { "sanity" })
@@ -253,7 +253,7 @@ public class FCOrderTests {
         page.selectContinueToPaymentFC(false);
         page.selectExactCash();
         page.callManagerAuthentication("basicAuthentication");
-        page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
     }
 
     @Test(groups = {"sanity"})
@@ -301,7 +301,7 @@ public class FCOrderTests {
 		page.addAmountOrPercentDiscount("Fixed_1");
 		page.cashierButton();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
 		//Custom amount discount
 		page.selectBigMac();
 		page.selectTakeout();
@@ -309,8 +309,7 @@ public class FCOrderTests {
 		page.addAmountOrPercentDiscount("Cash_Custom","50");
 		page.cashierButton();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
-		page.navigateToOrderTakingFC();
+        page.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "sanity" })
@@ -326,7 +325,7 @@ public class FCOrderTests {
 		page.addAmountOrPercentDiscount("Percent_10");
 		page.cashierButton();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
+        page.navigateToOrderTakingFC();
 		// Second order with custom percent discount
 		page.selectBigMac();
 		page.selectTakeout();
@@ -334,8 +333,7 @@ public class FCOrderTests {
 		page.addAmountOrPercentDiscount("Percent_Custom","50");
 		page.cashierButton();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
-		page.navigateToOrderTakingFC();
+        page.navigateToOrderTakingFC();
 	}
 
 	@Test
@@ -351,4 +349,20 @@ public class FCOrderTests {
 		page.payWithCashAmount("1246");
 		page.extractSalesPanelData();
 	}
+
+	@Test(groups = {"sanity"})
+	public void CTR_T86925_FC_Discount_displays_confirmation_alert() {
+		LoggerHelper.setTestName("CTR-T86925 FC-discount updates the order and displays confirmation alert");
+		LoggerHelper.info("Starting CTR-T86925 FC-discount updates the order and displays confirmation alert");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.addAmountOrPercentDiscount("Fixed_3");
+		page.discountConfirmationAlert();
+		page.cashierButton();
+		page.payWithExactCash();
+	}
+
 }

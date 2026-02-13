@@ -469,4 +469,12 @@ public class CommonUtils {
 		int b = Integer.parseInt(hex.substring(4, 6), 16);
 		return String.format("rgb(%d, %d, %d)", r, g, b);
 	}
+
+    public int generateFourDigitRandomNumber() {
+        return 1000 + new java.util.Random().nextInt(9000);
+    }
+    public String getCurrentDateString() {
+        java.text.SimpleDateFormat dateFormat = new java.text.SimpleDateFormat("yyyyMMdd");
+        return dateFormat.format(new java.util.Date());
+    }
 }
