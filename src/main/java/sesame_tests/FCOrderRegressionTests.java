@@ -68,4 +68,35 @@ public class FCOrderRegressionTests {
 		page.cashierButton();
 		page.payWithExactCash();
 	}
+
+	@Test(groups = { "regression" })
+	public void CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel() {
+		LoggerHelper.setTestName("CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel");
+		LoggerHelper.info("CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+
+		String randomDrink1 = page.selectRandomProduct("Drinks");
+		String randomDrink2 = page.selectRandomProduct("Drinks");
+		String randomDrink3 = page.selectRandomProduct("Drinks");
+		page.selectProductFromOrderItemList(randomDrink2);
+		page.voidItem(randomDrink2);
+		page.selectProductFromOrderItemList(randomDrink1);
+		page.selectProductFromOrderItemList(randomDrink3);
+
+		String randomSandwich = page.selectRandomProduct("Sandwiches");
+		String randomChicken = page.selectRandomProduct("Chicken");
+		String randomSide = page.selectRandomProduct("Sides");
+
+		page.selectProductFromOrderItemList(randomChicken);
+		page.voidItem(randomChicken);
+		page.selectProductFromOrderItemList(randomSandwich);
+		page.selectProductFromOrderItemList(randomSide);
+
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+
+	}
 }
