@@ -1,0 +1,134 @@
+package sesame_tests;
+
+import java.io.FileInputStream;
+import java.util.Properties;
+
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Test;
+
+import helperMethods.LoggerHelper;
+import helperMethods.PlaywrightManager;
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
+
+public class DTOrderRegressionTests
+{
+    String FILE_PATH = "src/main/resources/configProperties/us.properties";
+    Properties prop = new Properties();
+    PlaywrightManager playwrightManager;
+    String market = "US";
+
+    @BeforeSuite
+    public void setupEnv() {
+        try {
+            prop.load(new FileInputStream(FILE_PATH));
+            playwrightManager = PlaywrightManager.getInstance();
+            playwrightManager.startPlaywrightSession();
+            LoggerHelper.createReport("DT Automation", "DT-Auto");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @AfterMethod
+    public void cleanTest() {
+        LoggerHelper.info("Cleaning up tests");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.cleanUp("OT");
+    }
+
+    @AfterSuite
+    public void finishSuite() {
+        LoggerHelper.generateReport();
+    }
+
+    @Test(groups = {"regression"})
+    public void CTR_T86984_DT_Coupon_A() {
+        LoggerHelper.setTestName("CTR-T86984 Validate Coupon A at DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Hot Fudge Sundae", "Sweets");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.addCoupon("Coupon A");
+        page.addCoupon("Coupon A");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"regression"})
+    public void CTR_T86126_DT_Coupon_B() {
+        LoggerHelper.setTestName("CTR-T86126 Validate Coupon B at DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.addCoupon("Coupon B");
+        page.addCoupon("Coupon B");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"regression"})
+    public void CTR_T86942_DT_Coupon_C() {
+        LoggerHelper.setTestName("CTR-T86942 Validate Coupon C at DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Cheeseburger" ,"Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.addCoupon("Coupon C");
+        page.addCoupon("Coupon C");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"regression"})
+    public void CTR_T86981_DT_Coupon_D() {
+        LoggerHelper.setTestName("CTR-T86981 Validate Coupon D at DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.addCoupon("Coupon D");
+        page.addCoupon("Coupon D");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"regression"})
+    public void CTR_T86983_DT_Coupon_E() {
+        LoggerHelper.setTestName("CTR-T86983 Validate Coupon E at DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("McCrispy");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.addCoupon("Coupon E");
+        page.addCoupon("Coupon E");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+}
+
+
