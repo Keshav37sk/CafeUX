@@ -2424,15 +2424,15 @@ public class POSActionsBase {
 
     public void promotionPriceSalesPanel(){
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPriceSalesPanel"))),
-                "order-line-McPick 2 for $5-0", true, 1000);
+                "order-line-McPick 2 for $5-0", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.salesPanelItemValidation"))),
-                "2 Big Mac", true, 1000);
+                "2 Big Mac", true, 0);
 
     }
 
     public void submitOrderPopupMsg(){
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg"))),
-                "order submitted popupMsg", true, 1000);
+                "order submitted popupMsg", true, 0);
     }
 
 
