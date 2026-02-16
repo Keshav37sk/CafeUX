@@ -1878,7 +1878,7 @@ public class POSActionsBase {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Clicked on Select " + option);
             //Check if Element is disappeared or if not then +1 count should be visible on current panel
             //TODO as we'll need to remove this once POS performance improves
-            commonUtils.waitForMilliseconds(5000);
+            commonUtils.waitForMilliseconds(3000);
             if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
                 ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option))), "Condiments are visible " + option + " With Quantity 1", true, 5000);
             } else if (!(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible())) {
