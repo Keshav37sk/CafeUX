@@ -65,7 +65,7 @@ public class POSValidation {
             // reportAssert(true,"Validating HALO", page.screenshot());
             posOps.validateHALO(message);
         } else {
-            LoggerHelper.info("HALO/HILO validation is not performed ");
+            LoggerHelper.error("HALO/HILO validation is not performed ");
             //reportAssert(false,"Pop up not displayed", page.screenshot());
         }
     }

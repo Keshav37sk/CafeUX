@@ -1920,7 +1920,6 @@ public class POSActionsBase {
                             .getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))),
                     "On the Quantity Shortcut menu selected quantity '" + String.valueOf(digit) + "'");
         }
-        System.out.print("Input quantity is :" + digitnum);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productInputQty", digitnum))), "Confirm Quantity "+digitnum+" On Quantity Shortcut Menu is selected", true, 0);
     }
 
@@ -2004,8 +2003,8 @@ public class POSActionsBase {
 
     public void selectChickenMcNuggets() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Confirm ChickenMcNuggets is present",
-                true, 1000);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Clicked on ChickenMcNuggets", 5000);
+                true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Clicked on ChickenMcNuggets", 0);
     }
 
     public void addAmountOrPercentDiscount(String discountAmountOrPercent, String... customAmountOrPercent) {
