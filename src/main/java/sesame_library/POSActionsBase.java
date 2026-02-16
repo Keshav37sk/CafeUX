@@ -1870,21 +1870,53 @@ public class POSActionsBase {
                 "customize Type", true, 3000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))), "Click on Customization Type " + customizationType, 5000);
         commonUtils.waitForMilliseconds(5000);
+
         // Select each customization option and validate
         for (String option : customizationOptions) {
-            // Click on the customization option
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))),
-                    "customize Option", true, 5000);
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Clicked on Select " + option);
-            //Check if Element is disappeared or if not then +1 count should be visible on current panel
-            //TODO as we'll need to remove this once POS performance improves
-            commonUtils.waitForMilliseconds(3000);
-            if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
-                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option))), "Condiments are visible " + option + " With Quantity 1", true, 5000);
-            } else if (!(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible())) {
-                LoggerHelper.info("Selected option " + option + " is not visible under selected state, validating quantity 1 is displayed on current panel");
-            } else {
-                LoggerHelper.error("Selected option is not visible under selected state and quantity 1 is also not displayed on current panel");
+            // Check if the option is visible, if not check for Show More button
+            boolean optionFound = false;
+            int maxAttempts = 2; // Try once, then try after Show More
+
+            for (int attempt = 1; attempt <= maxAttempts && !optionFound; attempt++) {
+                // Check if option is visible
+                if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible()) {
+                    LoggerHelper.info(" Option '" + option + "' found" + (attempt > 1 ? " after clicking Show More" : " on first page"));
+                    optionFound = true;
+
+                    // Click on the customization option
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))),
+                            "customize Option", true, 5000);
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Clicked on Select " + option);
+
+                    //Check if Element is disappeared or if not then +1 count should be visible on current panel
+                    //TODO as we'll need to remove this once POS performance improves
+                    commonUtils.waitForMilliseconds(3000);
+                    if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
+                        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option))), "Condiments are visible " + option + " With Quantity 1", true, 5000);
+                    } else if (!(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible())) {
+                        LoggerHelper.info("Selected option " + option + " is not visible under selected state, validating quantity 1 is displayed on current panel");
+                    } else {
+                        LoggerHelper.error("Selected option is not visible under selected state and quantity 1 is also not displayed on current panel");
+                    }
+
+                } else if (attempt == 1) {
+                    // Option not found on first page, check if Show More button exists
+                    LoggerHelper.info("Option '" + option + "' not visible on first page, checking for Show More button");
+
+                    if (page.getByLocator(prop.getProperty("sesameUX.showMoreButton")).isVisible()) {
+                        LoggerHelper.info("✓ Show More button found, clicking to load more items");
+                        ActionHelper.waitAndClick(
+                            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
+                            "Clicked Show More button to find " + option);
+                        commonUtils.waitForMilliseconds(2000); // Wait for items to load
+                    } else {
+                        LoggerHelper.error(" Option '" + option + "' not found and Show More button is not visible");
+                    }
+                }
+            }
+
+            if (!optionFound) {
+                LoggerHelper.error("Option '" + option + "' not found even after clicking Show More");
             }
 
             // Validation : Verify the option appears in Sales Panel under the product
@@ -1892,8 +1924,192 @@ public class POSActionsBase {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 5000);
         }
 
+        // Final Validation: Verify all condiments are visible in Current Item Display Panel
+        LoggerHelper.info("Validating condiments on Current Item Display Panel");
+
+        // Validate Current Item Display Panel is visible
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.currentItemDisplayPanel"))),
+            "Current Item Display Panel is visible", true, 5000);
+        LoggerHelper.info("✓ Current Item Display Panel is visible");
+
+        // Validate each condiment appears with customization type (e.g., "EXTRA Mac Sauce", "ADD Pickle")
+        for (String option : customizationOptions) {
+            String condimentWithType = customizationTypeOnSalesPanel + " " + option;
+            ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.condimentOnCurrentItemDisplay", condimentWithType))),
+                "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 5000);
+            LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
+        }
 
         LoggerHelper.info("✓ All customization options selected and validated successfully");
+    }
+
+    /**
+     * Validates the Customization Panel including tab visibility, highlighted tab, grill items, and buttons
+     * @param tabPanel The tab panel name to validate (e.g., "Add", "No", "Light", "Only", "Sub")
+     * @param validateShowMore If true, validates Show More button functionality and grill items change
+     */
+    public void validateCustomizationPanel(String tabPanel, boolean validateShowMore) {
+        LoggerHelper.info("Starting validation of Customization Panel for tab: " + tabPanel + " (Show More validation: " + validateShowMore + ")");
+
+        // 1. Validate Customization Panel is visible
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))),
+            "Customization Panel is visible", true, 5000);
+        LoggerHelper.info("✓ Customization Panel is visible");
+
+        // 2. Validate Tab Group is visible and get count and names
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationTabGroup"))),
+            "Customization Tab Group is visible", true, 3000);
+        LoggerHelper.info("✓ Customization Tab Group is visible");
+
+        // Validate Reset button is visible
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))),
+            "Reset button is visible", true, 3000);
+        LoggerHelper.info("✓ Reset button is visible");
+
+        // Get all tabs count and names
+        Locator allTabsLocator = page.getByLocator(prop.getProperty("sesameUX.customizationAllTabs"));
+        int tabCount = allTabsLocator.count();
+        LoggerHelper.info("✓ Total Tab Count: " + tabCount);
+        LoggerHelper.info("Tab Names:");
+        for (int i = 0; i < tabCount; i++) {
+            String tabName = allTabsLocator.nth(i).textContent().trim();
+            LoggerHelper.info("  " + (i + 1) + ". " + tabName);
+        }
+
+        // 3. Click on the tab panel to select it
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", tabPanel))),
+            "Tab '" + tabPanel + "' is visible", true, 3000);
+        ActionHelper.waitAndClick(
+            new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", tabPanel))),
+            "Clicked on tab: " + tabPanel);
+        LoggerHelper.info("✓ Clicked on tab '" + tabPanel + "'");
+
+        // Wait for tab to be selected
+        commonUtils.waitForMilliseconds(1000);
+
+        // 4. Validate the provided tab is highlighted (aria-selected='true')
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizationTabHighlighted", tabPanel))),
+            "Tab '" + tabPanel + "' is highlighted", true, 3000);
+        LoggerHelper.info("✓ Tab '" + tabPanel + "' is highlighted (aria-selected='true')");
+
+        // 5. Get count of Grill Items and print their names
+        Locator grillItemsLocator = page.getByLocator(prop.getProperty("sesameUX.grillItems"));
+        int grillItemCount = grillItemsLocator.count();
+        LoggerHelper.info("✓ Total Grill Items Count: " + grillItemCount);
+
+        // Get and print each grill item name - improved to handle all types including those with images
+        LoggerHelper.info("Grill Items:");
+        for (int i = 0; i < grillItemCount; i++) {
+            try {
+                String itemName = grillItemsLocator.nth(i).textContent().trim();
+                // Extract item name from data-cy attribute as fallback
+                if (itemName.isEmpty()) {
+                    String dataCy = grillItemsLocator.nth(i).getAttribute("data-cy");
+                    if (dataCy != null && dataCy.startsWith("ProductCustomizationTile-")) {
+                        itemName = dataCy.replace("ProductCustomizationTile-", "");
+                    }
+                }
+                LoggerHelper.info("  " + (i + 1) + ". " + itemName);
+            } catch (Exception e) {
+                LoggerHelper.error("Failed to get name for grill item " + (i + 1) + ": " + e.getMessage());
+            }
+        }
+
+        // 6. Validate Show More button functionality (if enabled)
+        if (validateShowMore) {
+            ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
+                "Show More button is visible", true, 3000);
+            LoggerHelper.info("✓ Show More button is visible");
+
+            // 7. Click Show More button and validate grill items change
+            LoggerHelper.info("Clicking on Show More button to expand additional grill items");
+            List<String> initialGrillItems = new ArrayList<>();
+            for (int i = 0; i < grillItemCount; i++) {
+                try {
+                    String itemName = grillItemsLocator.nth(i).textContent().trim();
+                    if (itemName.isEmpty()) {
+                        String dataCy = grillItemsLocator.nth(i).getAttribute("data-cy");
+                        if (dataCy != null && dataCy.startsWith("ProductCustomizationTile-")) {
+                            itemName = dataCy.replace("ProductCustomizationTile-", "");
+                        }
+                    }
+                    initialGrillItems.add(itemName);
+                } catch (Exception e) {
+                    LoggerHelper.error("Failed to capture initial grill item " + (i + 1));
+                }
+            }
+
+            ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
+                "Clicked on Show More button");
+
+            // Wait for UI to update and check if grill items changed
+            commonUtils.waitForMilliseconds(2000);
+
+            List<String> updatedGrillItems = new ArrayList<>();
+            Locator updatedGrillItemsLocator = page.getByLocator(prop.getProperty("sesameUX.grillItems"));
+            int updatedGrillItemCount = updatedGrillItemsLocator.count();
+
+            for (int i = 0; i < updatedGrillItemCount; i++) {
+                try {
+                    String itemName = updatedGrillItemsLocator.nth(i).textContent().trim();
+                    if (itemName.isEmpty()) {
+                        String dataCy = updatedGrillItemsLocator.nth(i).getAttribute("data-cy");
+                        if (dataCy != null && dataCy.startsWith("ProductCustomizationTile-")) {
+                            itemName = dataCy.replace("ProductCustomizationTile-", "");
+                        }
+                    }
+                    updatedGrillItems.add(itemName);
+                } catch (Exception e) {
+                    LoggerHelper.error("Failed to capture updated grill item " + (i + 1));
+                }
+            }
+
+            // Check if the list of items has changed
+            if (!initialGrillItems.equals(updatedGrillItems)) {
+                LoggerHelper.info("✓ Grill Items changed after clicking Show More");
+                LoggerHelper.info("Updated Grill Items Count: " + updatedGrillItems.size());
+                LoggerHelper.info("Updated Grill Items:");
+                for (int i = 0; i < updatedGrillItems.size(); i++) {
+                    LoggerHelper.info("  " + (i + 1) + ". " + updatedGrillItems.get(i));
+                }
+            } else {
+                LoggerHelper.info("⚠ Grill Items remain the same after clicking Show More (may be at end of list)");
+            }
+        } else {
+            LoggerHelper.info("⚠ Show More button validation skipped (validateShowMore = false)");
+        }
+
+        // 8. Validate Plain, Ask Me, and Well Done buttons are present
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationComments"))),
+            "Customization Comments section is visible", true, 3000);
+        LoggerHelper.info("✓ Customization Comments section is visible");
+
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButton"))),
+            "Plain button is visible", true, 3000);
+        LoggerHelper.info("✓ Plain button is present");
+
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.askMeButton"))),
+            "Ask Me button is visible", true, 3000);
+        LoggerHelper.info("✓ Ask Me button is present");
+
+        ActionHelper.waitForSpecifiedVisibility(
+            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.wellDoneButton"))),
+            "Well Done button is visible", true, 3000);
+        LoggerHelper.info("✓ Well Done button is present");
+
+        LoggerHelper.info("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
     }
 
     public void clickRemoveItemAndValidateMessage() {
@@ -2450,6 +2666,42 @@ public class POSActionsBase {
 
         }
         return orderNum;
+    }
+    public void selectChickenMenu() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenMenu"))), "Clicked on chicken Menu",0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenNuggetsMenu"))), "Chicken Nuggets Menu is present",
+                true, 1000);
+    }
+
+    public void selectChickenNuggetsMenu() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenNuggetsMenu"))), "Clicked on chicken Nuggets Menu",0);
+    }
+
+    public void sauceHoneyMustardPacket() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceHoneyMustardPacket"))), "Clicked on sauce",0);
+        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 0);
+    }
+
+    public void selectHappyMeal() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.happyMeals"))), "Clicked on Happy Meals",0);
+        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))), 0);
+    }
+
+    public void selectHamburgerHappyMeal() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))), "Clicked on Hamburger Happy Meals", 0);
+        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), 0);
+    }
+
+    public void selectToyButton(){
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Toy button", 5000);//TODO , Remove wait after POS performance improves
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);//TODO , Remove wait after POS performance improves
+    }
+
+    public void selectChocolateMilk() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Select Missing drink button", 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectBottled"))),"Clicked on Bottled button", 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chocolateMilk"))), "Selected Drink ", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
     }
 }
 
