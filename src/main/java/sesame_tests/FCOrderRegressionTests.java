@@ -36,7 +36,7 @@ public class FCOrderRegressionTests {
 	public void cleanTest() {
 		LoggerHelper.info("Cleaning up tests");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		//page.cleanUp("FC");
+		page.cleanUp("FC");
 	}
 
 	@AfterSuite
