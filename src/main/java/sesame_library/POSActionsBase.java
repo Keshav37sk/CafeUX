@@ -1906,15 +1906,22 @@ public class POSActionsBase {
      *
      * Select Quantity of product to be entered (e.g., "123")
      */
-    public void productQuantity(String number) {
+    public  void productQuantity(String number) {
+        boolean clearinput =ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearInput"))),1000);
+        if(clearinput) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearInput"))), "Clicked on Clear Input button to clear the quantity input");
+        } else {  LoggerHelper.info("Product Quantity Input is already clear");}
+        String digitnum = "";
         for (int i = 0; i < number.length(); i++) {
             char digit = number.charAt(i);
+            digitnum = digitnum + String.valueOf(digit);
             ActionHelper.waitAndClick(
                     new McdLocator(page
                             .getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))),
-                    "Product Quantity '" + digit + "'");
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))), "Confirm quantity number " + digit + " is present", true, 0);
+                    "On the Quantity Shortcut menu selected quantity '" + String.valueOf(digit) + "'");
         }
+        System.out.print("Input quantity is :" + digitnum);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productInputQty", digitnum))), "Confirm Quantity "+digitnum+" On Quantity Shortcut Menu is selected", true, 0);
     }
 
     public void callManagerAuthentication(String functionality) {
@@ -1964,23 +1971,17 @@ public class POSActionsBase {
 
     public void checkOrderIncludeSlashMultiOrder() {
 
-        Locator items = page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
+        Locator items =  page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
         int count = items.count();
         System.out.println("Total items: " + count);
-        for (int i = 0; i < count; i++) {
+        for(int i=0;i<count;i++) {
             String mutltiCount = String.valueOf(i);
             System.out.println("Total mutltiCount: " + mutltiCount);
-            int num = panelInfo.getOrderNum();
-            String orderNum = "";
-            if (num < 10) {
-                orderNum = "Order #0" + num;
-            } else {
-                orderNum = "Order #" + num;
-            }
-            if (mutltiCount.equals("0")) {
-                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrdersNum", orderNum))), "Check orderNum " + orderNum + " is present", true, 1000);
-            } else {
-                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrders", orderNum + "/" + mutltiCount))), "Confirm slash is followed by sequence of Multi-Order number " + orderNum + "/" + mutltiCount + " is present", true, 0);
+            String orderText = currentOrderNumber();
+            if(mutltiCount.equals("0")){
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrdersNum", orderText))), "Check orderNum " + orderText + " is present", true, 1000);
+            }else {
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrders", orderText + "/" + mutltiCount))), "Confirm slash is followed by sequence of Multi-Order number " + orderText + "/" + mutltiCount + " is present", true, 0);
             }
         }
         LoggerHelper.info("Clearing orders from OT");
@@ -1995,11 +1996,16 @@ public class POSActionsBase {
             allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
         }
     }
-
     public void selectSausageMcMuffin() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Confirm Sausage McMuffin is present",
                 true, 1000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Clicked on Sausage McMuffin", 5000);
+    }
+
+    public void selectChickenMcNuggets() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Confirm ChickenMcNuggets is present",
+                true, 1000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Clicked on ChickenMcNuggets", 5000);
     }
 
     public void addAmountOrPercentDiscount(String discountAmountOrPercent, String... customAmountOrPercent) {
@@ -2422,6 +2428,21 @@ public class POSActionsBase {
 
 	}
 
+    public void clickNumpadBackButton() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.numpadBackButton"))), "Numpad Back > Button clicked");
+    }
+
+    public String currentOrderNumber() {
+        int num = panelInfo.getOrderNum();
+        String orderNum = "";
+        if (num < 10) {
+            orderNum = "Order #0" + num;
+        } else {
+            orderNum = "Order #" + num;
+
+        }
+        return orderNum;
+    }
 }
 
 

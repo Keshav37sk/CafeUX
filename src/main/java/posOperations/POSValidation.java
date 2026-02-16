@@ -6,6 +6,7 @@ import java.util.Properties;
 import actions.McdLocator;
 import actions.McdPage;
 import helperMethods.ActionHelper;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 
 public class POSValidation {
@@ -52,20 +53,20 @@ public class POSValidation {
      * Logs the validation process.
      */
     public void validateHILOHALO() {
-        String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.numpadMsg"))), "Numpad Message");
-//        reportAssert(true,"Message is: " + message, page.screenshot());
-//        String expectedQtyMsg = prop.getProperty("pos.highQtyMsgExp");
-//        String expectedAmtMsg = prop.getProperty("pos.highAmtMsgExp");
-//        // Check if the message contains specific keywords to determine which validation to perform
-//        if (message.contains("products") || message.contains(expectedQtyMsg)) {
-//            reportAssert(true,"Validating HILO", page.screenshot());
-//            posOps.validateHILO();
-//            validateHILOHALO();
-//        } else if (message.contains("$") || message.contains(expectedAmtMsg)) {
-//            reportAssert(true,"Validating HALO", page.screenshot());
-//            posOps.validateHALO();
-//        } else {
-//            reportAssert(false,"Pop up not displayed", page.screenshot());
-//        }
+        String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Numpad Message");
+        // reportAssert(true,"Message is: " + message, page.screenshot());
+        String expectedQtyMsg = prop.getProperty("sesameUX.highQtyMsgExp");
+        String expectedAmtMsg = prop.getProperty("sesameUX.highAmtMsgExp");
+        // Check if the message contains specific keywords to determine which validation to perform
+        if (message.contains("products") || message.contains(expectedQtyMsg)) {
+            // reportAssert(true,"Validating HILO", page.screenshot());
+            posOps.validateHILO(message);
+        } else if (message.contains("$") || message.contains(expectedAmtMsg)) {
+            // reportAssert(true,"Validating HALO", page.screenshot());
+            posOps.validateHALO(message);
+        } else {
+            LoggerHelper.info("HALO/HILO validation is not performed ");
+            //reportAssert(false,"Pop up not displayed", page.screenshot());
+        }
     }
 }
