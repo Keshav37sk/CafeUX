@@ -1878,7 +1878,7 @@ public class POSActionsBase {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Clicked on Select " + option);
             //Check if Element is disappeared or if not then +1 count should be visible on current panel
             //TODO as we'll need to remove this once POS performance improves
-            commonUtils.waitForMilliseconds(3000);
+            commonUtils.waitForMilliseconds(5000);
             if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
                 ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option))), "Condiments are visible " + option + " With Quantity 1", true, 5000);
             } else if (!(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible())) {
@@ -2422,6 +2422,42 @@ public class POSActionsBase {
 
 	}
 
+    public void selectChickenMenu() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenMenu"))), "Clicked on chicken Menu",0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenNuggetsMenu"))), "Chicken Nuggets Menu is present",
+                true, 1000);
+    }
+
+    public void selectChickenNuggetsMenu() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenNuggetsMenu"))), "Clicked on chicken Nuggets Menu",0);
+    }
+
+    public void sauceHoneyMustardPacket() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceHoneyMustardPacket"))), "Clicked on sauce",0);
+        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 0);
+    }
+
+    public void selectHappyMeal() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.happyMeals"))), "Clicked on Happy Meals",0);
+        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))), 0);
+    }
+
+    public void selectHamburgerHappyMeal() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))), "Clicked on Hamburger Happy Meals", 0);
+        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), 0);
+    }
+
+    public void selectToyButton(){
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Toy button", 5000);//TODO , Remove wait after POS performance improves
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);//TODO , Remove wait after POS performance improves
+    }
+
+    public void selectChocolateMilk() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Select Missing drink button", 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectBottled"))),"Clicked on Bottled button", 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chocolateMilk"))), "Selected Drink ", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
+    }
 }
 
 
