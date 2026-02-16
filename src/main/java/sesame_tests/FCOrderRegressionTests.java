@@ -97,6 +97,5 @@ public class FCOrderRegressionTests {
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
-
 	}
 }
