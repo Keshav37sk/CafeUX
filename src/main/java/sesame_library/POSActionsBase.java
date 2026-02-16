@@ -2123,14 +2123,22 @@ public class POSActionsBase {
      * Select Quantity of product to be entered (e.g., "123")
      */
     public void productQuantity(String number) {
+        boolean clearinput = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearInput"))), 1000);
+        if (clearinput) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearInput"))), "Clicked on Clear Input button to clear the quantity input");
+        } else {
+            LoggerHelper.info("Product Quantity Input is already clear");
+        }
+        String digitnum = "";
         for (int i = 0; i < number.length(); i++) {
             char digit = number.charAt(i);
+            digitnum = digitnum + String.valueOf(digit);
             ActionHelper.waitAndClick(
                     new McdLocator(page
                             .getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))),
-                    "Product Quantity '" + digit + "'");
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", String.valueOf(digit)))), "Confirm quantity number " + digit + " is present", true, 0);
+                    "On the Quantity Shortcut menu selected quantity '" + String.valueOf(digit) + "'");
         }
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productInputQty", digitnum))), "Confirm Quantity " + digitnum + " On Quantity Shortcut Menu is selected", true, 0);
     }
 
     public void callManagerAuthentication(String functionality) {
@@ -2186,17 +2194,11 @@ public class POSActionsBase {
         for (int i = 0; i < count; i++) {
             String mutltiCount = String.valueOf(i);
             System.out.println("Total mutltiCount: " + mutltiCount);
-            int num = panelInfo.getOrderNum();
-            String orderNum = "";
-            if (num < 10) {
-                orderNum = "Order #0" + num;
-            } else {
-                orderNum = "Order #" + num;
-            }
+            String orderText = currentOrderNumber();
             if (mutltiCount.equals("0")) {
-                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrdersNum", orderNum))), "Check orderNum " + orderNum + " is present", true, 1000);
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrdersNum", orderText))), "Check orderNum " + orderText + " is present", true, 1000);
             } else {
-                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrders", orderNum + "/" + mutltiCount))), "Confirm slash is followed by sequence of Multi-Order number " + orderNum + "/" + mutltiCount + " is present", true, 0);
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrders", orderText + "/" + mutltiCount))), "Confirm slash is followed by sequence of Multi-Order number " + orderText + "/" + mutltiCount + " is present", true, 0);
             }
         }
         LoggerHelper.info("Clearing orders from OT");
@@ -2216,6 +2218,12 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Confirm Sausage McMuffin is present",
                 true, 1000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sausageMcMuffin"))), "Clicked on Sausage McMuffin", 5000);
+    }
+
+    public void selectChickenMcNuggets() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Confirm ChickenMcNuggets is present",
+                true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Clicked on ChickenMcNuggets", 0);
     }
 
     public void addAmountOrPercentDiscount(String discountAmountOrPercent, String... customAmountOrPercent) {
@@ -2339,305 +2347,321 @@ public class POSActionsBase {
                 "Clicked on Finalize Order button");
     }
 
-	/**
-	 * Selects a menu item by its product name
-	 * This method dynamically searches for the product in the DOM and clicks it
-	 *
-	 * @param productName - The exact name of the product to select (e.g., "Big Mac", "Quarter Pounder with Cheese")
-	 *
-	 * @example Usage in test:
-	 * <pre>
-	 * // Select a specific product by name
-	 * page.selectMenuItemByName("Big Mac");
-	 * page.selectMenuItemByName("10 pc. Chicken McNuggets");
-	 * page.selectMenuItemByName("Medium French Fries");
-	 * </pre>
-	 */
-	public void selectProduct(String productName) {
-		String buttonId = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_")+"']";
-		LoggerHelper.info("Looking for button with ID: " + buttonId);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(buttonId)), "Confirm button for product '" + productName + "' is present", true, 5000);
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected menu item: " + productName, 5000);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 5000);
-		// If there are sub-product choices, select the first available option
-		selectSubProductORChoices();
-	}
+    /**
+     * Selects a menu item by its product name
+     * This method dynamically searches for the product in the DOM and clicks it
+     *
+     * @param productName - The exact name of the product to select (e.g., "Big Mac", "Quarter Pounder with Cheese")
+     * @example Usage in test:
+     * <pre>
+     * // Select a specific product by name
+     * page.selectMenuItemByName("Big Mac");
+     * page.selectMenuItemByName("10 pc. Chicken McNuggets");
+     * page.selectMenuItemByName("Medium French Fries");
+     * </pre>
+     */
+    public void selectProduct(String productName) {
+        String buttonId = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']";
+        LoggerHelper.info("Looking for button with ID: " + buttonId);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(buttonId)), "Confirm button for product '" + productName + "' is present", true, 5000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected menu item: " + productName, 5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 5000);
+        // If there are sub-product choices, select the first available option
+        selectSubProductORChoices();
+    }
 
 
+    /**
+     * Selects a product by name with optional parameters for dayPart, quantity, and size
+     *
+     * @param productName  - The name of the product to select
+     * @param menuCategory - The category where the product is located
+     * @param dayPart      - Day part to select (optional, can be null)
+     * @param quantity     - Quantity to select (optional, can be null)
+     * @param size         - Size to select (optional, can be null)
+     *
+     */
+    public void selectProduct(String productName, String menuCategory, String dayPart, String quantity, String size) {
+        LoggerHelper.info("Attempting to select menu item: " + productName + " from category: " + menuCategory);
+        // Select the category
+        selectCategory(menuCategory);
+        // Select daypart if provided
+        if (dayPart != null && !dayPart.isEmpty()) {
+            selectDaypart(dayPart);
+        }
+        // Select quantity if provided
+        if (quantity != null && !quantity.isEmpty()) {
+            productQuantity(quantity);
+        }
+        // Select size if provided
+        if (size != null && !size.isEmpty()) {
+            selectSize(size);
+        }
+        // Finally select the product by name
+        selectProduct(productName);
 
-	/**
-	 * Selects a product by name with optional parameters for dayPart, quantity, and size
-	 *
-	 * @param productName - The name of the product to select
-	 * @param menuCategory - The category where the product is located
-	 * @param dayPart - Day part to select (optional, can be null)
-	 * @param quantity - Quantity to select (optional, can be null)
-	 * @param size - Size to select (optional, can be null)
-	 *
-	 */
-	public void selectProduct(String productName, String menuCategory, String dayPart, String quantity, String size) {
-		LoggerHelper.info("Attempting to select menu item: " + productName + " from category: " + menuCategory);
-		// Select the category
-		selectCategory(menuCategory);
-		// Select daypart if provided
-		if (dayPart != null && !dayPart.isEmpty()) {
-			selectDaypart(dayPart);
-		}
-		// Select quantity if provided
-		if (quantity != null && !quantity.isEmpty()) {
-			productQuantity(quantity);
-		}
-		// Select size if provided
-		if (size != null && !size.isEmpty()) {
-			selectSize(size);
-		}
-		// Finally select the product by name
-		selectProduct(productName);
+    }
 
-	}
     // Overloaded methods for convenience when not all parameters are needed
-	public void selectProduct(String productName, String menuCategory) {
-		selectProduct(productName, menuCategory, null, null, null);
-	}
+    public void selectProduct(String productName, String menuCategory) {
+        selectProduct(productName, menuCategory, null, null, null);
+    }
+
     // This method allows selecting a product with dayPart but without quantity and size
-	public void selectProduct(String productName, String menuCategory, String dayPart) {
-		selectProduct(productName, menuCategory, dayPart, null, null);
-	}
-     // This method allows selecting a product with quantity but without dayPart and size
-	public void selectProduct(String productName, String menuCategory, String dayPart, String quantity) {
-		selectProduct(productName, menuCategory, dayPart, quantity, null);
-	}
+    public void selectProduct(String productName, String menuCategory, String dayPart) {
+        selectProduct(productName, menuCategory, dayPart, null, null);
+    }
+
+    // This method allows selecting a product with quantity but without dayPart and size
+    public void selectProduct(String productName, String menuCategory, String dayPart, String quantity) {
+        selectProduct(productName, menuCategory, dayPart, quantity, null);
+    }
+
     // This method allows selecting a product with size but without dayPart and quantity
-	private void selectSize(String size) {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size",size))), "Confirm " + size + " Size button is present", true, 2000);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size",size))), "Click on " + size + " Size Button");
-	}
+    private void selectSize(String size) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size", size))), "Confirm " + size + " Size button is present", true, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size", size))), "Click on " + size + " Size Button");
+    }
 
-	// This method allows selecting a product with dayPart and quantity but without size
-	public String selectRandomProduct(String menuCategory, String dayPart, String quantity, String size) {
-		// Normalize category name for consistent handling
-		String normalizedCategory = menuCategory.trim();
-		// STEP 1: Click on the category first to make items visible
-		selectCategory(menuCategory);
+    // This method allows selecting a product with dayPart and quantity but without size
+    public String selectRandomProduct(String menuCategory, String dayPart, String quantity, String size) {
+        // Normalize category name for consistent handling
+        String normalizedCategory = menuCategory.trim();
+        // STEP 1: Click on the category first to make items visible
+        selectCategory(menuCategory);
 
-		//STEP 2: Select the daypart to filter items (if applicable and not null)
-		if (dayPart != null && !dayPart.isEmpty()) {
-			selectDaypart(dayPart);
-		}
-		if(quantity != null && !quantity.isEmpty()) {
-			productQuantity(quantity);
-		}
-		if(size != null && !size.isEmpty()) {
-			selectSize(size);
-		}
+        //STEP 2: Select the daypart to filter items (if applicable and not null)
+        if (dayPart != null && !dayPart.isEmpty()) {
+            selectDaypart(dayPart);
+        }
+        if (quantity != null && !quantity.isEmpty()) {
+            productQuantity(quantity);
+        }
+        if (size != null && !size.isEmpty()) {
+            selectSize(size);
+        }
 
-		// STEP 2: Now extract available items from the DOM (items are now visible)
-		LoggerHelper.info("Step 2: Extracting available items from DOM");
-		String selectedProduct = "";
+        // STEP 2: Now extract available items from the DOM (items are now visible)
+        LoggerHelper.info("Step 2: Extracting available items from DOM");
+        String selectedProduct = "";
 
-		// Map common variations to standard category names and get random item
-		if (normalizedCategory.equalsIgnoreCase("Sandwiches") || normalizedCategory.equalsIgnoreCase("Sandwich")) {
-			selectedProduct = getRandomProductFromCategory("Sandwiches");
-		} else if (normalizedCategory.equalsIgnoreCase("Chicken")) {
-			selectedProduct = getRandomProductFromCategory("Chicken");
-		} else if (normalizedCategory.equalsIgnoreCase("Meals") || normalizedCategory.equalsIgnoreCase("Meal")) {
-			selectedProduct = getRandomProductFromCategory("Meals");
-		} else if (normalizedCategory.equalsIgnoreCase("HappyMeals") || normalizedCategory.equalsIgnoreCase("Happy Meals")) {
-			selectedProduct = getRandomProductFromCategory("Happy-Meals");
-		} else if (normalizedCategory.equalsIgnoreCase("Sides") || normalizedCategory.equalsIgnoreCase("Side")) {
-			selectedProduct = getRandomProductFromCategory("Sides");
-		} else if (normalizedCategory.equalsIgnoreCase("Drinks") || normalizedCategory.equalsIgnoreCase("Drink") || normalizedCategory.equalsIgnoreCase("Beverages")) {
-			selectedProduct = getRandomProductFromCategory("Drinks");
-		} else if (normalizedCategory.equalsIgnoreCase("McCafé") || normalizedCategory.equalsIgnoreCase("McCafe") || normalizedCategory.equalsIgnoreCase("Coffee")) {
-			selectedProduct = getRandomProductFromCategory("McCafé");
-		} else if (normalizedCategory.equalsIgnoreCase("Sweets") || normalizedCategory.equalsIgnoreCase("Sweet") || normalizedCategory.equalsIgnoreCase("Desserts")) {
-			selectedProduct = getRandomProductFromCategory("Sweets");
-		} else if (normalizedCategory.equalsIgnoreCase("Other") || normalizedCategory.equalsIgnoreCase("Others")) {
-			selectedProduct = getRandomProductFromCategory("Other");
-		} else {
-			LoggerHelper.info("Unknown menu category: " + menuCategory + ". Defaulting to Sandwiches.");
-			selectedProduct = getRandomProductFromCategory("Sandwiches");
-		}
+        // Map common variations to standard category names and get random item
+        if (normalizedCategory.equalsIgnoreCase("Sandwiches") || normalizedCategory.equalsIgnoreCase("Sandwich")) {
+            selectedProduct = getRandomProductFromCategory("Sandwiches");
+        } else if (normalizedCategory.equalsIgnoreCase("Chicken")) {
+            selectedProduct = getRandomProductFromCategory("Chicken");
+        } else if (normalizedCategory.equalsIgnoreCase("Meals") || normalizedCategory.equalsIgnoreCase("Meal")) {
+            selectedProduct = getRandomProductFromCategory("Meals");
+        } else if (normalizedCategory.equalsIgnoreCase("HappyMeals") || normalizedCategory.equalsIgnoreCase("Happy Meals")) {
+            selectedProduct = getRandomProductFromCategory("Happy-Meals");
+        } else if (normalizedCategory.equalsIgnoreCase("Sides") || normalizedCategory.equalsIgnoreCase("Side")) {
+            selectedProduct = getRandomProductFromCategory("Sides");
+        } else if (normalizedCategory.equalsIgnoreCase("Drinks") || normalizedCategory.equalsIgnoreCase("Drink") || normalizedCategory.equalsIgnoreCase("Beverages")) {
+            selectedProduct = getRandomProductFromCategory("Drinks");
+        } else if (normalizedCategory.equalsIgnoreCase("McCafé") || normalizedCategory.equalsIgnoreCase("McCafe") || normalizedCategory.equalsIgnoreCase("Coffee")) {
+            selectedProduct = getRandomProductFromCategory("McCafé");
+        } else if (normalizedCategory.equalsIgnoreCase("Sweets") || normalizedCategory.equalsIgnoreCase("Sweet") || normalizedCategory.equalsIgnoreCase("Desserts")) {
+            selectedProduct = getRandomProductFromCategory("Sweets");
+        } else if (normalizedCategory.equalsIgnoreCase("Other") || normalizedCategory.equalsIgnoreCase("Others")) {
+            selectedProduct = getRandomProductFromCategory("Other");
+        } else {
+            LoggerHelper.info("Unknown menu category: " + menuCategory + ". Defaulting to Sandwiches.");
+            selectedProduct = getRandomProductFromCategory("Sandwiches");
+        }
 
-		LoggerHelper.info("Step 3: Randomly selected item: " + selectedProduct + " from category: " + menuCategory);
+        LoggerHelper.info("Step 3: Randomly selected item: " + selectedProduct + " from category: " + menuCategory);
 
-		// STEP 3: Select the product by clicking on it using XPath selector
-		// The [1] at the end ensures we only get the FIRST match
-		String buttonId =  selectedProduct.replace(" ", "_").replace("'", "_");
-		LoggerHelper.info("Step 4: Clicking on product button with ID containing: " + buttonId);
+        // STEP 3: Select the product by clicking on it using XPath selector
+        // The [1] at the end ensures we only get the FIRST match
+        String buttonId = selectedProduct.replace(" ", "_").replace("'", "_");
+        LoggerHelper.info("Step 4: Clicking on product button with ID containing: " + buttonId);
 
-		// Use XPath with contains for flexible matching but [1] to get only first result
-		// This prevents clicking multiple items if names are similar
-		String xpathSelector = "//div[@id='menu-group-header-"+menuCategory.toLowerCase().replace(" ", "-") +"']//div[contains(@id,'"+buttonId+"')][contains(@data-cy,'button_product')][1]";
-		LoggerHelper.info("Using XPath selector (first match only): " + xpathSelector);
+        // Use XPath with contains for flexible matching but [1] to get only first result
+        // This prevents clicking multiple items if names are similar
+        String xpathSelector = "//div[@id='menu-group-header-" + menuCategory.toLowerCase().replace(" ", "-") + "']//div[contains(@id,'" + buttonId + "')][contains(@data-cy,'button_product')][1]";
+        LoggerHelper.info("Using XPath selector (first match only): " + xpathSelector);
 
-		ActionHelper.waitAndClickOptionsTimeout(
-				new McdLocator(page.getByLocator(xpathSelector)),
-				"Selected random " + menuCategory + " item: " + selectedProduct,
-				10000
-		);
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(xpathSelector)),
+                "Selected random " + menuCategory + " item: " + selectedProduct,
+                10000
+        );
 
-		// STEP 4: Validate the selected product appears on the Sales Panel
-		ActionHelper.waitForSpecifiedVisibility(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", selectedProduct))),
-				"Confirmed selected product '" + selectedProduct + "' is displayed on Sales Panel",
-				true,
-				5000);
+        // STEP 4: Validate the selected product appears on the Sales Panel
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", selectedProduct))),
+                "Confirmed selected product '" + selectedProduct + "' is displayed on Sales Panel",
+                true,
+                5000);
         // STEP 5: If there are sub-product choices (e.g., sauce, drink, toy), select those as well
-		selectSubProductORChoices();
+        selectSubProductORChoices();
 
-		return selectedProduct;
-	}
+        return selectedProduct;
+    }
+
     // This helper method extracts all products under a category and randomly selects one
-	public void selectSubProductORChoices() {
+    public void selectSubProductORChoices() {
 
-		if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")))).isVisible()) {
-			{
-				int subProductQuantity = 1;
-				String subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
-				LoggerHelper.info("Sub product text on sales panel: " + subProductText);
-				if (subProductText.toLowerCase().contains("sauce")) {
-					String quantityStr = subProductText.replaceAll("\\D+", ""); // Remove all non-digits
-					if (!quantityStr.isEmpty()) {
-						subProductQuantity = Integer.parseInt(quantityStr);
-					}
+        if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+                int subProductQuantity = 1;
+                String subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
+                LoggerHelper.info("Sub product text on sales panel: " + subProductText);
+                if (subProductText.toLowerCase().contains("sauce")) {
+                    String quantityStr = subProductText.replaceAll("\\D+", ""); // Remove all non-digits
+                    if (!quantityStr.isEmpty()) {
+                        subProductQuantity = Integer.parseInt(quantityStr);
+                    }
 
-					// Get all available sauce options from the container
+                    // Get all available sauce options from the container
 
-					Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
-					int totalSauces = sauceOptions.count();
-					LoggerHelper.info("Total available sauces: " + totalSauces);
+                    Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
+                    int totalSauces = sauceOptions.count();
+                    LoggerHelper.info("Total available sauces: " + totalSauces);
 
-					List<Integer> availableIndices = new ArrayList<>();
-					for (int i = 0; i < totalSauces; i++) {
-						availableIndices.add(i);
-					}
+                    List<Integer> availableIndices = new ArrayList<>();
+                    for (int i = 0; i < totalSauces; i++) {
+                        availableIndices.add(i);
+                    }
 
-					Random random = new Random();
-					for (int i = 0; i < subProductQuantity; i++) {
-						if (availableIndices.isEmpty()) {
-							LoggerHelper.info("Not enough unique sauce options available");
-							break;
-						}
+                    Random random = new Random();
+                    for (int i = 0; i < subProductQuantity; i++) {
+                        if (availableIndices.isEmpty()) {
+                            LoggerHelper.info("Not enough unique sauce options available");
+                            break;
+                        }
 
-						// Pick a random index from available options
-						int randomIndex = availableIndices.remove(random.nextInt(availableIndices.size()));
+                        // Pick a random index from available options
+                        int randomIndex = availableIndices.remove(random.nextInt(availableIndices.size()));
 
-						// Click on the randomly selected sauce
-						String selectedSauce = "xpath=//div[contains(@data-cy,'order-item-selection')][" + (randomIndex + 1) + "]"; // +1 because XPath is 1-indexed
-						LoggerHelper.info("SelectSauce:" + selectedSauce);
+                        // Click on the randomly selected sauce
+                        String selectedSauce = "xpath=//div[contains(@data-cy,'order-item-selection')][" + (randomIndex + 1) + "]"; // +1 because XPath is 1-indexed
+                        LoggerHelper.info("SelectSauce:" + selectedSauce);
 
-						ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(selectedSauce)), "Selected sauce " + (i + 1), 5000);
-						commonUtils.waitForMilliseconds(5000);
-						if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")))).isVisible()) {
-							{
-								subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
-								LoggerHelper.info("Sub product text on sales panel: " + subProductText);
-								if (subProductText.toLowerCase().contains("drink")) {
-									ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Missing Drink button", 5000);
-									ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
-								}
-								if (subProductText.toLowerCase().contains("toy")) {
-									if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText","Select Toy"))).isVisible()) {
-										ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText","Select Toy"))), "Clicked on Select Toy button", 5000);
-									} else {
-										ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Toy button", 5000);
-									}
-									ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);
-									ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText","Choose your drink"))), "Clicked on Select Missing drink button", 5000);
-									ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
-								}
-							}
-						}
-					}
-				}
-				if (subProductText.toLowerCase().contains("drink")) {
-					ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Missing Drink button", 5000);
-					ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
-				}
-				if (subProductText.toLowerCase().contains("toy")) {
-					if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")))).isVisible()) {
-						{
-							if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText","Select Toy"))).isVisible()) {
-								ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText","Select Toy"))), "Clicked on Select Toy button", 5000);
-							} else {
-								ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Toy button", 5000);
-							}
-							ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);
-							ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText","Choose your drink"))), "Clicked on Select Missing drink button", 5000);
-							ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
-						}
-					}
-				}
-			}
-		}
+                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(selectedSauce)), "Selected sauce " + (i + 1), 5000);
+                        commonUtils.waitForMilliseconds(5000);
+                        if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+                                subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
+                                LoggerHelper.info("Sub product text on sales panel: " + subProductText);
+                                if (subProductText.toLowerCase().contains("drink")) {
+                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Missing Drink button", 5000);
+                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
+                                }
+                                if (subProductText.toLowerCase().contains("toy")) {
+                                    if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))).isVisible()) {
+                                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))), "Clicked on Select Toy button", 5000);
+                                    } else {
+                                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Toy button", 5000);
+                                    }
+                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);
+                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Select Missing drink button", 5000);
+                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
+                                }
+                        }
+                    }
+                }
+                if (subProductText.toLowerCase().contains("drink")) {
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Missing Drink button", 5000);
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
+                }
+                if (subProductText.toLowerCase().contains("toy")) {
+                    if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
 
-	}
-	// Overloaded methods for convenience when not all parameters are needed
-	public String selectRandomProduct(String menuCategory) {
-		return selectRandomProduct(menuCategory, null, null, null);
-	}
+                            if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))).isVisible()) {
+                                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))), "Clicked on Select Toy button", 5000);
+                            } else {
+                                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Toy button", 5000);
+                            }
+                            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);
+                            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Select Missing drink button", 5000);
+                            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
 
-	// This method allows selecting a random product with dayPart but without quantity and size
-	public String selectRandomProduct(String menuCategory, String dayPart) {
-		return selectRandomProduct(menuCategory, dayPart, null, null);
-	}
+                    }
+                }
+        }
+    }
+
+    // Overloaded methods for convenience when not all parameters are needed
+    public String selectRandomProduct(String menuCategory) {
+        return selectRandomProduct(menuCategory, null, null, null);
+    }
+
+    // This method allows selecting a random product with dayPart but without quantity and size
+    public String selectRandomProduct(String menuCategory, String dayPart) {
+        return selectRandomProduct(menuCategory, dayPart, null, null);
+    }
+
     // This method allows selecting a random product with quantity but without dayPart and size
-	public String selectRandomProduct(String menuCategory, String dayPart, String quantity) {
-		return selectRandomProduct(menuCategory, dayPart, quantity, null);
-	}
+    public String selectRandomProduct(String menuCategory, String dayPart, String quantity) {
+        return selectRandomProduct(menuCategory, dayPart, quantity, null);
+    }
+
     // This method allows selecting a random product with size but without dayPart and quantity
-	private String getRandomProductFromCategory(String category) {
-		List<String> availableItems = new ArrayList<>();
-		String categoryId = category.toLowerCase();
+    private String getRandomProductFromCategory(String category) {
+        List<String> availableItems = new ArrayList<>();
+        String categoryId = category.toLowerCase();
 
-		// Locate the menu category section using the header ID pattern from your DOM
-		String menuGroupSelector = "#menu-group-header-" + categoryId;
-		LoggerHelper.info("✓ Menu category section found: " + menuGroupSelector);
+        // Locate the menu category section using the header ID pattern from your DOM
+        String menuGroupSelector = "#menu-group-header-" + categoryId;
+        LoggerHelper.info("✓ Menu category section found: " + menuGroupSelector);
 
-		// DO NOT click on category header here - it causes default selection of first item!
-		// Category is already selected in the calling method (selectRandomProduct)
-		// Just wait for visibility to ensure category is loaded
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(menuGroupSelector)), "Confirm " + category + " section is visible", true, 2000);
+        // DO NOT click on category header here - it causes default selection of first item!
+        // Category is already selected in the calling method (selectRandomProduct)
+        // Just wait for visibility to ensure category is loaded
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(menuGroupSelector)), "Confirm " + category + " section is visible", true, 2000);
 
-		// Find all buttons within this category that have data-cy attribute starting with "button_product_"
-		Locator categorySection = page.getByLocator(menuGroupSelector);
-		Locator productButtons = categorySection.locator("[data-cy^='button_product_']");
+        // Find all buttons within this category that have data-cy attribute starting with "button_product_"
+        Locator categorySection = page.getByLocator(menuGroupSelector);
+        Locator productButtons = categorySection.locator("[data-cy^='button_product_']");
 
-		// Get the count of available products
-		int productCount = productButtons.count();
+        // Get the count of available products
+        int productCount = productButtons.count();
 
-		// Limit to first 5 items for better performance and faster test execution
-		int maxItems = Math.min(5, productCount);
-		LoggerHelper.info("Total products available: " + productCount + ", fetching first " + maxItems + " items");
+        // Limit to first 5 items for better performance and faster test execution
+        int maxItems = Math.min(5, productCount);
+        LoggerHelper.info("Total products available: " + productCount + ", fetching first " + maxItems + " items");
 
-		// Extract the product name from each button (it's in the h2 tag) - only first 5
-		for (int i = 0; i < maxItems; i++) {
-			Locator productButton = productButtons.nth(i);
-			Locator h2Element = productButton.locator("h2");
-			if (h2Element.count() > 0) {
-				String productName = h2Element.textContent().trim();
-				// Only add non-empty product names
-				if (!productName.isEmpty()) {
-					availableItems.add(productName);
-					LoggerHelper.info("  ✓ Found menu item [" + (i + 1) + "]: " + productName);
-				}
-			}
-		}
-		// If we found items, select a random one
-		if (!availableItems.isEmpty()) {
-			Random random = new Random();
-			String selectedItem = availableItems.get(random.nextInt(availableItems.size()));
-			LoggerHelper.info("SUCCESS: Fetched " + availableItems.size() + " items from " + category + " (limited to first 5)");
-			LoggerHelper.info("Randomly selected: " + selectedItem);
-			return selectedItem;
-		} else {
-			LoggerHelper.info(" No valid items extracted from category '" + category + "'. Using fallback.");
-			return null;
-		}
+        // Extract the product name from each button (it's in the h2 tag) - only first 5
+        for (int i = 0; i < maxItems; i++) {
+            Locator productButton = productButtons.nth(i);
+            Locator h2Element = productButton.locator("h2");
+            if (h2Element.count() > 0) {
+                String productName = h2Element.textContent().trim();
+                // Only add non-empty product names
+                if (!productName.isEmpty()) {
+                    availableItems.add(productName);
+                    LoggerHelper.info("  ✓ Found menu item [" + (i + 1) + "]: " + productName);
+                }
+            }
+        }
+        // If we found items, select a random one
+        if (!availableItems.isEmpty()) {
+            Random random = new Random();
+            String selectedItem = availableItems.get(random.nextInt(availableItems.size()));
+            LoggerHelper.info("SUCCESS: Fetched " + availableItems.size() + " items from " + category + " (limited to first 5)");
+            LoggerHelper.info("Randomly selected: " + selectedItem);
+            return selectedItem;
+        } else {
+            LoggerHelper.info(" No valid items extracted from category '" + category + "'. Using fallback.");
+            return null;
+        }
 
-	}
+    }
 
+    public void clickNumpadBackButton() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.numpadBackButton"))), "Numpad Back > Button clicked");
+    }
+
+    public String currentOrderNumber() {
+        int num = panelInfo.getOrderNum();
+        String orderNum = "";
+        if (num < 10) {
+            orderNum = "Order #0" + num;
+        } else {
+            orderNum = "Order #" + num;
+
+        }
+        return orderNum;
+    }
     public void selectChickenMenu() {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenMenu"))), "Clicked on chicken Menu",0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenNuggetsMenu"))), "Chicken Nuggets Menu is present",

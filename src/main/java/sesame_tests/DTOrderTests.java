@@ -400,4 +400,40 @@ public class DTOrderTests {
         page.navigateToOrderTakingDT();
 
     }
+
+    @Test(groups = {"sanity"})
+    public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
+        LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
+        LoggerHelper.info("Starting CTR_T85115 DT-Validation HALO/HILO With Invalid & Valid Manager Authentication");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.productQuantity("16");
+        page.selectCategory("Drinks");
+        page.selectCoke();
+        page.clickNumpadBackButton();
+        page.selectLane("Lane 1");
+        page.productQuantity("16");
+        page.selectCategory("Drinks");
+        page.selectCoke();
+        page.handleHiloHalo();
+        page.confirmAndSubmitOrder(false);
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.productQuantity("5");
+        page.selectCategory("Chicken");
+        page.selectChickenMcNuggets();
+        page.clickNumpadBackButton();
+        page.selectDaypart("Lunch");
+        page.selectLane("Lane 1");
+        page.productQuantity("5");
+        page.selectCategory("Chicken");
+        page.selectChickenMcNuggets();
+        page.handleHiloHalo();
+        page.selectProduct("Ketchup Packet","Other","Lunch","30");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        cleanTest();
+    }
 }
