@@ -97,6 +97,22 @@ public class FCOrderRegressionTests {
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"regression"})
+	public void CTR_T86861_Verify_ShowMoreButton_AddGrillComponent() {
+		LoggerHelper.setTestName("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
+		LoggerHelper.info("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.validateCustomizationPanel("Add", true);  // true = validate Show More button
+		page.selectCustomization("Add","EXTRA","Mac Sauce","Pickle");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+
 
 	}
 }
