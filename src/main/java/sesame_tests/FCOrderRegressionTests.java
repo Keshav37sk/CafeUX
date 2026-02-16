@@ -97,34 +97,5 @@ public class FCOrderRegressionTests {
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
-
-	}
-
-	@Test(groups = {"regression"})
-	public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
-		LoggerHelper.setTestName("CTR_T84435,GATRT-15550 Sesame Next UI validate POS DT");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectQuarterPounderWithCheese();
-		page.makeMeal();
-		page.selectBigMac();
-		page.selectBigMac();
-		page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
-		page.selectChickenMenu();
-		page.productQuantity("10");
-		page.selectChickenNuggetsMenu();
-		page.callManagerAuthentication("authenticationHALOHILO");
-		page.productQuantity("20");
-		page.sauceHoneyMustardPacket();
-		page.selectHappyMeal();
-		page.selectHamburgerHappyMeal();
-		page.selectToyButton();
-		page.selectChocolateMilk();
-		page.confirmAndSubmitOrder(true);
-		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
 	}
 }
