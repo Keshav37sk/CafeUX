@@ -2540,7 +2540,7 @@ public class POSActionsBase {
 
                         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(selectedSauce)), "Selected sauce " + (i + 1), 5000);
                         commonUtils.waitForMilliseconds(5000);
-                        if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")))).isVisible()) {
+                        if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
                             {
                                 subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
                                 LoggerHelper.info("Sub product text on sales panel: " + subProductText);
@@ -2567,7 +2567,7 @@ public class POSActionsBase {
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
                 }
                 if (subProductText.toLowerCase().contains("toy")) {
-                    if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")))).isVisible()) {
+                    if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
                         {
                             if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))).isVisible()) {
                                 ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))), "Clicked on Select Toy button", 5000);
