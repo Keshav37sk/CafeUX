@@ -43,15 +43,15 @@ public class POSOperationsBase {
 	 * Performs manager authentication.5 Verifies that manager login prompts are
 	 * visible and enters the manager user and password.
 	 */
-	public void managerAuthentication(String idMsg, String pwdMsg) {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))),
-				"User ID Numpad 3");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(returnID("enter"))), "User ID Enter");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))),
-				"Password Numpad 3");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(returnID("enter"))), "Password Enter");
-		LoggerHelper.info("Clicked on 'Enter' button");
-	}
+    public void managerAuthentication(String idMsg, String pwdMsg) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
+                "User ID Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "User ID Enter");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
+                "Password Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Password Enter");
+        LoggerHelper.info("Clicked on 'Enter' button");
+    }
 
 	/**
 	 * login method for different cashier types.
@@ -201,26 +201,33 @@ public class POSOperationsBase {
 	 * the high quantity limit message is visible. If visible, performs manager
 	 * authentication. Logs the validation process.
 	 */
-	public void validateHILO() {
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.highQuantityLimitMsg"))),
-				"HILO pop up was not displayed");
-		// reportAssert(true,"HILO pop up was displayed", page.screenshot());
-		managerAuthentication("pos.highQuantityLimitMsg", "pos.managerPwdMsg");
-		// reportAssert(true,"HILO was validated", page.screenshot());
-	}
+    public void validateHILO(String msg) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
+                "HILO pop up was displayed : " +msg, true, 2000);
+        // reportAssert(true,"HILO pop up was displayed", page.screenshot());
+        managerAuthentication("sesameUX.mngIdMsg", "pos.managerPwdMsg");
+        LoggerHelper.info("HILO was validated");
+        // reportAssert(true,"HILO was validated", page.screenshot());
+    }
 
 	/**
 	 * Validate HALO pop up - when amount is more than amount limit. Checks if the
 	 * high amount limit message is visible. If visible, performs manager
 	 * authentication. Logs the validation process.
 	 */
-	public void validateHALO() {
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.highAmountLimitIdMsg"))),
-				"HALO pop up was not displayed");
-		// reportAssert(true,"HALO pop up was displayed", page.screenshot());
-		managerAuthentication("pos.highAmountLimitIdMsg", "pos.managerPwdMsg");
-		// reportAssert(true,"HALO was validated", page.screenshot());
-	}
+    public void validateHALO(String msg) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
+                "HILO pop up was displayed" +msg, true, 3000);
+        // reportAssert(true,"HALO pop up was displayed", page.screenshot());
+        managerAuthentication("sesameUX.mngIdMsg", "pos.managerPwdMsg");
+        LoggerHelper.info("HALO was validated");
+
+        // reportAssert(true,"HALO was validated", page.screenshot());
+    }
 
 	/**
 	 * Handle receiptPopUp - Base implementation. Delegates to market-specific
