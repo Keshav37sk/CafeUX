@@ -72,6 +72,59 @@ public class DTOrderRegressionTests {
 		page.navigateToOrderTakingDT();
 	}
     @Test(groups = {"regression"})
+    public void CTR_T85116_DT_Validate_Promo_Information_and_prices_in_Sale_Panel() {
+        LoggerHelper.setTestName("CTR-T85116 DT - Validate Promo 2 Big Mac for $5");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("2");
+        page.selectBigMac();
+        page.promotionPriceSalesPanel("2", "Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+
+    }
+
+    @Test(groups = {"regression"})
+    public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
+        LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
+        LoggerHelper.info("Starting CTR_T85115 DT-Validation HALO/HILO With Invalid & Valid Manager Authentication");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.productQuantity("16");
+        page.selectCategory("Drinks");
+        page.selectCoke();
+        page.clickNumpadBackButton();
+        page.selectLane("Lane 1");
+        page.productQuantity("16");
+        page.selectCategory("Drinks");
+        page.selectCoke();
+        page.handleHiloHalo();
+        page.confirmAndSubmitOrder(false);
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.productQuantity("5");
+        page.selectCategory("Chicken");
+        page.selectChickenMcNuggets();
+        page.clickNumpadBackButton();
+        page.selectDaypart("Lunch");
+        page.selectLane("Lane 1");
+        page.productQuantity("5");
+        page.selectCategory("Chicken");
+        page.selectChickenMcNuggets();
+        page.handleHiloHalo();
+        page.selectProduct("Ketchup Packet","Other","Lunch","30");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        cleanTest();
+    }
+
+    @Test(groups = {"regression"})
     public void CTR_T86984_DT_Coupon_A() {
         LoggerHelper.setTestName("CTR-T86984 Validate Coupon A at DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
