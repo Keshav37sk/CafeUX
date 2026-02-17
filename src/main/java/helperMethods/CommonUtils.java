@@ -481,7 +481,7 @@ public class CommonUtils {
 	public String replacePlaceholderValues(String configParamValue, String... paramValues) {
 		String locatorTemplate = prop.getProperty(configParamValue);
 		if (locatorTemplate == null) {
-			throw new IllegalArgumentException("No property found for key: " + configParamValue);
+			LoggerHelper.error("No property found for key: " + configParamValue);
 		}
 		String finalLocator = locatorTemplate;
 		for (int i = 0; i < paramValues.length; i++) {
