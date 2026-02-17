@@ -444,7 +444,6 @@ public class POSActionsBase {
             tableNum = Integer.parseInt(tableNumber);
         } catch (NumberFormatException e) {
             LoggerHelper.error("Invalid table number format: " + tableNumber);
-            throw new IllegalArgumentException("Table number must be a valid number: " + tableNumber);
         }
         // Enter the number on numpad
         enterNumberOnNumPad(tableNumber);
