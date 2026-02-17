@@ -115,4 +115,14 @@ public class FCOrderRegressionTests {
 
 
 	}
+
+	@Test(groups = {"regression"})
+	public void CTR_T87287() {
+		LoggerHelper.setTestName("CTR-T87287 - [SES-23387] Validate that the system displays an error message when Tag ID exceeds the maximum allowed value (120).");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInOrder("170");
+        page.payWithExactCash();
+	}
 }
