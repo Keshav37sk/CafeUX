@@ -107,12 +107,55 @@ public class FCOrderRegressionTests {
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
 		page.validateCustomizationPanel("Add", true);  // true = validate Show More button
-		page.selectCustomization("Add","EXTRA","Mac Sauce","Pickle");
+		page.selectCustomization("Add","EXTRA","Mac Sauce","Shredded Lettuce");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
+	}
 
+	@Test(groups = {"regression"})
+	public void CTR_T86860_Verify_ShowMoreButton_LightGrillComponent() {
+		LoggerHelper.setTestName("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
+		LoggerHelper.info("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.validateCustomizationPanel("Light", true);  // true = validate Show More button
+		page.selectCustomization("Light","LIGHT","Mac Sauce","Slivered Onions");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
+	@Test(groups = {"regression"})
+	public void CTR_T86834_Verify_SubGrillComponent() {
+		LoggerHelper.setTestName("CTR_T86834_Verify_SubGrillComponent");
+		LoggerHelper.info("CTR_T86834_Verify_SubGrillComponent");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.validateCustomizationPanel("Sub", false);  // true = validate Show More button
+		page.selectCustomization("Sub","SUB","Substitute Slivered Onions","Substitute Mayonnaise");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"regression"})
+	public void CTR_T86832_Verify_NoGrillComponent() {
+		LoggerHelper.setTestName("CTR_T86832_Verify_NoGrillComponent");
+		LoggerHelper.info("CTR_T86832_Verify_NoGrillComponent");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.validateCustomizationPanel("No", false);  // true = validate Show More button
+		page.selectCustomization("No","NO","Mac Sauce","Salt");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 }
