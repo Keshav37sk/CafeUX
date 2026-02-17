@@ -79,7 +79,7 @@ public class DTOrderRegressionTests {
         page.selectLane("Lane 1");
         page.productQuantity("2");
         page.selectBigMac();
-        page.promotionPriceSalesPanel();
+        page.promotionPriceSalesPanel("2", "Big Mac");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.navigateToOrderRecall();

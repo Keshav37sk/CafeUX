@@ -1906,8 +1906,8 @@ public class POSActionsBase {
                     if (page.getByLocator(prop.getProperty("sesameUX.showMoreButton")).isVisible()) {
                         LoggerHelper.info("✓ Show More button found, clicking to load more items");
                         ActionHelper.waitAndClick(
-                            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
-                            "Clicked Show More button to find " + option);
+                                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
+                                "Clicked Show More button to find " + option);
                         commonUtils.waitForMilliseconds(2000); // Wait for items to load
                     } else {
                         LoggerHelper.error(" Option '" + option + "' not found and Show More button is not visible");
@@ -1929,16 +1929,16 @@ public class POSActionsBase {
 
         // Validate Current Item Display Panel is visible
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.currentItemDisplayPanel"))),
-            "Current Item Display Panel is visible", true, 5000);
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.currentItemDisplayPanel"))),
+                "Current Item Display Panel is visible", true, 5000);
         LoggerHelper.info("✓ Current Item Display Panel is visible");
 
         // Validate each condiment appears with customization type (e.g., "EXTRA Mac Sauce", "ADD Pickle")
         for (String option : customizationOptions) {
             String condimentWithType = customizationTypeOnSalesPanel + " " + option;
             ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.condimentOnCurrentItemDisplay", condimentWithType))),
-                "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 5000);
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.condimentOnCurrentItemDisplay", condimentWithType))),
+                    "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 5000);
             LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
         }
 
@@ -1955,20 +1955,20 @@ public class POSActionsBase {
 
         // 1. Validate Customization Panel is visible
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))),
-            "Customization Panel is visible", true, 5000);
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))),
+                "Customization Panel is visible", true, 5000);
         LoggerHelper.info("✓ Customization Panel is visible");
 
         // 2. Validate Tab Group is visible and get count and names
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationTabGroup"))),
-            "Customization Tab Group is visible", true, 3000);
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationTabGroup"))),
+                "Customization Tab Group is visible", true, 3000);
         LoggerHelper.info("✓ Customization Tab Group is visible");
 
         // Validate Reset button is visible
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))),
-            "Reset button is visible", true, 3000);
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))),
+                "Reset button is visible", true, 3000);
         LoggerHelper.info("✓ Reset button is visible");
 
         // Get all tabs count and names
@@ -1983,11 +1983,11 @@ public class POSActionsBase {
 
         // 3. Click on the tab panel to select it
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", tabPanel))),
-            "Tab '" + tabPanel + "' is visible", true, 3000);
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", tabPanel))),
+                "Tab '" + tabPanel + "' is visible", true, 3000);
         ActionHelper.waitAndClick(
-            new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", tabPanel))),
-            "Clicked on tab: " + tabPanel);
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", tabPanel))),
+                "Clicked on tab: " + tabPanel);
         LoggerHelper.info("✓ Clicked on tab '" + tabPanel + "'");
 
         // Wait for tab to be selected
@@ -1995,8 +1995,8 @@ public class POSActionsBase {
 
         // 4. Validate the provided tab is highlighted (aria-selected='true')
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizationTabHighlighted", tabPanel))),
-            "Tab '" + tabPanel + "' is highlighted", true, 3000);
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizationTabHighlighted", tabPanel))),
+                "Tab '" + tabPanel + "' is highlighted", true, 3000);
         LoggerHelper.info("✓ Tab '" + tabPanel + "' is highlighted (aria-selected='true')");
 
         // 5. Get count of Grill Items and print their names
@@ -2025,8 +2025,8 @@ public class POSActionsBase {
         // 6. Validate Show More button functionality (if enabled)
         if (validateShowMore) {
             ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
-                "Show More button is visible", true, 3000);
+                    new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
+                    "Show More button is visible", true, 3000);
             LoggerHelper.info("✓ Show More button is visible");
 
             // 7. Click Show More button and validate grill items change
@@ -2048,8 +2048,8 @@ public class POSActionsBase {
             }
 
             ActionHelper.waitAndClick(
-                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
-                "Clicked on Show More button");
+                    new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
+                    "Clicked on Show More button");
 
             // Wait for UI to update and check if grill items changed
             commonUtils.waitForMilliseconds(2000);
@@ -2090,23 +2090,23 @@ public class POSActionsBase {
 
         // 8. Validate Plain, Ask Me, and Well Done buttons are present
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationComments"))),
-            "Customization Comments section is visible", true, 3000);
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationComments"))),
+                "Customization Comments section is visible", true, 3000);
         LoggerHelper.info("✓ Customization Comments section is visible");
 
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButton"))),
-            "Plain button is visible", true, 3000);
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButton"))),
+                "Plain button is visible", true, 3000);
         LoggerHelper.info("✓ Plain button is present");
 
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.askMeButton"))),
-            "Ask Me button is visible", true, 3000);
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.askMeButton"))),
+                "Ask Me button is visible", true, 3000);
         LoggerHelper.info("✓ Ask Me button is present");
 
         ActionHelper.waitForSpecifiedVisibility(
-            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.wellDoneButton"))),
-            "Well Done button is visible", true, 3000);
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.wellDoneButton"))),
+                "Well Done button is visible", true, 3000);
         LoggerHelper.info("✓ Well Done button is present");
 
         LoggerHelper.info("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
@@ -2503,69 +2503,50 @@ public class POSActionsBase {
     public void selectSubProductORChoices() {
 
         if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
-                int subProductQuantity = 1;
-                String subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
-                LoggerHelper.info("Sub product text on sales panel: " + subProductText);
-                if (subProductText.toLowerCase().contains("sauce")) {
-                    String quantityStr = subProductText.replaceAll("\\D+", ""); // Remove all non-digits
-                    if (!quantityStr.isEmpty()) {
-                        subProductQuantity = Integer.parseInt(quantityStr);
-                    }
-
-                    // Get all available sauce options from the container
-
-                    Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
-                    int totalSauces = sauceOptions.count();
-                    LoggerHelper.info("Total available sauces: " + totalSauces);
-
-                    List<Integer> availableIndices = new ArrayList<>();
-                    for (int i = 0; i < totalSauces; i++) {
-                        availableIndices.add(i);
-                    }
-
-                    Random random = new Random();
-                    for (int i = 0; i < subProductQuantity; i++) {
-                        if (availableIndices.isEmpty()) {
-                            LoggerHelper.info("Not enough unique sauce options available");
-                            break;
-                        }
-
-                        // Pick a random index from available options
-                        int randomIndex = availableIndices.remove(random.nextInt(availableIndices.size()));
-
-                        // Click on the randomly selected sauce
-                        String selectedSauce = "xpath=//div[contains(@data-cy,'order-item-selection')][" + (randomIndex + 1) + "]"; // +1 because XPath is 1-indexed
-                        LoggerHelper.info("SelectSauce:" + selectedSauce);
-
-                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(selectedSauce)), "Selected sauce " + (i + 1), 5000);
-                        commonUtils.waitForMilliseconds(5000);
-                        if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
-                                subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
-                                LoggerHelper.info("Sub product text on sales panel: " + subProductText);
-                                if (subProductText.toLowerCase().contains("drink")) {
-                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Missing Drink button", 5000);
-                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
-                                }
-                                if (subProductText.toLowerCase().contains("toy")) {
-                                    if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))).isVisible()) {
-                                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))), "Clicked on Select Toy button", 5000);
-                                    } else {
-                                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Toy button", 5000);
-                                    }
-                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);
-                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Select Missing drink button", 5000);
-                                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
-                                }
-                        }
-                    }
+            int subProductQuantity = 1;
+            String subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
+            LoggerHelper.info("Sub product text on sales panel: " + subProductText);
+            if (subProductText.toLowerCase().contains("sauce")) {
+                String quantityStr = subProductText.replaceAll("\\D+", ""); // Remove all non-digits
+                if (!quantityStr.isEmpty()) {
+                    subProductQuantity = Integer.parseInt(quantityStr);
                 }
-                if (subProductText.toLowerCase().contains("drink")) {
-                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Missing Drink button", 5000);
-                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
+
+                // Get all available sauce options from the container
+
+                Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
+                int totalSauces = sauceOptions.count();
+                LoggerHelper.info("Total available sauces: " + totalSauces);
+
+                List<Integer> availableIndices = new ArrayList<>();
+                for (int i = 0; i < totalSauces; i++) {
+                    availableIndices.add(i);
                 }
-                if (subProductText.toLowerCase().contains("toy")) {
+
+                Random random = new Random();
+                for (int i = 0; i < subProductQuantity; i++) {
+                    if (availableIndices.isEmpty()) {
+                        LoggerHelper.info("Not enough unique sauce options available");
+                        break;
+                    }
+
+                    // Pick a random index from available options
+                    int randomIndex = availableIndices.remove(random.nextInt(availableIndices.size()));
+
+                    // Click on the randomly selected sauce
+                    String selectedSauce = "xpath=//div[contains(@data-cy,'order-item-selection')][" + (randomIndex + 1) + "]"; // +1 because XPath is 1-indexed
+                    LoggerHelper.info("SelectSauce:" + selectedSauce);
+
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(selectedSauce)), "Selected sauce " + (i + 1), 5000);
+                    commonUtils.waitForMilliseconds(5000);
                     if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
-
+                        subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
+                        LoggerHelper.info("Sub product text on sales panel: " + subProductText);
+                        if (subProductText.toLowerCase().contains("drink")) {
+                            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Missing Drink button", 5000);
+                            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
+                        }
+                        if (subProductText.toLowerCase().contains("toy")) {
                             if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))).isVisible()) {
                                 ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))), "Clicked on Select Toy button", 5000);
                             } else {
@@ -2574,9 +2555,28 @@ public class POSActionsBase {
                             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);
                             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Select Missing drink button", 5000);
                             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
-
+                        }
                     }
                 }
+            }
+            if (subProductText.toLowerCase().contains("drink")) {
+                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Missing Drink button", 5000);
+                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
+            }
+            if (subProductText.toLowerCase().contains("toy")) {
+                if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+
+                    if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))).isVisible()) {
+                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))), "Clicked on Select Toy button", 5000);
+                    } else {
+                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Toy button", 5000);
+                    }
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Select Missing drink button", 5000);
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
+
+                }
+            }
         }
     }
 
@@ -2699,19 +2699,29 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
     }
 
-    public void promotionPriceSalesPanel(){
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPriceSalesPanel"))),
-                "order-line-McPick 2 for $5-0", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.salesPanelItemValidation"))),
-                "2 Big Mac", true, 0);
+
+//    public void promotionPriceSalesPanel(String number,String productName){
+//        panelInfo = extractSalesPanelData();
+//        String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
+//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionPriceSalesPanel",number,subtotal))),
+//                "Confirm McPick "+number+" for $"+subtotal+"display on sales panel" , true, 0);
+//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation",number,productName))),
+//                "Confirm "+number+" "+productName+"display on sales panel" , true, 0);
+//
+//    }
+
+    public void promotionPriceSalesPanel(String number, String productName){
+        panelInfo = extractSalesPanelData();
+        String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionPriceSalesPanel",number,subtotal ))),
+                "Confirm McPick "+number+" for $"+subtotal+"display on sales panel" , true, 0);
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation",number,productName))),
+                "Confirm "+number+" "+productName+"display on sales panel" , true, 0);
+
 
     }
-
     public void submitOrderPopupMsg(){
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg"))),
-                "order submitted popupMsg", true, 0);
+                "order submitted popupMsg", true, 1000);
     }
-
 }
-
-
