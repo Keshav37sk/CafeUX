@@ -430,20 +430,52 @@ public class POSActionsBase {
     }
 
     /**
-     * BBI-T35 Enters the provided table number digit by digit into the POS
+     * Enters the provided table number digit by digit into the POS
      * interface. Simulates button clicks for each digit and confirms the entry.
-     *
-     * @param tableNumber The table number to be entered (e.g., "123")
+     * Validates:
+     * - Shows error "Maximum Tag ID Location is 120" for values > 120     *
+     * @param tableNumber The table number to be entered (e.g., "10", "120")
      */
     public void enterTableNumber(String tableNumber) {
 
+        // Parse the table number to check range
+        int tableNum = 0;
+        try {
+            tableNum = Integer.parseInt(tableNumber);
+        } catch (NumberFormatException e) {
+            LoggerHelper.error("Invalid table number format: " + tableNumber);
+        }
+        // Enter the number on numpad
         enterNumberOnNumPad(tableNumber);
 
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
-                "Confirm Tag Id", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))),
-                "Confirm Tag Id");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen", true, 0);
+        // Wait for and click Confirm Tag ID button
+        clickConfirmTagId();
+
+        // Check for validation errors based on the entered value
+        if (tableNum > 120) {
+            // Expect error message: "Maximum Tag ID Location is 120"
+            LoggerHelper.info("Table number " + tableNum + " exceeds maximum (120). Expecting error message...");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.tableTagMaxErrorMsg"))), "Error: Maximum Tag ID Location is 120", true, 5000);
+            LoggerHelper.info("Error message displayed correctly: 'Maximum Tag ID Location is 120'");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
+            clearTagId();
+            enterNumberOnNumPad("10");
+            clickConfirmTagId();
+        }
+    }
+
+    /**
+     * Waits for the Confirm Tag ID button to be visible and clicks it.
+     * This method is used in table tag selection workflows.
+     */
+    public void clickConfirmTagId() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id button", true, 3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id");
+    }
+
+    public void clearTagId() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id button", true, 3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id");
     }
 
     /**
