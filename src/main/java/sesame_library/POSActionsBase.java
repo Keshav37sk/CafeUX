@@ -2699,17 +2699,6 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
     }
 
-
-//    public void promotionPriceSalesPanel(String number,String productName){
-//        panelInfo = extractSalesPanelData();
-//        String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
-//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionPriceSalesPanel",number,subtotal))),
-//                "Confirm McPick "+number+" for $"+subtotal+"display on sales panel" , true, 0);
-//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation",number,productName))),
-//                "Confirm "+number+" "+productName+"display on sales panel" , true, 0);
-//
-//    }
-
     public void promotionPriceSalesPanel(String number, String productName){
         panelInfo = extractSalesPanelData();
         String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
