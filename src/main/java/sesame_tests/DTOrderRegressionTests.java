@@ -164,7 +164,8 @@ public class DTOrderRegressionTests {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.selectProduct("Cheeseburger" ,"Sandwiches");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Big Mac Meal");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -198,7 +199,7 @@ public class DTOrderRegressionTests {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.selectProduct("McCrispy");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "2");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
