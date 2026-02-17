@@ -477,4 +477,16 @@ public class CommonUtils {
         java.text.SimpleDateFormat dateFormat = new java.text.SimpleDateFormat("yyyyMMdd");
         return dateFormat.format(new java.util.Date());
     }
+
+	public String replacePlaceholderValues(String configParamValue, String... paramValues) {
+		String locatorTemplate = prop.getProperty(configParamValue);
+		if (locatorTemplate == null) {
+			LoggerHelper.error("No property found for key: " + configParamValue);
+		}
+		String finalLocator = locatorTemplate;
+		for (int i = 0; i < paramValues.length; i++) {
+			finalLocator = finalLocator.replace("{" + i + "}", paramValues[i]);
+		}
+		return finalLocator;
+	}
 }
