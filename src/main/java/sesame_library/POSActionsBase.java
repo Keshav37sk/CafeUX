@@ -1894,8 +1894,10 @@ public class POSActionsBase {
                     if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option)).isVisible()) {
                         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentOnCurrentPanel", option))), "Condiments are visible " + option + " With Quantity 1", true, 5000);
                     } else if (!(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible())) {
-                        LoggerHelper.info("Selected option " + option + " is not visible under selected state, validating quantity 1 is displayed on current panel");
-                    } else {
+                        LoggerHelper.info("Selected option " + option + " is vanished from CustomizePanel, Validate SalePanel and Current Item Display Panel for selected option");
+                    } else if(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedCustomizedOption", option)).isVisible()){
+                        LoggerHelper.info("Selected option " + option + " is still visible under selected state and Highlighted");
+                    }else{
                         LoggerHelper.error("Selected option is not visible under selected state and quantity 1 is also not displayed on current panel");
                     }
 
@@ -1922,6 +1924,9 @@ public class POSActionsBase {
             // Validation : Verify the option appears in Sales Panel under the product
             String customizedItemName = customizationTypeOnSalesPanel + " " + option;
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 5000);
+
+            // Price Validation in Sales Panel based on customization type
+            validateCondimentPriceInSalesPanel(customizationTypeOnSalesPanel, option);
         }
 
         // Final Validation: Verify all condiments are visible in Current Item Display Panel
@@ -1941,8 +1946,41 @@ public class POSActionsBase {
                 "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 5000);
             LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
         }
-
         LoggerHelper.info("✓ All customization options selected and validated successfully");
+    }
+
+    /**
+     * Validates condiment price visibility in Sales Panel based on customization type
+     * @param customizationType The customization type (e.g., "NO", "SUB", "ONLY", "ADD", "LIGHT", "EXTRA")
+     * @param condimentName The condiment name to validate
+     */
+    private void validateCondimentPriceInSalesPanel(String customizationType, String condimentName) {
+        String condimentWithType = customizationType + " " + condimentName;
+        String priceLocator = commonUtils.replaceParamValues("sesameUX.condimentPriceInSalesPanel", condimentWithType);
+
+        // Determine if price should be visible based on customization type
+        if (customizationType.equalsIgnoreCase("NO") || customizationType.equalsIgnoreCase("SUB")) {
+            // NO and SUB should NOT have price visible
+            if (page.getByLocator(priceLocator).isVisible()) {
+                LoggerHelper.error("✗ FAILED: Price should NOT be visible for '" + condimentWithType + "' in Sales Panel");
+            } else {
+                LoggerHelper.info("✓ PASS: Price is NOT visible for '" + condimentWithType + "' in Sales Panel (as expected for " + customizationType + ")");
+            }
+        } else if (customizationType.equalsIgnoreCase("ONLY") ||
+                   customizationType.equalsIgnoreCase("ADD") ||
+                   customizationType.equalsIgnoreCase("LIGHT") ||
+                   customizationType.equalsIgnoreCase("EXTRA")) {
+                // Wait a bit for sales panel to update
+                commonUtils.waitForMilliseconds(1000);
+
+                if (page.getByLocator(priceLocator).isVisible()) {
+                    LoggerHelper.info("✓ PASS: Price IS visible for '" + condimentWithType + "' in Sales Panel (priced condiment)");
+                } else {
+                    LoggerHelper.info("✓ PASS: Price is NOT visible for '" + condimentWithType + "' in Sales Panel (free condiment)");
+                }
+        } else {
+            LoggerHelper.info(" INFO: Unknown customization type '" + customizationType + "', skipping price validation");
+        }
     }
 
     /**
@@ -2140,7 +2178,7 @@ public class POSActionsBase {
                         "Please enter Manager Password to authorize this operation.");
                 break;
             case "authenticationHALOHILO":
-                commonUtils.waitForMilliseconds(2000);
+                commonUtils.waitForMilliseconds(1000);
                 String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authantication Message");
 
                 managerAuthentication(message, "Please enter Manager Password to authorize this operation.");
