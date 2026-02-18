@@ -2483,7 +2483,7 @@ public class POSActionsBase {
     }
 
     // This method allows selecting a product with size but without dayPart and quantity
-    private void selectSize(String size) {
+    public void selectSize(String size) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size", size))), "Confirm " + size + " Size button is present", true, 2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size", size))), "Click on " + size + " Size Button");
     }

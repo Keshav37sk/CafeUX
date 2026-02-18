@@ -210,4 +210,19 @@ public class DTOrderRegressionTests {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"regression"})
+    public void CTR_T84477_validate_Single_item_large_drink_POS_DT() {
+        LoggerHelper.setTestName("CTR_T84477,GATRT-15551 Validate single item large drink POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectSize("L");
+        page.selectProduct("Medium Minute Maid Orange Juice","Drinks");
+        page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
