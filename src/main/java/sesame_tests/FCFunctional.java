@@ -13,7 +13,7 @@ import sesame_library.POSActionsFactory;
 import java.io.FileInputStream;
 import java.util.Properties;
 
-public class FCOrderRegressionTests {
+public class FCFunctional {
     String FILE_PATH = "src/main/resources/configProperties/us.properties";
     Properties prop = new Properties();
     PlaywrightManager playwrightManager;
@@ -25,7 +25,7 @@ public class FCOrderRegressionTests {
             prop.load(new FileInputStream(FILE_PATH));
             playwrightManager = PlaywrightManager.getInstance();
             playwrightManager.startPlaywrightSession();
-            LoggerHelper.createReport("FC Automation", "FC-Auto");
+            LoggerHelper.createReport("FC Functional Automation", "FC-Func-Auto");
             ExecutionParameters.aiLocatorHandling = false;
         } catch (Exception e) {
             e.printStackTrace();
@@ -44,7 +44,7 @@ public class FCOrderRegressionTests {
 		LoggerHelper.generateReport();
 	}
 
-	@Test(groups = {"regression"})
+	@Test(groups = {"functional"})
 	public void CTR_T87315() {
 		LoggerHelper.setTestName("CTR-T87315 - [SES-23273] Verify Table Tag selection does not appear before clicking Eat-In button");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -54,7 +54,7 @@ public class FCOrderRegressionTests {
 		page.payWithExactCash();
 	}
 
-	@Test(groups = {"regression"})
+	@Test(groups = {"functional"})
 	public void CTR_T86925_FC_Discount_displays_confirmation_alert() {
 		LoggerHelper.setTestName("CTR-T86925 FC-discount updates the order and displays confirmation alert");
 		LoggerHelper.info("Starting CTR-T86925 FC-discount updates the order and displays confirmation alert");
@@ -69,7 +69,7 @@ public class FCOrderRegressionTests {
 		page.payWithExactCash();
 	}
 
-	@Test(groups = { "regression" })
+	@Test(groups = { "functional" })
 	public void CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel() {
 		LoggerHelper.setTestName("CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel");
 		LoggerHelper.info("CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel");
@@ -99,7 +99,7 @@ public class FCOrderRegressionTests {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = {"regression"})
+	@Test(groups = {"functional"})
 	public void CTR_T86861_Verify_ShowMoreButton_AddGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
 		LoggerHelper.info("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
@@ -114,7 +114,7 @@ public class FCOrderRegressionTests {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = {"regression"})
+	@Test(groups = {"functional"})
 	public void CTR_T86860_Verify_ShowMoreButton_LightGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
 		LoggerHelper.info("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
@@ -129,7 +129,7 @@ public class FCOrderRegressionTests {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = {"regression"})
+	@Test(groups = {"functional"})
 	public void CTR_T86834_Verify_SubGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86834_Verify_SubGrillComponent");
 		LoggerHelper.info("CTR_T86834_Verify_SubGrillComponent");
@@ -144,7 +144,7 @@ public class FCOrderRegressionTests {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = {"regression"})
+	@Test(groups = {"functional"})
 	public void CTR_T86832_Verify_NoGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86832_Verify_NoGrillComponent");
 		LoggerHelper.info("CTR_T86832_Verify_NoGrillComponent");
@@ -159,7 +159,7 @@ public class FCOrderRegressionTests {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = {"regression"})
+	@Test(groups = {"functional"})
 	public void CTR_T87287() {
 		LoggerHelper.setTestName("CTR-T87287 - [SES-23387] Validate that the system displays an error message when Tag ID exceeds the maximum allowed value (120).");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);

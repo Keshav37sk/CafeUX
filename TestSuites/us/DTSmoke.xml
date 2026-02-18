@@ -3,15 +3,15 @@
 	<listeners>
 		<listener class-name="testNG.RetryListener"></listener>
 	</listeners>
-	<test name="DT Order Sanity">
+	<test name="DT Order Smoke">
 		<groups>
 			<run>
-				<include name="sanity" />
+				<include name="smoke" />
 			</run>
 		</groups>
 
 		<classes>
-			<class name="sesame_tests.DTOrderTests" />
+			<class name="sesame_tests.DTSmoke" />
 		</classes>
 	</test>
 </suite>

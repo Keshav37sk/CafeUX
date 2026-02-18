@@ -13,7 +13,7 @@ import sesame_library.POSActionsFactory;
 import java.io.FileInputStream;
 import java.util.Properties;
 
-public class DTOrderRegressionTests {
+public class DTFunctional {
     String FILE_PATH = "src/main/resources/configProperties/us.properties";
     Properties prop = new Properties();
     PlaywrightManager playwrightManager;
@@ -25,7 +25,7 @@ public class DTOrderRegressionTests {
             prop.load(new FileInputStream(FILE_PATH));
             playwrightManager = PlaywrightManager.getInstance();
             playwrightManager.startPlaywrightSession();
-            LoggerHelper.createReport("DT Automation", "DT-Auto");
+            LoggerHelper.createReport("DT Functional Automation", "DT-Func-Auto");
             ExecutionParameters.aiLocatorHandling = false;
         } catch (Exception e) {
             e.printStackTrace();
@@ -44,7 +44,7 @@ public class DTOrderRegressionTests {
 		LoggerHelper.generateReport();
 	}
 
-	@Test(groups = {"regression"})
+	@Test(groups = {"functional"})
 	public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
 		LoggerHelper.setTestName("CTR_T84435,GATRT-15550 Sesame Next UI validate POS DT");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -71,7 +71,7 @@ public class DTOrderRegressionTests {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
-    @Test(groups = {"regression"})
+    @Test(groups = {"functional"})
     public void CTR_T85116_DT_Validate_Promo_Information_and_prices_in_Sale_Panel() {
         LoggerHelper.setTestName("CTR-T85116 DT - Validate Promo 2 Big Mac for $5");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -88,7 +88,7 @@ public class DTOrderRegressionTests {
 
     }
 
-    @Test(groups = {"regression"})
+    @Test(groups = {"functional"})
     public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
         LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
         LoggerHelper.info("Starting CTR_T85115 DT-Validation HALO/HILO With Invalid & Valid Manager Authentication");
@@ -124,7 +124,7 @@ public class DTOrderRegressionTests {
         cleanTest();
     }
 
-    @Test(groups = {"regression"})
+    @Test(groups = {"functional"})
     public void CTR_T86984_DT_Coupon_A() {
         LoggerHelper.setTestName("CTR-T86984 Validate Coupon A at DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -141,7 +141,7 @@ public class DTOrderRegressionTests {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"regression"})
+    @Test(groups = {"functional"})
     public void CTR_T86126_DT_Coupon_B() {
         LoggerHelper.setTestName("CTR-T86126 Validate Coupon B at DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -158,7 +158,7 @@ public class DTOrderRegressionTests {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"regression"})
+    @Test(groups = {"functional"})
     public void CTR_T86942_DT_Coupon_C() {
         LoggerHelper.setTestName("CTR-T86942 Validate Coupon C at DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -176,7 +176,7 @@ public class DTOrderRegressionTests {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"regression"})
+    @Test(groups = {"functional"})
     public void CTR_T86981_DT_Coupon_D() {
         LoggerHelper.setTestName("CTR-T86981 Validate Coupon D at DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -193,7 +193,7 @@ public class DTOrderRegressionTests {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"regression"})
+    @Test(groups = {"functional"})
     public void CTR_T86983_DT_Coupon_E() {
         LoggerHelper.setTestName("CTR-T86983 Validate Coupon E at DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -210,7 +210,7 @@ public class DTOrderRegressionTests {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"regression"})
+    @Test(groups = {"functional"})
     public void CTR_T84477_validate_Single_item_large_drink_POS_DT() {
         LoggerHelper.setTestName("CTR_T84477,GATRT-15551 Validate single item large drink POS DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
