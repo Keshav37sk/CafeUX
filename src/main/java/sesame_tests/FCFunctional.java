@@ -19,7 +19,7 @@ public class FCFunctional {
     PlaywrightManager playwrightManager;
     String market = "US";
 
-    @BeforeSuite
+    @BeforeSuite(groups = {"functional"})
     public void setupEnv() {
         try {
             prop.load(new FileInputStream(FILE_PATH));
@@ -32,14 +32,14 @@ public class FCFunctional {
         }
     }
 
-	@AfterMethod
+	@AfterMethod(groups = {"functional"})
 	public void cleanTest() {
 		LoggerHelper.info("Cleaning up tests");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.cleanUp("FC");
 	}
 
-	@AfterSuite
+	@AfterSuite(groups = {"functional"})
 	public void finishSuite() {
 		LoggerHelper.generateReport();
 	}
