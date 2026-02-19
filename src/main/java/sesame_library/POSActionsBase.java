@@ -2047,7 +2047,7 @@ public class POSActionsBase {
      * @param tabPanel         The tab panel name to validate (e.g., "Add", "No", "Light", "Only", "Sub")
      * @param validateShowMore If true, validates Show More button functionality and grill items change
      */
-    public void validateCustomizationPanel(String tabPanel, boolean validateShowMore) {
+    public void validateCustomizationPanel(String tabPanel, boolean validateShowMore, boolean validatePlain,boolean validateAskMe,boolean validateWellDone) {
         LoggerHelper.info("Starting validation of Customization Panel for tab: " + tabPanel + " (Show More validation: " + validateShowMore + ")");
 
         // 1. Validate Customization Panel is visible
@@ -2189,22 +2189,21 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationComments"))),
                 "Customization Comments section is visible", true, 3000);
-        LoggerHelper.info("✓ Customization Comments section is visible");
 
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButton"))),
-                "Plain button is visible", true, 3000);
-        LoggerHelper.info("✓ Plain button is present");
+                "Plain button is visible", validatePlain, 3000);
+
 
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.askMeButton"))),
-                "Ask Me button is visible", true, 3000);
-        LoggerHelper.info("✓ Ask Me button is present");
+                "Ask Me button is visible", validateAskMe, 3000);
+
 
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.wellDoneButton"))),
-                "Well Done button is visible", true, 3000);
-        LoggerHelper.info("✓ Well Done button is present");
+                "Well Done button is visible", validateWellDone, 3000);
+
 
         LoggerHelper.info("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
     }
@@ -2457,7 +2456,7 @@ public class POSActionsBase {
      * </pre>
      */
     public void selectProduct(String productName) {
-        String buttonId = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']";
+        String buttonId = " (//div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "'])[1]";
         LoggerHelper.info("Looking for button with ID: " + buttonId);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(buttonId)), "Confirm button for product '" + productName + "' is present", true, 5000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected menu item: " + productName, 5000);

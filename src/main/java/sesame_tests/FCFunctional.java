@@ -106,7 +106,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.validateCustomizationPanel("Add", true);  // true = validate Show More button
+		page.validateCustomizationPanel("Add", true,true,true,true);  // true = validate Show More button
 		page.selectCustomization("Add","EXTRA","Mac Sauce","Shredded Lettuce");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
@@ -121,7 +121,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.validateCustomizationPanel("Light", true);  // true = validate Show More button
+		page.validateCustomizationPanel("Light", true,true,true,true);  // true = validate Show More button
 		page.selectCustomization("Light","LIGHT","Mac Sauce","Slivered Onions");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
@@ -136,7 +136,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.validateCustomizationPanel("Sub", false);  // true = validate Show More button
+		page.validateCustomizationPanel("Sub", false,true,true,true);  // true = validate Show More button
 		page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
@@ -151,7 +151,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.validateCustomizationPanel("No", false);  // true = validate Show More button
+		page.validateCustomizationPanel("No", false,true,true,true);  // true = validate Show More button
 		page.selectCustomization("No","NO","Mac Sauce","Salt");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
@@ -177,6 +177,20 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
 		page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+	@Test(groups = {"functional"})
+	public void CTR_T86836_Verify_ShowMore_Add_GrillComponent() {
+		LoggerHelper.setTestName("CTR_T86836_Verify_ShowMore_Add_GrillComponent");
+		LoggerHelper.info("CTR_T86836_GATRT-15628_Verify_ShowMore_Add_GrillComponent");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Small Premium Roast Coffee");
+		page.validateCustomizationPanel("Add", true,false,true,false);  // true = validate Show More button
+		page.selectCustomization("Add","ADD","Cream","Sugar");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
