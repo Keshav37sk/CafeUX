@@ -1949,12 +1949,30 @@ public class POSActionsBase {
                 LoggerHelper.error("Option '" + option + "' not found even after clicking Show More");
             }
 
+            // Trim the option if it starts with Substitute/SUB/Sub (handle multiple prefixes)
+            String trimmedOption = option;
+            // Keep trimming while it starts with any of the prefixes
+            while (trimmedOption.matches("(?i)^(Substitute|SUB|Sub)\\s+.*")) {
+                int firstSpaceIndex = trimmedOption.indexOf(' ');
+                if (firstSpaceIndex != -1) {
+                    trimmedOption = trimmedOption.substring(firstSpaceIndex + 1).trim();
+                } else {
+                    break;
+                }
+            }
+
+            // Debug logging
+            if (!option.equals(trimmedOption)) {
+                LoggerHelper.info("Trimmed option: '" + option + "' -> '" + trimmedOption + "'");
+            }
+
             // Validation : Verify the option appears in Sales Panel under the product
-            String customizedItemName = customizationTypeOnSalesPanel + " " + option;
+            String customizedItemName = customizationTypeOnSalesPanel + " " + trimmedOption;
+            LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName + "'");
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 5000);
 
             // Price Validation in Sales Panel based on customization type
-            validateCondimentPriceInSalesPanel(customizationTypeOnSalesPanel, option);
+            validateCondimentPriceInSalesPanel(customizationTypeOnSalesPanel, trimmedOption);
         }
 
         // Final Validation: Verify all condiments are visible in Current Item Display Panel
@@ -1968,7 +1986,19 @@ public class POSActionsBase {
 
         // Validate each condiment appears with customization type (e.g., "EXTRA Mac Sauce", "ADD Pickle")
         for (String option : customizationOptions) {
-            String condimentWithType = customizationTypeOnSalesPanel + " " + option;
+            // Trim the option if it starts with Substitute/SUB/Sub (handle multiple prefixes)
+            String trimmedOption = option;
+            // Keep trimming while it starts with any of the prefixes
+            while (trimmedOption.matches("(?i)^(Substitute|SUB|Sub)\\s+.*")) {
+                int firstSpaceIndex = trimmedOption.indexOf(' ');
+                if (firstSpaceIndex != -1) {
+                    trimmedOption = trimmedOption.substring(firstSpaceIndex + 1).trim();
+                } else {
+                    break;
+                }
+            }
+
+            String condimentWithType = customizationTypeOnSalesPanel + " " + trimmedOption;
             ActionHelper.waitForSpecifiedVisibility(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.condimentOnCurrentItemDisplay", condimentWithType))),
                     "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 5000);

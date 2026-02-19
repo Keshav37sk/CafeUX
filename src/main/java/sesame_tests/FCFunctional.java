@@ -137,7 +137,7 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
 		page.validateCustomizationPanel("Sub", false);  // true = validate Show More button
-		page.selectCustomization("Sub","SUB","Substitute Slivered Onions","Substitute Mayonnaise");
+		page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -168,4 +168,19 @@ public class FCFunctional {
 		page.eatInOrder("170");
         page.payWithExactCash();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86870_Verify_SubGrillComponent() {
+		LoggerHelper.setTestName("CTR_T86870_Verify_SubGrillComponent");
+		LoggerHelper.info("CTR_T86870_GATRT-15637_Verify_SubGrillComponent");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
 }
