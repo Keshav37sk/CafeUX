@@ -1611,13 +1611,14 @@ public class POSActionsBase {
     }
 
     public void selectEatIn() {
+        commonUtils.waitForMilliseconds(3000);
         if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButton")).isVisible()) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButton"))), "Clicked on TakeOut Button");
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 5000);
         } else if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 2000);
         } else {
             LoggerHelper.info("EatIn Button is already selected as default");
         }
