@@ -305,18 +305,31 @@ public class POSActionsBase {
         // Clearing order from FC
         if (node.equalsIgnoreCase("FC")) {
             //to check if TakeOut/EatIn is not selected
-            if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Select Channel")), 2000)) {
-                selectTakeout();
-            }
-            //if continue to payment button is visible click on it
-            if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Continue to Payment");
-            }
-            //Tendering the order with exact cash and clicking on Back button since after disabling Cash drawer, the page is not returning back to Order Taking screen
-            if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), 2000)) {
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-                ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
-                navigateToOrderTakingFC();
+            if(page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
+                if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+
+                }
+
+                if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                }
+
+                //if continue to payment button is visible click on it
+                if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Continue to Payment");
+                }
+                //Tendering the order with exact cash and clicking on Back button since after disabling Cash drawer, the page is not returning back to Order Taking screen
+                if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), 2000)) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+                    ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+                    navigateToOrderTakingFC();
+                }
+            }else{
+                LoggerHelper.info("No existing orders found on " + node);
             }
         }
     }
@@ -1585,7 +1598,7 @@ public class POSActionsBase {
     public void clickRemoveMealButton() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove Meal Button clicked");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))),
-                "Manager Authantication Message", true, 0);
+                "Manager Authentication Message", true, 0);
     }
 
     public void selectBreakfastMenu() {
@@ -1617,7 +1630,7 @@ public class POSActionsBase {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 5000);
         } else if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab", 3000);
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 2000);
         } else {
             LoggerHelper.info("EatIn Button is already selected as default");
