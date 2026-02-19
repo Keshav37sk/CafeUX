@@ -2682,7 +2682,6 @@ public class POSActionsBase {
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Toy ", 5000);
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Select Missing drink button", 5000);
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
-
                 }
             }
         }
@@ -2815,8 +2814,6 @@ public class POSActionsBase {
                 "Confirm McPick " + number + " for $" + subtotal + "display on sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))),
                 "Confirm " + number + " " + productName + "display on sales panel", true, 0);
-
-
     }
 
     public void submitOrderPopupMsg() {
@@ -2830,7 +2827,6 @@ public class POSActionsBase {
      *
      * @param productName the name of the product to select
      */
-
     public void selectProductWithoutSubProductORChoices(String productName) {
         String buttonId = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']";
         LoggerHelper.info("Looking for button with ID: " + buttonId);
