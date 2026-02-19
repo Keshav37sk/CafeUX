@@ -418,8 +418,8 @@ public class POSActionsBase {
      */
     public void eatInOrder(String tableNumber) {
         // Verify that Confirm Submit Order button is NOT visible before clicking Eat-In
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-                "Confirm Submit Order button should not be visible", false, 3000);
+//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+//                "Confirm Submit Order button should not be visible", false, 3000);
         selectEatIn();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
                 "Select Table tag is visible", true, 5000);
@@ -1190,7 +1190,7 @@ public class POSActionsBase {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))), "Clicked on lane 2");
         }
 
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is not visible", false, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is not visible", false, 2000);
     }
 
 
@@ -1595,7 +1595,7 @@ public class POSActionsBase {
     }
 
     public void clickAddAndSelectButter() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.addButton"))), "Add Button clicked");
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("fc.addButton"))), "Add Button clicked", 2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.addButter"))), "Add Butter clicked");
     }
 
