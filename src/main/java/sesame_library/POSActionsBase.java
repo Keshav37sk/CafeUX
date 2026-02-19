@@ -2823,4 +2823,34 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg"))),
                 "order submitted popupMsg", true, 1000);
     }
+
+    /**
+     * Selects a product without sub-products or choices by its name.
+     * Waits for the product button to be visible, clicks it, and verifies selection on the sales panel.
+     *
+     * @param productName the name of the product to select
+     */
+
+    public void selectProductWithoutSubProductORChoices(String productName) {
+        String buttonId = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']";
+        LoggerHelper.info("Looking for button with ID: " + buttonId);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(buttonId)), "Confirm button for product '" + productName + "' is present", true, 5000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected menu item: " + productName, 5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 5000);
+    }
+
+    public void selectTempType(String tempType) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectTempType"))), "Confirm Select Drink Temp Type is visible", true, 0);
+        if (tempType.equalsIgnoreCase("Cold")) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.tempTypeCold"))), "Clicked on cold temp type");
+        } else {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.tempTypeHot"))), "Clicked on hot temp type");
+        }
+    }
+
+    public void selectFlavor(String flavorName) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectFlavor"))), "Select Flavor is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))), "Clicked on flavor option: " + flavorName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", flavorName))), "Confirmed selected product '" + flavorName + "' is displayed on Sales Panel", true, 5000);
+    }
 }
