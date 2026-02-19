@@ -36,7 +36,7 @@ public class DTFunctional {
 	public void cleanTest() {
 		LoggerHelper.info("Cleaning up tests");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp("DT");
+		//page.cleanUp("DT");
 	}
 
 	@AfterSuite
@@ -220,6 +220,38 @@ public class DTFunctional {
         page.selectSize("L");
         page.selectProduct("Medium Minute Maid Orange Juice","Drinks");
         page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T86831_Verify_NoGrillComponent() {
+        LoggerHelper.setTestName("CTR_T86831_Verify_NoGrillComponent");
+        LoggerHelper.info("CTR_T86831_GATRT-15623_Verify_NoGrillComponent");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.validateCustomizationPanel("No", false);  // true = validate Show More button
+        page.selectCustomization("No","NO","Mac Sauce","Salt");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T86833_Verify_SubGrillComponent() {
+        LoggerHelper.setTestName("CTR_T86833_Verify_SubGrillComponent");
+        LoggerHelper.info("CTR_T86834_GATRT-15625_Verify_SubGrillComponent");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.validateCustomizationPanel("Sub", false);  // true = validate Show More button
+        page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+        page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
