@@ -102,7 +102,7 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86861_Verify_ShowMoreButton_AddGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
-		LoggerHelper.info("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
+		LoggerHelper.info("CTR_T86861_GATRT-15633_Verify_ShowMoreButton_AddGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -117,7 +117,7 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86860_Verify_ShowMoreButton_LightGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
-		LoggerHelper.info("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
+		LoggerHelper.info("CTR_T86860_GATRT-15632_Verify_ShowMoreButton_LightGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -132,7 +132,7 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86834_Verify_SubGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86834_Verify_SubGrillComponent");
-		LoggerHelper.info("CTR_T86834_Verify_SubGrillComponent");
+		LoggerHelper.info("CTR_T86834_GATRT-15626_Verify_SubGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -147,7 +147,7 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86832_Verify_NoGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86832_Verify_NoGrillComponent");
-		LoggerHelper.info("CTR_T86832_Verify_NoGrillComponent");
+		LoggerHelper.info("CTR_T86832_GATRT-15624_Verify_NoGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
