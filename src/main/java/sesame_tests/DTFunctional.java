@@ -36,7 +36,7 @@ public class DTFunctional {
 	public void cleanTest() {
 		LoggerHelper.info("Cleaning up tests");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp("DT");
+		page.cleanUp("OT");
 	}
 
 	@AfterSuite(groups = {"functional"})
