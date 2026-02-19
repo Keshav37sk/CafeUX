@@ -1963,12 +1963,30 @@ public class POSActionsBase {
                 LoggerHelper.error("Option '" + option + "' not found even after clicking Show More");
             }
 
+            // Trim the option if it starts with Substitute/SUB/Sub (handle multiple prefixes)
+            String trimmedOption = option;
+            // Keep trimming while it starts with any of the prefixes
+            while (trimmedOption.matches("(?i)^(Substitute|SUB|Sub)\\s+.*")) {
+                int firstSpaceIndex = trimmedOption.indexOf(' ');
+                if (firstSpaceIndex != -1) {
+                    trimmedOption = trimmedOption.substring(firstSpaceIndex + 1).trim();
+                } else {
+                    break;
+                }
+            }
+
+            // Debug logging
+            if (!option.equals(trimmedOption)) {
+                LoggerHelper.info("Trimmed option: '" + option + "' -> '" + trimmedOption + "'");
+            }
+
             // Validation : Verify the option appears in Sales Panel under the product
-            String customizedItemName = customizationTypeOnSalesPanel + " " + option;
+            String customizedItemName = customizationTypeOnSalesPanel + " " + trimmedOption;
+            LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName + "'");
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 5000);
 
             // Price Validation in Sales Panel based on customization type
-            validateCondimentPriceInSalesPanel(customizationTypeOnSalesPanel, option);
+            validateCondimentPriceInSalesPanel(customizationTypeOnSalesPanel, trimmedOption);
         }
 
         // Final Validation: Verify all condiments are visible in Current Item Display Panel
@@ -1982,7 +2000,19 @@ public class POSActionsBase {
 
         // Validate each condiment appears with customization type (e.g., "EXTRA Mac Sauce", "ADD Pickle")
         for (String option : customizationOptions) {
-            String condimentWithType = customizationTypeOnSalesPanel + " " + option;
+            // Trim the option if it starts with Substitute/SUB/Sub (handle multiple prefixes)
+            String trimmedOption = option;
+            // Keep trimming while it starts with any of the prefixes
+            while (trimmedOption.matches("(?i)^(Substitute|SUB|Sub)\\s+.*")) {
+                int firstSpaceIndex = trimmedOption.indexOf(' ');
+                if (firstSpaceIndex != -1) {
+                    trimmedOption = trimmedOption.substring(firstSpaceIndex + 1).trim();
+                } else {
+                    break;
+                }
+            }
+
+            String condimentWithType = customizationTypeOnSalesPanel + " " + trimmedOption;
             ActionHelper.waitForSpecifiedVisibility(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.condimentOnCurrentItemDisplay", condimentWithType))),
                     "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 5000);
@@ -2031,7 +2061,7 @@ public class POSActionsBase {
      * @param tabPanel         The tab panel name to validate (e.g., "Add", "No", "Light", "Only", "Sub")
      * @param validateShowMore If true, validates Show More button functionality and grill items change
      */
-    public void validateCustomizationPanel(String tabPanel, boolean validateShowMore) {
+    public void validateCustomizationPanel(String tabPanel, boolean validateShowMore, boolean validatePlain,boolean validateAskMe,boolean validateWellDone) {
         LoggerHelper.info("Starting validation of Customization Panel for tab: " + tabPanel + " (Show More validation: " + validateShowMore + ")");
 
         // 1. Validate Customization Panel is visible
@@ -2173,22 +2203,21 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationComments"))),
                 "Customization Comments section is visible", true, 3000);
-        LoggerHelper.info("✓ Customization Comments section is visible");
 
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButton"))),
-                "Plain button is visible", true, 3000);
-        LoggerHelper.info("✓ Plain button is present");
+                "Plain button is visible", validatePlain, 3000);
+
 
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.askMeButton"))),
-                "Ask Me button is visible", true, 3000);
-        LoggerHelper.info("✓ Ask Me button is present");
+                "Ask Me button is visible", validateAskMe, 3000);
+
 
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.wellDoneButton"))),
-                "Well Done button is visible", true, 3000);
-        LoggerHelper.info("✓ Well Done button is present");
+                "Well Done button is visible", validateWellDone, 3000);
+
 
         LoggerHelper.info("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
     }
@@ -2441,7 +2470,7 @@ public class POSActionsBase {
      * </pre>
      */
     public void selectProduct(String productName) {
-        String buttonId = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']";
+        String buttonId = " (//div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "'])[1]";
         LoggerHelper.info("Looking for button with ID: " + buttonId);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(buttonId)), "Confirm button for product '" + productName + "' is present", true, 5000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected menu item: " + productName, 5000);

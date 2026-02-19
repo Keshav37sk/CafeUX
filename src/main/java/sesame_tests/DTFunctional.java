@@ -225,4 +225,52 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+    @Test(groups = {"functional"})
+    public void CTR_T86831_Verify_NoGrillComponent() {
+        LoggerHelper.setTestName("CTR_T86831_Verify_NoGrillComponent");
+        LoggerHelper.info("CTR_T86831_GATRT-15623_Verify_NoGrillComponent");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.validateCustomizationPanel("No", false,true,true,true);  // true = validate Show More button
+        page.selectCustomization("No","NO","Mac Sauce","Salt");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T86833_Verify_SubGrillComponent() {
+        LoggerHelper.setTestName("CTR_T86833_Verify_SubGrillComponent");
+        LoggerHelper.info("CTR_T86833_GATRT-15625_Verify_SubGrillComponent");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.validateCustomizationPanel("Sub", false,true,true,true);  // true = validate Show More button
+        page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T86835_Verify_ShowMore_Add_GrillComponent() {
+        LoggerHelper.setTestName("CTR_T86835_Verify_ShowMore_Add_GrillComponent");
+        LoggerHelper.info("CTR_T86835_GATRT-15627_Verify_ShowMore_Add_GrillComponent");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Small Premium Roast Coffee");
+        page.validateCustomizationPanel("Add", true,false,true,false);  // true = validate Show More button
+        page.selectCustomization("Add","ADD","Cream","Sugar");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }

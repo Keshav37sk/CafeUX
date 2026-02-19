@@ -102,11 +102,11 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86861_Verify_ShowMoreButton_AddGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
-		LoggerHelper.info("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
+		LoggerHelper.info("CTR_T86861_GATRT-15633_Verify_ShowMoreButton_AddGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.validateCustomizationPanel("Add", true);  // true = validate Show More button
+		page.validateCustomizationPanel("Add", true,true,true,true);  // true = validate Show More button
 		page.selectCustomization("Add","EXTRA","Mac Sauce","Shredded Lettuce");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
@@ -117,11 +117,11 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86860_Verify_ShowMoreButton_LightGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
-		LoggerHelper.info("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
+		LoggerHelper.info("CTR_T86860_GATRT-15632_Verify_ShowMoreButton_LightGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.validateCustomizationPanel("Light", true);  // true = validate Show More button
+		page.validateCustomizationPanel("Light", true,true,true,true);  // true = validate Show More button
 		page.selectCustomization("Light","LIGHT","Mac Sauce","Slivered Onions");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
@@ -132,12 +132,12 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86834_Verify_SubGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86834_Verify_SubGrillComponent");
-		LoggerHelper.info("CTR_T86834_Verify_SubGrillComponent");
+		LoggerHelper.info("CTR_T86834_GATRT-15626_Verify_SubGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.validateCustomizationPanel("Sub", false);  // true = validate Show More button
-		page.selectCustomization("Sub","SUB","Substitute Slivered Onions","Substitute Mayonnaise");
+		page.validateCustomizationPanel("Sub", false,true,true,true);  // true = validate Show More button
+		page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -147,11 +147,11 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86832_Verify_NoGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86832_Verify_NoGrillComponent");
-		LoggerHelper.info("CTR_T86832_Verify_NoGrillComponent");
+		LoggerHelper.info("CTR_T86832_GATRT-15624_Verify_NoGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.validateCustomizationPanel("No", false);  // true = validate Show More button
+		page.validateCustomizationPanel("No", false,true,true,true);  // true = validate Show More button
 		page.selectCustomization("No","NO","Mac Sauce","Salt");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
@@ -168,4 +168,33 @@ public class FCFunctional {
 		page.eatInOrder("170");
         page.payWithExactCash();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86870_Verify_SubGrillComponent() {
+		LoggerHelper.setTestName("CTR_T86870_Verify_SubGrillComponent");
+		LoggerHelper.info("CTR_T86870_GATRT-15637_Verify_SubGrillComponent");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+	@Test(groups = {"functional"})
+	public void CTR_T86836_Verify_ShowMore_Add_GrillComponent() {
+		LoggerHelper.setTestName("CTR_T86836_Verify_ShowMore_Add_GrillComponent");
+		LoggerHelper.info("CTR_T86836_GATRT-15628_Verify_ShowMore_Add_GrillComponent");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Small Premium Roast Coffee");
+		page.validateCustomizationPanel("Add", true,false,true,false);  // true = validate Show More button
+		page.selectCustomization("Add","ADD","Cream","Sugar");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
 }
