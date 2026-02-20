@@ -389,7 +389,7 @@ public class DTSmoke {
 	public void CTR_T100252_DT_Mobile_Orders() throws IOException, InterruptedException {
 		LoggerHelper.setTestName("Starting CTR-T100252 DT Mobile Orders");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.injectMobileOrder("storeOrder");
+		page.injectMobileOrder("storeOrder","ProdInfo.xml");
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.enterMobileCodeAndSubmitOrder();
@@ -433,5 +433,19 @@ public class DTSmoke {
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		cleanTest();
+	}
+
+	@Test(groups = { "smoke" })
+	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() throws IOException, InterruptedException {
+		LoggerHelper.setTestName("Starting GATRT-16029 DT Mobile Orders Linked Payemnt");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.enterMobileCodeAndSubmitOrder();
+		page.submitMobileOrderAndValidate();
+		page.navigateToOrderRecall();
+		page.finalizeMobileOrderPaymentDT();
+		page.navigateToOrderTakingDT();
 	}
 }
