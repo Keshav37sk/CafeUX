@@ -315,4 +315,20 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
 
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T85080_Validate_Meal_and_make_a_meal_POS_DT() {
+        LoggerHelper.setTestName("CTR-T85080-DT - Validate Meal and Make a Meal at POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.makeMeal();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
