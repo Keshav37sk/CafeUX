@@ -225,6 +225,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
     @Test(groups = {"functional"})
     public void CTR_T86831_Verify_NoGrillComponent() {
         LoggerHelper.setTestName("CTR_T86831_Verify_NoGrillComponent");
@@ -241,6 +242,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
     @Test(groups = {"functional"})
     public void CTR_T86833_Verify_SubGrillComponent() {
         LoggerHelper.setTestName("CTR_T86833_Verify_SubGrillComponent");
@@ -257,6 +259,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
     @Test(groups = {"functional"})
     public void CTR_T86835_Verify_ShowMore_Add_GrillComponent() {
         LoggerHelper.setTestName("CTR_T86835_Verify_ShowMore_Add_GrillComponent");
@@ -275,6 +278,29 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
+    public void CTR_T85087_validate_McCafe_and_short_cut_quantity_POS_DT() {
+        LoggerHelper.setTestName("CTR_T85087,GATRT-15558 Validate McCafe and short cut quantity POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Small Latte");
+        page.selectTempType("Cold");
+        page.selectFlavor("French Vanilla Syrup");
+        page.selectProductWithoutSubProductORChoices("Small Mocha***");
+        page.selectTempType("Hot");
+        page.selectFlavor("Plain");
+        page.selectFlavor("Whipped Cream");
+        page.productQuantity("5");
+        page.selectProductWithoutSubProductORChoices("Medium Americano");
+        page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+  
+   @Test(groups = {"functional"})
     public void CTR_T85917_DT_Validate_Non_paid_order_through_order_recall_screen() {
         LoggerHelper.setTestName("CTR-T85917-DT - Validate Edit Non-Paid Order through Order Recall screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
