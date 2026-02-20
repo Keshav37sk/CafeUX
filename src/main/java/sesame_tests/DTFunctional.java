@@ -289,7 +289,7 @@ public class DTFunctional {
         page.selectFlavor("French Vanilla Syrup");
         page.selectProductWithoutSubProductORChoices("Small Mocha***");
         page.selectTempType("Hot");
-        page.selectFlavor("Plain");//TO DO , need to update to Caramel Choice once the flavor is added in the application
+        page.selectFlavor("Plain");
         page.selectFlavor("Whipped Cream");
         page.productQuantity("5");
         page.selectProductWithoutSubProductORChoices("Medium Americano");
