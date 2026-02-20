@@ -42,7 +42,7 @@ public class FOEMethodHelper {
      * @throws IOException If there is an error reading the XML file.
      * @throws InterruptedException If the thread is interrupted while sending the request.
      */
-    public void storeOrderFromStaging() throws IOException, InterruptedException {
+    public void storeOrderFromStaging(String fileName) throws IOException, InterruptedException {
         String xmlFileName= "ProdInfo.xml";
         updateProdInfoXML(xmlFileName);
         processFoeMethod("DoFoeStoreStaging", xmlFileName);

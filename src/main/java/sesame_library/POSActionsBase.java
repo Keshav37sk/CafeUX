@@ -2372,10 +2372,10 @@ public class POSActionsBase {
     }
 
 
-    public void injectMobileOrder(String orderType) throws IOException, InterruptedException {
+    public void injectMobileOrder(String orderType, String fileName) throws IOException, InterruptedException {
         if (orderType.toLowerCase().contains("store")) {
             FOEMethodHelper foeHelper = new FOEMethodHelper();
-            foeHelper.storeOrderFromStaging();
+            foeHelper.storeOrderFromStaging(fileName);
         } else if (orderType.toLowerCase().contains("transfer")) {
             FOEMethodHelper foeHelper = new FOEMethodHelper();
             foeHelper.transferOrderFromStaging();
