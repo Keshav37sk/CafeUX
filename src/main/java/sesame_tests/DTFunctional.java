@@ -273,4 +273,20 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T85917_DT_Validate_Non_paid_order_through_order_recall_screen() {
+        LoggerHelper.setTestName("CTR-T85917-DT - Validate Edit Non-Paid Order through Order Recall screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectBigMac();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.orderRecallScreenUIValidation();
+        page.selectModifyOrderDT();
+        page.continueToPayementAndConfirm(false);
+        page.navigateToOrderTakingDT();
+
+    }
 }
