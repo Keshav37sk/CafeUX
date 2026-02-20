@@ -2372,10 +2372,10 @@ public class POSActionsBase {
     }
 
 
-    public void injectMobileOrder(String orderType) throws IOException, InterruptedException {
+    public void injectMobileOrder(String orderType, String fileName) throws IOException, InterruptedException {
         if (orderType.toLowerCase().contains("store")) {
             FOEMethodHelper foeHelper = new FOEMethodHelper();
-            foeHelper.storeOrderFromStaging();
+            foeHelper.storeOrderFromStaging(fileName);
         } else if (orderType.toLowerCase().contains("transfer")) {
             FOEMethodHelper foeHelper = new FOEMethodHelper();
             foeHelper.transferOrderFromStaging();
@@ -2849,4 +2849,25 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))), "Clicked on flavor option: " + flavorName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", flavorName))), "Confirmed selected product '" + flavorName + "' is displayed on Sales Panel", true, 0);
     }
+}
+    public void orderRecallScreenUIValidation() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"))),
+                "Order Recall header is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane"))),
+                "Order lane is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.timeElapsed"))),
+                "Order Time Elapsed is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.itemSummary"))),
+                "Order Item summary is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceSummary"))),
+                "Order price summary is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
+                "continue payment button is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))),
+                "continue payment button is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.vehicleImage"))),
+                "continue payment button is visible", true, 0);
+
+    }
+
 }
