@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="PR Smoke/Funct Tests">
+	<listeners>
+		<listener class-name="testNG.RetryListener"></listener>
+	</listeners>
+	<test name="DT Order Functional">
+		<groups>
+			<run>
+				<include name="functional" />
+			</run>
+		</groups>
+
+		<classes>
+			<class name="sesame_tests.DTFunctional" />
+		</classes>
+	</test>
+	<test name="DT Order Smoke">
+		<groups>
+			<run>
+				<include name="smoke" />
+			</run>
+		</groups>
+
+		<classes>
+			<class name="sesame_tests.DTSmoke" />
+		</classes>
+	</test>
+	<test name="FC Order Functional">
+		<groups>
+			<run>
+				<include name="functional" />
+			</run>
+		</groups>
+
+		<classes>
+			<class name="sesame_tests.FCFunctional" />
+		</classes>
+	</test>
+	<test name="FC Order Smoke">
+		<groups>
+			<run>
+				<include name="smoke" />
+			</run>
+		</groups>
+
+		<classes>
+			<class name="sesame_tests.FCSmoke" />
+		</classes>
+	</test>
+</suite>
