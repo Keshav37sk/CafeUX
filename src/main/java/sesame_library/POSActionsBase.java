@@ -2849,7 +2849,7 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))), "Clicked on flavor option: " + flavorName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", flavorName))), "Confirmed selected product '" + flavorName + "' is displayed on Sales Panel", true, 0);
     }
-}
+
     public void orderRecallScreenUIValidation() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"))),
                 "Order Recall header is visible", true, 0);
