@@ -1261,7 +1261,9 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Confirm Multi-Order is displayed on SalesPannel", true, 1000);
     }
 
-    public void selectModifyOrderDT() {
+
+    //This method is to Edit the Order on Order Recall Screen
+    public void selectModifyOrderDTOnOrderRecall() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))), "Clicked on modify order");
         try {
             Thread.sleep(1000);
@@ -2867,6 +2869,26 @@ public class POSActionsBase {
                 "continue payment button is visible", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.vehicleImage"))),
                 "continue payment button is visible", true, 0);
+
+    }
+    // This method clicks on only Confirm Order button (confirms the order and verifies the sales panel data.)
+    // As the method 'confirmAndSubmitOrder' doesn't support Edit Order, creating this method by removing the Submit Order step.
+    public void confirmOrder(boolean enableRMHC){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true, 0);
+
+        if (enableRMHC) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC is pressed", false, 0);
+        }
+        panelInfo = extractSalesPanelData();
+    }
+
+    //This method is to Edit the Order on Order Taking Screen
+    public void selectModifyOrderDTOnOrderTaking() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButtonOrderTaking"))), "Clicked on Edit  order");
+        //After clickikng on Edit Order button, RMHC button should not be visible as per requirement, so waiting for RMHC button to be not visible to confirm that we are on Edit order screen
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Navigated to Edit order screen and RMHC is not visible", false, 1000);
 
     }
 

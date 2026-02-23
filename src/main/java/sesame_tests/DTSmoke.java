@@ -69,7 +69,7 @@ public class DTSmoke {
 		page.confirmAndSubmitOrder(true);
 
 		page.navigateToOrderRecall();
-		page.selectModifyOrderDT();
+		page.selectModifyOrderDTOnOrderRecall();
 		page.selectQuarterPounderWithCheese();
 		page.voidItem("Quarter Pounder with Cheese");
 		page.continueToPayementAndConfirm(false);

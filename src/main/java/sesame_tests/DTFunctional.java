@@ -310,7 +310,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
-        page.selectModifyOrderDT();
+        page.selectModifyOrderDTOnOrderRecall();
         page.continueToPayementAndConfirm(false);
         page.navigateToOrderTakingDT();
 
@@ -325,6 +325,24 @@ public class DTFunctional {
         page.selectProduct("Big Mac Meal");
         page.selectProduct("Big Mac", "Sandwiches");
         page.makeMeal();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86978_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
+        LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateCustomizationPanel("Add", true, true, true, true);
+        page.confirmOrder(false);
+        page.selectModifyOrderDTOnOrderTaking();
+        page.selectCustomization("Light", "LIGHT", "Mac Sauce");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
