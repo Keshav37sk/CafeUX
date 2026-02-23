@@ -331,4 +331,20 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86847_Validate_Product_Choices_Quantity() {
+        LoggerHelper.setTestName("CTR-T86847-DT - Validate Quantity required Choices at POS DT");
+        LoggerHelper.info("CTR_T86847_GATRT-15629_Validate_Product_Choices_Quantity");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("13 Cookie Tote");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
