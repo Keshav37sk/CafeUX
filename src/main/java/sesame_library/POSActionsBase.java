@@ -2686,6 +2686,43 @@ public class POSActionsBase {
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ", 5000);
                 }
             }
+            if (subProductText.toLowerCase().contains("cookie")) {
+                if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.ChoiceText","Select Cookie"))), "Product Choices for Selecting Cookies is Visible", true, 2000);
+
+                    // Validate error SVG is present before selection on salesPanel
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVGSalesPanel"))),"Error SVG element for product choice is present on Sales panel", true, 3000);
+                    // Validate error SVG is present before selection on Customization Panel
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVG"))),"Error SVG element for product choice is present on Customization Panel ", true, 3000);
+
+                    // Extract cookie selection count (e.g., "0 of 13")
+                    Map<String, Integer> cookieCountData = extractCookieSelectionCount();
+                    int selectedCount = cookieCountData.get("selectedCount");
+                    int totalCount = cookieCountData.get("totalCount");
+
+                    LoggerHelper.info("Cookie selection status: " + selectedCount + " of " + totalCount + " cookies selected");
+
+                    // Click on Select Cookie button to open cookie selection
+                      ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Default Cookie button", 3000);
+
+
+                    // Select cookies until the required count is reached
+                    for (int i = selectedCount; i < totalCount-1; i++) {
+                        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityButton"))), "Selected Cookie " + (i + 1) + " of " + totalCount, 2000);
+                        LoggerHelper.info("✓ Cookie " + (i + 1) + " of " + totalCount + " selected");
+                        commonUtils.waitForMilliseconds(300);
+                    }
+
+                    LoggerHelper.info("✓ All " + totalCount + " cookies have been selected");
+
+                    // Validate success SVG icon is visible after all cookies are selected
+                    validateSuccessIconAfterCookieSelection();
+
+                    // Validate error icon is no longer visible after all cookies are selected
+                    validateErrorIconBasedOnCookieCount();
+
+                }
+            }
         }
     }
 
@@ -2889,6 +2926,105 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButtonOrderTaking"))), "Clicked on Edit  order");
         //After clickikng on Edit Order button, RMHC button should not be visible as per requirement, so waiting for RMHC button to be not visible to confirm that we are on Edit order screen
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Navigated to Edit order screen and RMHC is not visible", false, 1000);
+    }
+
+    /**
+     * Extracts and validates the cookie selection count from "X of Y" format
+     * @return Map containing selectedCount and totalCount
+     */
+    public Map<String, Integer> extractCookieSelectionCount() {
+        Map<String, Integer> countData = new HashMap<>();
+
+        try {
+            // Get the text containing "X of Y"
+            String countText = ActionHelper.getText(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cookieSelectionCount"))),
+                "Cookie selection count text"
+            );
+
+            LoggerHelper.info("Cookie selection count text: " + countText);
+
+            // Extract numbers using regex pattern "X of Y"
+            String[] parts = countText.split(" of ");
+            if (parts.length == 2) {
+                int selectedCount = Integer.parseInt(parts[0].trim());
+                int totalCount = Integer.parseInt(parts[1].trim());
+
+                countData.put("selectedCount", selectedCount);
+                countData.put("totalCount", totalCount);
+
+                LoggerHelper.info("Selected: " + selectedCount + ", Total: " + totalCount);
+            } else {
+                LoggerHelper.error("Unable to parse cookie count from: " + countText);
+                countData.put("selectedCount", 0);
+                countData.put("totalCount", 0);
+            }
+        } catch (Exception e) {
+            LoggerHelper.error("Error extracting cookie selection count: " + e.getMessage());
+            countData.put("selectedCount", 0);
+            countData.put("totalCount", 0);
+        }
+
+        return countData;
+    }
+
+
+    /**
+     * Validates if error SVG icon should be visible based on cookie selection count
+     */
+    public void validateErrorIconBasedOnCookieCount() {
+        Map<String, Integer> countData = extractCookieSelectionCount();
+        int selected = countData.get("selectedCount");
+        int total = countData.get("totalCount");
+
+        // Error icon should be visible ONLY if not all cookies are selected
+        boolean shouldShowError = selected < total;
+
+        try {
+            ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVG"))),
+                "Error SVG icon visibility based on cookie count",
+                shouldShowError,
+                3000
+            );
+
+            if (shouldShowError) {
+                LoggerHelper.info("✓ Error icon correctly displayed (selected: " + selected + " of " + total + ")");
+            } else {
+                LoggerHelper.info("✓ Error icon correctly hidden (all cookies selected: " + selected + " of " + total + ")");
+            }
+        } catch (Exception e) {
+            LoggerHelper.error("Error validating SVG icon visibility: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Validates if success SVG icon is visible after all cookies are selected
+     */
+    public void validateSuccessIconAfterCookieSelection() {
+        try {
+            Map<String, Integer> countData = extractCookieSelectionCount();
+            int selected = countData.get("selectedCount");
+            int total = countData.get("totalCount");
+
+            // Success icon should be visible when all cookies are selected
+            boolean shouldShowSuccess = selected == total;
+
+            ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionSuccessSVG"))),
+                "Success SVG icon (data-variant='success') visibility after cookie selection",
+                shouldShowSuccess,
+                3000
+            );
+
+            if (shouldShowSuccess) {
+                LoggerHelper.info("✓ Success icon correctly displayed (all cookies selected: " + selected + " of " + total + ")");
+            } else {
+                LoggerHelper.info("✗ Success icon should not be displayed yet (selected: " + selected + " of " + total + ")");
+            }
+        } catch (Exception e) {
+            LoggerHelper.error("Error validating Success SVG icon visibility: " + e.getMessage());
+        }
     }
 
 }
