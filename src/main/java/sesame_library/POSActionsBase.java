@@ -2889,7 +2889,6 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButtonOrderTaking"))), "Clicked on Edit  order");
         //After clickikng on Edit Order button, RMHC button should not be visible as per requirement, so waiting for RMHC button to be not visible to confirm that we are on Edit order screen
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Navigated to Edit order screen and RMHC is not visible", false, 1000);
-
     }
 
 }
