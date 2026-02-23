@@ -69,7 +69,7 @@ public class DTSmoke {
 		page.confirmAndSubmitOrder(true);
 
 		page.navigateToOrderRecall();
-		page.selectModifyOrderDT();
+		page.selectModifyOrderDTOnOrderRecall();
 		page.selectQuarterPounderWithCheese();
 		page.voidItem("Quarter Pounder with Cheese");
 		page.continueToPayementAndConfirm(false);
@@ -187,7 +187,6 @@ public class DTSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T100487_DT_Tendering_Options_Validation_Cash() {
 		LoggerHelper.setTestName("CTR-T100487 DT-Tendering Options Validation: Cash");
-		LoggerHelper.info("Starting CTR_T100487 DT-Tendering Options Validation: Cash");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -220,7 +219,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100490_RemoveItem_Atleast1Item_Message_Validation_DT() {
-		LoggerHelper.setTestName("Starting CTR-T100291 Remove Item and Atleast 1 Item Message Validation");
+		LoggerHelper.setTestName("CTR-T100291 Remove Item and Atleast 1 Item Message Validation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -237,7 +236,6 @@ public class DTSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T100489_DT_Tendering_Options_Validation_HALO_HILO() {
 		LoggerHelper.setTestName("CTR-T100489 DT-Tendering Options Validation HALO/HIL");
-		LoggerHelper.info("Starting CTR_T100489 DT-Tendering Options Validation HALO/HILO");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -257,7 +255,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100483_Coupon_Validation_DT() {
-		LoggerHelper.setTestName("Starting CTR-T100483 Coupon Validation - DT");
+		LoggerHelper.setTestName("CTR-T100483 Coupon Validation - DT");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -274,7 +272,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100449_Promo_Item_Validation_DT() {
-		LoggerHelper.setTestName("Starting CTR-T100449,GATRT- 15360 Promo Item Validation - DT");
+		LoggerHelper.setTestName("CTR-T100449,GATRT- 15360 Promo Item Validation - DT");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -294,7 +292,6 @@ public class DTSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T100450_DT_Percent_Discount_Validation() {
 		LoggerHelper.setTestName("CTR-T100450 DT -Percent Discount Validation");
-		LoggerHelper.info("Starting CTR_T100450 DT -Percent Discount Validation");
 		// First order with 10% discount
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -323,7 +320,6 @@ public class DTSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T100484_DT_Amount_Discount_Validation() {
 		LoggerHelper.setTestName("CTR-T100484 DT -Amount Discount Validation");
-		LoggerHelper.info("Starting CTR_T100484 DT -Amount Discount Validation");
 		// First order with 10% discount
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -387,7 +383,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100252_DT_Mobile_Orders() throws IOException, InterruptedException {
-		LoggerHelper.setTestName("Starting CTR-T100252 DT Mobile Orders");
+		LoggerHelper.setTestName("CTR-T100252 DT Mobile Orders");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.injectMobileOrder("storeOrder","ProdInfo.xml");
 		page.launchURL("OT");
@@ -402,7 +398,6 @@ public class DTSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
 		LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
-		LoggerHelper.info("Starting CTR_T85115 DT-Validation HALO/HILO With Invalid & Valid Manager Authentication");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -437,7 +432,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() throws IOException, InterruptedException {
-		LoggerHelper.setTestName("Starting GATRT-16029 DT Mobile Orders Linked Payemnt");
+		LoggerHelper.setTestName("GATRT-16029 DT Mobile Orders Linked Payemnt");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
 		page.launchURL("OT");

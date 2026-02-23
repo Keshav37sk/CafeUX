@@ -310,9 +310,59 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
-        page.selectModifyOrderDT();
+        page.selectModifyOrderDTOnOrderRecall();
         page.continueToPayementAndConfirm(false);
         page.navigateToOrderTakingDT();
 
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T85080_Validate_Meal_and_make_a_meal_POS_DT() {
+        LoggerHelper.setTestName("CTR-T85080-DT - Validate Meal and Make a Meal at POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.makeMeal();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86847_Validate_Product_Choices_Quantity() {
+        LoggerHelper.setTestName("CTR-T86847-DT - Validate Quantity required Choices at POS DT");
+        LoggerHelper.info("CTR_T86847_GATRT-15629_Validate_Product_Choices_Quantity");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("13 Cookie Tote");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+
+    @Test(groups = {"functional"})
+    public void CTR_T86978_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
+        LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateCustomizationPanel("Add", true, true, true, true);
+        page.confirmOrder(false);
+        page.selectModifyOrderDTOnOrderTaking();
+        page.selectCustomization("Light", "LIGHT", "Mac Sauce");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
     }
 }
