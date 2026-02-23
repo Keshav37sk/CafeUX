@@ -346,4 +346,13 @@ public class FCSmoke {
 		page.payWithCashAmount("1246");
 		page.extractSalesPanelData();
 	}
+
+	//Product Outage Test Case ,Product Code 383 , McCrispy Meal
+	@Test(groups = { "smoke" })
+	public void CTR_T100233_FC_Product_Outage_Validation() {
+		LoggerHelper.setTestName("CTR T100233 FC Product Outage Validation");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateProductOutage("McCrispy_Meal");
+	}
 }

@@ -3027,4 +3027,8 @@ public class POSActionsBase {
         }
     }
 
+    public void validateProductOutage(String productName) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.outageProduct", productName))), "Confirm " + productName + " Outage product  is visible but disable", true, 0);
+    }
+
 }
