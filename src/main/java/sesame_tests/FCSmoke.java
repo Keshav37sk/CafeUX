@@ -135,7 +135,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100263_RMHC_Donation() {
-		LoggerHelper.setTestName("Starting CTR-T100263 RMHC Donation");
+		LoggerHelper.setTestName("CTR-T100263 RMHC Donation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectTakeout();
@@ -170,7 +170,6 @@ public class FCSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T100287_FC_Tendering_Options_Validation_Cash() {
 		LoggerHelper.setTestName("CTR-T100287 FC-Tendering Options Validation: Cash");
-		LoggerHelper.info("Starting CTR_T100287 FC-Tendering Options Validation: Cash");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectDaypart("Lunch");
@@ -226,7 +225,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100291_RemoveItem_Atleast1Item_Message_Validation_FC() {
-		LoggerHelper.setTestName("Starting CTR-T100291 Remove Item and Atleast 1 Item Message Validation");
+		LoggerHelper.setTestName("CTR-T100291 Remove Item and Atleast 1 Item Message Validation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectTakeout();
@@ -240,7 +239,6 @@ public class FCSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T100290_FC_Tendering_Options_Validation_HALO_HILO() {
 		LoggerHelper.setTestName("CTR-T100290 FC-Tendering Options Validation HALO/HILO");
-		LoggerHelper.info("Starting CTR_T100290 FC-Tendering Options Validation HALO/HILO");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectDaypart("Lunch");
@@ -275,7 +273,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100284_Coupon_Validation_FC() {
-		LoggerHelper.setTestName("Starting CTR-T100284 Coupon Validation - FC");
+		LoggerHelper.setTestName("CTR-T100284 Coupon Validation - FC");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectTakeout();
@@ -291,7 +289,6 @@ public class FCSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T100285_FC_Amount_Discount_Validation() {
 		LoggerHelper.setTestName("CTR-T100285 FC-Amount Discount Validation");
-		LoggerHelper.info("Starting CTR-T100285 FC-Amount Discount Validation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectDaypart("Lunch");
@@ -316,7 +313,6 @@ public class FCSmoke {
 	@Test(groups = { "smoke" })
 	public void CTR_T100232_FC_Percent_Discount_Validation() {
 		LoggerHelper.setTestName("CTR_T100232 FC Percent Discount Validation");
-		LoggerHelper.info("Starting CTR_T100232 FC Percent Discount Validation");
 		// First order with 10% discount
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
@@ -350,5 +346,4 @@ public class FCSmoke {
 		page.payWithCashAmount("1246");
 		page.extractSalesPanelData();
 	}
-
 }
