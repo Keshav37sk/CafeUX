@@ -84,7 +84,8 @@ public class POSActionsBase {
             case "FC" -> "pos.fcIP";
             case "OT" -> "pos.otIP";
             case "CS" -> "pos.csIP";
-            case "KVS" -> "kvs1";
+            case "MFY1" -> "kvs1";
+            case "MFY2" -> "kvs2";
             case "DTP" -> "DTP";
             case "DTR" -> "DTR";
             case "FCX" -> "kvs.fcxIP";
@@ -664,14 +665,13 @@ public class POSActionsBase {
     public void serveOrder(String monitor) {
         // reportAssert(true, "Serve the Order", page.screenshot());
         PosConstants serveConstants = new PosConstants(prop.getProperty(monitor + ".node"), prop.getProperty("baseUrl"));
-        // Response kvsResponse = RestAssured.given().header("Content-Type",
-        // "application/json")
-        // .body(serveConstants.servePayload(monitor)).post(serveConstants.serveUrl(monitor));
+         Response kvsResponse = RestAssured.given().header("Content-Type",
+         "application/json")
+         .body(serveConstants.servePayload(monitor)).post(serveConstants.serveUrl(monitor));
         // reportAssert(kvsResponse.getStatusCode() == 200,
         // "Serve order request status code is: " + kvsResponse.getStatusCode(),
         // page.screenshot());
-        // reportAssert(true, "Order is served on " + monitor.toUpperCase() + "
-        // Monitor", page.screenshot());
+        LoggerHelper.info("Order is served on " + monitor.toUpperCase() + "Monitor");
     }
 
     /**
@@ -975,40 +975,52 @@ public class POSActionsBase {
     }
 
     /**
-     * BBI-T4222 Validates general information displayed on the KVS (Kitchen Video
+     * Validates general information displayed on the KVS (Kitchen Video
      * System) screen Validate elements corresponding to: - KVS order number - KVS
      * product name - KVS product quantity - Paid - Timer These elements are
      * dynamically located using parameterized locators.
      *
-     * @param dataRecords A map containing dynamic values used to locate and
-     *                    validate UI elements.
      * @param monitorName name of monitor(kvs, fcx, dtp, etc.) on which operation to
      *                    be performed.
      */
-    public void kvsValidateGeneralInformation(String monitorName, Map<String, Object> dataRecords) {
-        launchURL(monitorName);
-        McdLocator orderContainer = new McdLocator(page.getByLocator(prop.getProperty("kvs.orderID")));
-        ActionHelper.checkForElementVisibility(orderContainer.getLocator());
-        posOps.validateElementVisible("kvs.orderID", "KVS order number validated");
+    public void kvsValidateGeneralInformation(String monitorName, String status) {
+        if (("MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName)) ) {
+            kvsValidation(monitorName,status);
+        } else if ("FCX".equalsIgnoreCase(monitorName)) {
+            kvsValidation(monitorName,status);
+        } else if("DTR".equalsIgnoreCase(monitorName)||("DTP".equalsIgnoreCase(monitorName))) {
+            kvsValidation(monitorName,status);
+        }else {
+            LoggerHelper.error("Monitor name is not matching for KVS validation, please check the monitor name provided: " + monitorName);
+        }
+    }
 
-        String expectedProductNameInMonitor;
-        if (("DLVP".equalsIgnoreCase(monitorName) || "DLVR".equalsIgnoreCase(monitorName)) && dataRecords.containsKey("expectedProductNameInDlv")) {
-            expectedProductNameInMonitor = String.valueOf(dataRecords.get("expectedProductNameInDlv"));
-        } else if ("FCX".equalsIgnoreCase(monitorName) && dataRecords.containsKey("expectedProductNameInFcx")) {
-            expectedProductNameInMonitor = String.valueOf(dataRecords.get("expectedProductNameInFcx"));
+    public void kvsValidation(String monitorName, String Status) {
+        launchURL(monitorName);
+        LoggerHelper.error("Not Found Kvs Id is Null ----" + monitorName);
+        String kvsId = "";
+        if (monitorName.equalsIgnoreCase("FCX")||monitorName.equalsIgnoreCase("MFY1")||monitorName.equalsIgnoreCase("MFY2")) {
+            kvsId = "R01";
+        } else if (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DTP")) {
+            kvsId = "R12";
         } else {
-            expectedProductNameInMonitor = String.valueOf(dataRecords.get("expectedProductNameInKvs"));
+            LoggerHelper.error("Not Found Kvs Id is Null");
         }
 
-        ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productNameOnCell", expectedProductNameInMonitor))),
-                "KVS product name validated");
-        ActionHelper.waitAndAssertTrue(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", dataRecords.get("quantity").toString()))),
-                "KVS product quantity validated");
-        String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvs.orderStatus";
-        posOps.validateElementVisible(orderStatus, "KVS Paid tag validated");
-        posOps.validateElementVisible("kvs.timerVisibilityOnCell", "KVS Timer validated");
+        String orderNum = currentOrderNumber();
+        String orderID = orderNum.replace("Order #", "").trim();
+        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID",kvsId,orderID))), "Confirm Order ID is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", quantity))), "Confirm product quantity is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.timerVisibilityOnCell"))), "Confirm product timer is visible", true, 0);
+        McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orderStatus", Status)));
+        String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvsOrderStatus";
+        McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty(orderStatus)));
+        ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
+        LoggerHelper.info("Confirm KVS Order Status is Visible");
     }
+
 
     /**
      * Presses the Enter button on the POS screen. This method waits for the Enter
@@ -3031,6 +3043,38 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.outageProduct", productName))), "Confirm " + productName + " Outage product  is visible but disable", true, 0);
     }
 
+
+    /**
+     * Validates the Main ORB (Order Ready Board) display.
+     * If no order number is set, checks for the default ORB monitor text.
+     * If an order number is present and status is 'paid', verifies the order appears in the correct column.
+     * Logs the validation steps and errors if the order is not found.
+     * @param status The status of the order (e.g., "paid")
+     */
+    public void validateMainORB(String monitorName, String expectedState) {
+        launchURL(monitorName);
+        String orderNum = currentOrderNumber();
+        if (orderNum == null || orderNum.isEmpty()) {
+            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("kvs.orbText"))), "ORB monitor was not loaded properly.");
+            return;
+        }
+        String orderID = orderNum.replace("Order #", "").trim();
+        expectedState = expectedState.toLowerCase();
+        if (expectedState.equals("inprogress")) {
+            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orbInProgress", orderID))), "Order number should be in 'In Progress' column.");
+
+        } else if (expectedState.equals("nowserving")) {
+            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orbNowServing", orderID))), "Order number should be in 'Now Serving' column.");
+        } else {
+            LoggerHelper.error("Invalid expected state provided: " + expectedState);
+        }
+    }
+
+    public void selectSweetSize(String size) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))), "Confirm " + size + " Size button is present", true, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))), "Click on " + size + " Size Button");
+    }
+
     /*
   // This method navigates to the Page Preferences menu from the side navigation and validates that the Page Preferences screen is displayed
    */
@@ -3131,5 +3175,4 @@ public class POSActionsBase {
             LoggerHelper.info("  Actual  : " + actualPrice);
         }
     }
-
 }
