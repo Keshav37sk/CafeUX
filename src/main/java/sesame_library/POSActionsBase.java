@@ -1021,7 +1021,6 @@ public class POSActionsBase {
         LoggerHelper.info("Confirm KVS Order Status is Visible");
     }
 
-
     /**
      * Presses the Enter button on the POS screen. This method waits for the Enter
      * button to be visible and clickable, then performs a click action to proceed
@@ -2502,6 +2501,7 @@ public class POSActionsBase {
      * @param dayPart      - Day part to select (optional, can be null)
      * @param quantity     - Quantity to select (optional, can be null)
      * @param size         - Size to select (optional, can be null)
+     *
      */
     public void selectProduct(String productName, String menuCategory, String dayPart, String quantity, String size) {
         LoggerHelper.info("Attempting to select menu item: " + productName + " from category: " + menuCategory);
