@@ -485,6 +485,7 @@ public class POSActionsBase {
     public void clickConfirmTagId() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id button", true, 3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))), "Confirm Exact Cash option is Visible", true, 0);
     }
 
     public void clearTagId() {
@@ -3039,10 +3040,9 @@ public class POSActionsBase {
         }
     }
 
-    public void validateProductOutage(String productName) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.outageProduct", productName))), "Confirm " + productName + " Outage product  is visible but disable", true, 0);
+    public void validateProductOutage() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.outageProduct"))), "Confirm Product Outage", true, 0);
     }
-
 
     /**
      * Validates the Main ORB (Order Ready Board) display.
