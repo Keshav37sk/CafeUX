@@ -12,13 +12,14 @@ public class TestRetry implements IRetryAnalyzer {
 	@Override
 	public boolean retry(final ITestResult iTestResult) {
 		if (!iTestResult.isSuccess()) {
-			if (this.count < maxTry) {
+			if (count < maxTry) {
 				LoggerHelper.info("Retrying test " + iTestResult.getName() + " with status " + getResultStatusName(iTestResult.getStatus()) + " for the "
-						+ (this.count + 1) + " time(s).");
-				this.count++;
+						+ (count + 1) + " time(s).");
+				count++;
 				return true;
 			}
 		}
+		count = 0;
 		return false;
 	}
 

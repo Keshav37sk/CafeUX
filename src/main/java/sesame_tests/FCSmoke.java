@@ -353,6 +353,6 @@ public class FCSmoke {
 		LoggerHelper.setTestName("CTR T100233 FC Product Outage Validation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.validateProductOutage("McCrispy_Meal");
+		page.validateProductOutage();
 	}
 }

@@ -365,4 +365,75 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "functional" })
+    public void CTR_T100253_DTR_DTP_Validation_DT() {
+        LoggerHelper.setTestName("Starting T100253 DT expo and presenter should not show \"Grilled\"");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+        page.selectPremiumRoastCoffee();
+        page.selectCustomization("Add", "ADD", "Cream", "Sugar");
+        page.selectProduct("Apple Pie","Sweets");
+        page.selectSweetSize("2 Pack");
+        page.confirmAndSubmitOrder(false);
+        page.kvsValidateGeneralInformation("DTR","Stored");
+        page.kvsValidateGeneralInformation("DTP","Stored");
+        page.launchURL("OT");
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.selectExactCash();
+        page.kvsValidateGeneralInformation("MFY1","Paid");
+        page.serveOrder("kvs");
+        page.kvsValidateGeneralInformation("DTR","Paid");
+        page.serveOrder("dtr");
+        page.kvsValidateGeneralInformation("DTP","Paid");
+        page.serveOrder("dtp");
+        page.launchURL("OT");
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T85117_DT_Validate_UI_Preferences_Show_Price() {
+        LoggerHelper.setTestName("CTR-T85117 DT Validate UI Preferences: Show Price");
+        LoggerHelper.info("Starting CTR-T85117 DT - Validate UI Preferences: Show Price");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.navigateToPagePreferences();
+        page.showPriceToggle("ON");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.selectProduct("Big Mac","Sandwiches");
+        page.selectProduct("Medium Coke","Drinks");
+        page.validateAllProductPrices();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToPagePreferences();
+        page.showPriceToggle("OFF");
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T85179_Validate_Happy_meal_clear_choice_and_bottle_deposit() {
+        LoggerHelper.setTestName("CTR-T85179-DT - Validate Happy meal clear choice and bottle deposit at POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectHappyMeal();
+        page.selectHamburgerHappyMeal();
+        page.selectToyButton();
+        page.selectCoke();
+        page.removeDrink();
+        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
