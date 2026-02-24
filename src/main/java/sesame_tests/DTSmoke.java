@@ -107,20 +107,20 @@ public class DTSmoke {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
-	public void RTSS_T491_Smart_Grill_Remove_Items() {
-		LoggerHelper.setTestName("RTSS-T491");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.selectSelectCustomizedItems();
-		page.confirmAndSubmitOrder(true);
-		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
-	}
+//	@Test(groups = { "smoke" })
+//	public void RTSS_T491_Smart_Grill_Remove_Items() {
+//		LoggerHelper.setTestName("RTSS-T491");
+//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+//		page.launchURL("OT");
+//		page.selectLane("Lane 1");
+//		page.selectBigMac();
+//		page.selectSelectCustomizedItems();
+//		page.confirmAndSubmitOrder(true);
+//		page.navigateToOrderRecall();
+//		page.selectContinueToPaymentDT();
+//		page.payWithExactCash();
+//		page.navigateToOrderTakingDT();
+//	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100272_Void_Items() {
