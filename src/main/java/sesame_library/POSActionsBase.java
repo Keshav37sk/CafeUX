@@ -3031,4 +3031,105 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.outageProduct", productName))), "Confirm " + productName + " Outage product  is visible but disable", true, 0);
     }
 
+    /*
+  // This method navigates to the Page Preferences menu from the side navigation and validates that the Page Preferences screen is displayed
+   */
+    public void navigateToPagePreferences() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Confirm Page Preferences is present", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Clicked on Page Preferences button");
+    }
+
+    // This method toggles the Show Price setting ON or OFF based on the input parameter and validates the change on the Sales Panel
+    public void showPriceToggle(String status) {
+        // Define locator
+        Locator toggle = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showPrice"))).getLocator();
+        // Read current aria-checked state
+        String currentState = toggle.getAttribute("aria-checked");
+        LoggerHelper.info("Show Price toggle initial state: " + currentState);
+        // If ON → turn OFF
+        if (currentState.equalsIgnoreCase("false") && status.equalsIgnoreCase("ON")) {
+            LoggerHelper.info("Toggle is OFF → clicking to turn it ON");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showPrice"))), "Clicked on Show Price toggle");
+        } else if (currentState.equalsIgnoreCase("true") && status.equalsIgnoreCase("OFF")) {
+            LoggerHelper.info("Toggle is ON → clicking to turn it OFF");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showPrice"))), "Clicked on Show Price toggle");
+        } else {
+            LoggerHelper.info("Toggle is already OFF → no toggle click needed");
+        }
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))), "Clicked on Back Page Preferences button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
+    }
+
+    // This method extracts product and price details from the sales panel and returns them as a list of strings in the format "ProductName,Price"
+    public List<String> validateOrderDetails() {
+        // Extract product and price details from the sales panel and return as list of strings in format "ProductName,Price"
+        panelInfo = extractSalesPanelData();
+        // Log the extracted panel info for debugging
+        List<String[]> productEntries = panelInfo.getProducts();
+
+        if (productEntries == null || productEntries.isEmpty()) {
+            LoggerHelper.info("No products found!");
+            return Collections.emptyList();
+        }
+        // Log the number of products found for better visibility
+        LoggerHelper.info("Number of products found: " + productEntries.size());
+        List<String> result = new ArrayList<>();
+        for (int i = 0; i < productEntries.size(); i++) {
+            String[] entry = productEntries.get(i);
+
+            if (entry == null) {
+                LoggerHelper.info("Invalid product entry at index " + i);
+                continue;
+            }
+            // Assuming entry[0] is product name and entry[1] is price based on your data structure
+            String productName = entry[0];
+            String price = entry[1];
+            // Log the extracted product details for debugging
+            LoggerHelper.info("Product #" + (i + 1) + ":");
+            LoggerHelper.info("  Name  : " + productName);
+            LoggerHelper.info("  Price : " + price);
+
+            // Add combined result
+            result.add(productName + "," + price);
+        }
+        return result;
+    }
+
+    // This method validates the price for each product on the sales panel against the expected price extracted from the panel info
+    public void validateAllProductPrices() {
+        // Extract product and price details from the sales panel and validate each product's price against the expected price
+        List<String> list = validateOrderDetails();
+        // Log the number of products to validate for better visibility
+        LoggerHelper.info("Validating prices for " + list.size() + " products");
+        for (String prodEntry : list) {
+            String[] parts = prodEntry.split(",");
+            String productName = parts[0];
+            String expectedPrice = parts[1];
+            // Log the product and expected price before validation
+            validateShowPriceForProduct(productName, expectedPrice);
+        }
+    }
+
+    // This method validates the price for a specific product on the sales panel against the expected price extracted from the panel info
+    public void validateShowPriceForProduct(String productName, String expectedPrice) {
+        // Log the product being validated and the expected price
+        LoggerHelper.info("Validating Show Price for product: " + productName + " with expected price: " + expectedPrice);
+        // Locate the product on the sales panel by constructing the locator dynamically based on product name
+        String priceLocator = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']//p";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(priceLocator)), "Confirm price for " + productName + " is visible on Sales Panel", true, 0);
+        // Extract the actual price text from the located element
+        String actualPrice = ActionHelper.getText(new McdLocator(page.getByLocator(priceLocator)), "Price for " + productName + " on Sales Panel").trim();
+        LoggerHelper.info("Validating Show Price: Expected [" + expectedPrice + "] vs Actual [" + actualPrice + "]");
+        // Compare the actual price with the expected price and log the result
+        if (actualPrice.equals(expectedPrice)) {
+            LoggerHelper.info("✓ Price validation PASSED for " + productName);
+        } else {
+            LoggerHelper.error("✗ Price validation FAILED for " + productName);
+            LoggerHelper.info("  Expected: " + expectedPrice);
+            LoggerHelper.info("  Actual  : " + actualPrice);
+        }
+    }
+
 }
