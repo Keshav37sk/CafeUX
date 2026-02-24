@@ -417,4 +417,23 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T85179_Validate_Happy_meal_clear_choice_and_bottle_deposit() {
+        LoggerHelper.setTestName("CTR-T85179-DT - Validate Happy meal clear choice and bottle deposit at POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectHappyMeal();
+        page.selectHamburgerHappyMeal();
+        page.selectToyButton();
+        page.selectCoke();
+        page.removeDrink();
+        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
