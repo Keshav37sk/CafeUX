@@ -365,4 +365,34 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "functional" })
+    public void CTR_T100253_DTR_DTP_Validation_DT() {
+        LoggerHelper.setTestName("Starting T100253 DT expo and presenter should not show \"Grilled\"");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+        page.selectPremiumRoastCoffee();
+        page.selectCustomization("Add", "ADD", "Cream", "Sugar");
+        page.selectProduct("Apple Pie","Sweets");
+        page.selectSweetSize("2 Pack");
+        page.confirmAndSubmitOrder(false);
+        page.kvsValidateGeneralInformation("DTR","Stored");
+        page.kvsValidateGeneralInformation("DTP","Stored");
+        page.launchURL("OT");
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.selectExactCash();
+        page.kvsValidateGeneralInformation("MFY1","Paid");
+        page.serveOrder("kvs");
+        page.kvsValidateGeneralInformation("DTR","Paid");
+        page.serveOrder("dtr");
+        page.kvsValidateGeneralInformation("DTP","Paid");
+        page.serveOrder("dtp");
+        page.launchURL("OT");
+        page.navigateToOrderTakingDT();
+    }
+
 }
