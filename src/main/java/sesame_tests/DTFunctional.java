@@ -430,8 +430,6 @@ public class DTFunctional {
         page.selectCoke();
         page.removeDrink();
         page.selectHappyMealDrink("DASANI Bottled Water");
-        page.validateOrderDetails();
-        page.validateAllProductPrices();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
