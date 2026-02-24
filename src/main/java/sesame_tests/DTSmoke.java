@@ -208,7 +208,7 @@ public class DTSmoke {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectPremiumRoastCoffee();
-		page.selectCustomization("Add", "ADD", "Cream", "Sugar");
+		page.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
 		page.selectDecafCafe();
 		page.confirmAndSubmitOrder(true);
 		page.navigateToOrderRecall();
@@ -352,7 +352,7 @@ public class DTSmoke {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectBigMac();
-		page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+		page.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
 		page.selectQuarterPounderWithCheese();
 		page.confirmAndSubmitOrder(true);
 		page.navigateToOrderRecall();
@@ -370,7 +370,7 @@ public class DTSmoke {
 		page.selectDaypart("Breakfast");
 		page.selectCategory("Sandwiches");
 		page.selectEggMcMuffin();
-		page.selectCustomization("Add", "EXTRA", "American Cheese", "Butter");
+		page.selectCustomization("Item", "Add", "EXTRA", "American Cheese", "Butter");
 		page.selectCategory("Sandwiches");
 		page.selectSausageMcMuffin();
 		page.confirmAndSubmitOrder(false);
