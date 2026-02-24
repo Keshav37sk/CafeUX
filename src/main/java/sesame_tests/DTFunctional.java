@@ -395,4 +395,26 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T85117_DT_Validate_UI_Preferences_Show_Price() {
+        LoggerHelper.setTestName("CTR-T85117 DT Validate UI Preferences: Show Price");
+        LoggerHelper.info("Starting CTR-T85117 DT - Validate UI Preferences: Show Price");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.navigateToPagePreferences();
+        page.showPriceToggle("ON");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.selectProduct("Big Mac","Sandwiches");
+        page.selectProduct("Medium Coke","Drinks");
+        page.validateAllProductPrices();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToPagePreferences();
+        page.showPriceToggle("OFF");
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
