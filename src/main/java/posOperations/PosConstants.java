@@ -27,15 +27,14 @@ public class PosConstants {
 	}
 
 	public String servePayload(String monitor) {
-//        if ("DTP".equalsIgnoreCase(monitor) || "dlvr".equalsIgnoreCase(monitor)) {
-//            return String.format("{ \"key\": \"runnerserve\", \"nodename\": \"%s\" }", node);
-//        } else if ("fcx".equalsIgnoreCase(monitor) && ExecutionParameters.market.equalsIgnoreCase("uk")) {
-//            return String.format("{ \"key\": \"globalserve1\", \"nodename\": \"%s\" }", node);
-//        } else if ("dtr".equalsIgnoreCase(monitor) && ExecutionParameters.market.equalsIgnoreCase("de")) {
-//            return String.format("{ \"key\": \"globalserve\", \"nodename\": \"%s\" }", node);
-//        } else {
-//            return String.format("{ \"key\": \"serve\", \"nodename\": \"%s\" }", node);
-//        }
-		return "";
+		if ("dtp".equalsIgnoreCase(monitor) || "dlvr".equalsIgnoreCase(monitor)) {
+			return String.format("{ \"key\": \"runnerServe\", \"nodename\": \"%s\" }", node);
+		} else if ("fcx".equalsIgnoreCase(monitor)) {
+			return String.format("{ \"key\": \"serve1\", \"nodename\": \"%s\" }", node);
+		} else if ("dtr".equalsIgnoreCase(monitor)) {
+			return String.format("{ \"key\": \"serve\", \"nodename\": \"%s\" }", node);
+		} else {
+			return String.format("{ \"key\": \"serve\", \"nodename\": \"%s\" }", node);
+		}
 	}
 }
