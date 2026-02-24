@@ -32,12 +32,12 @@ public class FCFunctional {
         }
     }
 
-//	@AfterMethod(groups = {"functional"})
-//	public void cleanTest() {
-//		LoggerHelper.info("Cleaning up tests");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		page.cleanUp("FC");
-//	}
+	@AfterMethod(groups = {"functional"})
+	public void cleanTest() {
+		LoggerHelper.info("Cleaning up tests");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.cleanUp("FC");
+	}
 
 	@AfterSuite(groups = {"functional"})
 	public void finishSuite() {
