@@ -32,12 +32,12 @@ public class FCFunctional {
         }
     }
 
-	@AfterMethod(groups = {"functional"})
-	public void cleanTest() {
-		LoggerHelper.info("Cleaning up tests");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp("FC");
-	}
+//	@AfterMethod(groups = {"functional"})
+//	public void cleanTest() {
+//		LoggerHelper.info("Cleaning up tests");
+//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+//		page.cleanUp("FC");
+//	}
 
 	@AfterSuite(groups = {"functional"})
 	public void finishSuite() {
@@ -197,4 +197,13 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T87308() {
+		LoggerHelper.setTestName("CTR-T87308 - [SES-23259][AC#2[FC Table Tag] Validate Order Items wall on right side pane is unselected or non-operating when Table Tag is Visible in Customization Panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInOrder("10");
+		page.payWithExactCash();
+	}
 }
