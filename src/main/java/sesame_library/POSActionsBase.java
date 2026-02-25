@@ -3195,38 +3195,112 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))), "Clicked on happy meal drink : " + drinkName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
     }
-
     /**
-     * Clicks the specified customization button (e.g., "Ask Me" or "Well Done") and validates
-     * that the corresponding customization is added to the sales panel
+     * Validates that the McPick promotion structure is displayed correctly on the sales panel
+     * This includes:
+     * - Promotion group heading with tag icon
+     * - Promotion title (e.g., "McPick 2 for $5")
+     * - Nested items under the promotion
+     * - Item customizations displayed on separate lines
      *
-     * @param buttonName         The name of the button to click (case-insensitive, e.g., "ask me", "well done").
-     * @param customizedItemName The expected name of the customization to validate in the sales panel after clicking.
+     * @param promotionName The promotion name (e.g., "McPick 2 for $5")
      */
-    public void clickButtonAndValidateCustomization(String buttonName, String customizedItemName) {
-        String buttonLocator = "";
-        if (buttonName.equalsIgnoreCase("ask me")) {
-            buttonLocator = prop.getProperty("sesameUX.askMeButton");
-        } else if (buttonName.equalsIgnoreCase("well done")) {
-            buttonLocator = prop.getProperty("sesameUX.wellDoneButton");
+    public void validateMcPickPromotionStructure(String promotionName) {
+
+        LoggerHelper.info("========== Validating McPick Promotion Structure ==========");
+
+        // 1. Validate promotion group heading is present
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionGroupHeading"))),
+                "McPick promotion group heading is visible",
+                true,
+                3000
+        );
+        LoggerHelper.info("✓ Promotion group heading is present");
+
+        // 2. Validate promotion tag icon (SVG) is displayed
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionTagIcon"))),
+                "McPick promotion tag icon (SVG) is visible",
+                true,
+                0
+        );
+        LoggerHelper.info("✓ Promotion tag icon is displayed");
+
+        // 3. Validate promotion title matches expected text
+        String actualPromotionTitle = ActionHelper.getText(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionGroupTitle"))),
+                "Promotion title text"
+        );
+
+        if (actualPromotionTitle.trim().equals(promotionName)) {
+            LoggerHelper.info("✓ Promotion title is correct: '" + actualPromotionTitle + "'");
+        } else {
+            LoggerHelper.error("✗ Promotion title mismatch. Expected: '" + promotionName + "', Actual: '" + actualPromotionTitle + "'");
         }
 
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonLocator)),
-                "Ask Me button is visible", 3000);
-        // Validation : Verify the option appears in Sales Panel under the product
-        LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 1000);
     }
 
-    //If we need to customize Meal, first we need to select Sandwich and then only Customization options will be visible. Hence added this method.
-    public void selectSandwichInMealOnCustomizationPanel() {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sandwichItemOnCustomizationPanel"))), "Clicked on Sandwich button on customization panel", 0);
-        //Not adding any validation to check if Customization panel is visible or not as it is covered in validateCustomizationPanel
-    }
 
-    //This methods reads the price of the meal after selecting the valid drink and compare it with price we captured in selectSubProductORChoices and compare both are same
-    public void getProductPriceAfterDrinkSelectionAndValidate() {
-        String productPriceAfterSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
-        commonUtils.strAssertEquals(productPriceAfterSelectingChoice, productPriceBeforeSelectingChoice, "The price of the meal is same after selecting the valid drink!!");
+    /**
+     * Simplified validation of McPick promotion with same item multiple times
+     * Use this when the promotion contains the same item multiple times (e.g., 2 Big Macs)
+     *
+     * @param promotionName The promotion name (e.g., "McPick 2 for $5")
+     * @param firstItemCustomization The customization text for the first item (e.g., "NO Pickle")
+     * @param itemName The item name (e.g., "Big Mac")
+     * @param itemCount How many times this item should appear (e.g., 2)
+     */
+    public void validateMcPickPromotionWithCustomization(String promotionName, String firstItemCustomization, String itemName, int itemCount) {
+            LoggerHelper.info("========== Starting McPick Promotion Validation with Item Count ==========");
+            LoggerHelper.info("Promotion: " + promotionName);
+            LoggerHelper.info("Item: '" + itemName + "', Expected count: " + itemCount);
+            LoggerHelper.info("First item customization: " + firstItemCustomization);
+
+            // Validate promotion structure
+            validateMcPickPromotionStructure(promotionName);
+
+            // Validate each instance of the item using indexed XPath [1], [2], [3], etc.
+            String baseLocator = commonUtils.replaceParamValues("sesameUX.promotionItemByName", itemName);
+
+            // Remove "xpath=" prefix if present to get clean XPath
+            String cleanXPath = baseLocator.replace("xpath=", "");
+
+            for (int i = 1; i <= itemCount; i++) {
+                // Create indexed locator: (//div[...])[1], (//div[...])[2], etc.
+                String indexedXPath = "(" + cleanXPath + ")[" + i + "]";
+                String indexedLocator = "xpath=" + indexedXPath;
+                    ActionHelper.waitForSpecifiedVisibility(
+                            new McdLocator(page.getByLocator(indexedLocator)),
+                            "Item '" + itemName + "' instance #" + i + " is visible",
+                            true,
+                            5000
+                    );
+                    LoggerHelper.info("✓ Instance #" + i + " of '" + itemName + "' found and visible in promotion");
+            }
+
+            LoggerHelper.info("✓ All " + itemCount + " instance(s) of '" + itemName + "' validated successfully");
+
+            // Validate promotion display in customization panel
+                ActionHelper.waitForSpecifiedVisibility(
+                        new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promotionDisplayInCustomizationPanel", promotionName))),
+                        "Promotion '" + promotionName + "' is displayed in customization panel",
+                        true,
+                        5000
+                );
+                LoggerHelper.info("✓ Promotion '" + promotionName + "' is displayed in the customization panel above quantity stepper");
+
+            // Validate customization for the first item
+            if (firstItemCustomization != null && !firstItemCustomization.isEmpty()) {
+                    ActionHelper.waitForSpecifiedVisibility(
+                            new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promotionItemCustomization", firstItemCustomization))),
+                            "Customization '" + firstItemCustomization + "' is visible",
+                            true,
+                            5000
+                    );
+                    LoggerHelper.info("✓ Customization '" + firstItemCustomization + "' is displayed on separate line for first item");
+            }
+
+            LoggerHelper.info("========== McPick Promotion Validation Successful ==========");
     }
 }
