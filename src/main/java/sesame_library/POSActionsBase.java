@@ -435,10 +435,12 @@ public class POSActionsBase {
 //        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 //                "Confirm Submit Order button should not be visible", false, 3000);
         selectEatIn();
+        validateOrderItemsPanelStatus(true);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
                 "Select Table tag is visible", true, 5000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
                 "Setect Table Tag", 3000);
+        validateOrderItemsPanelStatus(false);
 
         enterTableNumber(tableNumber);
     }
@@ -3186,5 +3188,25 @@ public class POSActionsBase {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectBottled"))), "Clicked on Bottled button", 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))), "Clicked on happy meal drink : " + drinkName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
+    }
+
+    /**
+     * Validates the Order Items panel status based on aria-selected attribute.
+     *
+     * Before clicking "Select Table Tag": aria-selected='true' (panel is active/selected)
+     * After moving to Table Tag customization screen: aria-selected='false' (panel is inactive/unselected)
+     *
+     * @param expectedStatus true if order items should be selected (aria-selected='true'),
+     *                         false if unselected (aria-selected='false')
+     */
+    public void validateOrderItemsPanelStatus(boolean expectedStatus) {
+
+        if (expectedStatus) {
+            // Validate aria-selected='true' - Order items panel is active
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListSelected"))), "Order Items panel is selected and operating", true, 5000);
+        } else {
+            // Validate aria-selected='false' - Order items panel is inactive/non-operating
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListUnselected"))), "Order Items panel is unselected and non-operating", true, 5000);
+        }
     }
 }
