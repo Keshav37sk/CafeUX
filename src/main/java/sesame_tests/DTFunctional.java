@@ -436,4 +436,24 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87009_Verify_customization_For_Promotion() {
+        LoggerHelper.setTestName("CTR_T87009_Verify_customization_For_Promotion");
+        LoggerHelper.info("CTR_T87009_GATRT-15673_Verify_customization_For_Promotion");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectCustomization("No","NO","Pickle");
+        // Select second Big Mac (triggers McPick promotion)
+        page.selectProduct("Big Mac");
+        // Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"
+        page.validateMcPickPromotionWithCustomization("McPick 2 for $5", "NO Pickle", "Big Mac", 2);
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
