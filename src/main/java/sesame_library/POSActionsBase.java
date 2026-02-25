@@ -51,6 +51,7 @@ public class POSActionsBase {
     //    verifySkimOperation performSkim;
     RecallOrderInfo recallOrderInfo;
     String shortCode;
+    String productPriceBeforeSelectingChoice;
 
     public POSActionsBase(Properties inProp, String inMarket) {
         prop = inProp;
@@ -1920,7 +1921,7 @@ public class POSActionsBase {
         }
     }
 
-    public void selectCustomization(String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
+    public void selectCustomization(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
         // Click on customization type (e.g., "Add")
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
                 "customize Type", true, 3000);
@@ -2027,10 +2028,17 @@ public class POSActionsBase {
             }
 
             String condimentWithType = customizationTypeOnSalesPanel + " " + trimmedOption;
-            ActionHelper.waitForSpecifiedVisibility(
-                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.condimentOnCurrentItemDisplay", condimentWithType))),
-                    "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 5000);
-            LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
+            if (itemOrMeal.equalsIgnoreCase("item")) {
+                ActionHelper.waitForSpecifiedVisibility(
+                        new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.itemCondimentOnCurrentItemDisplay", condimentWithType))),
+                        "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 0);
+                LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
+            } else if (itemOrMeal.equalsIgnoreCase("meal")) {
+                ActionHelper.waitForSpecifiedVisibility(
+                        new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mealCondimentOnCurrentItemDisplay", condimentWithType))),
+                        "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 0);
+                LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
+            }
         }
         LoggerHelper.info("✓ All customization options selected and validated successfully");
     }
@@ -2624,7 +2632,7 @@ public class POSActionsBase {
 
     // This helper method extracts all products under a category and randomly selects one
     public void selectSubProductORChoices() {
-
+        productPriceBeforeSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
         if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
             int subProductQuantity = 1;
             String subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
