@@ -3218,6 +3218,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 5000);
     }
 
+    //If we need to customize Meal, first we need to select Sandwich and then only Customization options will be visible. Hence added this method.
     public void selectSandwichInMealOnCustomizationPanel(){
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sandwichItemOnCustomizationPanel"))), "Clicked on Sandwich button on customization panel", 0);
         //Not adding any validation to check if Customization panel is visible or not as it is covered in validateCustomizationPanel

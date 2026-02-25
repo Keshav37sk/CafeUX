@@ -196,24 +196,6 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
-    @Test(groups = {"functional"})
-    public void CTR_TT86871_Validate_Customization_Options_Value_Meal() {
-        LoggerHelper.setTestName("CTR_TT86871_Validate_Customization_Options_Value_Meal");
-        LoggerHelper.info("CTR_TT86871_Validate_Customization_Options_Value_Meal");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("FC");
-        page.selectProduct("Big Mac Meal");
-        page.selectSandwichInMealOnCustomizationPanel();
-        page.validateCustomizationPanel( "Light", true,true,true,true);  // true = validate Show More button
-        page.selectCustomization("Meal", "Light", "LIGHT", "Mac Sauce");
-        page.clickButtonAndValidateCustomization("Ask Me", "ADD Special Request");
-        page.clickButtonAndValidateCustomization("Well Done", "ADD Well Done");
-        page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-        page.payWithExactCash();
-        page.navigateToOrderTakingFC();
-
-    }
 
 	@Test(groups = { "functional" })
 	public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
@@ -232,6 +214,25 @@ public class FCFunctional {
 		page.validateMainORB("ORB","nowserving");
 		page.launchURL("FC");
 		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_TT86871_Validate_Customization_Options_Value_Meal() {
+		LoggerHelper.setTestName("CTR_TT86871_Validate_Customization_Options_Value_Meal");
+		LoggerHelper.info("CTR_TT86871_Validate_Customization_Options_Value_Meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectSandwichInMealOnCustomizationPanel();
+		page.validateCustomizationPanel( "Light", true,true,true,true);  // true = validate Show More button
+		page.selectCustomization("Meal", "Light", "LIGHT", "Mac Sauce");
+		page.clickButtonAndValidateCustomization("Ask Me", "ADD Special Request");
+		page.clickButtonAndValidateCustomization("Well Done", "ADD Well Done");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+
 	}
 
 
