@@ -3203,10 +3203,10 @@ public class POSActionsBase {
 
         if (expectedStatus) {
             // Validate aria-selected='true' - Order items panel is active
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListSelected"))), "Order Items panel is selected and operating", true, 5000);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListSelected"))), "Order Items panel is selected and operating", true, 0);
         } else {
             // Validate aria-selected='false' - Order items panel is inactive/non-operating
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListUnselected"))), "Order Items panel is unselected and non-operating", true, 5000);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListUnselected"))), "Order Items panel is unselected and non-operating", true, 0);
         }
     }
 }
