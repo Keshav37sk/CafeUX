@@ -51,6 +51,7 @@ public class POSActionsBase {
     //    verifySkimOperation performSkim;
     RecallOrderInfo recallOrderInfo;
     String shortCode;
+    String productPriceBeforeSelectingChoice;
 
     public POSActionsBase(Properties inProp, String inMarket) {
         prop = inProp;
@@ -1920,7 +1921,7 @@ public class POSActionsBase {
         }
     }
 
-    public void selectCustomization(String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
+    public void selectCustomization(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
         // Click on customization type (e.g., "Add")
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
                 "customize Type", true, 3000);
@@ -2027,10 +2028,17 @@ public class POSActionsBase {
             }
 
             String condimentWithType = customizationTypeOnSalesPanel + " " + trimmedOption;
-            ActionHelper.waitForSpecifiedVisibility(
-                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.condimentOnCurrentItemDisplay", condimentWithType))),
-                    "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 5000);
-            LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
+            if (itemOrMeal.equalsIgnoreCase("item")) {
+                ActionHelper.waitForSpecifiedVisibility(
+                        new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.itemCondimentOnCurrentItemDisplay", condimentWithType))),
+                        "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 0);
+                LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
+            } else if (itemOrMeal.equalsIgnoreCase("meal")) {
+                ActionHelper.waitForSpecifiedVisibility(
+                        new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mealCondimentOnCurrentItemDisplay", condimentWithType))),
+                        "Condiment '" + condimentWithType + "' is visible on Current Item Display Panel", true, 0);
+                LoggerHelper.info("✓ Condiment visible on Current Item Display: " + condimentWithType);
+            }
         }
         LoggerHelper.info("✓ All customization options selected and validated successfully");
     }
@@ -2624,7 +2632,7 @@ public class POSActionsBase {
 
     // This helper method extracts all products under a category and randomly selects one
     public void selectSubProductORChoices() {
-
+        productPriceBeforeSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
         if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
             int subProductQuantity = 1;
             String subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
@@ -3186,5 +3194,39 @@ public class POSActionsBase {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectBottled"))), "Clicked on Bottled button", 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))), "Clicked on happy meal drink : " + drinkName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
+    }
+
+    /**
+     * Clicks the specified customization button (e.g., "Ask Me" or "Well Done") and validates
+     * that the corresponding customization is added to the sales panel
+     *
+     * @param buttonName         The name of the button to click (case-insensitive, e.g., "ask me", "well done").
+     * @param customizedItemName The expected name of the customization to validate in the sales panel after clicking.
+     */
+    public void clickButtonAndValidateCustomization(String buttonName, String customizedItemName) {
+        String buttonLocator = "";
+        if (buttonName.equalsIgnoreCase("ask me")) {
+            buttonLocator = prop.getProperty("sesameUX.askMeButton");
+        } else if (buttonName.equalsIgnoreCase("well done")) {
+            buttonLocator = prop.getProperty("sesameUX.wellDoneButton");
+        }
+
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonLocator)),
+                "Ask Me button is visible", 3000);
+        // Validation : Verify the option appears in Sales Panel under the product
+        LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 1000);
+    }
+
+    //If we need to customize Meal, first we need to select Sandwich and then only Customization options will be visible. Hence added this method.
+    public void selectSandwichInMealOnCustomizationPanel() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sandwichItemOnCustomizationPanel"))), "Clicked on Sandwich button on customization panel", 0);
+        //Not adding any validation to check if Customization panel is visible or not as it is covered in validateCustomizationPanel
+    }
+
+    //This methods reads the price of the meal after selecting the valid drink and compare it with price we captured in selectSubProductORChoices and compare both are same
+    public void getProductPriceAfterDrinkSelectionAndValidate() {
+        String productPriceAfterSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
+        commonUtils.strAssertEquals(productPriceAfterSelectingChoice, productPriceBeforeSelectingChoice, "The price of the meal is same after selecting the valid drink!!");
     }
 }

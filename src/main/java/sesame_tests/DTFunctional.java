@@ -54,7 +54,7 @@ public class DTFunctional {
 		page.makeMeal();
 		page.selectBigMac();
 		page.selectBigMac();
-		page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+		page.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
 		page.selectChickenMenu();
 		page.productQuantity("10");
 		page.selectChickenNuggetsMenu();
@@ -235,7 +235,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac");
         page.validateCustomizationPanel("No", false,true,true,true);  // true = validate Show More button
-        page.selectCustomization("No","NO","Mac Sauce","Salt");
+        page.selectCustomization("Item", "No","NO","Mac Sauce","Salt");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -252,7 +252,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac");
         page.validateCustomizationPanel("Sub", false,true,true,true);  // true = validate Show More button
-        page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+        page.selectCustomization("Item", "Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -269,7 +269,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Small Premium Roast Coffee");
         page.validateCustomizationPanel("Add", true,false,true,false);  // true = validate Show More button
-        page.selectCustomization("Add","ADD","Cream","Sugar");
+        page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -358,7 +358,7 @@ public class DTFunctional {
         page.validateCustomizationPanel("Add", true, true, true, true);
         page.confirmOrder(false);
         page.selectModifyOrderDTOnOrderTaking();
-        page.selectCustomization("Light", "LIGHT", "Mac Sauce");
+        page.selectCustomization("Item","Light", "LIGHT", "Mac Sauce");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
