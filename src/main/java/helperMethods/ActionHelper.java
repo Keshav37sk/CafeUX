@@ -354,4 +354,21 @@ public class ActionHelper {
 			return false;
 		}
 	}
+
+
+    /**
+     * Logs a message based on the result of a boolean.
+     * If {@code isMatch} is true, the method logs the provided message as an info log.
+     * If false, it logs an error message prefixed with "Failed to ".
+     *
+     * @param isMatch indicates whether the assertion passed or failed
+     * @param message the message to log for success or append after "Failed to " for errors
+     */
+    public static void booleanAssertEquals(boolean isMatch, String message) {
+        if(isMatch) {
+            LoggerHelper.info(message);
+        } else {
+            LoggerHelper.error("Failed to " + message);
+        }
+    }
 }

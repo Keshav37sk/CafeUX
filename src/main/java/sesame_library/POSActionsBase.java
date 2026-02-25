@@ -3031,4 +3031,21 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.outageProduct", productName))), "Confirm " + productName + " Outage product  is visible but disable", true, 0);
     }
 
+    /*
+    * Validate POS state displayed.
+    *
+    * @param pOSNodeName - FC, OT, CS
+    * @param pOSState - Open, Close
+     */
+    public void validatePOSNodeState(String posNodeName, String posState) {
+        if(posNodeName.equalsIgnoreCase("fc") && posState.equalsIgnoreCase("open")) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.posFCState", posState))), "Validating POS(" + posNodeName + ") state displayed as " + posState, true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.posFCGreenStateCircle"))), "Validating green state of POS(" + posNodeName + ")", true, 0);
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.posFCSvgGreenState"),"color", "rgb(9, 120, 28)"), "Validate green indicator of POS state");
+        } else if (posNodeName.equalsIgnoreCase("fc") && posState.equalsIgnoreCase("close")) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.posFCState", posState))), "Validating POS(" + posNodeName + ") state displayed as " + posState, true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.posFCRedStateCircle"))), "Validating Red state of POS(" + posNodeName + ")", true, 0);
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.posFCSvgRedState"),"color", "rgb(255, 0, 0)"), "Validate red indicator of POS state");
+        }
+    }
 }
