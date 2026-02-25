@@ -216,5 +216,13 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T85118_Verify_DarkTheme() {
+		LoggerHelper.setTestName("[SES-21287]_CTR_T85119_Validate UI Preferences: Theme Dark");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateDarkTheme();
+		page.defaultTheme();
+	}
 
 }
