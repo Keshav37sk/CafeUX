@@ -3187,4 +3187,9 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))), "Clicked on happy meal drink : " + drinkName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
     }
+    public void missingItemAlert() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionAlert"))), "Choice option required alert is displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))), "Choice required alert is displayed", true, 0);
+    }
+
 }
