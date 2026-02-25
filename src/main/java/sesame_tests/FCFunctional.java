@@ -217,7 +217,7 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_TT86871_Validate_Customization_Options_Value_Meal() {
+	public void CTR_T86871_Validate_Customization_Options_Value_Meal() {
 		LoggerHelper.setTestName("CTR_TT86871_Validate_Customization_Options_Value_Meal");
 		LoggerHelper.info("CTR_TT86871_Validate_Customization_Options_Value_Meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -228,12 +228,10 @@ public class FCFunctional {
 		page.selectCustomization("Meal", "Light", "LIGHT", "Mac Sauce");
 		page.clickButtonAndValidateCustomization("Ask Me", "ADD Special Request");
 		page.clickButtonAndValidateCustomization("Well Done", "ADD Well Done");
+		page.selectProduct("Cheeseburger Happy Meal", "Happy Meals");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
-
 	}
-
-
 }
