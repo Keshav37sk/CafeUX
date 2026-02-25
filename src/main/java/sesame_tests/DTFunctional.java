@@ -436,4 +436,19 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86850_Validate_Choice_Suggestion_Alert_For_Desert_Item_POS_DT(){
+        LoggerHelper.setTestName("CTR-T86850 DT - Validate choice suggestions alert is displayed for Desert item");
+        LoggerHelper.info("CTR_T86850_GATRT-15630_Validate choice suggestions alert is displayed for Desert item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("1 Cookie");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }

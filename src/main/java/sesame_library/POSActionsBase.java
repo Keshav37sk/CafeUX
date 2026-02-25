@@ -2708,6 +2708,9 @@ public class POSActionsBase {
                     // Validate error SVG is present before selection on Customization Panel
                     ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVG"))),"Error SVG element for product choice is present on Customization Panel ", true, 3000);
 
+                    // Validate Smart reminder message is visible on the choice popup
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choicePopupMsg"))), "Choice suggestion popup is visible", true, 3000);
+
                     // Extract cookie selection count (e.g., "0 of 13")
                     Map<String, Integer> cookieCountData = extractCookieSelectionCount();
                     int selectedCount = cookieCountData.get("selectedCount");
