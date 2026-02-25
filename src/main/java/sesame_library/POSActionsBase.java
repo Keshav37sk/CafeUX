@@ -51,7 +51,7 @@ public class POSActionsBase {
     //    verifySkimOperation performSkim;
     RecallOrderInfo recallOrderInfo;
     String shortCode;
-    String productPriceBefore;
+    String productPriceBeforeSelectingChoice;
 
     public POSActionsBase(Properties inProp, String inMarket) {
         prop = inProp;
@@ -2633,7 +2633,7 @@ public class POSActionsBase {
 
     // This helper method extracts all products under a category and randomly selects one
     public void selectSubProductORChoices() {
-        productPriceBefore = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
+        productPriceBeforeSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
         if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
             int subProductQuantity = 1;
             String subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Sub product text on sales panel");
@@ -3228,7 +3228,7 @@ public class POSActionsBase {
     //This methods reads the price of the meal after selecting the valid drink and compare it with price we captured in selectSubProductORChoices and compare both are same
     public void getProductPriceAfterDrinkSelectionAndValidate(){
         String productPriceAfterSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
-        commonUtils.strAssertEquals(productPriceAfterSelectingChoice, productPriceBefore, "The price of the meal is same after selecting the valid drink!!");
+        commonUtils.strAssertEquals(productPriceAfterSelectingChoice, productPriceBeforeSelectingChoice, "The price of the meal is same after selecting the valid drink!!");
     }
 
 
