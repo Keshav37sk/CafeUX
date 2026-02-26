@@ -3396,6 +3396,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))), "Choice required alert is displayed", true, 0);
     }
 
+    //This method is to just select meal and without selecting the choice
     public void selectMealWithoutChoice(String productName) {
         String locatorProductName = productName.replace(" ", "_").replace("'", "_").replace("/", "_");
         LoggerHelper.info("Modified product name for locator: " + productName);
@@ -3403,7 +3404,7 @@ public class POSActionsBase {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Selected menu item: " + productName, 2000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 5000);
     }
-
+    //This method checks if invalid drink is selected, the drink is not grouped under meal and charged separately
     public void validateDrinkIsChargedSeparately() {
         //Adding wait as it is taking some time to add the product and show on sales panel
         commonUtils.waitForMilliseconds(3000);
@@ -3436,7 +3437,7 @@ public class POSActionsBase {
             LoggerHelper.error("No separate drink line found with a price. Invalid drink may not be charged separately.");
         }
     }
-
+    //This method is click on Select Drink and select valid drink
     public void selectValidDrinkForMeal(String drink) {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Drink", 3000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))), "Clicked on drink option: " + drink, 2000);
