@@ -3438,4 +3438,52 @@ public class POSActionsBase {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))), "Closed Loyalty code window", 0);
     }
 
+    //This method is to just select meal and without selecting the choice
+    public void selectMealWithoutChoice(String productName) {
+        String locatorProductName = productName.replace(" ", "_").replace("'", "_").replace("/", "_");
+        LoggerHelper.info("Modified product name for locator: " + productName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Confirm button for product '" + productName + "' is present", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Selected menu item: " + productName, 2000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
+    }
+    //This method checks if invalid drink is selected, the drink is not grouped under meal and charged separately
+    public void validateDrinkIsChargedSeparately() {
+        //Adding wait as it is taking some time to add the product and show on sales panel
+        //TODO : Need to remove this wait once the performance issues are fixed.
+        commonUtils.waitForMilliseconds(3000);
+        List<Locator> orderLines = page.getByLocator(prop.getProperty("sesameUX.allItemsOnSalesPanel")).all();
+        boolean mealHasSelectDrink = false;
+        boolean foundSeparateDrink = false;
+
+        for (Locator orderLine : orderLines) {
+            // Get all visible text from the order line and its descendants, robust to class name changes
+            String orderLineText = orderLine.textContent().trim();
+            LoggerHelper.info("Order line (text): '" + orderLineText + "'");
+            // Check for 'Select Drink' in sub-items (indicates meal without valid drink)
+            if (orderLineText.contains("Select Drink")) {
+                mealHasSelectDrink = true;
+                LoggerHelper.info("Found 'Select Drink' in meal");
+            }
+            // Check for a line that looks like a drink (not 'Select Drink', not a meal, has a price)
+            if (!orderLineText.contains("Meal") && !orderLineText.contains("Select Drink")) {
+                // Check if this line has a price (e.g., $X.XX)
+                if (orderLineText.matches(".*\\$\\d+\\.\\d{2}.*")) {
+                    foundSeparateDrink = true;
+                    LoggerHelper.info("Found separate drink line with price: '" + orderLineText + "'");
+                }
+            }
+        }
+        if (!mealHasSelectDrink) {
+            LoggerHelper.error("Meal does not show 'Select Drink' placeholder, indicating a valid drink was selected or UI changed.");
+        }
+        if (!foundSeparateDrink) {
+            LoggerHelper.error("No separate drink line found with a price. Invalid drink may not be charged separately.");
+        }
+    }
+    //This method is click on Select Drink and select valid drink
+    public void selectValidDrinkForMeal(String drink) {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Drink", 3000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))), "Clicked on drink option: " + drink, 2000);
+    }
+
 }

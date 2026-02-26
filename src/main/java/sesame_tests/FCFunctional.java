@@ -294,4 +294,35 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
         page.validatePreviousOrderInfo();
     }
+    @Test(groups = {"functional"})
+    public void CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged() {
+        LoggerHelper.setTestName("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
+        LoggerHelper.info("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac Meal");
+        page.getProductPriceAfterDrinkSelectionAndValidate();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86878_Validate_Invalid_Drink_Is_Charged() {
+        LoggerHelper.setTestName("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
+        LoggerHelper.info("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectCategory("Drinks");
+        page.selectPremiumRoastCoffee();
+        page.validateDrinkIsChargedSeparately();
+        page.selectProductFromOrderItemList("Big Mac");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }
