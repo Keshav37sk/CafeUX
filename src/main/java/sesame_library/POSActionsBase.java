@@ -3483,6 +3483,24 @@ public class POSActionsBase {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))), "Clicked on drink option: " + drink, 2000);
     }
 
+    public void validateUpdatedSizeProductInOrderList(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.updatedSizeItem"))), "✓ Confirm Drink Size Large is updated from medium size to large", true, 0);
+    }
+
+    public void validateLaneSelectionPopUp(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.laneSelectionPopup"))), " ✓ Confirm Drive Thru Lane Selection Pop-up and message are  displayed", true, 0);
+    }
+
+    public void selectLaneFromPopUpWindow(String laneNumber){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.laneNumberOption", laneNumber))), "Clicked on laneNumber : " + laneNumber);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))), "Clicked on confirm lane selection button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
+    }
+
+    public void validateQuantityStepperDisplayed(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))), "✓ Confirm Quantity stepper is displayed for the product", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "✓ Confirm Quantity decrease button  is displayed for the product", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))), "✓ Confirm Quantity increase button is displayed for the product", true, 0);
     //In case of Edit Order on Order Recall Screen, the continueToPayment button is different. Hence created this method.
     public void selectContinueToPaymentDTAfterModify() {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on Continue to Payment button on DT after modifying order", 0);
