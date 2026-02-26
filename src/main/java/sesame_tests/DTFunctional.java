@@ -373,9 +373,9 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac","Sandwiches","Lunch","1");
-        page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+        page.selectCustomization("Item","Add", "EXTRA", "Mac Sauce", "Pickle");
         page.selectPremiumRoastCoffee();
-        page.selectCustomization("Add", "ADD", "Cream", "Sugar");
+        page.selectCustomization("Item","Add", "ADD", "Cream", "Sugar");
         page.selectProduct("Apple Pie","Sweets");
         page.selectSweetSize("2 Pack");
         page.confirmAndSubmitOrder(false);
@@ -445,7 +445,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac");
-        page.selectCustomization("No","NO","Pickle");
+        page.selectCustomization("Item","No","NO","Pickle");
         // Select second Big Mac (triggers McPick promotion)
         page.selectProduct("Big Mac");
         // Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"

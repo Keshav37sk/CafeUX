@@ -242,7 +242,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.selectCustomization("No","NO","Pickle");
+		page.selectCustomization("Item","No","NO","Pickle");
 		// Select second Big Mac (triggers McPick promotion)
 		page.selectProduct("Big Mac");
 		// Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"
