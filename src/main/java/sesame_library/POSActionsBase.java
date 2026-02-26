@@ -3057,7 +3057,6 @@ public class POSActionsBase {
      * If no order number is set, checks for the default ORB monitor text.
      * If an order number is present and status is 'paid', verifies the order appears in the correct column.
      * Logs the validation steps and errors if the order is not found.
-     * @param status The status of the order (e.g., "paid")
      */
     public void validateMainORB(String monitorName, String expectedState) {
         launchURL(monitorName);
