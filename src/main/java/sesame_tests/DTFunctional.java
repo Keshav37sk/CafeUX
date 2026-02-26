@@ -591,6 +591,8 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
+    }
+    
     public void CTR_T86973_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
         LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
