@@ -32,45 +32,46 @@ public class DTFunctional {
         }
     }
 
-	@AfterMethod(groups = {"functional"})
-	public void cleanTest() {
-		LoggerHelper.info("Cleaning up tests");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp("OT");
-	}
+    @AfterMethod(groups = {"functional"})
+    public void cleanTest() {
+        LoggerHelper.info("Cleaning up tests");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.cleanUp("OT");
+    }
 
-	@AfterSuite(groups = {"functional"})
-	public void finishSuite() {
-		LoggerHelper.generateReport();
-	}
+    @AfterSuite(groups = {"functional"})
+    public void finishSuite() {
+        LoggerHelper.generateReport();
+    }
 
-	@Test(groups = {"functional"})
-	public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
-		LoggerHelper.setTestName("CTR_T84435,GATRT-15550 Sesame Next UI validate POS DT");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectQuarterPounderWithCheese();
-		page.makeMeal();
-		page.selectBigMac();
-		page.selectBigMac();
-		page.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
-		page.selectChickenMenu();
-		page.productQuantity("10");
-		page.selectChickenNuggetsMenu();
-		page.callManagerAuthentication("authenticationHALOHILO");
-		page.productQuantity("20");
-		page.sauceHoneyMustardPacket();
-		page.selectHappyMeal();
-		page.selectHamburgerHappyMeal();
-		page.selectToyButton();
-		page.selectChocolateMilk();
-		page.confirmAndSubmitOrder(true);
-		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
-	}
+    @Test(groups = {"functional"})
+    public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
+        LoggerHelper.setTestName("CTR_T84435,GATRT-15550 Sesame Next UI validate POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectQuarterPounderWithCheese();
+        page.makeMeal();
+        page.selectBigMac();
+        page.selectBigMac();
+        page.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
+        page.selectChickenMenu();
+        page.productQuantity("10");
+        page.selectChickenNuggetsMenu();
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.productQuantity("20");
+        page.sauceHoneyMustardPacket();
+        page.selectHappyMeal();
+        page.selectHamburgerHappyMeal();
+        page.selectToyButton();
+        page.selectChocolateMilk();
+        page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = {"functional"})
     public void CTR_T85116_DT_Validate_Promo_Information_and_prices_in_Sale_Panel() {
         LoggerHelper.setTestName("CTR-T85116 DT - Validate Promo 2 Big Mac for $5");
@@ -91,7 +92,7 @@ public class DTFunctional {
     @Test(groups = {"functional"})
     public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
         LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
-        LoggerHelper.info("Starting CTR_T85115 DT-Validation HALO/HILO With Invalid & Valid Manager Authentication");
+        LoggerHelper.info("Starting CTR_T85115 GATRT-15559 DT-Validation HALO/HILO With Invalid & Valid Manager Authentication");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
@@ -118,7 +119,7 @@ public class DTFunctional {
         page.selectCategory("Chicken");
         page.selectChickenMcNuggets();
         page.handleHiloHalo();
-        page.selectProduct("Ketchup Packet","Other","Lunch","30");
+        page.selectProduct("Ketchup Packet", "Other", "Lunch", "30");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         cleanTest();
@@ -218,7 +219,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac", "Sandwiches");
         page.selectSize("L");
-        page.selectProduct("Medium Minute Maid Orange Juice","Drinks");
+        page.selectProduct("Medium Minute Maid Orange Juice", "Drinks");
         page.confirmAndSubmitOrder(true);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -299,8 +300,8 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-  
-   @Test(groups = {"functional"})
+
+    @Test(groups = {"functional"})
     public void CTR_T85917_DT_Validate_Non_paid_order_through_order_recall_screen() {
         LoggerHelper.setTestName("CTR-T85917-DT - Validate Edit Non-Paid Order through Order Recall screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -373,9 +374,9 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac","Sandwiches","Lunch","1");
-        page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+        page.selectCustomization("Item","Add", "EXTRA", "Mac Sauce", "Pickle");
         page.selectPremiumRoastCoffee();
-        page.selectCustomization("Add", "ADD", "Cream", "Sugar");
+        page.selectCustomization("Item","Add", "ADD", "Cream", "Sugar");
         page.selectProduct("Apple Pie","Sweets");
         page.selectSweetSize("2 Pack");
         page.confirmAndSubmitOrder(false);
@@ -398,7 +399,7 @@ public class DTFunctional {
     @Test(groups = {"functional"})
     public void CTR_T85117_DT_Validate_UI_Preferences_Show_Price() {
         LoggerHelper.setTestName("CTR-T85117 DT Validate UI Preferences: Show Price");
-        LoggerHelper.info("Starting CTR-T85117 DT - Validate UI Preferences: Show Price");
+        LoggerHelper.info("Starting CTR-T85117 GATRT-15561 DT - Validate UI Preferences: Show Price");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.navigateToPagePreferences();
@@ -445,7 +446,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac");
-        page.selectCustomization("No","NO","Pickle");
+        page.selectCustomization("Item","No","NO","Pickle");
         // Select second Big Mac (triggers McPick promotion)
         page.selectProduct("Big Mac");
         // Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"
@@ -456,4 +457,155 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86850_Validate_Choice_Suggestion_Alert(){
+        LoggerHelper.setTestName("CTR-T86850 DT - Validate choice suggestions alert is displayed for Desert item");
+        LoggerHelper.info("CTR_T86850_GATRT-15630_Validate choice suggestions alert is displayed for Desert item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("1 Cookie");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86891_validates_that_an_alert_is_displayed_with_suggestive_choice_POS_DT() {
+        LoggerHelper.setTestName("CTR_T86891,GATRT-15641 Validates that an alert is displayed with a suggestive choice - smart reminder logic for missing McCafe item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Small Latte");
+        page.missingItemAlert();
+        page.selectTempType("Cold");
+        page.selectFlavor("French Vanilla Syrup");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "functional" })
+    public void CTR_T86442_validate_customization_panel_when_ordering_a_McCafé_Latte() {
+        LoggerHelper.setTestName("DT-CTR-T86442 Validate that size options are displayed on the customization panel when ordering a McCafé Latte.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Small Latte");
+        page.selectTempType("Hot");
+        page.selectFlavor("Caramel Syrup");
+        page.selectCustomization("Add", "ADD", "Sugar");
+        page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "functional" })
+    public void CTR_T86865_Validate_customization_section_for_McCafe_item() {
+        LoggerHelper.setTestName("DT-CTR-T86865 Validate customization section for McCafe item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Medium Macchiato***");
+        page.missingItemAlert();
+        page.selectTempType("Cold");
+        page.selectFlavor("Caramel Syrup");
+        page.selectCustomization("Add", "EXTRA", "Caramel Syrup");
+        page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87050_validates_that_mobilerecall_displayed_once_selected_LaneFirst_POS_DT() {
+        LoggerHelper.setTestName("CTR-T87050,GATRT-15689 Validate that mobile recall screen displayed once you selected Lane first then clicks on Mobile recall orders");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.LoyaltyCode();
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+  
+    @Test(groups = {"functional"})
+    public void CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list() {
+        LoggerHelper.setTestName("CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list");
+        LoggerHelper.info("Starting CTR-T85895_GATRT_15566_Validate that ‘Add’ and Extra grill ingredients");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches","Lunch","1");
+        page.validateCustomizationPanel("Add", false,true,true,true);  // true = validate Show More button
+        page.selectCustomization("Add", "EXTRA", "Mac Sauce");
+        page.selectCustomization("Add", "ADD",  "Slivered Onions");
+        page.selectProduct("Hamburger","Sandwiches","Lunch","1");
+        page.selectCustomization("Add", "ADD", "2 Half Strips Bacon");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86455_Validate_Choice_Suggestion_Alert_for_McNuggets(){
+        LoggerHelper.setTestName("CTR-T86455 DT - Validate_Choice_Suggestion_Alert_for_McNuggets");
+        LoggerHelper.info("CTR_T86455_GATRT-15606_Validate_Choice_Suggestion_Alert_for_McNuggets");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("10 pc. Chicken McNuggets");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T99169_Validate_system_should_retain_quantity_selected_before_lane_assignment_POS_DT() {
+        LoggerHelper.setTestName("CTR-T99169-DT ,GATRT- 15815 Validate system should retain the quantity selected before lane assignment POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.productQuantity("10");
+        page.selectBigMac();
+        page.validateLaneSelectionPopUp();
+        page.selectLaneFromPopUpWindow("Lane1");
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+    public void CTR_T86973_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
+        LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateCustomizationPanel("Add", true, true, true, true);
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectModifyOrderDTOnOrderRecall();
+        page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
+        page.extractSalesPanelData();
+        page.selectContinueToPaymentDTAfterModify();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
+

@@ -1248,7 +1248,7 @@ public class POSActionsBase {
     public void navigateToOrderTakingFC() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Confirm navigated to Order Taking screen",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Confirm navigated to FC sales panel screen once order is completed in Order Taking screen",
                 true, 0);
     }
 
@@ -1278,11 +1278,8 @@ public class POSActionsBase {
     //This method is to Edit the Order on Order Recall Screen
     public void selectModifyOrderDTOnOrderRecall() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))), "Clicked on modify order");
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        //ToDo - After clikcing on Edit Order button in Recall screen, first it will display No orders then it will display the Recall screen. Hence added wait. Need to remove wait from the below line
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to Payment Button is visible", true, 000);
     }
 
     /**
@@ -2643,6 +2640,9 @@ public class POSActionsBase {
                     subProductQuantity = Integer.parseInt(quantityStr);
                 }
 
+                // Validate Smart reminder message is visible on the choice popup
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choicePopupMsg"))), "Choice suggestion popup is visible", true, 0);
+
                 // Get all available sauce options from the container
 
                 Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
@@ -2715,6 +2715,9 @@ public class POSActionsBase {
                     ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVGSalesPanel"))),"Error SVG element for product choice is present on Sales panel", true, 3000);
                     // Validate error SVG is present before selection on Customization Panel
                     ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVG"))),"Error SVG element for product choice is present on Customization Panel ", true, 3000);
+
+                    // Validate Smart reminder message is visible on the choice popup
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choicePopupMsg"))), "Choice suggestion popup is visible", true, 0);
 
                     // Extract cookie selection count (e.g., "0 of 13")
                     Map<String, Integer> cookieCountData = extractCookieSelectionCount();
@@ -2896,16 +2899,12 @@ public class POSActionsBase {
     }
 
     public void selectTempType(String tempType) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectTempType"))), "Confirm Select Drink Temp Type is visible", true, 0);
-        if (tempType.equalsIgnoreCase("Cold")) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.tempTypeCold"))), "Clicked on cold temp type");
-        } else {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.tempTypeHot"))), "Clicked on hot temp type");
-        }
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.tempType",tempType))), "Clicked on "+tempType+" temp type");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("dt.selectTempType",tempType))), "Confirm Select Drink Temp Type is visible '" + tempType +"' is displayed on the sales panel,", true, 0);
     }
 
     public void selectFlavor(String flavorName) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectFlavor"))), "Select Flavor is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.selectFlavor"))), "Select Flavor is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))), "Clicked on flavor option: " + flavorName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", flavorName))), "Confirmed selected product '" + flavorName + "' is displayed on Sales Panel", true, 0);
     }
@@ -3057,7 +3056,6 @@ public class POSActionsBase {
      * If no order number is set, checks for the default ORB monitor text.
      * If an order number is present and status is 'paid', verifies the order appears in the correct column.
      * Logs the validation steps and errors if the order is not found.
-     * @param status The status of the order (e.g., "paid")
      */
     public void validateMainORB(String monitorName, String expectedState) {
         launchURL(monitorName);
@@ -3303,4 +3301,210 @@ public class POSActionsBase {
 
             LoggerHelper.info("========== McPick Promotion Validation Successful ==========");
     }
+
+    /**
+     * Validates the Order Items panel status based on aria-selected attribute.
+     *
+     * Before clicking "Select Table Tag": aria-selected='true' (panel is active/selected)
+     * After moving to Table Tag customization screen: aria-selected='false' (panel is inactive/unselected)
+     *
+     * @param expectedStatus true if order items should be selected (aria-selected='true'),
+     *                         false if unselected (aria-selected='false')
+     */
+    public void validateOrderItemsPanelStatus(boolean expectedStatus) {
+
+        if (expectedStatus) {
+            // Validate aria-selected='true' - Order items panel is active
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListSelected"))), "Order Items panel is selected and operating", true, 0);
+        } else {
+            // Validate aria-selected='false' - Order items panel is inactive/non-operating
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListUnselected"))), "Order Items panel is unselected and non-operating", true, 0);
+        }
+    }
+
+    /**
+     * Clicks the specified customization button (e.g., "Ask Me" or "Well Done") and validates
+     * that the corresponding customization is added to the sales panel
+     *
+     * @param buttonName         The name of the button to click (case-insensitive, e.g., "ask me", "well done").
+     * @param customizedItemName The expected name of the customization to validate in the sales panel after clicking.
+     */
+    public void clickButtonAndValidateCustomization(String buttonName, String customizedItemName) {
+        String buttonLocator = "";
+        if (buttonName.equalsIgnoreCase("ask me")) {
+            buttonLocator = prop.getProperty("sesameUX.askMeButton");
+        } else if (buttonName.equalsIgnoreCase("well done")) {
+            buttonLocator = prop.getProperty("sesameUX.wellDoneButton");
+        }
+
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonLocator)),
+                "Ask Me button is visible", 3000);
+        // Validation : Verify the option appears in Sales Panel under the product
+        LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiments are visible " + customizedItemName, true, 1000);
+    }
+
+    //If we need to customize Meal, first we need to select Sandwich and then only Customization options will be visible. Hence added this method.
+    public void selectSandwichInMealOnCustomizationPanel() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sandwichItemOnCustomizationPanel"))), "Clicked on Sandwich button on customization panel", 0);
+        //Not adding any validation to check if Customization panel is visible or not as it is covered in validateCustomizationPanel
+    }
+
+    //This methods reads the price of the meal after selecting the valid drink and compare it with price we captured in selectSubProductORChoices and compare both are same
+    public void getProductPriceAfterDrinkSelectionAndValidate() {
+        String productPriceAfterSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
+        commonUtils.strAssertEquals(productPriceAfterSelectingChoice, productPriceBeforeSelectingChoice, "The price of the meal is same after selecting the valid drink!!");
+    }
+
+    /*
+    * Validate POS state displayed.
+    *
+    * @param pOSNodeName - FC, OT, CS
+    * @param pOSState - Open, Close
+     */
+    public void validatePOSNodeState(String posNodeName, String posState) {
+        if(posNodeName.equalsIgnoreCase("fc") && posState.equalsIgnoreCase("open")) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.posFCState", posState))), "Validating POS(" + posNodeName + ") state displayed as " + posState, true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.posFCGreenStateCircle"))), "Validating green state of POS(" + posNodeName + ")", true, 0);
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.posFCSvgGreenState"),"color", "rgb(9, 120, 28)"), "Validate green indicator of POS state");
+        } else if (posNodeName.equalsIgnoreCase("fc") && posState.equalsIgnoreCase("close")) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.posFCState", posState))), "Validating POS(" + posNodeName + ") state displayed as " + posState, true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.posFCRedStateCircle"))), "Validating Red state of POS(" + posNodeName + ")", true, 0);
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.posFCSvgRedState"),"color", "rgb(255, 0, 0)"), "Validate red indicator of POS state");
+        }
+    }
+
+    public void validateDarkTheme() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
+                "Confirm side nav menu button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+                "Confirm pagePreferences button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.darkThemeBody"))), "Confirm dark theme is applied on body");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.darkThemeBody"))),
+                "Confirm dark theme is applied on header", true, 0);
+    }
+
+    public void defaultTheme() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lightThemeButton"))), "Confirm default theme light is applied on body");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lightThemeButton"))),
+                "Confirm default theme is applied on header", true, 0);
+    }
+    public void missingItemAlert() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionAlert"))), "Choice option required alert is displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))), "Choice required alert is displayed", true, 0);
+    }
+
+    /**
+     * This method retrieves the previous order information from the Previous Order Info section.
+     * It waits for the section to be visible, clicks to expand it, and extracts all the text content, concatenating it into a single string with line breaks.
+     * @return A string containing the previous order information, or an empty string if no information is found.
+     */
+    public String getPreviousOrderInfo() {
+        McdLocator previousOrderInfoLocator = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderInfo")));
+        ActionHelper.waitForSpecifiedVisibility(previousOrderInfoLocator, "Previous Order Info section is visible", true, 1000);
+        ActionHelper.waitAndClick(previousOrderInfoLocator, "Clicked on Previous Order Info section to expand details");
+        Locator orderContent = previousOrderInfoLocator.getLocator();
+        List<String> allTexts = orderContent.allInnerTexts();
+
+        if (allTexts == null || allTexts.isEmpty()) {
+            LoggerHelper.info("Previous order content is empty. No items found in previous order info section.");
+            return "";
+        }
+        // Combine all the extracted text into a single string with line breaks for better readability
+        String combinedInfo = String.join("\n", allTexts);
+        return combinedInfo;
+    }
+
+    /* This method validates that the previous order information is correctly retrieved and displayed.
+     It checks if the retrieved information is not empty and logs the results.
+     */
+    public void validatePreviousOrderInfo() {
+        String previousOrderInfo = getPreviousOrderInfo();
+        if (previousOrderInfo.isEmpty()) {
+            LoggerHelper.error("✗ Previous order info is empty. Validation failed.");
+        } else {
+            LoggerHelper.info("✓ Previous order info retrieved successfully:");
+            LoggerHelper.info(previousOrderInfo);
+        }
+    }
+    public void LoyaltyCode() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.enterLoyaltyCode", "Enter mobile or Loyalty code button"))), "Clicked on Enter mobile or Loyalty code button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyCodePopup"))), "Loyalty code text box displayed", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))), "Closed Loyalty code window", 0);
+    }
+
+    //This method is to just select meal and without selecting the choice
+    public void selectMealWithoutChoice(String productName) {
+        String locatorProductName = productName.replace(" ", "_").replace("'", "_").replace("/", "_");
+        LoggerHelper.info("Modified product name for locator: " + productName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Confirm button for product '" + productName + "' is present", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Selected menu item: " + productName, 2000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
+    }
+    //This method checks if invalid drink is selected, the drink is not grouped under meal and charged separately
+    public void validateDrinkIsChargedSeparately() {
+        //Adding wait as it is taking some time to add the product and show on sales panel
+        //TODO : Need to remove this wait once the performance issues are fixed.
+        commonUtils.waitForMilliseconds(3000);
+        List<Locator> orderLines = page.getByLocator(prop.getProperty("sesameUX.allItemsOnSalesPanel")).all();
+        boolean mealHasSelectDrink = false;
+        boolean foundSeparateDrink = false;
+
+        for (Locator orderLine : orderLines) {
+            // Get all visible text from the order line and its descendants, robust to class name changes
+            String orderLineText = orderLine.textContent().trim();
+            LoggerHelper.info("Order line (text): '" + orderLineText + "'");
+            // Check for 'Select Drink' in sub-items (indicates meal without valid drink)
+            if (orderLineText.contains("Select Drink")) {
+                mealHasSelectDrink = true;
+                LoggerHelper.info("Found 'Select Drink' in meal");
+            }
+            // Check for a line that looks like a drink (not 'Select Drink', not a meal, has a price)
+            if (!orderLineText.contains("Meal") && !orderLineText.contains("Select Drink")) {
+                // Check if this line has a price (e.g., $X.XX)
+                if (orderLineText.matches(".*\\$\\d+\\.\\d{2}.*")) {
+                    foundSeparateDrink = true;
+                    LoggerHelper.info("Found separate drink line with price: '" + orderLineText + "'");
+                }
+            }
+        }
+        if (!mealHasSelectDrink) {
+            LoggerHelper.error("Meal does not show 'Select Drink' placeholder, indicating a valid drink was selected or UI changed.");
+        }
+        if (!foundSeparateDrink) {
+            LoggerHelper.error("No separate drink line found with a price. Invalid drink may not be charged separately.");
+        }
+    }
+    //This method is click on Select Drink and select valid drink
+    public void selectValidDrinkForMeal(String drink) {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Drink", 3000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))), "Clicked on drink option: " + drink, 2000);
+    }
+
+    public void validateUpdatedSizeProductInOrderList(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.updatedSizeItem"))), "✓ Confirm Drink Size Large is updated from medium size to large", true, 0);
+    }
+
+    public void validateLaneSelectionPopUp(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.laneSelectionPopup"))), " ✓ Confirm Drive Thru Lane Selection Pop-up and message are  displayed", true, 0);
+    }
+
+    public void selectLaneFromPopUpWindow(String laneNumber){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.laneNumberOption", laneNumber))), "Clicked on laneNumber : " + laneNumber);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))), "Clicked on confirm lane selection button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Submit Order button is present", true, 0);
+    }
+
+    public void validateQuantityStepperDisplayed(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))), "✓ Confirm Quantity stepper is displayed for the product", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "✓ Confirm Quantity decrease button  is displayed for the product", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))), "✓ Confirm Quantity increase button is displayed for the product", true, 0);
+    //In case of Edit Order on Order Recall Screen, the continueToPayment button is different. Hence created this method.
+    public void selectContinueToPaymentDTAfterModify() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on Continue to Payment button on DT after modifying order", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true, 0);
+    }
+
 }

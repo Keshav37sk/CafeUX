@@ -200,6 +200,7 @@ public class FCFunctional {
 	@Test(groups = { "functional" })
 	public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
+        LoggerHelper.info("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
@@ -242,16 +243,118 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.selectCustomization("No","NO","Pickle");
+		page.selectCustomization("Item","No","NO","Pickle");
 		// Select second Big Mac (triggers McPick promotion)
 		page.selectProduct("Big Mac");
 		// Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"
 		page.validateMcPickPromotionWithCustomization("McPick 2 for $5", "NO Pickle", "Big Mac", 2);
-
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T87308() {
+		LoggerHelper.setTestName("CTR-T87308 - [SES-23259][AC#2[FC Table Tag] Validate Order Items wall on right side pane is unselected or non-operating when Table Tag is Visible in Customization Panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInOrder("10");
+		page.payWithExactCash();
+	}
+    @Test(groups = {"functional"})
+    public void CTR_T87131_Varify_POS_State_Displayed_Open() {
+        LoggerHelper.setTestName("CTR_T87131_Varify_POS_State_Displayed_Open");
+        LoggerHelper.info("CTR_T87131_GATRT-15724_Varify_POS_State_Displayed_Open");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validatePOSNodeState("FC", "Open");
+    }
+
+	@Test(groups = {"functional"})
+	public void CTR_T85118_Verify_DarkTheme() {
+		LoggerHelper.setTestName("[SES-21287]_CTR_T85119_Validate UI Preferences: Theme Dark");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateDarkTheme();
+		page.defaultTheme();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87277_Validate_Previous_Order_Preview() {
+        LoggerHelper.setTestName("CTR_T87277_Validate Previous Order Preview");
+        LoggerHelper.info("CTR_T87277_GATRT_15772_Validate Previous Order Preview");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validatePreviousOrderInfo();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged() {
+        LoggerHelper.setTestName("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
+        LoggerHelper.info("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac Meal");
+        page.getProductPriceAfterDrinkSelectionAndValidate();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86878_Validate_Invalid_Drink_Is_Charged() {
+        LoggerHelper.setTestName("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
+        LoggerHelper.info("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectCategory("Drinks");
+        page.selectPremiumRoastCoffee();
+        page.validateDrinkIsChargedSeparately();
+        page.selectProductFromOrderItemList("Big Mac");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+	@Test(groups = { "functional" })
+	public void CTR_T99168_Validate_When_crew_selects_size_for_any_product_the_size_selection_should_reset_for_the_next_order() throws InterruptedException {
+		LoggerHelper.setTestName("CTR T99168 Validate When crew selects size M/L/S for any product the size selection should reset for the next order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectCategory("Drinks");
+		page.selectTakeout();
+		page.selectSize("L");
+		page.selectCoke();
+		page.validateUpdatedSizeProductInOrderList();
+		page.selectProduct("Medium Sprite");
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T102539_Validate_McCafe_quantity_stepper_should_displayed() throws InterruptedException {
+		LoggerHelper.setTestName("CTR T102539 McCafe Quantity Stepper should displayed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectCategory("McCafé");
+		page.selectProduct("Small Premium Roast Coffee");
+		page.validateCustomizationPanel("Add", true,false,true,false);
+		page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
+		page.validateQuantityStepperDisplayed();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
