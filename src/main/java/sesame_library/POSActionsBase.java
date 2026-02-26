@@ -1248,7 +1248,7 @@ public class POSActionsBase {
     public void navigateToOrderTakingFC() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Confirm navigated to Order Taking screen",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))), "Confirm navigated to FC sales panel screen once order is completed in Order Taking screen",
                 true, 0);
     }
 
@@ -3396,4 +3396,37 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))), "Choice required alert is displayed", true, 0);
     }
 
+    /**
+     * This method retrieves the previous order information from the Previous Order Info section.
+     * It waits for the section to be visible, clicks to expand it, and extracts all the text content, concatenating it into a single string with line breaks.
+     * @return A string containing the previous order information, or an empty string if no information is found.
+     */
+    public String getPreviousOrderInfo() {
+        McdLocator previousOrderInfoLocator = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderInfo")));
+        ActionHelper.waitForSpecifiedVisibility(previousOrderInfoLocator, "Previous Order Info section is visible", true, 1000);
+        ActionHelper.waitAndClick(previousOrderInfoLocator, "Clicked on Previous Order Info section to expand details");
+        Locator orderContent = previousOrderInfoLocator.getLocator();
+        List<String> allTexts = orderContent.allInnerTexts();
+
+        if (allTexts == null || allTexts.isEmpty()) {
+            LoggerHelper.info("Previous order content is empty. No items found in previous order info section.");
+            return "";
+        }
+        // Combine all the extracted text into a single string with line breaks for better readability
+        String combinedInfo = String.join("\n", allTexts);
+        return combinedInfo;
+    }
+
+    /* This method validates that the previous order information is correctly retrieved and displayed.
+     It checks if the retrieved information is not empty and logs the results.
+     */
+    public void validatePreviousOrderInfo() {
+        String previousOrderInfo = getPreviousOrderInfo();
+        if (previousOrderInfo.isEmpty()) {
+            LoggerHelper.error("✗ Previous order info is empty. Validation failed.");
+        } else {
+            LoggerHelper.info("✓ Previous order info retrieved successfully:");
+            LoggerHelper.info(previousOrderInfo);
+        }
+    }
 }
