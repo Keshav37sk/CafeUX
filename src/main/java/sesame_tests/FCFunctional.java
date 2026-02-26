@@ -200,6 +200,7 @@ public class FCFunctional {
 	@Test(groups = { "functional" })
 	public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
+        LoggerHelper.info("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
@@ -279,6 +280,20 @@ public class FCFunctional {
 		page.validateDarkTheme();
 		page.defaultTheme();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87277_Validate_Previous_Order_Preview() {
+        LoggerHelper.setTestName("CTR_T87277_Validate Previous Order Preview");
+        LoggerHelper.info("CTR_T87277_GATRT_15772_Validate Previous Order Preview");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validatePreviousOrderInfo();
+    }
     @Test(groups = {"functional"})
     public void CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged() {
         LoggerHelper.setTestName("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
