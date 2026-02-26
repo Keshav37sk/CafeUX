@@ -107,7 +107,7 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
 		page.validateCustomizationPanel("Add", true,true,true,true);  // true = validate Show More button
-		page.selectCustomization("Add","EXTRA","Mac Sauce","Shredded Lettuce");
+		page.selectCustomization("Item","Add","EXTRA","Mac Sauce","Shredded Lettuce");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -122,7 +122,7 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
 		page.validateCustomizationPanel("Light", true,true,true,true);  // true = validate Show More button
-		page.selectCustomization("Light","LIGHT","Mac Sauce","Slivered Onions");
+		page.selectCustomization("Item","Light","LIGHT","Mac Sauce","Slivered Onions");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -137,7 +137,7 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
 		page.validateCustomizationPanel("Sub", false,true,true,true);  // true = validate Show More button
-		page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+		page.selectCustomization("Item","Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -152,7 +152,7 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
 		page.validateCustomizationPanel("No", false,true,true,true);  // true = validate Show More button
-		page.selectCustomization("No","NO","Mac Sauce","Salt");
+		page.selectCustomization("Item", "No","NO","Mac Sauce","Salt");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -176,7 +176,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+		page.selectCustomization("Item", "Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -190,7 +190,7 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.selectProduct("Small Premium Roast Coffee");
 		page.validateCustomizationPanel("Add", true,false,true,false);  // true = validate Show More button
-		page.selectCustomization("Add","ADD","Cream","Sugar");
+		page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -216,6 +216,43 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T86871_Validate_Customization_Options_Value_Meal() {
+		LoggerHelper.setTestName("CTR_TT86871_Validate_Customization_Options_Value_Meal");
+		LoggerHelper.info("CTR_TT86871_Validate_Customization_Options_Value_Meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectSandwichInMealOnCustomizationPanel();
+		page.validateCustomizationPanel( "Light", true,true,true,true);  // true = validate Show More button
+		page.selectCustomization("Meal", "Light", "LIGHT", "Mac Sauce");
+		page.clickButtonAndValidateCustomization("Ask Me", "ADD Special Request");
+		page.clickButtonAndValidateCustomization("Well Done", "ADD Well Done");
+		page.selectProduct("Cheeseburger Happy Meal", "Happy Meals");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87014_Verify_customization_For_Promotion() {
+		LoggerHelper.setTestName("CTR_T87014_Verify_customization_For_Promotion");
+		LoggerHelper.info("CTR_T87014_GATRT-15678_Verify_customization_For_Promotion");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectCustomization("No","NO","Pickle");
+		// Select second Big Mac (triggers McPick promotion)
+		page.selectProduct("Big Mac");
+		// Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"
+		page.validateMcPickPromotionWithCustomization("McPick 2 for $5", "NO Pickle", "Big Mac", 2);
+
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
 	@Test(groups = {"functional"})
 	public void CTR_T87308() {
