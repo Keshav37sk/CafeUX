@@ -3374,4 +3374,22 @@ public class POSActionsBase {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.posFCSvgRedState"),"color", "rgb(255, 0, 0)"), "Validate red indicator of POS state");
         }
     }
+
+    public void validateDarkTheme() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
+                "Confirm side nav menu button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+                "Confirm pagePreferences button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.darkThemeBody"))), "Confirm dark theme is applied on body");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.darkThemeBody"))),
+                "Confirm dark theme is applied on header", true, 0);
+    }
+
+    public void defaultTheme() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lightThemeButton"))), "Confirm default theme light is applied on body");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lightThemeButton"))),
+                "Confirm default theme is applied on header", true, 0);
+    }
 }

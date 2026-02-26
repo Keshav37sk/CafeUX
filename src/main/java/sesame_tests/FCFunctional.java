@@ -247,7 +247,6 @@ public class FCFunctional {
 		page.selectProduct("Big Mac");
 		// Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"
 		page.validateMcPickPromotionWithCustomization("McPick 2 for $5", "NO Pickle", "Big Mac", 2);
-
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -271,4 +270,13 @@ public class FCFunctional {
         page.launchURL("FC");
         page.validatePOSNodeState("FC", "Open");
     }
+
+	@Test(groups = {"functional"})
+	public void CTR_T85118_Verify_DarkTheme() {
+		LoggerHelper.setTestName("[SES-21287]_CTR_T85119_Validate UI Preferences: Theme Dark");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateDarkTheme();
+		page.defaultTheme();
+	}
 }
