@@ -2480,13 +2480,16 @@ public class POSActionsBase {
 
     /**
      * Selects a menu item by its product name
-     * This includes:
-     * - Product name
-     * - Product price
-     * - Product quantity
-     * - Any applicable discounts
+     * This method dynamically searches for the product in the DOM and clicks it
      *
-     * @param productName The name of the product to select
+     * @param productName - The exact name of the product to select (e.g., "Big Mac", "Quarter Pounder with Cheese")
+     * @example Usage in test:
+     * <pre>
+     * // Select a specific product by name
+     * page.selectMenuItemByName("Big Mac");
+     * page.selectMenuItemByName("10 pc. Chicken McNuggets");
+     * page.selectMenuItemByName("Medium French Fries");
+     * </pre>
      */
     public void selectProduct(String productName) {
         String buttonId = " (//div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "'])[1]";
