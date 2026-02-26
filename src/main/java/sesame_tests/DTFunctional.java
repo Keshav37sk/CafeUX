@@ -535,7 +535,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac");
-        page.selectProduct("Big Mac", "Sandwiches", "", "7");
+        page.selectProduct("Big Mac", "Sandwiches", "", "4");
         page.validateMcPickPromotionStructure("McPick 2 for $5");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
