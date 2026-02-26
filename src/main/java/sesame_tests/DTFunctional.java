@@ -529,6 +529,21 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
+    public void CTR_T87050_validates_that_mobilerecall_displayed_once_selected_LaneFirst_POS_DT() {
+        LoggerHelper.setTestName("CTR-T87050,GATRT-15689 Validate that mobile recall screen displayed once you selected Lane first then clicks on Mobile recall orders");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.LoyaltyCode();
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
     public void CTR_T86455_Validate_Choice_Suggestion_Alert_for_McNuggets(){
         LoggerHelper.setTestName("CTR-T86455 DT - Validate_Choice_Suggestion_Alert_for_McNuggets");
         LoggerHelper.info("CTR_T86455_GATRT-15606_Validate_Choice_Suggestion_Alert_for_McNuggets");
