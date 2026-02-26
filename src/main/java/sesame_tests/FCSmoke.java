@@ -217,7 +217,7 @@ public class FCSmoke {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectPremiumRoastCoffee();
-		page.selectCustomization("Add", "ADD", "Cream", "Sugar");
+		page.selectCustomization("Item","Add", "ADD", "Cream", "Sugar");
 		page.selectDecafCafe();
 		page.eatInOrder("05");
 		page.payWithCashAmount();
@@ -339,7 +339,7 @@ public class FCSmoke {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
-		page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+		page.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
 		page.selectQuarterPounderWithCheese();
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
@@ -353,6 +353,6 @@ public class FCSmoke {
 		LoggerHelper.setTestName("CTR T100233 FC Product Outage Validation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.validateProductOutage("McCrispy_Meal");
+		page.validateProductOutage();
 	}
 }
