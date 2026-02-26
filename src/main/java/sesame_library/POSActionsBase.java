@@ -3395,4 +3395,9 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lightThemeButton"))),
                 "Confirm default theme is applied on header", true, 0);
     }
+    public void missingItemAlert() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionAlert"))), "Choice option required alert is displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))), "Choice required alert is displayed", true, 0);
+    }
+
 }
