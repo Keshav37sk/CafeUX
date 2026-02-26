@@ -2716,6 +2716,9 @@ public class POSActionsBase {
                     // Validate error SVG is present before selection on Customization Panel
                     ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVG"))),"Error SVG element for product choice is present on Customization Panel ", true, 3000);
 
+                    // Validate Smart reminder message is visible on the choice popup
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choicePopupMsg"))), "Choice suggestion popup is visible", true, 0);
+
                     // Extract cookie selection count (e.g., "0 of 13")
                     Map<String, Integer> cookieCountData = extractCookieSelectionCount();
                     int selectedCount = cookieCountData.get("selectedCount");
@@ -2896,16 +2899,12 @@ public class POSActionsBase {
     }
 
     public void selectTempType(String tempType) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectTempType"))), "Confirm Select Drink Temp Type is visible", true, 0);
-        if (tempType.equalsIgnoreCase("Cold")) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.tempTypeCold"))), "Clicked on cold temp type");
-        } else {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.tempTypeHot"))), "Clicked on hot temp type");
-        }
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.tempType",tempType))), "Clicked on "+tempType+" temp type");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("dt.selectTempType",tempType))), "Confirm Select Drink Temp Type is visible '" + tempType +"' is displayed on the sales panel,", true, 0);
     }
 
     public void selectFlavor(String flavorName) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectFlavor"))), "Select Flavor is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.selectFlavor"))), "Select Flavor is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))), "Clicked on flavor option: " + flavorName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", flavorName))), "Confirmed selected product '" + flavorName + "' is displayed on Sales Panel", true, 0);
     }
@@ -3392,6 +3391,11 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lightThemeButton"))),
                 "Confirm default theme is applied on header", true, 0);
     }
+    public void missingItemAlert() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionAlert"))), "Choice option required alert is displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))), "Choice required alert is displayed", true, 0);
+    }
+
 
     public void validateSelectChannelButton() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))), "Verify Select Channel Button displayed", true, 0);
