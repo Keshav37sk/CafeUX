@@ -1279,7 +1279,7 @@ public class POSActionsBase {
     public void selectModifyOrderDTOnOrderRecall() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))), "Clicked on modify order");
         //ToDo - After clikcing on Edit Order button in Recall screen, first it will display No orders then it will display the Recall screen. Hence added wait. Need to remove wait from the below line
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPaymentAfterEdit"))), "Confirm Continue to Payment Button is visible", true, 000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to Payment Button is visible", true, 000);
     }
 
     /**
@@ -3485,7 +3485,7 @@ public class POSActionsBase {
 
     //In case of Edit Order on Order Recall Screen, the continueToPayment button is different. Hence created this method.
     public void selectContinueToPaymentDTAfterModify() {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPaymentAfterEdit"))), "Clicked on Continue to Payment button on DT after modifying order", 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on Continue to Payment button on DT after modifying order", 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true, 0);
     }
 
