@@ -529,6 +529,21 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
+    public void CTR_T87050_validates_that_mobilerecall_displayed_once_selected_LaneFirst_POS_DT() {
+        LoggerHelper.setTestName("CTR-T87050,GATRT-15689 Validate that mobile recall screen displayed once you selected Lane first then clicks on Mobile recall orders");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.LoyaltyCode();
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+  
+    @Test(groups = {"functional"})
     public void CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list() {
         LoggerHelper.setTestName("CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list");
         LoggerHelper.info("Starting CTR-T85895_GATRT_15566_Validate that ‘Add’ and Extra grill ingredients");
@@ -537,10 +552,10 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac", "Sandwiches","Lunch","1");
         page.validateCustomizationPanel("Add", false,true,true,true);  // true = validate Show More button
-        page.selectCustomization("Item","Add", "EXTRA", "Mac Sauce");
-        page.selectCustomization("Item","Add", "ADD",  "Slivered Onions");
+        page.selectCustomization("Add", "EXTRA", "Mac Sauce");
+        page.selectCustomization("Add", "ADD",  "Slivered Onions");
         page.selectProduct("Hamburger","Sandwiches","Lunch","1");
-        page.selectCustomization("Item","Add", "ADD", "2 Half Strips Bacon");
+        page.selectCustomization("Add", "ADD", "2 Half Strips Bacon");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();

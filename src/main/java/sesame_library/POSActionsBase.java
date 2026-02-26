@@ -3429,4 +3429,10 @@ public class POSActionsBase {
             LoggerHelper.info(previousOrderInfo);
         }
     }
+    public void LoyaltyCode() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.enterLoyaltyCode", "Enter mobile or Loyalty code button"))), "Clicked on Enter mobile or Loyalty code button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyCodePopup"))), "Loyalty code text box displayed", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))), "Closed Loyalty code window", 0);
+    }
+
 }
