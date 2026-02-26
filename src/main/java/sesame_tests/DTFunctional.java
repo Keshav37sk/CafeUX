@@ -92,7 +92,7 @@ public class DTFunctional {
     @Test(groups = {"functional"})
     public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
         LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
-        LoggerHelper.info("Starting CTR_T85115 DT-Validation HALO/HILO With Invalid & Valid Manager Authentication");
+        LoggerHelper.info("Starting CTR_T85115 GATRT-15559 DT-Validation HALO/HILO With Invalid & Valid Manager Authentication");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
@@ -399,7 +399,7 @@ public class DTFunctional {
     @Test(groups = {"functional"})
     public void CTR_T85117_DT_Validate_UI_Preferences_Show_Price() {
         LoggerHelper.setTestName("CTR-T85117 DT Validate UI Preferences: Show Price");
-        LoggerHelper.info("Starting CTR-T85117 DT - Validate UI Preferences: Show Price");
+        LoggerHelper.info("Starting CTR-T85117 GATRT-15561 DT - Validate UI Preferences: Show Price");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.navigateToPagePreferences();
@@ -536,6 +536,26 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.LoyaltyCode();
         page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+  
+    @Test(groups = {"functional"})
+    public void CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list() {
+        LoggerHelper.setTestName("CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list");
+        LoggerHelper.info("Starting CTR-T85895_GATRT_15566_Validate that ‘Add’ and Extra grill ingredients");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches","Lunch","1");
+        page.validateCustomizationPanel("Add", false,true,true,true);  // true = validate Show More button
+        page.selectCustomization("Add", "EXTRA", "Mac Sauce");
+        page.selectCustomization("Add", "ADD",  "Slivered Onions");
+        page.selectProduct("Hamburger","Sandwiches","Lunch","1");
+        page.selectCustomization("Add", "ADD", "2 Half Strips Bacon");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
