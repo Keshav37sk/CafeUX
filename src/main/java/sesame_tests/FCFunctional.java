@@ -279,4 +279,13 @@ public class FCFunctional {
 		page.validateDarkTheme();
 		page.defaultTheme();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T85119_Verify_LeftSidePanel() {
+		LoggerHelper.setTestName("[SES-21287]_Next_POS DT_Validate UI Preferences: Left Side Panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateLeftSidePanel();
+		page.defaultSideLabel();
+	}
 }
