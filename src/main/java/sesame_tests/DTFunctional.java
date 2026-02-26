@@ -577,5 +577,22 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T99169_Validate_system_should_retain_quantity_selected_before_lane_assignment_POS_DT() {
+        LoggerHelper.setTestName("CTR-T99169-DT ,GATRT- 15815 Validate system should retain the quantity selected before lane assignment POS DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.productQuantity("10");
+        page.selectBigMac();
+        page.validateLaneSelectionPopUp();
+        page.selectLaneFromPopUpWindow("Lane1");
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 

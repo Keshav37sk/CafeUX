@@ -325,4 +325,36 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+	@Test(groups = { "functional" })
+	public void CTR_T99168_Validate_When_crew_selects_size_for_any_product_the_size_selection_should_reset_for_the_next_order() throws InterruptedException {
+		LoggerHelper.setTestName("CTR T99168 Validate When crew selects size M/L/S for any product the size selection should reset for the next order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectCategory("Drinks");
+		page.selectTakeout();
+		page.selectSize("L");
+		page.selectCoke();
+		page.validateUpdatedSizeProductInOrderList();
+		page.selectProduct("Medium Sprite");
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T102539_Validate_McCafe_quantity_stepper_should_displayed() throws InterruptedException {
+		LoggerHelper.setTestName("CTR T102539 McCafe Quantity Stepper should displayed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectCategory("McCafé");
+		page.selectProduct("Small Premium Roast Coffee");
+		page.validateCustomizationPanel("Add", true,false,true,false);
+		page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
+		page.validateQuantityStepperDisplayed();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
