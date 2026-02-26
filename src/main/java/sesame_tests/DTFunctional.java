@@ -563,5 +563,19 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T86455_Validate_Choice_Suggestion_Alert_for_McNuggets(){
+        LoggerHelper.setTestName("CTR-T86455 DT - Validate_Choice_Suggestion_Alert_for_McNuggets");
+        LoggerHelper.info("CTR_T86455_GATRT-15606_Validate_Choice_Suggestion_Alert_for_McNuggets");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("10 pc. Chicken McNuggets");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
