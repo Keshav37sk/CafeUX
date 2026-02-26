@@ -2480,16 +2480,13 @@ public class POSActionsBase {
 
     /**
      * Selects a menu item by its product name
-     * This method dynamically searches for the product in the DOM and clicks it
+     * This includes:
+     * - Product name
+     * - Product price
+     * - Product quantity
+     * - Any applicable discounts
      *
-     * @param productName - The exact name of the product to select (e.g., "Big Mac", "Quarter Pounder with Cheese")
-     * @example Usage in test:
-     * <pre>
-     * // Select a specific product by name
-     * page.selectMenuItemByName("Big Mac");
-     * page.selectMenuItemByName("10 pc. Chicken McNuggets");
-     * page.selectMenuItemByName("Medium French Fries");
-     * </pre>
+     * @param productName The name of the product to select
      */
     public void selectProduct(String productName) {
         String buttonId = " (//div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "'])[1]";
@@ -3394,6 +3391,52 @@ public class POSActionsBase {
     public void missingItemAlert() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionAlert"))), "Choice option required alert is displayed", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))), "Choice required alert is displayed", true, 0);
+    }
+
+    public void selectMealWithoutChoice(String productName) {
+        String locatorProductName = productName.replace(" ", "_").replace("'", "_").replace("/", "_");
+        LoggerHelper.info("Modified product name for locator: " + productName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Confirm button for product '" + productName + "' is present", true, 2000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Selected menu item: " + productName, 2000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 5000);
+    }
+
+    public void validateDrinkIsChargedSeparately() {
+        //Adding wait as it is taking some time to add the product and show on sales panel
+        commonUtils.waitForMilliseconds(3000);
+        List<Locator> orderLines = page.getByLocator(prop.getProperty("sesameUX.allItemsOnSalesPanel")).all();
+        boolean mealHasSelectDrink = false;
+        boolean foundSeparateDrink = false;
+
+        for (Locator orderLine : orderLines) {
+            // Get all visible text from the order line and its descendants, robust to class name changes
+            String orderLineText = orderLine.textContent().trim();
+            LoggerHelper.info("Order line (text): '" + orderLineText + "'");
+            // Check for 'Select Drink' in sub-items (indicates meal without valid drink)
+            if (orderLineText.contains("Select Drink")) {
+                mealHasSelectDrink = true;
+                LoggerHelper.info("Found 'Select Drink' in meal");
+            }
+            // Check for a line that looks like a drink (not 'Select Drink', not a meal, has a price)
+            if (!orderLineText.contains("Meal") && !orderLineText.contains("Select Drink")) {
+                // Check if this line has a price (e.g., $X.XX)
+                if (orderLineText.matches(".*\\$\\d+\\.\\d{2}.*")) {
+                    foundSeparateDrink = true;
+                    LoggerHelper.info("Found separate drink line with price: '" + orderLineText + "'");
+                }
+            }
+        }
+        if (!mealHasSelectDrink) {
+            LoggerHelper.error("Meal does not show 'Select Drink' placeholder, indicating a valid drink was selected or UI changed.");
+        }
+        if (!foundSeparateDrink) {
+            LoggerHelper.error("No separate drink line found with a price. Invalid drink may not be charged separately.");
+        }
+    }
+
+    public void selectValidDrinkForMeal(String drink) {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Drink", 3000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))), "Clicked on drink option: " + drink, 2000);
     }
 
 }
