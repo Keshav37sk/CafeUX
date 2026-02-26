@@ -242,7 +242,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
-		page.selectCustomization("No","NO","Pickle");
+		page.selectCustomization("Item","No","NO","Pickle");
 		// Select second Big Mac (triggers McPick promotion)
 		page.selectProduct("Big Mac");
 		// Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"
@@ -254,4 +254,13 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T87308() {
+		LoggerHelper.setTestName("CTR-T87308 - [SES-23259][AC#2[FC Table Tag] Validate Order Items wall on right side pane is unselected or non-operating when Table Tag is Visible in Customization Panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInOrder("10");
+		page.payWithExactCash();
+	}
 }
