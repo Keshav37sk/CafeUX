@@ -3400,13 +3400,14 @@ public class POSActionsBase {
     public void selectMealWithoutChoice(String productName) {
         String locatorProductName = productName.replace(" ", "_").replace("'", "_").replace("/", "_");
         LoggerHelper.info("Modified product name for locator: " + productName);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Confirm button for product '" + productName + "' is present", true, 2000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Confirm button for product '" + productName + "' is present", true, 0);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))), "Selected menu item: " + productName, 2000);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
     }
     //This method checks if invalid drink is selected, the drink is not grouped under meal and charged separately
     public void validateDrinkIsChargedSeparately() {
         //Adding wait as it is taking some time to add the product and show on sales panel
+        //TODO : Need to remove this wait once the performance issues are fixed.
         commonUtils.waitForMilliseconds(3000);
         List<Locator> orderLines = page.getByLocator(prop.getProperty("sesameUX.allItemsOnSalesPanel")).all();
         boolean mealHasSelectDrink = false;
