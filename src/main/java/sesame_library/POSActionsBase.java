@@ -3356,4 +3356,22 @@ public class POSActionsBase {
         String productPriceAfterSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))), "Price of the product");
         commonUtils.strAssertEquals(productPriceAfterSelectingChoice, productPriceBeforeSelectingChoice, "The price of the meal is same after selecting the valid drink!!");
     }
+
+    /*
+    * Validate POS state displayed.
+    *
+    * @param pOSNodeName - FC, OT, CS
+    * @param pOSState - Open, Close
+     */
+    public void validatePOSNodeState(String posNodeName, String posState) {
+        if(posNodeName.equalsIgnoreCase("fc") && posState.equalsIgnoreCase("open")) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.posFCState", posState))), "Validating POS(" + posNodeName + ") state displayed as " + posState, true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.posFCGreenStateCircle"))), "Validating green state of POS(" + posNodeName + ")", true, 0);
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.posFCSvgGreenState"),"color", "rgb(9, 120, 28)"), "Validate green indicator of POS state");
+        } else if (posNodeName.equalsIgnoreCase("fc") && posState.equalsIgnoreCase("close")) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.posFCState", posState))), "Validating POS(" + posNodeName + ") state displayed as " + posState, true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.posFCRedStateCircle"))), "Validating Red state of POS(" + posNodeName + ")", true, 0);
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.posFCSvgRedState"),"color", "rgb(255, 0, 0)"), "Validate red indicator of POS state");
+        }
+    }
 }

@@ -263,4 +263,12 @@ public class FCFunctional {
 		page.eatInOrder("10");
 		page.payWithExactCash();
 	}
+    @Test(groups = {"functional"})
+    public void CTR_T87131_Varify_POS_State_Displayed_Open() {
+        LoggerHelper.setTestName("CTR_T87131_Varify_POS_State_Displayed_Open");
+        LoggerHelper.info("CTR_T87131_GATRT-15724_Varify_POS_State_Displayed_Open");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validatePOSNodeState("FC", "Open");
+    }
 }
