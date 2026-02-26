@@ -54,7 +54,7 @@ public class DTFunctional {
 		page.makeMeal();
 		page.selectBigMac();
 		page.selectBigMac();
-		page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+		page.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
 		page.selectChickenMenu();
 		page.productQuantity("10");
 		page.selectChickenNuggetsMenu();
@@ -235,7 +235,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac");
         page.validateCustomizationPanel("No", false,true,true,true);  // true = validate Show More button
-        page.selectCustomization("No","NO","Mac Sauce","Salt");
+        page.selectCustomization("Item", "No","NO","Mac Sauce","Salt");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -252,7 +252,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac");
         page.validateCustomizationPanel("Sub", false,true,true,true);  // true = validate Show More button
-        page.selectCustomization("Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
+        page.selectCustomization("Item", "Sub","SUB","Substitute Regular Bun","Substitute Mayonnaise");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -269,7 +269,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Small Premium Roast Coffee");
         page.validateCustomizationPanel("Add", true,false,true,false);  // true = validate Show More button
-        page.selectCustomization("Add","ADD","Cream","Sugar");
+        page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -358,7 +358,7 @@ public class DTFunctional {
         page.validateCustomizationPanel("Add", true, true, true, true);
         page.confirmOrder(false);
         page.selectModifyOrderDTOnOrderTaking();
-        page.selectCustomization("Light", "LIGHT", "Mac Sauce");
+        page.selectCustomization("Item","Light", "LIGHT", "Mac Sauce");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -373,9 +373,9 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac","Sandwiches","Lunch","1");
-        page.selectCustomization("Add", "EXTRA", "Mac Sauce", "Pickle");
+        page.selectCustomization("Item","Add", "EXTRA", "Mac Sauce", "Pickle");
         page.selectPremiumRoastCoffee();
-        page.selectCustomization("Add", "ADD", "Cream", "Sugar");
+        page.selectCustomization("Item","Add", "ADD", "Cream", "Sugar");
         page.selectProduct("Apple Pie","Sweets");
         page.selectSweetSize("2 Pack");
         page.confirmAndSubmitOrder(false);
@@ -438,13 +438,18 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T86850_Validate_Choice_Suggestion_Alert_For_Desert_Item_POS_DT(){
-        LoggerHelper.setTestName("CTR-T86850 DT - Validate choice suggestions alert is displayed for Desert item");
-        LoggerHelper.info("CTR_T86850_GATRT-15630_Validate choice suggestions alert is displayed for Desert item");
+    public void CTR_T87009_Verify_customization_For_Promotion() {
+        LoggerHelper.setTestName("CTR_T87009_Verify_customization_For_Promotion");
+        LoggerHelper.info("CTR_T87009_GATRT-15673_Verify_customization_For_Promotion");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.selectProduct("1 Cookie");
+        page.selectProduct("Big Mac");
+        page.selectCustomization("Item","No","NO","Pickle");
+        // Select second Big Mac (triggers McPick promotion)
+        page.selectProduct("Big Mac");
+        // Simplified: Pass item name and count instead of repeating "Big Mac", "Big Mac"
+        page.validateMcPickPromotionWithCustomization("McPick 2 for $5", "NO Pickle", "Big Mac", 2);
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();

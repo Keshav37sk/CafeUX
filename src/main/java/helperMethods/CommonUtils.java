@@ -489,4 +489,13 @@ public class CommonUtils {
 		}
 		return finalLocator;
 	}
+
+	public static void strAssertEquals(String actualString, String expectedString, String message) {
+		if (actualString.equals(expectedString)) {
+			LoggerHelper.info(message);
+		} else {
+			LoggerHelper.error("Failed to " + message);
+		}
+	}
+
 }
