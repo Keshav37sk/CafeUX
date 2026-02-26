@@ -490,5 +490,43 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "functional" })
+    public void CTR_T86442_validate_customization_panel_when_ordering_a_McCafé_Latte() {
+        LoggerHelper.setTestName("DT-CTR-T86442 Validate that size options are displayed on the customization panel when ordering a McCafé Latte.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Small Latte");
+        page.selectTempType("Hot");
+        page.selectFlavor("Caramel Syrup");
+        page.selectCustomization("Add", "ADD", "Sugar");
+        page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "functional" })
+    public void CTR_T86865_Validate_customization_section_for_McCafe_item() {
+        LoggerHelper.setTestName("DT-CTR-T86865 Validate customization section for McCafe item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Medium Macchiato***");
+        page.missingItemAlert();
+        page.selectTempType("Cold");
+        page.selectFlavor("Caramel Syrup");
+        page.selectCustomization("Add", "EXTRA", "Caramel Syrup");
+        page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
 
