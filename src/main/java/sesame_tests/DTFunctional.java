@@ -528,5 +528,14 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T85119_Verify_LeftSidePanel() {
+        LoggerHelper.setTestName("[SES-21287]_CTR-T85119_POS_DT_Validate UI Preferences: Left Side Panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.validateLeftSidePanel();
+        page.defaultSideLabel();
+    }
+
 }
 
