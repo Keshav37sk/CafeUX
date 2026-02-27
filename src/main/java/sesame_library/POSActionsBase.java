@@ -3671,4 +3671,24 @@ public class POSActionsBase {
                 "Confirm default side panel is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSidePanel"))), "Clicked on defaultSidePanel button");
     }
+
+    public void validateSelectChannelButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))), "Verify Select Channel Button displayed", true, 0);
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectTableTag"),"background", "rgba(255, 188, 13, 0.4)"), "Validate select channel button in disabled state");
+    }
+
+    public void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))), "Clicked takeout reset button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Validate Eat-In displayed and take out deselected", true, 0);
+    }
+
+    public void resetFulfilmentChannelIfSelectedAny() {
+        if(!page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) {
+            if(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))), "Clicked takeout reset button");
+            } else if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked Eat In reset button");
+            }
+        }
+    }
 }

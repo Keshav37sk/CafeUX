@@ -357,4 +357,25 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = { "functional" })
+    public void CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel() {
+        LoggerHelper.setTestName("CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel");
+        LoggerHelper.info("CTR_T87278_GATRT-15773_Validate_User_Able_To_Reset_Fulfillment_Channel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.clickOrderHeaderMenuButton();
+        page.clickEditOrderButton();
+        page.clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected();
+        page.eatInOrder("10");
+        page.payWithExactCash();
+    }
 }
