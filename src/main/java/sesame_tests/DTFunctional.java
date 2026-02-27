@@ -618,5 +618,21 @@ public class DTFunctional {
         page.defaultSideLabel();
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T87007_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
+        LoggerHelper.setTestName("CTR_T87007_Validate promotion grouping when multiple qualifying items are selected");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Big Mac", "Sandwiches", "", "4");
+        page.validateMcPickPromotionStructure("McPick 2 for $5");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
 
