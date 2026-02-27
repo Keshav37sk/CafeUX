@@ -378,4 +378,14 @@ public class FCFunctional {
         page.eatInOrder("10");
         page.payWithExactCash();
     }
+	@Test(groups = { "functional" })
+	public void CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections() {
+		LoggerHelper.setTestName("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
+		LoggerHelper.info("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+
+	}
+
+
 }
