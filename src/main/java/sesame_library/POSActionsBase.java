@@ -456,7 +456,7 @@ public class POSActionsBase {
 	 * Enters the provided table number digit by digit into the POS interface.
 	 * Simulates button clicks for each digit and confirms the entry. Validates: -
 	 * Shows error "Maximum Tag ID Location is 120" for values > 120 *
-	 * 
+	 *
 	 * @param tableNumber The table number to be entered (e.g., "10", "120")
 	 */
 	public void enterTableNumber(String tableNumber) {
@@ -2065,7 +2065,7 @@ public class POSActionsBase {
 	/**
 	 * Validates condiment price visibility in Sales Panel based on customization
 	 * type
-	 * 
+	 *
 	 * @param customizationType The customization type (e.g., "NO", "SUB", "ONLY",
 	 *                          "ADD", "LIGHT", "EXTRA")
 	 * @param condimentName     The condiment name to validate
@@ -2502,7 +2502,7 @@ public class POSActionsBase {
 	 * @param productName - The exact name of the product to select (e.g., "Big
 	 *                    Mac", "Quarter Pounder with Cheese")
 	 * @example Usage in test:
-	 * 
+	 *
 	 *          <pre>
 	 *          // Select a specific product by name
 	 *          page.selectMenuItemByName("Big Mac");
@@ -3045,7 +3045,7 @@ public class POSActionsBase {
 
 	/**
 	 * Extracts and validates the cookie selection count from "X of Y" format
-	 * 
+	 *
 	 * @return Map containing selectedCount and totalCount
 	 */
 	public Map<String, Integer> extractCookieSelectionCount() {
@@ -3463,7 +3463,7 @@ public class POSActionsBase {
 	 * Validate POS state displayed.
 	 *
 	 * @param pOSNodeName - FC, OT, CS
-	 * 
+	 *
 	 * @param pOSState - Open, Close
 	 */
 	public void validatePOSNodeState(String posNodeName, String posState) {
@@ -3515,7 +3515,7 @@ public class POSActionsBase {
 	 * Info section. It waits for the section to be visible, clicks to expand it,
 	 * and extracts all the text content, concatenating it into a single string with
 	 * line breaks.
-	 * 
+	 *
 	 * @return A string containing the previous order information, or an empty
 	 *         string if no information is found.
 	 */
@@ -3646,7 +3646,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "✓ Confirm Quantity decrease button  is displayed for the product", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))), "✓ Confirm Quantity increase button is displayed for the product", true, 0);
 	}
-	
+
     //In case of Edit Order on Order Recall Screen, the continueToPayment button is different. Hence created this method.
 	public void selectContinueToPaymentDTAfterModify() {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
@@ -3654,4 +3654,21 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true,
 				0);
 	}
+    public void validateLeftSidePanel() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
+                "Confirm side nav menu button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+                "Confirm pagePreferences button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.leftSidePanel"))),
+                "Confirm left side panel is visible", true, 3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.leftSidePanel"))), "Clicked on leftSidePanel button");
+    }
+
+    public void defaultSideLabel() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSidePanel"))),
+                "Confirm default side panel is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSidePanel"))), "Clicked on defaultSidePanel button");
+    }
 }
