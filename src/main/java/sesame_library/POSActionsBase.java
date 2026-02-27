@@ -3691,4 +3691,8 @@ public class POSActionsBase {
             }
         }
     }
+
+	public void selectDrinkRemainderAlert(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkAlert"))), "Select Drink alert is displayed", true, 0);
+	}
 }

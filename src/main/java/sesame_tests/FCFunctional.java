@@ -378,4 +378,22 @@ public class FCFunctional {
         page.eatInOrder("10");
         page.payWithExactCash();
     }
+
+	@Test(groups = {"functional"})
+	public void CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected() {
+		LoggerHelper.setTestName("CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
+		LoggerHelper.info("CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectDrinkRemainderAlert();
+		page.selectCategory("Drinks");
+		page.selectPremiumRoastCoffee();
+		page.validateDrinkIsChargedSeparately();
+		page.selectProductFromOrderItemList("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
