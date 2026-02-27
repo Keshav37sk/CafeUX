@@ -3691,4 +3691,28 @@ public class POSActionsBase {
             }
         }
     }
+
+	public void select10pcNuggetsMeal() {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenPcNuggetsMeals"))), "Clicked on 10pc nuggets Happy Meals", 0);
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectSauce"))), 0);
+		ActionHelper.waitAndClick(new McdLocator((page.getByLocator(prop.getProperty("sesameUX.selectSauce")))), "Selected Ketchup Packet");
+	}
+
+	public void selectDrink() {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "Selected Drink ", 0);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drink"))), "Selected Drink ", 0);
+	}
+
+	public void validateButtonIncrementChoice() {
+		int initialCount = commonUtils.extractFirstInt(Objects.requireNonNull(ActionHelper.getText(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.choiceOptionCount", "1"))), "Initial choice count before clicking + button")));
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseSauceQuantityButton"))), "Clicked on + button to increase choice count");
+		int updatedCount = commonUtils.extractFirstInt(Objects.requireNonNull(ActionHelper.getText(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.choiceOptionCount", "2"))), "Updated choice count after clicking + button")));
+
+		if (updatedCount > initialCount) {
+			LoggerHelper.info("'+' button correctly increments choice count from " + initialCount + " to " + updatedCount);
+		} else {
+			LoggerHelper.error("'+' button did not increment choice count as expected. Initial: " + initialCount + ", Updated: " + updatedCount);
+		}
+	}
+
 }
