@@ -1768,8 +1768,10 @@ public class POSActionsBase {
 
 	public void makeMeal() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Missing items detected in sales panel", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.selectDrinkText"))), "Clicked on Select Drink");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.coke"))), "Clicked on Coke in Meal Selection");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mealChoiceWithClearButton"))), "Clear 'X' button is displayed for selected drink choice", true, 0);
 	}
 
 	/**
@@ -3690,5 +3692,46 @@ public class POSActionsBase {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked Eat In reset button");
             }
         }
+    }
+
+    /**
+     * Completes missing meal items (drink and side).
+     * Clicks on "Select Drink" button and chooses the first available drink option.
+     * Validates that missing items are completed without warnings.
+     */
+    public void completeMissingMealItems(String drink) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mealChoiceWithClearButton"))), "Clicked on Select Drink");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectDrink",drink))),"Selected "+drink+" drink option");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Missing item warning was not displayed (Select text visible in sales panel)", false, 0);
+    }
+
+    /**
+     * Clicks the Clear 'X' button to remove a meal choice.
+     * After clicking, the missing item should be highlighted with exclamation mark.
+     */
+    public void clearSelectedChoice() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mealChoiceWithClearButton"))), "Clicked Clear 'X' button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mealChoiceWithClearButton"))), "Missing item warning displayed (Select text visible in sales panel)", true, 0);
+
+    }
+
+    /**
+     * Navigates to customization section.
+     * Clicks on the Product item from sales panel to open customization view.
+     */
+    public void navigateToCustomizationSceen(String product) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productMealItemsList", product ))), product + " is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productMealItemsList", product ))), product +" is Selected");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Customization Panel Screen is visible", true, 0);
+    }
+
+    /**
+     * Clicks the Reset button in customization section.
+     * This should remove all selected customizations.
+     */
+    public void clickResetButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Reset button is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Clicked Reset button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationRemoved"))), "All the selected customized items has removed", false, 0);
     }
 }
