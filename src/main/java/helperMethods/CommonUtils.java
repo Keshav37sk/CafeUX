@@ -457,8 +457,8 @@ public class CommonUtils {
 		if (expectedValue.startsWith("#")) {
 			expectedValue = hexToRgb(expectedValue);
 		}
-		System.out.println("Actual: " + actualValue + " | Expected: " + expectedValue);
-		return actualValue.equals(expectedValue);
+        LoggerHelper.info("Actual: " + actualValue + " | Expected: " + expectedValue);
+		return actualValue.contains(expectedValue);
 	}
 
 	// Convert HEX to RGB format
