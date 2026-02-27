@@ -542,7 +542,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-  
+
     @Test(groups = {"functional"})
     public void CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list() {
         LoggerHelper.setTestName("CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list");
@@ -592,7 +592,7 @@ public class DTFunctional {
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
     }
-    
+
     public void CTR_T86973_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
         LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -609,5 +609,14 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+    @Test(groups = {"functional"})
+    public void CTR_T85119_Verify_LeftSidePanel() {
+        LoggerHelper.setTestName("[SES-21287]_CTR-T85119_POS_DT_Validate UI Preferences: Left Side Panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.validateLeftSidePanel();
+        page.defaultSideLabel();
+    }
+
 }
 
