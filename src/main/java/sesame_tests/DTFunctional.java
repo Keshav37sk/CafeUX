@@ -542,7 +542,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-  
+
     @Test(groups = {"functional"})
     public void CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list() {
         LoggerHelper.setTestName("CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list");
@@ -592,7 +592,7 @@ public class DTFunctional {
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
     }
-    
+
     public void CTR_T86973_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
         LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -609,5 +609,66 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+    @Test(groups = {"functional"})
+    public void CTR_T85119_Verify_LeftSidePanel() {
+        LoggerHelper.setTestName("[SES-21287]_CTR-T85119_POS_DT_Validate UI Preferences: Left Side Panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.validateLeftSidePanel();
+        page.defaultSideLabel();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87007_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
+        LoggerHelper.setTestName("CTR_T87007_Validate promotion grouping when multiple qualifying items are selected");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Big Mac", "Sandwiches", "", "4");
+        page.validateMcPickPromotionStructure("McPick 2 for $5");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void GATRT_16001_Validate_Return_Back_To_Order_Recall_Screen() {
+        LoggerHelper.setTestName("GATRT-16001_Validate_Return_Back_To_Order_Recall_Screen");
+        LoggerHelper.info("GATRT-16001_Validate_Return_Back_To_Order_Recall_Screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickBackArrowButton();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86264_Validate_remove_Item_with_preselected_Quantity() {
+        LoggerHelper.setTestName("CTR-T86264_Validate_remove_Item_with_preselected_Quantity");
+        LoggerHelper.info("CTR-T86264_GATRT-15586_Validate_remove_Item_with_preselected_Quantity");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Quarter Pounder with Cheese","Sandwiches","Lunch","7");
+        page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        page.voidItem("Quarter Pounder with Cheese","7");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
 

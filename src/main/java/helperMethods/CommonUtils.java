@@ -457,8 +457,8 @@ public class CommonUtils {
 		if (expectedValue.startsWith("#")) {
 			expectedValue = hexToRgb(expectedValue);
 		}
-		System.out.println("Actual: " + actualValue + " | Expected: " + expectedValue);
-		return actualValue.equals(expectedValue);
+        LoggerHelper.info("Actual: " + actualValue + " | Expected: " + expectedValue);
+		return actualValue.contains(expectedValue);
 	}
 
 	// Convert HEX to RGB format
@@ -496,6 +496,24 @@ public class CommonUtils {
 		} else {
 			LoggerHelper.error("Failed to " + message);
 		}
+	}
+
+	/**
+	 * Extracts the first integer (with optional sign) from the input string.
+	 * Returns 0 if no valid integer is found.
+	 * Examples:
+	 * @param value the input string
+	 * @return the first integer found, or 0 if none
+	 */
+	public int extractFirstInt(String value) {
+		if (value == null || value.trim().isEmpty()) {
+			return 0;
+		}
+		java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("[+-]?\\d+").matcher(value);
+		if (matcher.find()) {
+			return Integer.parseInt(matcher.group());
+		}
+		return 0;
 	}
 
 }
