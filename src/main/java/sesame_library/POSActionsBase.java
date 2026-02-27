@@ -3691,4 +3691,36 @@ public class POSActionsBase {
             }
         }
     }
+	//This method is to select the customization quantity from Main Home page and then validate whether it is visible in Sales panel. E.g., 3 Sugar
+	public void selectCustomizationWithQuantity(String customizationType, String customizationTypeOnSalesPanel, String quantity, String customizationOption) {
+		productQuantity(quantity);
+		String customizedItemName = "";
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
+				"customize Type", true, 0);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
+				"Click on Customization Type " + customizationType, 2000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", customizationOption))), "customize Option", true,
+				0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", customizationOption))),
+				"Clicked on Select " + customizationOption);
+		// Validation : Verify the option appears in Sales Panel under the product
+		if (Integer.parseInt(quantity) > 1) {
+			customizedItemName = customizationTypeOnSalesPanel + " " + quantity + " " + customizationOption;
+		} else {
+			customizedItemName = customizationTypeOnSalesPanel + " " + customizationOption;
+		}
+		LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName + "'");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))),
+				"Condiments are visible " + customizedItemName, true, 0);
+	}
+
+	//To verify if the quantity is reset after selecting the product.
+	public void validateQuantityResetAfterProductSelection() {
+		String quantity = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityValue"))), "Quantity value").trim();
+		if (quantity == null || quantity.isEmpty()) {
+			LoggerHelper.info("Quantity value is reset, after product selection");
+		} else {
+			LoggerHelper.error("Quantity did not reset after product selection");
+		}
+	}
 }

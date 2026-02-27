@@ -384,7 +384,30 @@ public class FCFunctional {
 		LoggerHelper.info("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
+		page.selectProduct("Small Premium Roast Coffee", "Drinks");
+		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Cream");
+		page.validateQuantityResetAfterProductSelection();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 
+
+	}
+	@Test(groups = { "functional" })
+	public void CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons() {
+		LoggerHelper.setTestName("CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons");
+		LoggerHelper.info("CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Small Premium Roast Coffee", "Drinks");
+		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Cream");
+		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Sugar");
+		page.validateQuantityResetAfterProductSelection();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 
 
