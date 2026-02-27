@@ -200,6 +200,7 @@ public class FCFunctional {
 	@Test(groups = { "functional" })
 	public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
+        LoggerHelper.info("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
@@ -278,6 +279,83 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.validateDarkTheme();
 		page.defaultTheme();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87277_Validate_Previous_Order_Preview() {
+        LoggerHelper.setTestName("CTR_T87277_Validate Previous Order Preview");
+        LoggerHelper.info("CTR_T87277_GATRT_15772_Validate Previous Order Preview");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validatePreviousOrderInfo();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged() {
+        LoggerHelper.setTestName("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
+        LoggerHelper.info("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac Meal");
+        page.getProductPriceAfterDrinkSelectionAndValidate();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86878_Validate_Invalid_Drink_Is_Charged() {
+        LoggerHelper.setTestName("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
+        LoggerHelper.info("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectCategory("Drinks");
+        page.selectPremiumRoastCoffee();
+        page.validateDrinkIsChargedSeparately();
+        page.selectProductFromOrderItemList("Big Mac");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+	@Test(groups = { "functional" })
+	public void CTR_T99168_Validate_When_crew_selects_size_for_any_product_the_size_selection_should_reset_for_the_next_order() throws InterruptedException {
+		LoggerHelper.setTestName("CTR T99168 Validate When crew selects size M/L/S for any product the size selection should reset for the next order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectCategory("Drinks");
+		page.selectTakeout();
+		page.selectSize("L");
+		page.selectCoke();
+		page.validateUpdatedSizeProductInOrderList();
+		page.selectProduct("Medium Sprite");
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T102539_Validate_McCafe_quantity_stepper_should_displayed() throws InterruptedException {
+		LoggerHelper.setTestName("CTR T102539 McCafe Quantity Stepper should displayed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectCategory("McCafé");
+		page.selectProduct("Small Premium Roast Coffee");
+		page.validateCustomizationPanel("Add", true,false,true,false);
+		page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
+		page.validateQuantityStepperDisplayed();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 
     @Test(groups = { "functional" })
