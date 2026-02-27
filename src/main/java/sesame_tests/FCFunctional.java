@@ -396,4 +396,18 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T85119_Verify_ButtonIncrementChoice() {
+		LoggerHelper.setTestName("[SES-26979]_CTR-T87349_Validate UI Preferences: Button Increment Choice");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.select10pcNuggetsMeal();
+		page.validateButtonIncrementChoice();
+		page.selectDrink();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
