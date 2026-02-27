@@ -104,13 +104,13 @@ public class ActionHelper {
 			}, description);
 		} catch (Exception e) {
 			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
-			if (config.ExecutionParameters.geminiLocatorHandling) {
-				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
-				String text = geminiLocator.textContent();
-				LoggerHelper.info("Clicked on (Gemini): " + description);
-				return text;
-			}
+//			if (config.ExecutionParameters.geminiLocatorHandling) {
+//				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
+//				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
+//				String text = geminiLocator.textContent();
+//				LoggerHelper.info("Clicked on (Gemini): " + description);
+//				return text;
+//			}
 			return null;
 		}
 	}
@@ -134,12 +134,12 @@ public class ActionHelper {
 		} catch (Exception e) {
 			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
 
-			if (config.ExecutionParameters.geminiLocatorHandling) {
-				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
-				geminiLocator.click();
-				LoggerHelper.info("Clicked on (Gemini): " + description);
-			}
+//			if (config.ExecutionParameters.geminiLocatorHandling) {
+//				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
+//				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
+//				geminiLocator.click();
+//				LoggerHelper.info("Clicked on (Gemini): " + description);
+//			}
 		}
 	}
 
@@ -159,13 +159,13 @@ public class ActionHelper {
 			LoggerHelper.info("Clicked on: " + description + " with timeout: " + timeoutMs + "ms");
 		} catch (Exception e) {
 			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
-			if (ExecutionParameters.geminiLocatorHandling) {
-				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
-				Locator.ClickOptions clickOptions = new Locator.ClickOptions().setTimeout(timeoutMs);
-				geminiLocator.click(clickOptions);
-				LoggerHelper.info("Clicked on (Gemini): " + description + " with timeout: " + timeoutMs + "ms");
-			}
+//			if (ExecutionParameters.geminiLocatorHandling) {
+//				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
+//				LoggerHelper.info("gemini locator is " + geminiLocator.isVisible());
+//				Locator.ClickOptions clickOptions = new Locator.ClickOptions().setTimeout(timeoutMs);
+//				geminiLocator.click(clickOptions);
+//				LoggerHelper.info("Clicked on (Gemini): " + description + " with timeout: " + timeoutMs + "ms");
+//			}
 		}
 	}
 
@@ -208,14 +208,14 @@ public class ActionHelper {
 			}, description + " (Gemini)");
 		} catch (Exception e) {
 			LoggerHelper.error("Primary locator failed for " + description + ": " + e.getMessage());
-			if (config.ExecutionParameters.geminiLocatorHandling) {
-				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
-				LoggerHelper.info("geminilocator is " + geminiLocator);
-
-				geminiLocator.fill(fillValue);
-				LoggerHelper.info("Filled (Gemini) " + description + " with value: " + fillValue);
-
-			}
+//			if (config.ExecutionParameters.geminiLocatorHandling) {
+//				McdLocator geminiLocator = GeminiLocatorHelper.getGeminiLocator(description, locator, e.getMessage());
+//				LoggerHelper.info("geminilocator is " + geminiLocator);
+//
+//				geminiLocator.fill(fillValue);
+//				LoggerHelper.info("Filled (Gemini) " + description + " with value: " + fillValue);
+//
+//			}
 		}
 	}
 
