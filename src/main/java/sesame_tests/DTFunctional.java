@@ -634,5 +634,41 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"functional"})
+    public void GATRT_16001_Validate_Return_Back_To_Order_Recall_Screen() {
+        LoggerHelper.setTestName("GATRT-16001_Validate_Return_Back_To_Order_Recall_Screen");
+        LoggerHelper.info("GATRT-16001_Validate_Return_Back_To_Order_Recall_Screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickBackArrowButton();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86264_Validate_remove_Item_with_preselected_Quantity() {
+        LoggerHelper.setTestName("CTR-T86264_Validate_remove_Item_with_preselected_Quantity");
+        LoggerHelper.info("CTR-T86264_GATRT-15586_Validate_remove_Item_with_preselected_Quantity");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Quarter Pounder with Cheese","Sandwiches","Lunch","7");
+        page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        page.voidItem("Quarter Pounder with Cheese","7");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
 
