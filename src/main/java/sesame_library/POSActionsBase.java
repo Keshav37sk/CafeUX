@@ -1394,6 +1394,10 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(voidItems)), "Confirm Void Items Present", true, 0);
 	}
 
+	/**
+	 * Voids an item from the order without quantity verification.
+	 * @param productName The name of the product to void
+	 */
 	public void voidItem(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "void/Remove Item button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
@@ -1401,6 +1405,25 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.voidedItemInSalesPanel", productName))),
 				"Voided " + productName + " From Order Item List", true, 0);
+	}
+
+	/**
+	 * Voids an item from the order with quantity verification (overloaded method).
+	 * Requires manager authentication and verifies the voided quantity.
+	 * @param productName The name of the product to void
+	 * @param quantity The quantity to void
+	 */
+	public void voidItem(String productName, String quantity) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "void/Remove Item button");
+		callManagerAuthentication("authenticationHALOHILO");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
+				"Selected " + productName + " From Order Item List");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.voidedItemInSalesPanel", productName))),
+				"Voided " + productName + " From Order Item List", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.voidedItemQuantityInSalesPanel", productName, quantity))),
+				"Voided Quantity " + quantity + " for Product " + productName + " From Order Item List", true, 0);
 	}
 
 	/*
@@ -3691,6 +3714,10 @@ public class POSActionsBase {
             }
         }
     }
+
+	public void selectDrinkRemainderAlert(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkAlert"))), "Select Drink alert is displayed", true, 0);
+	}
 
 	public void select10pcNuggetsMeal() {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenPcNuggetsMeals"))), "Clicked on 10pc nuggets Happy Meals", 0);
