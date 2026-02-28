@@ -1306,6 +1306,8 @@ public class POSActionsBase {
 	public void selectContinueToPaymentFC(boolean enableRMHC) {
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click Continue to Payment");
+		//In Laptop load 36.0.0.32410 ,seeing user should click on cashier button to load the payment options in sales panel, hence added click action for cashier button.
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))), "Clicked on Cashier button");
 		try {
 			Thread.sleep(1000);
 		} catch (InterruptedException e) {
@@ -3773,5 +3775,44 @@ public class POSActionsBase {
 		} else {
 			LoggerHelper.error("Quantity did not reset after product selection");
 		}
+	}
+
+	public void verifyDrinkNotVisibleInDefaultCustomization() {
+		// Verify drink selection is NOT the default visible section
+		boolean drinkSelectionNotDefault = !page.getByLocator(prop.getProperty("fc.drinkSelectionActive")).isVisible();
+		if (drinkSelectionNotDefault) {
+			LoggerHelper.info("Confirmed: Drink selection is not the default section");
+		} else {
+			LoggerHelper.error("FAIL: Drink selection appears as default section");
+		}
+	}
+
+	public void selectNoSauceOption() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.noSauceButton"))), "Clicked on No Sauce to remove ");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Returned to order screen after removing sauce", true, 0);
+	}
+
+	public void removeHoneyMustardSauceAndValidate() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeHoneyMustardSauce"))), "Clicked on No Sauce to remove ");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSauceMissingSymbol"))), "✓ Confirm Select Sauce 0 of 2 symbol is displayed", true, 0);
+	}
+
+	public void validateTenderScreenDisplayed() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "Tender/Cashier screen is visible", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Exact cash button is present on tender screen", true, 0);
+	}
+
+	public void navigateBackToOrderEditing() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Clicked back button to return to order editing");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.currentItemDisplayPanel"))), "Order editing screen is visible", true, 0);
+	}
+
+	public void validateTableTagVisible(String TagID) {
+		LoggerHelper.info("Validating table tag ID '" + TagID + "' is visible");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.tagId"))), "Table tag container is visible", true, 0);
+
+		String expectedTagText = "Tag ID" + TagID;
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(expectedTagText)), "Table tag ID '" + TagID + "' is displayed", true, 0);
+		LoggerHelper.info("Table tag validation successful - Tag ID: " + TagID);
 	}
 }
