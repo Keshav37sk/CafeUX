@@ -501,7 +501,7 @@ public class DTFunctional {
         page.selectProductWithoutSubProductORChoices("Small Latte");
         page.selectTempType("Hot");
         page.selectFlavor("Caramel Syrup");
-        page.selectCustomization("Add", "ADD", "Sugar");
+        page.selectCustomization("Item","Add", "ADD", "Sugar");
         page.confirmAndSubmitOrder(true);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -520,7 +520,7 @@ public class DTFunctional {
         page.missingItemAlert();
         page.selectTempType("Cold");
         page.selectFlavor("Caramel Syrup");
-        page.selectCustomization("Add", "EXTRA", "Caramel Syrup");
+        page.selectCustomization("Item","Add", "EXTRA", "Caramel Syrup");
         page.confirmAndSubmitOrder(true);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -552,10 +552,10 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac", "Sandwiches","Lunch","1");
         page.validateCustomizationPanel("Add", false,true,true,true);  // true = validate Show More button
-        page.selectCustomization("Add", "EXTRA", "Mac Sauce");
-        page.selectCustomization("Add", "ADD",  "Slivered Onions");
+        page.selectCustomization("Item","Add", "EXTRA", "Mac Sauce");
+        page.selectCustomization("Item","Add", "ADD",  "Slivered Onions");
         page.selectProduct("Hamburger","Sandwiches","Lunch","1");
-        page.selectCustomization("Add", "ADD", "2 Half Strips Bacon");
+        page.selectCustomization("Item","Add", "ADD", "2 Half Strips Bacon");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
