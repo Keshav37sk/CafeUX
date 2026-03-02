@@ -686,6 +686,14 @@ public class DTFunctional {
         page.selectProductFromOrderItemList("10 pc. Chicken McNuggets");
         page.sauceHoneyMustardPacket();
         page.selectNoSauceOption();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+     @Test(groups = {"functional"})
     public void CTR_T86438() {
         LoggerHelper.setTestName("CTR_T86438");
         LoggerHelper.info("CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on \"Clear\" from meal customized panel");
