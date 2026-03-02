@@ -379,6 +379,69 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
+	@Test(groups = {"functional"})
+	public void CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected() {
+		LoggerHelper.setTestName("CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
+		LoggerHelper.info("CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectDrinkRemainderAlert();
+		page.selectCategory("Drinks");
+		page.selectPremiumRoastCoffee();
+		page.validateDrinkIsChargedSeparately();
+		page.selectProductFromOrderItemList("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T85119_Verify_ButtonIncrementChoice() {
+		LoggerHelper.setTestName("[SES-26979]_CTR-T87349_Validate UI Preferences: Button Increment Choice");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.select10pcNuggetsMeal();
+		page.validateButtonIncrementChoice();
+		page.selectDrink();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+	@Test(groups = { "functional" })
+	public void CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections() {
+		LoggerHelper.setTestName("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
+		LoggerHelper.info("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Small Premium Roast Coffee", "Drinks");
+		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Cream");
+		page.validateQuantityResetAfterProductSelection();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+
+
+	}
+	@Test(groups = { "functional" })
+	public void CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons() {
+		LoggerHelper.setTestName("CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons");
+		LoggerHelper.info("CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Small Premium Roast Coffee", "Drinks");
+		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Cream");
+		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Sugar");
+		page.validateQuantityResetAfterProductSelection();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
     @Test(groups = {"functional"})
     public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
         LoggerHelper.setTestName("CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
