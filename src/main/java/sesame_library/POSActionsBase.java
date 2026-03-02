@@ -3857,4 +3857,19 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Clicked Reset button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationRemoved"))), "All the selected customized items has removed", false, 0);
     }
+
+	/**
+	 * Validates that all customization options are visible on the customization panel.
+	 * @param customizationOptions Array of customization option names to validate
+	 */
+	public void validateDefaultCustomizations(String[] customizationOptions){
+		// First validate that the customization panel screen is visible
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Customization Panel Screen is visible", true, 0);
+
+		// Validate each customization option from the array
+		for (String option : customizationOptions) {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Customization option '" + option + "' is visible on panel", true, 0);
+			LoggerHelper.info("Validated customization option: " + option);
+		}
+	}
 }
