@@ -686,6 +686,19 @@ public class DTFunctional {
         page.selectProductFromOrderItemList("10 pc. Chicken McNuggets");
         page.sauceHoneyMustardPacket();
         page.selectNoSauceOption();
+    public void CTR_T86438() {
+        LoggerHelper.setTestName("CTR_T86438");
+        LoggerHelper.info("CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on \"Clear\" from meal customized panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.makeMeal();
+        page.clearSelectedChoice();
+        page.completeMissingMealItems("Coke");
+        page.navigateToCustomizationSceen("Big Mac");
+        page.selectCustomization("Meal","Only", "ONLY", "American Cheese");
+        page.clickResetButton();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -693,5 +706,22 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T86147() {
+        LoggerHelper.setTestName("CTR_T86147");
+        LoggerHelper.info("CTR-T86147 [SES-22030][AC#1] Validate that user should be able to clear the selection choice from value meal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.makeMeal();
+        page.clearSelectedChoice();
+        page.completeMissingMealItems("Coke");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 

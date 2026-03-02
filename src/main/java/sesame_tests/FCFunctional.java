@@ -476,5 +476,50 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+    @Test(groups = {"functional"})
+    public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
+        LoggerHelper.setTestName("CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+        LoggerHelper.info("CTR_T86423_GATRT-15595_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.validateSalesPanelOnceFulfilmentSelected();
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.validateEatInAndTakeOutButtonDisplayed();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
 
+	@Test(groups = {"functional"})
+	public void CTR_T87090_Validate_Loyalty_Option_Is_Displayed() {
+		LoggerHelper.setTestName("CTR_T87090_Validate that the Loyalty option is displayed");
+		LoggerHelper.info("CTR_T87090_GATRT_15703_Validate that the Loyalty option is displayed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.validateLoyaltyOptionOnTenderMenu();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87376() {
+		LoggerHelper.setTestName("CTR_T87376");
+		LoggerHelper.info("CTR-T87376 [SES-26979] Verify customization panel defaults to entrée customization after adding a meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectSandwichInMealOnCustomizationPanel();
+		String[] customizationOptions = {"Mac Sauce", "Diced Onions", "Shredded Lettuce", "Pickle"};
+		page.validateDefaultCustomizations(customizationOptions);
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
