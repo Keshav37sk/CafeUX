@@ -441,6 +441,40 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = {"functional"})
+	public void CTR_T95978_ValidateTenderScreenWithTableTag() {
+		LoggerHelper.setTestName("CTR-T95978 - Validate tender screen displayed when table tag id is confirmed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.eatInOrder("1");
+		page.validateTenderScreenDisplayed();
+		page.navigateBackToOrderEditing();
+		page.selectCategory("Drinks");
+		page.selectSize("L");
+		page.selectCoke();
+		page.selectContinueToPaymentFC(false);
+		page.validateTenderScreenDisplayed();
+		page.validateTableTagVisible("1");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87378_VerifyDrinkSelectionNotDefault() {
+		LoggerHelper.setTestName("CTR-T87378,GATRT-15799 Verify drink selection is not the default action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.verifyDrinkNotVisibleInDefaultCustomization();
+		page.makeMeal();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
     @Test(groups = {"functional"})
     public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {

@@ -671,6 +671,21 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
+    public void CTR_T95964_RemoveSauceFrom10PCNuggets() {
+        LoggerHelper.setTestName("CTR-T95964,GATRT-15809 Validate Crew should be able to remove sauce from 10PC chicken McNuggets when ordered with Big Mac meal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectBigMacMeal();
+        page.selectChickenMenu();
+        page.selectChickenNuggetsMenu();
+        page.sauceHoneyMustardPacket();
+        page.selectProductFromOrderItemList("10 pc. Chicken McNuggets");
+        page.removeHoneyMustardSauceAndValidate();
+        page.selectProductFromOrderItemList("10 pc. Chicken McNuggets");
+        page.sauceHoneyMustardPacket();
+        page.selectNoSauceOption();
     public void CTR_T86438() {
         LoggerHelper.setTestName("CTR_T86438");
         LoggerHelper.info("CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on \"Clear\" from meal customized panel");
