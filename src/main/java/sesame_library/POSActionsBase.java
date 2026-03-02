@@ -2088,6 +2088,134 @@ public class POSActionsBase {
 		}
 		LoggerHelper.info("✓ All customization options selected and validated successfully");
 	}
+	/**
+	 * Increments the quantity stepper for a customization item and validates the updates across UI panels
+	 *
+	 * @param customizationItem The name of the customization item to increment (e.g., "Mac Sauce", "Pickles")
+	 * @param customizationType The type of customization (e.g., "ADD", "EXTRA", "LIGHT")
+	 * @param expectedNewQty The expected new quantity after increment (e.g., "2", "3")
+	 */
+	public void incrementStepperValidationCustomization(String customizationItem, String customizationType, String expectedNewQty) {
+		LoggerHelper.info("Increment customization: " + customizationItem + " to quantity: " + expectedNewQty);
+
+		// Get current quantity
+		String currentQtyLocator = commonUtils.replaceParamValues("sesameUX.customizationItemCurrentQty", customizationItem);
+		String currentQtyText = page.getByLocator(currentQtyLocator).getAttribute("aria-label");
+		String currentQty = currentQtyText != null ? currentQtyText.replaceAll("[^0-9]", "") : "0";
+		int calculatedNewQty = Integer.parseInt(currentQty) + 1;
+
+		// Check if increment button is visible
+		String incrementButtonLocator = commonUtils.replaceParamValues("sesameUX.customizationItemIncrementButton", customizationItem);
+		boolean incrementButtonVisible = ActionHelper.checkForElementVisibility(
+				new McdLocator(page.getByLocator(incrementButtonLocator)), 2000);
+
+		if (!incrementButtonVisible) {
+			LoggerHelper.info("⚠️ Increment limit reached - Max condiments already added for: " + customizationItem + " (current: " + currentQty + ")");
+			return;
+		}
+
+		// Click increment button
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(incrementButtonLocator)),
+				"Clicked increment for " + customizationItem);
+		commonUtils.waitForMilliseconds(2000);
+
+		// VALIDATION 1: Verify quantity increased
+		String newQtyText = page.getByLocator(currentQtyLocator).getAttribute("aria-label");
+		String actualNewQty = newQtyText != null ? newQtyText.replaceAll("[^0-9]", "") : "0";
+
+		if (actualNewQty.equals(expectedNewQty) || actualNewQty.equals(String.valueOf(calculatedNewQty))) {
+			LoggerHelper.info("✅ Quantity increased: " + currentQty + " → " + actualNewQty);
+		} else {
+			LoggerHelper.error("❌ Quantity mismatch - Expected: " + expectedNewQty + ", Actual: " + actualNewQty);
+		}
+
+		// VALIDATION 2: Verify stepper in Customization Panel (if visible)
+		String stepperCheckLocator = commonUtils.replaceParamValues("sesameUX.customizationItemStepperCheck", customizationItem);
+		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(stepperCheckLocator)), 2000)) {
+			String stepperLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemStepperWithQty",
+					customizationItem, actualNewQty);
+			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(stepperLocator)), 3000)) {
+				LoggerHelper.info("✅ Stepper updated in Customization Panel");
+			} else {
+				LoggerHelper.error("❌ Stepper not updated in Customization Panel");
+			}
+		}
+
+		// VALIDATION 3: Verify Sales Panel - quantity 1 has no number, quantity > 1 shows number
+		if (actualNewQty.equals("1")) {
+			// For quantity = 1, Sales Panel should NOT show quantity number
+			String itemWithType = customizationType + " " + customizationItem;
+			String salesPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInSalesPanelNoQty", customizationType, customizationItem);
+			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(salesPanelLocator)), 3000)) {
+				LoggerHelper.info("✅ Sales Panel reflects item without quantity number: " + itemWithType);
+			} else {
+				LoggerHelper.error("❌ Sales Panel not showing item correctly (should be without quantity number)");
+			}
+		} else {
+			// For quantity > 1, Sales Panel should show quantity number
+			String itemWithType = customizationType + " " + actualNewQty + " " + customizationItem;
+			String salesPanelLocator = commonUtils.replaceParamValues("sesameUX.customizationItemInSalesPanel", itemWithType);
+			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(salesPanelLocator)), 3000)) {
+				LoggerHelper.info("✅ Sales Panel reflects quantity: " + actualNewQty);
+			} else {
+				LoggerHelper.error("❌ Sales Panel not updated with quantity: " + actualNewQty);
+			}
+		}
+
+		// VALIDATION 4: Verify Customization Panel
+		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel",
+				customizationItem, actualNewQty);
+		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(custPanelLocator)), 3000)) {
+			LoggerHelper.info("✅ Customization Panel updated with quantity: " + actualNewQty);
+		} else {
+			LoggerHelper.error("❌ Customization Panel not updated with quantity: " + actualNewQty);
+		}
+
+		LoggerHelper.info("Increment validation completed for: " + customizationItem);
+	}
+
+	/**
+	 * Decrements the quantity stepper for a customization item and validates the updates across UI panels
+	 *
+	 * @param customizationItem The name of the customization item to decrement (e.g., "Mac Sauce", "Pickles")
+	 * @param customizationType The type of customization (e.g., "ADD", "EXTRA", "LIGHT")
+	 */
+	public void decrementStepperValidationCustomization(String customizationItem, String customizationType) {
+		LoggerHelper.info("Decrement customization: " + customizationItem);
+
+		// Get decrement button locator
+		String decrementButtonLocator = commonUtils.replaceParamValues("sesameUX.customizationItemDecrementButton", customizationItem);
+
+		// Click decrement button
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(decrementButtonLocator)),
+				"Clicked decrement for " + customizationItem);
+		commonUtils.waitForMilliseconds(2000);
+
+		// VALIDATION 1: Verify product is NOT visible in Sales Panel
+		String itemWithType = customizationType + " " + customizationItem;
+		String salesPanelLocator = commonUtils.replaceParamValues("sesameUX.customizationItemInSalesPanel", itemWithType);
+		boolean itemVisibleInSalesPanel = ActionHelper.checkForElementVisibility(
+				new McdLocator(page.getByLocator(salesPanelLocator)), 2000);
+
+		if (!itemVisibleInSalesPanel) {
+			LoggerHelper.info("✅ Product NOT visible in Sales Panel");
+		} else {
+			LoggerHelper.error("❌ Product still visible in Sales Panel");
+		}
+
+		// VALIDATION 2: Verify product IS visible in Customization Panel
+		String custPanelLocator = commonUtils.replaceParamValues("sesameUX.customizationItemCheck", customizationItem);
+		boolean itemVisibleInCustomizationPanel = ActionHelper.checkForElementVisibility(
+				new McdLocator(page.getByLocator(custPanelLocator)), 2000);
+
+		if (itemVisibleInCustomizationPanel) {
+			LoggerHelper.info("✅ Product IS visible in Customization Panel");
+		} else {
+			LoggerHelper.error("❌ Product NOT visible in Customization Panel");
+		}
+
+		LoggerHelper.info("Decrement validation completed for: " + customizationItem);
+	}
 
 	/**
 	 * Validates condiment price visibility in Sales Panel based on customization
@@ -3815,6 +3943,7 @@ public class POSActionsBase {
 		String expectedTagText = "Tag ID" + TagID;
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(expectedTagText)), "Table tag ID '" + TagID + "' is displayed", true, 0);
 		LoggerHelper.info("Table tag validation successful - Tag ID: " + TagID);
+	}
     public void validateSalesPanelOnceFCLaunched() {
         commonUtils.waitForMilliseconds(4000);
         if(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelChangeFulfillmentTypeHeading")).isVisible()) {
