@@ -686,9 +686,9 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86438() {
+	public void CTR_T86438_Validate_That_Only_Customization_Is_Cleared_When_Crew_Member_Clicks_Clear() {
 		LoggerHelper.setTestName(
-				"CTR_T86438 CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on Clear from meal customized panel");
+				"CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on Clear from meal customized panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
