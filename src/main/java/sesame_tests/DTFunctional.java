@@ -731,5 +731,39 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87057_Validate_Customization_Increment_Stepper() {
+        LoggerHelper.setTestName("CTR_T87057_Validate_Customization_Increment_Stepper");
+        LoggerHelper.info("CTR_T87057_GATRT-15693_Validate_Customization_Increment_Stepper");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches","Lunch","1");
+        page.selectCustomization("Item", "Add","ADD", "3 Half Strips Bacon");
+        page.incrementStepperValidationCustomization("3 Half Strips Bacon", "ADD", "2");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87058_Validate_Customization_Decrement_Stepper() {
+        LoggerHelper.setTestName("CTR_T87058_Validate_Customization_Decrement_Stepper");
+        LoggerHelper.info("CTR_T87058_GATRT-15694_Validate_Customization_Decrement_Stepper");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches","Lunch","1");
+        page.selectCustomization("Item", "Add","ADD", "3 Half Strips Bacon");
+        page.decrementStepperValidationCustomization("3 Half Strips Bacon", "ADD");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
