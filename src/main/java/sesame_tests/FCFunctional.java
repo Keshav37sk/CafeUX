@@ -60,13 +60,14 @@ public class FCFunctional {
 		LoggerHelper.info("Starting CTR-T86925 FC-discount updates the order and displays confirmation alert");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectBigMac();
+		page.selectProduct("Big Mac");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Fixed_3");
-		page.discountConfirmationAlert();
+		page.discountConfirmationAlert("$3");
 		page.cashierButton();
 		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "functional" })
@@ -441,6 +442,117 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = {"functional"})
+	public void CTR_T95978_ValidateTenderScreenWithTableTag() {
+		LoggerHelper.setTestName("CTR-T95978 - Validate tender screen displayed when table tag id is confirmed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.eatInOrder("1");
+		page.validateTenderScreenDisplayed();
+		page.navigateBackToOrderEditing();
+		page.selectCategory("Drinks");
+		page.selectSize("L");
+		page.selectCoke();
+		page.selectContinueToPaymentFC(false);
+		page.validateTenderScreenDisplayed();
+		page.validateTableTagVisible("1");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T87378_VerifyDrinkSelectionNotDefault() {
+		LoggerHelper.setTestName("CTR-T87378,GATRT-15799 Verify drink selection is not the default action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.verifyDrinkNotVisibleInDefaultCustomization();
+		page.makeMeal();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
+    @Test(groups = {"functional"})
+    public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
+        LoggerHelper.setTestName("CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+        LoggerHelper.info("CTR_T86423_GATRT-15595_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.validateSalesPanelOnceFulfilmentSelected();
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.validateEatInAndTakeOutButtonDisplayed();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
+	@Test(groups = {"functional"})
+	public void CTR_T87090_Validate_Loyalty_Option_Is_Displayed() {
+		LoggerHelper.setTestName("CTR_T87090_Validate that the Loyalty option is displayed");
+		LoggerHelper.info("CTR_T87090_GATRT_15703_Validate that the Loyalty option is displayed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.validateLoyaltyOptionOnTenderMenu();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87376() {
+		LoggerHelper.setTestName("CTR_T87376");
+		LoggerHelper.info("CTR-T87376 [SES-26979] Verify customization panel defaults to entrée customization after adding a meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectSandwichInMealOnCustomizationPanel();
+		String[] customizationOptions = {"Mac Sauce", "Diced Onions", "Shredded Lettuce", "Pickle"};
+		page.validateDefaultCustomizations(customizationOptions);
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87012_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
+		LoggerHelper.setTestName("CTR_T87012_Validate promotion grouping when multiple qualifying items are selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Big Mac", "Sandwiches", "", "4");
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+    //The below test case is currently failing due to a known issue. It is expected to pass once the bug is fixed.
+	// Ticket : https://mcd-tools.atlassian.net/browse/SES-31354
+	@Test(groups = {"functional"})
+	public void CTR_T102540_VerifyPlainButtonToggleFunctionality() {
+		LoggerHelper.setTestName("CTR-T102540 - GATRT-15823 [SES-30139] Fix Plain Grill Option for Cheese-Based Items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.selectPlainCustomization();
+		page.togglePlainCustomization();
+		page.validateCustomizationRemoved("Plain");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
