@@ -3857,4 +3857,12 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Clicked Reset button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationRemoved"))), "All the selected customized items has removed", false, 0);
     }
+
+	public void promotionNotApplied(String number, String productName) {
+		panelInfo = extractSalesPanelData();
+		String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
+				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
+	}
 }

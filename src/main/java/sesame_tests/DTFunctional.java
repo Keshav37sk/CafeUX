@@ -708,5 +708,23 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+    @Test(groups = {"functional"})
+    public void CTR_T86774_GATRT_15617_DT_Validate_layout_for_Ontotal_promotion_in_Sale_Panel() {
+        LoggerHelper.setTestName("CTR-T86774 - GATRT-15617 -POS DT-Validate layout for 'On Total' promotions");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("3");
+        page.selectProduct("Big Mac");
+        page.promotionPriceSalesPanel("2", "Big Mac");
+        page.promotionNotApplied("1","Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
 
