@@ -3815,6 +3815,8 @@ public class POSActionsBase {
 		String expectedTagText = "Tag ID" + TagID;
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(expectedTagText)), "Table tag ID '" + TagID + "' is displayed", true, 0);
 		LoggerHelper.info("Table tag validation successful - Tag ID: " + TagID);
+	}
+
     public void validateSalesPanelOnceFCLaunched() {
         commonUtils.waitForMilliseconds(4000);
         if(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelChangeFulfillmentTypeHeading")).isVisible()) {
@@ -3911,5 +3913,29 @@ public class POSActionsBase {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "Customization option '" + option + "' is visible on panel", true, 0);
 			LoggerHelper.info("Validated customization option: " + option);
 		}
+	}
+
+	public void selectPlainCustomization() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainBtn"))), "Clicked on Plain button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButtonSelected"))), "Plain button is highlighted", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainCustomizationLabel"))), "Plain grilling instruction visible in customization panel", true, 0);
+		LoggerHelper.info("Plain customization applied successfully");
+	}
+
+	public void togglePlainCustomization() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButtonSelected"))), "Clicked on Plain button again");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainCustomizationLabel"))), "Plain grilling instruction removed from customization panel", false, 0);
+		LoggerHelper.info("Plain customization removed successfully");
+	}
+
+	public void validateCustomizationRemoved(String customizationType) {
+		LoggerHelper.info("Validating that " + customizationType + " customization is removed");
+		// Check that customization is not present in sales panel
+		String salesPanelLocator = commonUtils.replaceParamValues("sesameUX.customizationInSalesPanel", customizationType);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(salesPanelLocator)), customizationType + " customization not visible in sales panel", false, 0);
+		// Also verify in customization panel
+		String customizationPanelLocator = commonUtils.replaceParamValues("sesameUX.customizationInPanel", customizationType);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(customizationPanelLocator)), customizationType + " customization not visible in customization panel", false, 0);
+		LoggerHelper.info(customizationType + " customization successfully validated as removed");
 	}
 }

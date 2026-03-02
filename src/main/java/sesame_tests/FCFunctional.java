@@ -537,4 +537,22 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    //The below test case is currently failing due to a known issue. It is expected to pass once the bug is fixed.
+	// Ticket : https://mcd-tools.atlassian.net/browse/SES-31354
+	@Test(groups = {"functional"})
+	public void CTR_T102540_VerifyPlainButtonToggleFunctionality() {
+		LoggerHelper.setTestName("CTR-T102540 - GATRT-15823 [SES-30139] Fix Plain Grill Option for Cheese-Based Items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.selectPlainCustomization();
+		page.togglePlainCustomization();
+		page.validateCustomizationRemoved("Plain");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
