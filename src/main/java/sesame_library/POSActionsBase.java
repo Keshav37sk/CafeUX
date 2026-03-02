@@ -1394,6 +1394,10 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(voidItems)), "Confirm Void Items Present", true, 0);
 	}
 
+	/**
+	 * Voids an item from the order without quantity verification.
+	 * @param productName The name of the product to void
+	 */
 	public void voidItem(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "void/Remove Item button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
@@ -1401,6 +1405,25 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.voidedItemInSalesPanel", productName))),
 				"Voided " + productName + " From Order Item List", true, 0);
+	}
+
+	/**
+	 * Voids an item from the order with quantity verification (overloaded method).
+	 * Requires manager authentication and verifies the voided quantity.
+	 * @param productName The name of the product to void
+	 * @param quantity The quantity to void
+	 */
+	public void voidItem(String productName, String quantity) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "void/Remove Item button");
+		callManagerAuthentication("authenticationHALOHILO");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
+				"Selected " + productName + " From Order Item List");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.voidedItemInSalesPanel", productName))),
+				"Voided " + productName + " From Order Item List", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.voidedItemQuantityInSalesPanel", productName, quantity))),
+				"Voided Quantity " + quantity + " for Product " + productName + " From Order Item List", true, 0);
 	}
 
 	/*
@@ -3690,6 +3713,99 @@ public class POSActionsBase {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked Eat In reset button");
             }
         }
+    }
+
+	public void selectDrinkRemainderAlert(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkAlert"))), "Select Drink alert is displayed", true, 0);
+	}
+
+	public void select10pcNuggetsMeal() {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenPcNuggetsMeals"))), "Clicked on 10pc nuggets Happy Meals", 0);
+		ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectSauce"))), 0);
+		ActionHelper.waitAndClick(new McdLocator((page.getByLocator(prop.getProperty("sesameUX.selectSauce")))), "Selected Ketchup Packet");
+	}
+
+	public void selectDrink() {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "Selected Drink ", 0);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drink"))), "Selected Drink ", 0);
+	}
+
+	public void validateButtonIncrementChoice() {
+		int initialCount = commonUtils.extractFirstInt(Objects.requireNonNull(ActionHelper.getText(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.choiceOptionCount", "1"))), "Initial choice count before clicking + button")));
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseSauceQuantityButton"))), "Clicked on + button to increase choice count");
+		int updatedCount = commonUtils.extractFirstInt(Objects.requireNonNull(ActionHelper.getText(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.choiceOptionCount", "2"))), "Updated choice count after clicking + button")));
+
+		if (updatedCount > initialCount) {
+			LoggerHelper.info("'+' button correctly increments choice count from " + initialCount + " to " + updatedCount);
+		} else {
+			LoggerHelper.error("'+' button did not increment choice count as expected. Initial: " + initialCount + ", Updated: " + updatedCount);
+		}
+	}
+
+	//This method is to select the customization quantity from Main Home page and then validate whether it is visible in Sales panel. E.g., 3 Sugar
+	public void selectCustomizationWithQuantity(String customizationType, String customizationTypeOnSalesPanel, String quantity, String customizationOption) {
+		productQuantity(quantity);
+		String customizedItemName = "";
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
+				"customize Type", true, 0);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
+				"Click on Customization Type " + customizationType, 2000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", customizationOption))), "customize Option", true,
+				0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", customizationOption))),
+				"Clicked on Select " + customizationOption);
+		// Validation : Verify the option appears in Sales Panel under the product
+		if (Integer.parseInt(quantity) > 1) {
+			customizedItemName = customizationTypeOnSalesPanel + " " + quantity + " " + customizationOption;
+		} else {
+			customizedItemName = customizationTypeOnSalesPanel + " " + customizationOption;
+		}
+		LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName + "'");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))),
+				"Condiments are visible " + customizedItemName, true, 0);
+	}
+
+	//To verify if the quantity is reset after selecting the product.
+	public void validateQuantityResetAfterProductSelection() {
+		String quantity = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityValue"))), "Quantity value").trim();
+		if (quantity == null || quantity.isEmpty()) {
+			LoggerHelper.info("Quantity value is reset, after product selection");
+		} else {
+			LoggerHelper.error("Quantity did not reset after product selection");
+		}
+	}
+
+    public void validateSalesPanelOnceFCLaunched() {
+        commonUtils.waitForMilliseconds(4000);
+        if(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelChangeFulfillmentTypeHeading")).isVisible()) {
+            LoggerHelper.error("Fulfilment channel is already selected, won't able to validate sales panel.");
+        } else {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelHeading"))), "Validate Front Counter heading displayed on sales panel", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Validate myM Button displayed on sales panel", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))), "Validate Order Menu Icon displayed on sales panel", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelStartOrderHeading"))), "Validate Start an order heading displayed on sales panel", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemHeading"))), "Validate Add Item heading displayed on sales panel", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))), "Validate Eat In Button Enabled on sales panel", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Validate Take out Button Enabled on sales panel", true, 0);
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button clickable on sales panel");
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button clickable on sales panel");
+        }
+    }
+
+    public void validateSalesPanelOnceFulfilmentSelected() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"background-color", "rgb(41, 41, 41)"), "Validate Take out button highlighted on sales panel");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelTimerIcon"))), "Validate Timer Icon displayed on sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelChangeFulfillmentTypeHeading"))), "Validate Or Change Fulfillment Type Heading displayed on sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelSubtotalZero"))), "Validate Subtotal $0.00 displayed on sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemsButton"))), "Validate Add Items Button displayed on sales panel", true, 0);
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.FCSalesPanelAddItemsButton"),"cursor", "auto"), "Validate Add Items button Disabled on sales panel");
+    }
+
+    public void validateEatInAndTakeOutButtonDisplayed() {
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
     }
 
 	public void validateLoyaltyOptionOnTenderMenu() {
