@@ -472,4 +472,20 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87376() {
+		LoggerHelper.setTestName("CTR_T87376");
+		LoggerHelper.info("CTR-T87376 [SES-26979] Verify customization panel defaults to entrée customization after adding a meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectSandwichInMealOnCustomizationPanel();
+		String[] customizationOptions = {"Mac Sauce", "Diced Onions", "Shredded Lettuce", "Pickle"};
+		page.validateCustomizationPanel(customizationOptions);
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
