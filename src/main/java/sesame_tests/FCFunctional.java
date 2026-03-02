@@ -472,4 +472,23 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87275_Validate_Add_Item_Disabled_On_Initial_Load() {
+        LoggerHelper.setTestName("CTR_T87275_Validate_Add_Item_Disabled_On_Initial_Load");
+        LoggerHelper.info("CTR_T87275_Validate_Add_Item_Disabled_On_Initial_Load");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectTakeout();
+        page.validateAddItemButtonDisabled();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87271_Validate_Header_Displayed_When_No_Item_Added() {
+        LoggerHelper.setTestName("CTR_T87271_Validate_Header_Displayed_When_No_Item_Added");
+        LoggerHelper.info("CTR_T87271_Validate_Header_Displayed_When_No_Item_Added");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateHeaderDisplayedWhenNoItemAdded();
+    }
 }
