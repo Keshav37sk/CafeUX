@@ -3862,7 +3862,7 @@ public class POSActionsBase {
 	 * Validates that all customization options are visible on the customization panel.
 	 * @param customizationOptions Array of customization option names to validate
 	 */
-	public void validateDefauldCustomizations(String[] customizationOptions){
+	public void validateDefaultCustomizations(String[] customizationOptions){
 		// First validate that the customization panel screen is visible
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Customization Panel Screen is visible", true, 0);
 

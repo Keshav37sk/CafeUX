@@ -482,7 +482,7 @@ public class FCFunctional {
 		page.selectProduct("Big Mac Meal");
 		page.selectSandwichInMealOnCustomizationPanel();
 		String[] customizationOptions = {"Mac Sauce", "Diced Onions", "Shredded Lettuce", "Pickle"};
-		page.validateDefauldCustomizations(customizationOptions);
+		page.validateDefaultCustomizations(customizationOptions);
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
