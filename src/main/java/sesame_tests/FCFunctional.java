@@ -540,7 +540,7 @@ public class FCFunctional {
 
     //The below test case is currently failing due to a known issue. It is expected to pass once the bug is fixed.
 	// Ticket : https://mcd-tools.atlassian.net/browse/SES-31354
-	@Test(groups = {"functional"}, enabled = false, description = "Disabled pending SES-31354")
+	@Test(groups = {"functional"})
 	public void CTR_T102540_VerifyPlainButtonToggleFunctionality() {
 		LoggerHelper.setTestName("CTR-T102540 - GATRT-15823 [SES-30139] Fix Plain Grill Option for Cheese-Based Items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
