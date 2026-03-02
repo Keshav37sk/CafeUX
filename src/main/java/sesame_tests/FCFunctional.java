@@ -458,4 +458,18 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
     }
+
+	@Test(groups = {"functional"})
+	public void CTR_T87090_Validate_Loyalty_Option_Is_Displayed() {
+		LoggerHelper.setTestName("CTR_T87090_Validate that the Loyalty option is displayed");
+		LoggerHelper.info("CTR_T87090_GATRT_15703_Validate that the Loyalty option is displayed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.validateLoyaltyOptionOnTenderMenu();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
