@@ -442,5 +442,20 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-
+    @Test(groups = {"functional"})
+    public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
+        LoggerHelper.setTestName("CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+        LoggerHelper.info("CTR_T86423_GATRT-15595_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.validateSalesPanelOnceFulfilmentSelected();
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.validateEatInAndTakeOutButtonDisplayed();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
 }
