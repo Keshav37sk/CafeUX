@@ -60,13 +60,14 @@ public class FCFunctional {
 		LoggerHelper.info("Starting CTR-T86925 FC-discount updates the order and displays confirmation alert");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectBigMac();
+		page.selectProduct("Big Mac");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Fixed_3");
-		page.discountConfirmationAlert();
+		page.discountConfirmationAlert("$3");
 		page.cashierButton();
 		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "functional" })
@@ -517,6 +518,20 @@ public class FCFunctional {
 		page.selectSandwichInMealOnCustomizationPanel();
 		String[] customizationOptions = {"Mac Sauce", "Diced Onions", "Shredded Lettuce", "Pickle"};
 		page.validateDefaultCustomizations(customizationOptions);
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87012_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
+		LoggerHelper.setTestName("CTR_T87012_Validate promotion grouping when multiple qualifying items are selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Big Mac", "Sandwiches", "", "4");
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
