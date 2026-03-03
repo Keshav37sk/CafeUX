@@ -272,7 +272,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100449_GATRT_15360_Promo_Item_Validation_DT() {
-		LoggerHelper.setTestName("CTR-T100449 GATRT- 15360 Promo Item Validation - DT");
+		LoggerHelper.setTestName("CTR-T100449 GATRT-15360 Promo Item Validation - DT");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
