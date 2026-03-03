@@ -4048,11 +4048,10 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promotionItemByName", itemName))),
 				"Base locator for item '" + itemName + "' is visible", true, 2000);
 		LoggerHelper.info("✓ All " + itemCount + " instance(s) of '" + itemName + "' validated successfully");
-
 		// Validate promotion display in customization panel
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promotionDisplayInCustomizationPanel", promotionName))),
-				"Promotion '" + promotionName + "' is displayed in customization panel", true, 5000);
+				"Promotion '" + promotionName + "' is displayed in customization panel", true, 2000);
 		LoggerHelper.info("✓ Promotion '" + promotionName + "' is displayed in the customization panel above quantity stepper");
 
 		LoggerHelper.info("========== McPick Promotion Validation Successful ==========");
@@ -4061,8 +4060,7 @@ public class POSActionsBase {
 	public void validateDisabledQuantityStepper() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "✓ Confirm Quantity decrease button  is displayed for the product", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))), "✓ Confirm Quantity increase button is displayed for the product", true, 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.disabledQuantityStepper"))), "✓ Confirm Quantity stepper is disabled after selecting 2 Big Mac", true, 0);
-
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.disabledQuantityStepper"))), "✓ Confirm Quantity stepper is disabled after reaching the maximum quantity", true, 0);
 	}
 
 	/**
@@ -4103,4 +4101,24 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(customizationPanelLocator)), customizationType + " customization not visible in customization panel", false, 0);
 		LoggerHelper.info(customizationType + " customization successfully validated as removed");
 	}
+
+	public void promotionNotApplied(String number, String productName) {
+		panelInfo = extractSalesPanelData();
+		String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
+				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
+	}
+
+    public void validateAddItemButtonDisabled(){
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.FCSalesPanelAddItemsButton"), "cursor", "auto"), "Validate Add Items button is disabled on sales panel");
+    }
+
+    public void validateHeaderDisplayedWhenNoItemAdded(){
+       ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelHeaderFCText"))), "Validate Front Counter text displayed on sales panel header", true, 0);
+       ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Validate myM Button displayed on sales panel", true, 0);
+       ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))), "Validate Order Menu Icon displayed on sales panel", true, 0);
+       ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
+       ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
+    }
 }

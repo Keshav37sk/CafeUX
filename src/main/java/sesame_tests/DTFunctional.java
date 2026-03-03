@@ -754,4 +754,39 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+    @Test(groups = {"functional"})
+    public void CTR_T86147() {
+        LoggerHelper.setTestName("CTR_T86147");
+        LoggerHelper.info("CTR-T86147 [SES-22030][AC#1] Validate that user should be able to clear the selection choice from value meal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.makeMeal();
+        page.clearSelectedChoice();
+        page.completeMissingMealItems("Coke");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T86774_GATRT_15617_DT_Validate_layout_for_Ontotal_promotion_in_Sale_Panel() {
+        LoggerHelper.setTestName("CTR-T86774 - GATRT-15617 -POS DT-Validate layout for 'On Total' promotions");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("3");
+        page.selectProduct("Big Mac");
+        page.promotionPriceSalesPanel("2", "Big Mac");
+        page.promotionNotApplied("1","Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
