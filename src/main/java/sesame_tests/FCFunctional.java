@@ -366,15 +366,16 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected() {
-		LoggerHelper.setTestName("CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
+		LoggerHelper.setTestName("CTR_T86901, GATRT-15642 Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectProduct("Big Mac Meal");
+		page.selectMealWithoutChoice("Big Mac Meal");
 		page.selectDrinkRemainderAlert();
 		page.selectCategory("Drinks");
 		page.selectPremiumRoastCoffee();
 		page.validateDrinkIsChargedSeparately();
 		page.selectProductFromOrderItemList("Big Mac");
+		page.selectValidDrinkForMeal("Coke");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -561,6 +562,25 @@ public class FCFunctional {
 		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
 		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 2);
 		page.validateDisabledQuantityStepper();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87040_GATRT_15685_Verify_Items_Not_part_of_promotion_remain_outside_the_Cart_Group() {
+		LoggerHelper.setTestName("CTR-T86774 - GATRT-15685 -Validate that items not part of the promotion remain outside the Cart Group");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Filet-O-Fish");
+		page.selectCategory("Sides");
+		page.selectSideChoice("French Fries");
+		page.promotionOnSalesPanel("2");
+		page.promotionItemOnSalesPanel("1", "Big Mac");
+		page.promotionItemOnSalesPanel("1", "Filet-O-Fish");
+		page.promotionNotApplied("1","Medium French Fries");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();

@@ -4103,8 +4103,6 @@ public class POSActionsBase {
 	}
 
 	public void promotionNotApplied(String number, String productName) {
-		panelInfo = extractSalesPanelData();
-		String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
 				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
@@ -4121,4 +4119,22 @@ public class POSActionsBase {
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
     }
+
+	public void selectSideChoice(String productName){
+		ActionHelper.waitAndClick(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.selectSideChoice", productName))),
+				"Side Item is selected "  + productName +  "side item is selected");
+	}
+
+	public void promotionOnSalesPanel(String number) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionOnSalesPanel", number))),
+				"Promotion Applied Displayed " + number  + "Promotion item displayed on sales panel", true, 0);
+	}
+
+	public void promotionItemOnSalesPanel(String number, String productName) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))),
+				"Promotion Item Validated " + number + productName +  "promotion item validated on the sales panel", true, 0);
+	}
 }
