@@ -4123,5 +4123,23 @@ public class POSActionsBase {
         } else {
             LoggerHelper.error("✗ Multi-order submission alert message mismatch. Actual: '" + alertMessage + "'");
         }
+	public void promotionNotApplied(String number, String productName) {
+		panelInfo = extractSalesPanelData();
+		String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
+				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
+	}
+
+    public void validateAddItemButtonDisabled(){
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.FCSalesPanelAddItemsButton"), "cursor", "auto"), "Validate Add Items button is disabled on sales panel");
+    }
+
+    public void validateHeaderDisplayedWhenNoItemAdded(){
+       ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelHeaderFCText"))), "Validate Front Counter text displayed on sales panel header", true, 0);
+       ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Validate myM Button displayed on sales panel", true, 0);
+       ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))), "Validate Order Menu Icon displayed on sales panel", true, 0);
+       ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
+       ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
     }
 }
