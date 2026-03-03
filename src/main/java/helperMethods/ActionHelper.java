@@ -2,6 +2,7 @@ package helperMethods;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.fail;
 
 import java.util.function.Supplier;
 
@@ -245,9 +246,10 @@ public class ActionHelper {
 			} catch (Exception e) {
 				if (i == maxRetries) {
 					LoggerHelper.error("Failed to " + description);
+					fail("Failed to " + description);
 				} else {
 					try {
-						Thread.sleep(1000);
+						Thread.sleep(500);
 						LoggerHelper.info("Retrying: " + description);
 					} catch (InterruptedException e1) {
 						e1.printStackTrace();
