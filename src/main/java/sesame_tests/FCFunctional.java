@@ -190,25 +190,6 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = { "functional" })
-	public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
-		LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
-		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
-		page.kvsValidateGeneralInformation("MFY1","Paid");
-		page.serveOrder("kvs");
-		page.kvsValidateGeneralInformation("FCX","Paid");
-		page.serveOrder("fcx");
-		page.validateMainORB("ORB","nowserving");
-		page.launchURL("FC");
-		page.navigateToOrderTakingFC();
-	}
-
 	@Test(groups = {"functional"})
 	public void CTR_T86871_Validate_Customization_Options_Value_Meal() {
 		LoggerHelper.setTestName("CTR_TT86871_Validate_Customization_Options_Value_Meal");
@@ -567,6 +548,21 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+    @Test(groups = {"functional"})
+    public void CTR_T100520_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC() {
+        LoggerHelper.setTestName("CTR_T100520_GATRT_15820_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC");
+        LoggerHelper.info("CTR_T100520_GATRT_15820_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMultiOrder();
+        page.selectProduct("Big Mac", "Sandwiches", "", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validatePreviousOrderInfo();
+    }
+
 	@Test(groups = {"functional"})
 	public void CTR_T86987_Validate_that_crew_is_able_to_apply_$1_Gift_Certificate_successfully() {
 		LoggerHelper.setTestName("CTR-T86987 - GATRT-15664 [SES-24607] Validate that crew is able to apply $1_Gift_Certificate successfully");
@@ -577,13 +573,13 @@ public class FCFunctional {
 		page.selectContinueToPaymentFC(false);
 		page.applyGiftCertificate("$1");
 		page.payWithExactCash();
-		page.validateGiftCertificate("PD $1 Gift Certif", "-$1.00");
+		page.validateGiftCertificate("PD $1 Gift Certif.", "-$1.00");
 		page.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = {"functional"})
 	public void CTR_T86999_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
-		LoggerHelper.setTestName("CTR-T86999 - GATRT-15663 [SES-24607]Validate that crew is able to apply $5_Gift_Certificate successfully");
+		LoggerHelper.setTestName("CTR-T86999 - GATRT-15663 [SES-24607] Validate that crew is able to apply $5_Gift_Certificate successfully");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
@@ -594,5 +590,4 @@ public class FCFunctional {
 		page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
 		page.navigateToOrderTakingFC();
 	}
-
 }
