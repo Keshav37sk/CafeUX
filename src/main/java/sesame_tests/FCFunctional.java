@@ -57,22 +57,21 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86925_FC_Discount_displays_confirmation_alert() {
 		LoggerHelper.setTestName("CTR-T86925 FC-discount updates the order and displays confirmation alert");
-		LoggerHelper.info("Starting CTR-T86925 FC-discount updates the order and displays confirmation alert");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectBigMac();
+		page.selectProduct("Big Mac");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Fixed_3");
-		page.discountConfirmationAlert();
+		page.discountConfirmationAlert("$3");
 		page.cashierButton();
 		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "functional" })
 	public void CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel() {
 		LoggerHelper.setTestName("CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel");
-		LoggerHelper.info("CTR_T87605_RemoveProduct_Validate_CustomizationScreen_SalesPanel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 
@@ -102,7 +101,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86861_Verify_ShowMoreButton_AddGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86861_Verify_ShowMoreButton_AddGrillComponent");
-		LoggerHelper.info("CTR_T86861_GATRT-15633_Verify_ShowMoreButton_AddGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -117,7 +115,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86860_Verify_ShowMoreButton_LightGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86860_Verify_ShowMoreButton_LightGrillComponent");
-		LoggerHelper.info("CTR_T86860_GATRT-15632_Verify_ShowMoreButton_LightGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -132,7 +129,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86834_Verify_SubGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86834_Verify_SubGrillComponent");
-		LoggerHelper.info("CTR_T86834_GATRT-15626_Verify_SubGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -147,7 +143,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86832_Verify_NoGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86832_Verify_NoGrillComponent");
-		LoggerHelper.info("CTR_T86832_GATRT-15624_Verify_NoGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -172,7 +167,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86870_Verify_SubGrillComponent() {
 		LoggerHelper.setTestName("CTR_T86870_Verify_SubGrillComponent");
-		LoggerHelper.info("CTR_T86870_GATRT-15637_Verify_SubGrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -185,7 +179,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86836_Verify_ShowMore_Add_GrillComponent() {
 		LoggerHelper.setTestName("CTR_T86836_Verify_ShowMore_Add_GrillComponent");
-		LoggerHelper.info("CTR_T86836_GATRT-15628_Verify_ShowMore_Add_GrillComponent");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Small Premium Roast Coffee");
@@ -200,7 +193,6 @@ public class FCFunctional {
 	@Test(groups = { "functional" })
 	public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
-        LoggerHelper.info("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
@@ -220,7 +212,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86871_Validate_Customization_Options_Value_Meal() {
 		LoggerHelper.setTestName("CTR_TT86871_Validate_Customization_Options_Value_Meal");
-		LoggerHelper.info("CTR_TT86871_Validate_Customization_Options_Value_Meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac Meal");
@@ -239,7 +230,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T87014_Verify_customization_For_Promotion() {
 		LoggerHelper.setTestName("CTR_T87014_Verify_customization_For_Promotion");
-		LoggerHelper.info("CTR_T87014_GATRT-15678_Verify_customization_For_Promotion");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -266,7 +256,6 @@ public class FCFunctional {
     @Test(groups = {"functional"})
     public void CTR_T87131_Varify_POS_State_Displayed_Open() {
         LoggerHelper.setTestName("CTR_T87131_Varify_POS_State_Displayed_Open");
-        LoggerHelper.info("CTR_T87131_GATRT-15724_Varify_POS_State_Displayed_Open");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validatePOSNodeState("FC", "Open");
@@ -284,7 +273,6 @@ public class FCFunctional {
     @Test(groups = {"functional"})
     public void CTR_T87277_Validate_Previous_Order_Preview() {
         LoggerHelper.setTestName("CTR_T87277_Validate Previous Order Preview");
-        LoggerHelper.info("CTR_T87277_GATRT_15772_Validate Previous Order Preview");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac","Sandwiches","Lunch","1");
@@ -297,7 +285,6 @@ public class FCFunctional {
     @Test(groups = {"functional"})
     public void CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged() {
         LoggerHelper.setTestName("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
-        LoggerHelper.info("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac Meal");
@@ -311,7 +298,6 @@ public class FCFunctional {
     @Test(groups = {"functional"})
     public void CTR_T86878_Validate_Invalid_Drink_Is_Charged() {
         LoggerHelper.setTestName("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
-        LoggerHelper.info("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectMealWithoutChoice("Big Mac Meal");
@@ -361,7 +347,6 @@ public class FCFunctional {
     @Test(groups = { "functional" })
     public void CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel() {
         LoggerHelper.setTestName("CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel");
-        LoggerHelper.info("CTR_T87278_GATRT-15773_Validate_User_Able_To_Reset_Fulfillment_Channel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
@@ -382,7 +367,6 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected() {
 		LoggerHelper.setTestName("CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
-		LoggerHelper.info("CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac Meal");
@@ -410,10 +394,10 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	
 	@Test(groups = { "functional" })
 	public void CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections() {
 		LoggerHelper.setTestName("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
-		LoggerHelper.info("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Small Premium Roast Coffee", "Drinks");
@@ -423,13 +407,11 @@ public class FCFunctional {
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
-
-
 	}
+	
 	@Test(groups = { "functional" })
 	public void CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons() {
 		LoggerHelper.setTestName("CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons");
-		LoggerHelper.info("CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Small Premium Roast Coffee", "Drinks");
@@ -441,11 +423,45 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	
+	@Test(groups = {"functional"})
+	public void CTR_T95978_ValidateTenderScreenWithTableTag() {
+		LoggerHelper.setTestName("CTR-T95978 - Validate tender screen displayed when table tag id is confirmed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.eatInOrder("1");
+		page.validateTenderScreenDisplayed();
+		page.navigateBackToOrderEditing();
+		page.selectCategory("Drinks");
+		page.selectSize("L");
+		page.selectCoke();
+		page.selectContinueToPaymentFC(false);
+		page.validateTenderScreenDisplayed();
+		page.validateTableTagVisible("1");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87378_VerifyDrinkSelectionNotDefault() {
+		LoggerHelper.setTestName("CTR-T87378,GATRT-15799 Verify drink selection is not the default action");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.verifyDrinkNotVisibleInDefaultCustomization();
+		page.makeMeal();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 
     @Test(groups = {"functional"})
     public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
         LoggerHelper.setTestName("CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
-        LoggerHelper.info("CTR_T86423_GATRT-15595_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validateSalesPanelOnceFCLaunched();
@@ -462,13 +478,59 @@ public class FCFunctional {
 	@Test(groups = {"functional"})
 	public void CTR_T87090_Validate_Loyalty_Option_Is_Displayed() {
 		LoggerHelper.setTestName("CTR_T87090_Validate that the Loyalty option is displayed");
-		LoggerHelper.info("CTR_T87090_GATRT_15703_Validate that the Loyalty option is displayed");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.validateLoyaltyOptionOnTenderMenu();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87376_Verify_Customization_Panel_Defaults_To_Entree_Customization() {
+		LoggerHelper.setTestName("CTR-T87376 [SES-26979] Verify customization panel defaults to entrée customization after adding a meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectSandwichInMealOnCustomizationPanel();
+		String[] customizationOptions = {"Mac Sauce", "Diced Onions", "Shredded Lettuce", "Pickle"};
+		page.validateDefaultCustomizations(customizationOptions);
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87012_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
+		LoggerHelper.setTestName("CTR_T87012_Validate promotion grouping when multiple qualifying items are selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Big Mac", "Sandwiches", "", "4");
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+    //The below test case is currently failing due to a known issue. It is expected to pass once the bug is fixed.
+	// Ticket : https://mcd-tools.atlassian.net/browse/SES-31354
+	@Test(groups = {"functional"})
+	public void CTR_T102540_VerifyPlainButtonToggleFunctionality() {
+		LoggerHelper.setTestName("CTR-T102540 - GATRT-15823 [SES-30139] Fix Plain Grill Option for Cheese-Based Items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.selectPlainCustomization();
+		page.togglePlainCustomization();
+		page.validateCustomizationRemoved("Plain");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
