@@ -394,7 +394,7 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
-	
+
 	@Test(groups = { "functional" })
 	public void CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections() {
 		LoggerHelper.setTestName("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
@@ -408,7 +408,7 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
-	
+
 	@Test(groups = { "functional" })
 	public void CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons() {
 		LoggerHelper.setTestName("CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons");
@@ -423,7 +423,7 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
-	
+
 	@Test(groups = {"functional"})
 	public void CTR_T95978_ValidateTenderScreenWithTableTag() {
 		LoggerHelper.setTestName("CTR-T95978 - Validate tender screen displayed when table tag id is confirmed");
@@ -534,4 +534,23 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87275_Validate_Add_Item_Disabled_On_Initial_Load() {
+        LoggerHelper.setTestName("CTR_T87275_Validate_Add_Item_Disabled_On_Initial_Load");
+        LoggerHelper.info("CTR_T87275_Validate_Add_Item_Disabled_On_Initial_Load");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectTakeout();
+        page.validateAddItemButtonDisabled();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87271_Validate_Header_Displayed_When_No_Item_Added() {
+        LoggerHelper.setTestName("CTR_T87271_Validate_Header_Displayed_When_No_Item_Added");
+        LoggerHelper.info("CTR_T87271_Validate_Header_Displayed_When_No_Item_Added");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateHeaderDisplayedWhenNoItemAdded();
+    }
 }
