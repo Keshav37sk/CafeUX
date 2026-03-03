@@ -226,7 +226,7 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86831GATRT_15623_Verify_NoGrillComponent() {
+	public void CTR_T86831_GATRT_15623_Verify_NoGrillComponent() {
 		LoggerHelper.setTestName("CTR-T86831_GATRT-15623_[SES-25993][AC#10,AC#11] Grill Customization-DT Order: Validate the customization panel when NO option is elected from customization panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
