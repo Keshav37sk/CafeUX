@@ -4121,4 +4121,12 @@ public class POSActionsBase {
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
     }
+
+	public void openEditOrderFromHeader(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderHeaderMenuButton"))), "Clicked on order header to edit order");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderHeaderEditOrderButton"))), "Clicked on Edit Order button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+				"Confirm Continue to Payment Button is visible", true, 0);
+	}
+
 }

@@ -832,4 +832,21 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
+	@Test(groups = { "functional" })
+	public void CTR_T86760_validate_Redirect_to_Order_Taking_on_Edit_Order_from_Tender_Menu() {
+		LoggerHelper.setTestName("CTR_T86760 GATRT-15615 Validate that system should redirect the cashier to the Order Taking screen for that order when selecting edit order from tender menu");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.openEditOrderFromHeader();
+		page.selectProduct("Medium Minute Maid Orange Juice", "Drinks");
+		page.selectContinueToPaymentDTAfterModify();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
 }
