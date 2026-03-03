@@ -789,4 +789,36 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T99156_Validate_UserLogin_Popup() {
+        LoggerHelper.setTestName("CTR_T99156_Validate User Login Popup");
+        LoggerHelper.info("CTR_T99156_GATRT-15813_Validate User Login Popup");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.validateLoginPopupWhenAddingItemWithoutLogin("Sign In");
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86350_Validate_Previous_Order_Preview() {
+        LoggerHelper.setTestName("CTR_T86350_Validate Previous Order Preview");
+        LoggerHelper.info("CTR_T86350_GATRT_15591_Validate Previous Order Preview");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "5");
+        page.selectProduct("Medium Coke", "Drinks", "Lunch", "4");
+        page.confirmAndSubmitOrder(false);
+        page.validatePreviousOrderInfo();
+        page.selectMultiOrder();
+        page.selectProduct("Big Mac", "Sandwiches","Lunch","1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        page.selectProduct("McChicken", "Sandwiches","Lunch","1");
+        page.validateSubmitMultiOrderButtonOnSalesPanelFooter();
+        page.validateMultiOrderSubmissionAlert();
+        page.navigateToOrderRecall();
+        page.navigateToOrderRecall();
+        page.checkOrderIncludeSlashMultiOrder();
+        page.navigateToOrderTakingDT();
+    }
 }

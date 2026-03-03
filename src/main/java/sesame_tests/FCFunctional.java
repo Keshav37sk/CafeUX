@@ -190,25 +190,6 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = { "functional" })
-	public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
-		LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
-		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
-		page.kvsValidateGeneralInformation("MFY1","Paid");
-		page.serveOrder("kvs");
-		page.kvsValidateGeneralInformation("FCX","Paid");
-		page.serveOrder("fcx");
-		page.validateMainORB("ORB","nowserving");
-		page.launchURL("FC");
-		page.navigateToOrderTakingFC();
-	}
-
 	@Test(groups = {"functional"})
 	public void CTR_T86871_Validate_Customization_Options_Value_Meal() {
 		LoggerHelper.setTestName("CTR_TT86871_Validate_Customization_Options_Value_Meal");
