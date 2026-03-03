@@ -588,7 +588,7 @@ public class FCFunctional {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T87200_GATRT_15744_Varify_Sales_Panel_Active_When_Item_Added() {
+    public void CTR_T87200_GATRT_15744_Verify_Sales_Panel_Active_When_Item_Added() {
         LoggerHelper.setTestName("CTR-T87200 - GATRT-15744 : [SES-23199] Verify that Sales Panel transitions to Active state when at least one item is added.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");

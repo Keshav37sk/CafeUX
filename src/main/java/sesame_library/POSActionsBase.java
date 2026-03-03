@@ -4123,13 +4123,13 @@ public class POSActionsBase {
     }
 
     public void validateErrorWhenZeroEnteredOnTableTagSelection() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id button", true, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id button", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Validate error message (Tag ID should be greater than 0) when table tag 0 entered", true, 2000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Validate error message (Tag ID should be greater than 0) when table tag 0 entered", true, 0);
     }
 
     public void clickOnSelectTableTag() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible", true, 5000);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table Tag", 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click on Select Table Tag", 0);
     }
 }
