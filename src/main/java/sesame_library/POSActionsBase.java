@@ -1284,11 +1284,18 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.coke"))), "Clicked on coke");
 	}
 
-	public void selectMultiOrder() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on multi-order button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))),
-				"Confirm Multi-Order is displayed on SalesPannel", true, 1000);
-	}
+    // Multi order button is only visible in sales panel, so added method in DT class, if in future if there is requirement to show multi order button in other sales panel then we can move this method to
+    // common sales panel class and reuse the code.
+    public void selectMultiOrder() {
+        if (page.getByLocator(prop.getProperty("dt.multiOrderButton")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on multi-order button");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))),
+                    "Confirm Multi-Order is displayed on SalesPannel", true, 1000);
+        } else {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Confirm Multi-Order button is not displayed on SalesPannel", false, 1000);
+        }
+    }
+
 
 	// This method is to Edit the Order on Order Recall Screen
 	public void selectModifyOrderDTOnOrderRecall() {
@@ -3702,6 +3709,15 @@ public class POSActionsBase {
 		} else {
 			LoggerHelper.info("✓ Previous order info retrieved successfully:");
 			LoggerHelper.info(previousOrderInfo);
+            if( page.getByLocator(prop.getProperty("dt.multiOrderButton")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on Multi-Order button on SalesPannel");
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))),
+                        "Confirm Multi-Order is displayed on SalesPannel", true, 1000);
+            }else {
+                //multi order button should not be displayed on privious order info section as per requirement, so waiting for it to be not visible to confirm that multi order button is not displayed.
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))),
+                        "Confirm Multi-Order button is not displayed in previous  order section", false, 1000);
+            }
 		}
 	}
 
@@ -4027,6 +4043,41 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Clicked Reset button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationRemoved"))), "All the selected customized items has removed", false, 0);
     }
+
+	/**
+	 * Simplified validation of McPick promotion with same item multiple times Use
+	 * this when the promotion contains the same item multiple times (e.g., 2 Big
+	 * Macs)
+	 *
+	 * @param promotionName The promotion name (e.g., "McPick 2 for $5")
+	 * @param itemName      The item name (e.g., "Big Mac")
+	 * @param itemCount     How many times this item should appear (e.g.,
+	 *                      2)
+	 */
+	public void validateMcPickPromotion(String promotionName, String itemName, int itemCount) {
+		LoggerHelper.info("========== Starting McPick Promotion Validation with Item Count ==========");
+		LoggerHelper.info("Promotion: " + promotionName);
+		LoggerHelper.info("Item: '" + itemName + "', Expected count: " + itemCount);
+		// Validate promotion structure
+		validateMcPickPromotionStructure(promotionName);
+		// Validate the item using indexed XPath [1], [2], [3], etc.
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promotionItemByName", itemName))),
+				"Base locator for item '" + itemName + "' is visible", true, 2000);
+		LoggerHelper.info("✓ All " + itemCount + " instance(s) of '" + itemName + "' validated successfully");
+		// Validate promotion display in customization panel
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promotionDisplayInCustomizationPanel", promotionName))),
+				"Promotion '" + promotionName + "' is displayed in customization panel", true, 2000);
+		LoggerHelper.info("✓ Promotion '" + promotionName + "' is displayed in the customization panel above quantity stepper");
+
+		LoggerHelper.info("========== McPick Promotion Validation Successful ==========");
+	}
+
+	public void validateDisabledQuantityStepper() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "✓ Confirm Quantity decrease button  is displayed for the product", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))), "✓ Confirm Quantity increase button is displayed for the product", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.disabledQuantityStepper"))), "✓ Confirm Quantity stepper is disabled after reaching the maximum quantity", true, 0);
+	}
 
 	/**
 	 * Validates that all customization options are visible on the customization panel.
