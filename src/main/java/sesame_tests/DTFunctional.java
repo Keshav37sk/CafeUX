@@ -834,4 +834,28 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
+    @Test(groups = {"functional"})
+    public void CTR_T95963_Order_InProgress_Message_Validation() throws InterruptedException {
+        LoggerHelper.setTestName("CTR_T95963_Order_InProgress_Message_Validation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        Thread.sleep(2000);
+        page.selectLane("Lane 1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectModifyOrderDTOnOrderRecall();
+        page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
+        page.continueToPayementAndConfirm(false);
+        page.payWithExactCash();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+
 }

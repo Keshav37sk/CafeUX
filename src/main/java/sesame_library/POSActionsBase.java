@@ -1297,7 +1297,7 @@ public class POSActionsBase {
 		// display No orders then it will display the Recall screen. Hence added wait.
 		// Need to remove wait from the below line
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				"Confirm Continue to Payment Button is visible", true, 000);
+				"Confirm Continue to Payment Button is visible", true, 0);
 	}
 
 	/**
@@ -1334,6 +1334,7 @@ public class POSActionsBase {
 		} else {
 			orderNum = "Order #" + num;
 		}
+        System.out.print("Order number in 1337 is : " + orderNum);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
 		extractRecallOrderInfo();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
@@ -4121,4 +4122,17 @@ public class POSActionsBase {
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
     }
+    public void navigateToOrderRecallAndValidateMessage(String expectedMessage){
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.OrderRecallExistingOrderMessage"))), "Order Recall Existing Message is displayed", true, 0);
+        String actualErrorMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.OrderRecallExistingOrderMessage"))), "Order Recall existing order message");
+        commonUtils.strAssertEquals(actualErrorMessage, expectedMessage, "Validate existing order message on Order Recall screen");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus"))), "Validate Sales panel is displayed", true, 0);
+    }
+
+
 }
