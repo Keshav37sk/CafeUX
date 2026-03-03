@@ -347,7 +347,7 @@ public class FCSmoke {
 		page.extractSalesPanelData();
 	}
 
-    @Test(groups = { "functional" })
+    @Test(groups = { "smoke" })
     public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
         LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
