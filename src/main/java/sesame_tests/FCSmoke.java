@@ -146,7 +146,7 @@ public class FCSmoke {
 	}
 
 	@Test(groups = { "smoke" })
-	public void CTR_T100221_GATRT_15332Eat_In_With_Table_Service_FC() {
+	public void CTR_T100221_GATRT_15332_Eat_In_With_Table_Service_FC() {
 		LoggerHelper.setTestName("CTR-T100221 GATRT-15332 FC - Eat in with Table service");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
