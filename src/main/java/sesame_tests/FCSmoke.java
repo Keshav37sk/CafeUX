@@ -347,7 +347,27 @@ public class FCSmoke {
 		page.extractSalesPanelData();
 	}
 
-	//Product Outage Test Case ,Product Code 383 , McCrispy Meal
+    @Test(groups = { "smoke" })
+    public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
+        LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.kvsValidateGeneralInformation("MFY1","Paid");
+        page.serveOrder("kvs");
+        page.kvsValidateGeneralInformation("FCX","Paid");
+        page.serveOrder("fcx");
+        page.validateMainORB("ORB","nowserving");
+        page.launchURL("FC");
+        page.navigateToOrderTakingFC();
+    }
+
+
+    //Product Outage Test Case ,Product Code 383 , McCrispy Meal
 	@Test(groups = { "smoke" })
 	public void CTR_T100233_FC_Product_Outage_Validation() {
 		LoggerHelper.setTestName("CTR T100233 FC Product Outage Validation");
