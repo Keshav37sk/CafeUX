@@ -1334,7 +1334,6 @@ public class POSActionsBase {
 		} else {
 			orderNum = "Order #" + num;
 		}
-        System.out.print("Order number in 1337 is : " + orderNum);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
 		extractRecallOrderInfo();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
