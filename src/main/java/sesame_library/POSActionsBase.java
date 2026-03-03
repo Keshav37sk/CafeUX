@@ -1302,7 +1302,7 @@ public class POSActionsBase {
 		// display No orders then it will display the Recall screen. Hence added wait.
 		// Need to remove wait from the below line
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				"Confirm Continue to Payment Button is visible", true, 000);
+				"Confirm Continue to Payment Button is visible", true, 0);
 	}
 
 	/**
@@ -3815,13 +3815,6 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))), "✓ Confirm Quantity increase button is displayed for the product", true, 0);
 	}
 
-    //In case of Edit Order on Order Recall Screen, the continueToPayment button is different. Hence created this method.
-	public void selectContinueToPaymentDTAfterModify() {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-				"Clicked on Continue to Payment button on DT after modifying order", 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true,
-				0);
-	}
     public void validateLeftSidePanel() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
                 "Confirm side nav menu button", true, 0);
@@ -4183,5 +4176,13 @@ public class POSActionsBase {
        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))), "Validate Order Menu Icon displayed on sales panel", true, 0);
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
+    }
+    public void navigateToOrderRecallAndValidateMessage(String expectedMessage){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.OrderRecallExistingOrderMessage"))), "Order Recall Existing Message is displayed", true, 0);
+        String actualErrorMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.OrderRecallExistingOrderMessage"))), "Order Recall existing order message");
+        commonUtils.strAssertEquals(actualErrorMessage, expectedMessage, "Validate existing order message on Order Recall screen");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus"))), "Validate Sales panel is displayed", true, 0);
     }
 }
