@@ -255,7 +255,7 @@ public class FCFunctional {
 	}
     @Test(groups = {"functional"})
     public void CTR_T87131_Varify_POS_State_Displayed_Open() {
-        LoggerHelper.setTestName("CTR_T87131_Varify_POS_State_Displayed_Open");
+        LoggerHelper.setTestName("CTR-T87131 - GATRT-15724 : [SES-21319] Verify the POS state is displayed as “Open” before closing the business day");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validatePOSNodeState("FC", "Open");
@@ -346,7 +346,7 @@ public class FCFunctional {
 
     @Test(groups = { "functional" })
     public void CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel() {
-        LoggerHelper.setTestName("CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel");
+        LoggerHelper.setTestName("CTR-T87278 - GATRT-15773 : [SES-23243][FC Order]Validate that user should be able to reset the fulfillment channel selection before order submission");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
@@ -461,7 +461,7 @@ public class FCFunctional {
 
     @Test(groups = {"functional"})
     public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
-        LoggerHelper.setTestName("CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+        LoggerHelper.setTestName("CTR-T86423 - GATRT-15595: [SES-23197]- Next - Front Counter - Validate updated sales panel when items are added and fulfillment channel is selected");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validateSalesPanelOnceFCLaunched();
@@ -568,4 +568,37 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    // The below test case is currently failing due to a known issue. It is expected to pass once the bug is fixed.
+    // Ticket : https://mcd-tools.atlassian.net/browse/SES-31811
+    @Test(groups = {"functional"})
+    public void CTR_T99176_Validate_Error_Message_Displayed_When_Zero_Entered_Into_Tag_ID() {
+        LoggerHelper.setTestName("CTR_T99176 - GATRT-15816 : Validate that error message should be displayed when entering '0' into Tag id field");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectEatIn();
+        page.clickOnSelectTableTag();
+        page.enterNumberOnNumPad("0");
+        page.validateErrorWhenZeroEnteredOnTableTagSelection();
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87200_Varify_Sales_Panel_Active_When_Item_Added() {
+        LoggerHelper.setTestName("CTR-T87200 - GATRT-15744 : [SES-23199] Verify that Sales Panel transitions to Active state when at least one item is added.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.validateEatInAndTakeOutButtonDisplayed();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
 }
