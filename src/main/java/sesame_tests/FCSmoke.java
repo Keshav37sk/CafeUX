@@ -80,7 +80,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100448_GATRT_15359_Void_Item() throws InterruptedException {
-		LoggerHelper.setTestName("CTR-T100272 GATRT-15359 FC - Void item");
+		LoggerHelper.setTestName("CTR-T100448 GATRT-15359 FC - Void item");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
