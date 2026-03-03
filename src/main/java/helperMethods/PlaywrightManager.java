@@ -24,7 +24,7 @@ public class PlaywrightManager {
 	private static PlaywrightManager instance;
 	private SessionManager sessionManager;
 //	private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-	private String chromiumPath = "C:\\Program Files\\Chromium\\Application\\chrome.exe";
+	private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 
 	@Getter
 	protected McdPage page;

@@ -45,8 +45,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87315() {
-		LoggerHelper.setTestName("CTR-T87315 - [SES-23273] Verify Table Tag selection does not appear before clicking Eat-In button");
+	public void CTR_T87315_GATRT_15790() {
+		LoggerHelper.setTestName("GATRT-15790 - CTR-T87315 - [SES-23273] Verify Table Tag selection does not appear before clicking Eat-In button");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
@@ -155,8 +155,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87287() {
-		LoggerHelper.setTestName("CTR-T87287 - [SES-23387] Validate that the system displays an error message when Tag ID exceeds the maximum allowed value (120).");
+	public void CTR_T87287_GATRT_15778() {
+		LoggerHelper.setTestName("GATRT-15778 - CTR-T87287 - [SES-23387] Validate that the system displays an error message when Tag ID exceeds the maximum allowed value (120).");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
@@ -226,8 +226,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87308() {
-		LoggerHelper.setTestName("CTR-T87308 - [SES-23259][AC#2[FC Table Tag] Validate Order Items wall on right side pane is unselected or non-operating when Table Tag is Visible in Customization Panel");
+	public void CTR_T87308_GATRT_15784() {
+		LoggerHelper.setTestName("GATRT-15784 - CTR-T87308 - [SES-23259][AC#2[FC Table Tag] Validate Order Items wall on right side pane is unselected or non-operating when Table Tag is Visible in Customization Panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
@@ -470,8 +470,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87376_Verify_Customization_Panel_Defaults_To_Entree_Customization() {
-		LoggerHelper.setTestName("CTR-T87376 [SES-26979] Verify customization panel defaults to entrée customization after adding a meal");
+	public void CTR_T87376_GATRT_15798_Verify_Customization_Panel_Defaults_To_Entree_Customization() {
+		LoggerHelper.setTestName("GATRT-15798 - CTR-T87376 [SES-26979] Verify customization panel defaults to entrée customization after adding a meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac Meal");
@@ -562,4 +562,14 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
         page.validatePreviousOrderInfo();
     }
+
+	@Test(groups = {"functional"})
+	public void CTR_T87289_GATRT_15780() {
+		LoggerHelper.setTestName("GATRT-15780 - CTR-T87289 - [SES-23387] Validate that the system accepts a valid Tag ID and does not display an error message.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.eatInOrder("22");
+		page.payWithExactCash();
+	}
 }
