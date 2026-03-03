@@ -158,7 +158,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100436_GATRT_15355_Eat_In_Order_Without_Table_Service_FC() {
-		LoggerHelper.setTestName("CTR-T100221 GATRT-15355 FC - Eat in Order without Table service");
+		LoggerHelper.setTestName("CTR-T100436 GATRT-15355 FC - Eat in Order without Table service");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
