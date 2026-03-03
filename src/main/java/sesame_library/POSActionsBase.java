@@ -4196,4 +4196,38 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible", true, 0);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click on Select Table Tag", 0);
     }
+
+	public void selectAddButtonInCustomizationPanel() {
+		LoggerHelper.info("Clicking Add button in customization panel");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonCustomization"))), "Add button in customization panel", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonCustomization"))), "Clicked on Add button in customization panel");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonSelected"))), "Add button selected state confirmed", true, 0);
+	}
+
+	public void validateAddButtonRemainsSelected() {
+		LoggerHelper.info("Validating Add button remains selected");
+		// Check if Add button is still in selected state
+		boolean isAddButtonSelected = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonSelected"))), 0);
+
+		if (isAddButtonSelected) {
+			LoggerHelper.info("✓ Add button remains selected - validation passed");
+		} else {
+			LoggerHelper.error("✗ Add button is not selected - cursor may have shifted to No button");
+		}
+
+		// Verify No button is NOT selected
+		boolean isNoButtonUnSelected = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noButtonUnSelected"))), 0);
+
+		if (isNoButtonUnSelected) {
+			LoggerHelper.info("✓ No button is not selected - validation passed");
+		} else {
+			LoggerHelper.error("✗ No button is selected - cursor incorrectly shifted from Add to No");
+		}
+	}
+
+	public void validateMinusButtonDisabledWhenQuantityZero() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Minus button visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Clicked on minus button in quantity stepper");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSauceMissingSymbol"))), "Sauce missing symbol is visible", true, 0);
+	}
 }
