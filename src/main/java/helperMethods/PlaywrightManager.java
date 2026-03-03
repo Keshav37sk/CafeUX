@@ -24,7 +24,7 @@ public class PlaywrightManager {
 	private static PlaywrightManager instance;
 	private SessionManager sessionManager;
 //	private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-	private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+	private String chromiumPath = "C:\\Program Files\\Chromium\\Application\\chrome.exe";
 
 	@Getter
 	protected McdPage page;
@@ -69,7 +69,9 @@ public class PlaywrightManager {
 								"--disable-features=IsolateOrigins,site-per-process",
 								"--force-device-scale-factor=1",
 								"--disable-infobars",
-								"--no-default-browser-check"
+								"--no-default-browser-check",
+								"--trace-startup",
+								"--trace-startup-file=session_trace.json"
 							))
 							.build()
 				);
