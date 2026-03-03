@@ -4066,4 +4066,12 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(customizationPanelLocator)), customizationType + " customization not visible in customization panel", false, 0);
 		LoggerHelper.info(customizationType + " customization successfully validated as removed");
 	}
+
+	public void promotionNotApplied(String number, String productName) {
+		panelInfo = extractSalesPanelData();
+		String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
+				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
+	}
 }
