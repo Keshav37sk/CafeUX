@@ -495,8 +495,6 @@ public class POSActionsBase {
 	public void clickConfirmTagId() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id button", true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))), "Confirm Exact Cash option is Visible",
-				true, 0);
 	}
 
 	public void clearTagId() {
