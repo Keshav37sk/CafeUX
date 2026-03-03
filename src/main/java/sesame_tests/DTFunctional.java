@@ -584,7 +584,7 @@ public class DTFunctional {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 	}
-
+    @Test(groups = { "functional" })
 	public void CTR_T86973_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
 		LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -597,8 +597,7 @@ public class DTFunctional {
 		page.selectModifyOrderDTOnOrderRecall();
 		page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
 		page.extractSalesPanelData();
-		page.selectContinueToPaymentDTAfterModify();
-		page.payWithExactCash();
+        page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
 
@@ -842,7 +841,6 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
-        Thread.sleep(2000);
         page.selectLane("Lane 1");
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         page.confirmAndSubmitOrder(false);
@@ -850,12 +848,9 @@ public class DTFunctional {
         page.selectModifyOrderDTOnOrderRecall();
         page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
         page.continueToPayementAndConfirm(false);
-        page.payWithExactCash();
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-
-
 }
