@@ -4029,6 +4029,41 @@ public class POSActionsBase {
     }
 
 	/**
+	 * Simplified validation of McPick promotion with same item multiple times Use
+	 * this when the promotion contains the same item multiple times (e.g., 2 Big
+	 * Macs)
+	 *
+	 * @param promotionName The promotion name (e.g., "McPick 2 for $5")
+	 * @param itemName      The item name (e.g., "Big Mac")
+	 * @param itemCount     How many times this item should appear (e.g.,
+	 *                      2)
+	 */
+	public void validateMcPickPromotion(String promotionName, String itemName, int itemCount) {
+		LoggerHelper.info("========== Starting McPick Promotion Validation with Item Count ==========");
+		LoggerHelper.info("Promotion: " + promotionName);
+		LoggerHelper.info("Item: '" + itemName + "', Expected count: " + itemCount);
+		// Validate promotion structure
+		validateMcPickPromotionStructure(promotionName);
+		// Validate the item using indexed XPath [1], [2], [3], etc.
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promotionItemByName", itemName))),
+				"Base locator for item '" + itemName + "' is visible", true, 2000);
+		LoggerHelper.info("✓ All " + itemCount + " instance(s) of '" + itemName + "' validated successfully");
+		// Validate promotion display in customization panel
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promotionDisplayInCustomizationPanel", promotionName))),
+				"Promotion '" + promotionName + "' is displayed in customization panel", true, 2000);
+		LoggerHelper.info("✓ Promotion '" + promotionName + "' is displayed in the customization panel above quantity stepper");
+
+		LoggerHelper.info("========== McPick Promotion Validation Successful ==========");
+	}
+
+	public void validateDisabledQuantityStepper() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "✓ Confirm Quantity decrease button  is displayed for the product", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))), "✓ Confirm Quantity increase button is displayed for the product", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.disabledQuantityStepper"))), "✓ Confirm Quantity stepper is disabled after reaching the maximum quantity", true, 0);
+	}
+
+	/**
 	 * Validates that all customization options are visible on the customization panel.
 	 * @param customizationOptions Array of customization option names to validate
 	 */

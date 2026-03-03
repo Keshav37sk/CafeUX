@@ -553,4 +553,19 @@ public class FCFunctional {
         page.launchURL("FC");
         page.validateHeaderDisplayedWhenNoItemAdded();
     }
+
+	@Test(groups = {"functional"})
+	public void CTR_T87013_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached() {
+		LoggerHelper.setTestName("[SES-22343]_CTR_T87013_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached");
+		LoggerHelper.info("CTR_T87013_GATRT-15677_Validate_quantity_increase_stepper_is_disabled_when_McPick_2 for $5_limit_is_reached");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
+		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 2);
+		page.validateDisabledQuantityStepper();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
