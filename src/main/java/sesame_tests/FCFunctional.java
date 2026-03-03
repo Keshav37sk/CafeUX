@@ -556,8 +556,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T86987_Validate_that_crew_is_able_to_apply_$1_Gift_Certificate_successfully() {
-		LoggerHelper.setTestName("CTR-T86987 Validate that crew is able to apply $1_Gift_Certificate successfully");
-		LoggerHelper.info("Starting CTR-T86987 FC-apply $1_Gift_Certificate successfully");
+		LoggerHelper.setTestName("CTR-T86987 - GATRT-15664 [SES-24607] Validate that crew is able to apply $1_Gift_Certificate successfully");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
@@ -571,8 +570,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T86999_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
-		LoggerHelper.setTestName("CTR-T86999 Validate that crew is able to apply $5_Gift_Certificate successfully");
-		LoggerHelper.info("Starting CTR-T86999 FC-apply $5_Gift_Certificate successfully");
+		LoggerHelper.setTestName("CTR-T86999 - GATRT-15663 [SES-24607]Validate that crew is able to apply $5_Gift_Certificate successfully");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
