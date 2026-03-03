@@ -93,7 +93,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100445_GATRT_15358_Make_Change_Meal_Selection() {
-		LoggerHelper.setTestName("CTR-T100445 GATRT_15358 DT - Make/Change Meal");
+		LoggerHelper.setTestName("CTR-T100445 GATRT-15358 DT - Make/Change Meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
