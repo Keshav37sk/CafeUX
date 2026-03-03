@@ -383,7 +383,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100252_GATRT_15475_DT_Mobile_Orders() throws IOException, InterruptedException {
-		LoggerHelper.setTestName("CTR-T100252 GATRT_15475DT - Drive Thru Mobile Orders");
+		LoggerHelper.setTestName("CTR-T100252 GATRT-15475 DT - Drive Thru Mobile Orders");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.injectMobileOrder("storeOrder","ProdInfo.xml");
 		page.launchURL("OT");
