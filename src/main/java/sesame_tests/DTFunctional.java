@@ -845,8 +845,7 @@ public class DTFunctional {
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
 		page.selectProduct("Medium Minute Maid Orange Juice", "Drinks");
-		page.selectContinueToPaymentDTAfterModify();
-		page.payWithExactCash();
+		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
 
@@ -863,8 +862,7 @@ public class DTFunctional {
 		page.selectHappyMealDrink("DASANI Bottled Water");
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
+		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
 
