@@ -219,7 +219,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100490_GATRT_15368_RemoveItem_Atleast1Item_Message_Validation_DT() {
-		LoggerHelper.setTestName("CTR-T100291 GATRT-15368 Remove Item and Atleast 1 Item Message Validation");
+		LoggerHelper.setTestName("CTR-T100490 GATRT-15368 Remove Item and Atleast 1 Item Message Validation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
