@@ -789,4 +789,49 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+	@Test(groups = {"functional"})
+	public void CTR_T86752_GATRT_15610_DT_Validate_No_Tax(){
+		LoggerHelper.setTestName("CTR_T86752_GATRT_15610_DT_Validate_No_Tax");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac Meal");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.addAmountOrPercentDiscount("Cash_Custom", "10");
+		page.cashierButton();
+		page.clickOnNoTax();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86145_GATRT_15574_DT_Removed_Customized_Item(){
+		LoggerHelper.setTestName("CTR_T86145_GATRT_15574_DT_Removed_Customized_Item");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Cheeseburger");
+		page.selectProduct("Quarter Pounder with Cheese");
+		page.selectCustomization("Item", "Add", "EXTRA", "American Cheese","Pickle");
+		page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
+		page.selectProduct("Medium Vanilla Shake");
+		page.selectCustomization("Item", "Add", "EXTRA", "Whipped Cream");
+		page.selectCustomization("Item", "Add", "ADD", "Pink Whipped Cream");
+		page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+		page.voidItem("Quarter Pounder with Cheese");
+		page.selectProductFromOrderItemList("Vanilla Shake");
+		page.voidItem("Vanilla Shake");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.addAmountOrPercentDiscount("Cash_Custom", "10");
+		page.cashierButton();
+		page.clickOnNoTax();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
 }
