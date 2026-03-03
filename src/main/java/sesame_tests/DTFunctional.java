@@ -842,7 +842,8 @@ public class DTFunctional {
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
-		page.openEditOrderFromHeader();
+		page.clickOrderHeaderMenuButton();
+		page.clickEditOrderButton();
 		page.selectProduct("Medium Minute Maid Orange Juice", "Drinks");
 		page.selectContinueToPaymentDTAfterModify();
 		page.payWithExactCash();
