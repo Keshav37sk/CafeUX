@@ -864,7 +864,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
     @Test(groups = {"functional"})
-    public void CTR_T95963_Order_InProgress_Message_Validation() throws InterruptedException {
+    public void CTR_T95963_Order_InProgress_Message_Validation() {
         LoggerHelper.setTestName("CTR_T95963_Order_InProgress_Message_Validation");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
