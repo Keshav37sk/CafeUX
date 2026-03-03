@@ -817,7 +817,6 @@ public class DTFunctional {
         page.validateSubmitMultiOrderButtonOnSalesPanelFooter();
         page.validateMultiOrderSubmissionAlert();
         page.navigateToOrderRecall();
-        page.navigateToOrderRecall();
         page.checkOrderIncludeSlashMultiOrder();
         page.navigateToOrderTakingDT();
     }
