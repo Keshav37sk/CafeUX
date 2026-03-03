@@ -235,8 +235,8 @@ public class FCFunctional {
 		page.payWithExactCash();
 	}
     @Test(groups = {"functional"})
-    public void CTR_T87131_Varify_POS_State_Displayed_Open() {
-        LoggerHelper.setTestName("CTR_T87131_Varify_POS_State_Displayed_Open");
+    public void CTR_T87131_GATRT_15724_Varify_POS_State_Displayed_Open() {
+        LoggerHelper.setTestName("CTR-T87131 - GATRT-15724 : [SES-21319] Verify the POS state is displayed as “Open” before closing the business day");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validatePOSNodeState("FC", "Open");
@@ -326,8 +326,8 @@ public class FCFunctional {
 	}
 
     @Test(groups = { "functional" })
-    public void CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel() {
-        LoggerHelper.setTestName("CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel");
+    public void CTR_T87278_GATRT_15773_Validate_User_Able_To_Reset_Fulfillment_Channel() {
+        LoggerHelper.setTestName("CTR-T87278 - GATRT-15773 : [SES-23243][FC Order]Validate that user should be able to reset the fulfillment channel selection before order submission");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
@@ -441,8 +441,8 @@ public class FCFunctional {
 	}
 
     @Test(groups = {"functional"})
-    public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
-        LoggerHelper.setTestName("CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+    public void CTR_T86423_GATRT_15595_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
+        LoggerHelper.setTestName("CTR-T86423 - GATRT-15595: [SES-23197]- Next - Front Counter - Validate updated sales panel when items are added and fulfillment channel is selected");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validateSalesPanelOnceFCLaunched();
