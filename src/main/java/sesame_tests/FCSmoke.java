@@ -189,7 +189,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100277_GATRT_15346_CrewMeal_OrderAction() throws InterruptedException {
-		LoggerHelper.setTestName("CTR-T100277 GATRT-100277 FC - Crew Meal");
+		LoggerHelper.setTestName("CTR-T100277 GATRT-15346 FC - Crew Meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
