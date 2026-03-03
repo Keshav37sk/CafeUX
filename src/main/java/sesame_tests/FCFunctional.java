@@ -572,4 +572,38 @@ public class FCFunctional {
 		page.eatInOrder("22");
 		page.payWithExactCash();
 	}
+
+    // The below test case is currently failing due to a known issue. It is expected to pass once the bug is fixed.
+    // Ticket : https://mcd-tools.atlassian.net/browse/SES-31811
+    @Test(groups = {"functional"})
+    public void CTR_T99176_GATRT_15816_Validate_Error_Message_Displayed_When_Zero_Entered_Into_Tag_ID() {
+        LoggerHelper.setTestName("CTR-T99176 - GATRT-15816 : Validate that error message should be displayed when entering '0' into Tag id field");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectEatIn();
+        page.clickOnSelectTableTag();
+        page.enterNumberOnNumPad("0");
+        page.validateErrorWhenZeroEnteredOnTableTagSelection();
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87200_GATRT_15744_Verify_Sales_Panel_Active_When_Item_Added() {
+        LoggerHelper.setTestName("CTR-T87200 - GATRT-15744 : [SES-23199] Verify that Sales Panel transitions to Active state when at least one item is added.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.validateEatInAndTakeOutButtonDisplayed();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
 }

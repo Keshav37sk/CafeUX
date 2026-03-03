@@ -4185,4 +4185,15 @@ public class POSActionsBase {
         commonUtils.strAssertEquals(actualErrorMessage, expectedMessage, "Validate existing order message on Order Recall screen");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus"))), "Validate Sales panel is displayed", true, 0);
     }
+
+    public void validateErrorWhenZeroEnteredOnTableTagSelection() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Validate error message (Tag ID should be greater than 0) when table tag 0 entered", true, 0);
+    }
+
+    public void clickOnSelectTableTag() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click on Select Table Tag", 0);
+    }
 }
