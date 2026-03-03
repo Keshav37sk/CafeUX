@@ -4129,4 +4129,9 @@ public class POSActionsBase {
 				"Confirm Continue to Payment Button is visible", true, 0);
 	}
 
+	public void missingItemAlertForHappyMeal(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.happyMealAlertMsg"))),
+				"Choice option required alert is displayed", true, 0);
+	}
+
 }
