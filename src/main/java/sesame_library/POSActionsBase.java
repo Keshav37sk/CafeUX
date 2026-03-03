@@ -4123,14 +4123,7 @@ public class POSActionsBase {
         } else {
             LoggerHelper.error("✗ Multi-order submission alert message mismatch. Actual: '" + alertMessage + "'");
         }
-	public void promotionNotApplied(String number, String productName) {
-		panelInfo = extractSalesPanelData();
-		String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
-		ActionHelper.waitForSpecifiedVisibility(
-				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
-				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
-	}
-
+    }
     public void validateAddItemButtonDisabled(){
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.FCSalesPanelAddItemsButton"), "cursor", "auto"), "Validate Add Items button is disabled on sales panel");
     }
