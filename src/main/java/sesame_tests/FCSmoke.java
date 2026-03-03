@@ -213,7 +213,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100267_GATRT_15343_McCafe_With_Without_Customization() {
-		LoggerHelper.setTestName("CTR-T100471 GATRT-15343 FC - Order McCafe items with and without customizations");
+		LoggerHelper.setTestName("CTR-T100267 GATRT-15343 FC - Order McCafe items with and without customizations");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectPremiumRoastCoffee();
