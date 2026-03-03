@@ -156,7 +156,7 @@ public class DTSmoke {
 	}
 
 	@Test(groups = { "smoke" })
-	public void CTR_T100475_GATRT_15364NoTax_OrderAction() {
+	public void CTR_T100475_GATRT_15364_NoTax_OrderAction() {
 		LoggerHelper.setTestName("CTR-T100475 GATRT-15364 NoTax OrderAction");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
