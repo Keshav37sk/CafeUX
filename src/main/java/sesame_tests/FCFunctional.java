@@ -472,4 +472,37 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T99176_Validate_Error_Message_Displayed_When_Zero_Entered_Into_Tag_ID() {
+        LoggerHelper.setTestName("CTR_T99176_Validate_Error_Message_Displayed_When_Zero_Entered_Into_Tag_ID");
+        LoggerHelper.info("CTR_T99176_GATRT-15816_Validate_Error_Message_Displayed_When_Zero_Entered_Into_Tag_ID");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectEatIn();
+        page.clickOnSelectTableTag();
+        page.enterNumberOnNumPad("0");
+        page.validateErrorWhenZeroEnteredOnTableTagSelection();
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87200_Varify_Sales_Panel_Active_When_Item_Added() {
+        LoggerHelper.setTestName("CTR_T87200_Varify_Sales_Panel_Active_When_Item_Added");
+        LoggerHelper.info("CTR_T87200_GATRT-15744_Varify_Sales_Panel_Active_When_Item_Added");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.validateEatInAndTakeOutButtonDisplayed();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
 }
