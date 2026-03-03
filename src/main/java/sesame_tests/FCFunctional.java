@@ -235,7 +235,7 @@ public class FCFunctional {
 		page.payWithExactCash();
 	}
     @Test(groups = {"functional"})
-    public void CTR_T87131_GATRT_15724_Varify_POS_State_Displayed_Open() {
+    public void CTR_T87131_GATRT_15724_Verify_POS_State_Displayed_Open() {
         LoggerHelper.setTestName("CTR-T87131 - GATRT-15724 : [SES-21319] Verify the POS state is displayed as “Open” before closing the business day");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
