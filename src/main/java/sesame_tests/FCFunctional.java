@@ -672,5 +672,19 @@ public class FCFunctional {
 		page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = {"functional"})
+	public void CTR_T87000_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificate_successfully() {
+		LoggerHelper.setTestName("CTR-T87000 - GATRT-15664 [SES-24607]-Validate that crew should be able to apply multiple Gift Certificate successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.applyGiftCertificate("$1");
+		page.applyGiftCertificate("$1");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
+		page.navigateToOrderTakingFC();
+	}
 
 }
