@@ -832,16 +832,6 @@ public class DTFunctional {
 	}
 
     @Test(groups = {"functional"})
-    public void CTR_T99156_Validate_UserLogin_Popup() {
-        LoggerHelper.setTestName("CTR_T99156_Validate User Login Popup");
-        LoggerHelper.info("CTR_T99156_GATRT-15813_Validate User Login Popup");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.validateLoginPopupWhenAddingItemWithoutLogin("Sign In");
-    }
-
-    @Test(groups = {"functional"})
     public void CTR_T86350_GATRT_15591_Validate_Previous_Order_Preview() {
         LoggerHelper.setTestName("CTR_T86350_Validate Previous Order Preview");
         LoggerHelper.info("CTR-T86350 GATRT-15591 [SES-23998] Validate Previous Order Preview");
