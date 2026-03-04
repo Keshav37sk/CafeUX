@@ -191,8 +191,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T86871_Validate_Customization_Options_Value_Meal() {
-		LoggerHelper.setTestName("CTR_TT86871_Validate_Customization_Options_Value_Meal");
+	public void CTR_T86871_GATRT_15638_Validate_Customization_Options_Value_Meal() {
+		LoggerHelper.setTestName("CTR-T86871-GATRT-15638-[SES-26795][AC#9,AC#10.AC#11] [Grill Customization]-Validate customization options for value meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac Meal");
@@ -264,8 +264,8 @@ public class FCFunctional {
         page.validatePreviousOrderInfo();
     }
     @Test(groups = {"functional"})
-    public void CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged() {
-        LoggerHelper.setTestName("CTR_T86879_Validate_Valid_Drink_Is_Grouped_And_Not_Charged");
+    public void CTR_T86879_GATRT_15640_Validate_Valid_Drink_Is_Grouped_And_Not_Charged() {
+        LoggerHelper.setTestName("CTR-T86879-GATRT-15640-[SES-22530][AC#1] - Next - Verify that a valid drink selected with customization with a Value Meal is grouped and not charged separately");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac Meal");
@@ -277,8 +277,8 @@ public class FCFunctional {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T86878_Validate_Invalid_Drink_Is_Charged() {
-        LoggerHelper.setTestName("CTR_T86878_Validate_Invalid_Drink_Is_Charged");
+    public void CTR_T86878_GATRT_15639_Validate_Invalid_Drink_Is_Charged() {
+        LoggerHelper.setTestName("CTR-T86878-GATRT-15639-[SES-22530][AC#1] - Next - Verify that an invalid drink choice with customization for a Lunch Value Meal is charged separately");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectMealWithoutChoice("Big Mac Meal");
@@ -378,8 +378,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections() {
-		LoggerHelper.setTestName("CTR_T87381_Validate_QTY_Key_Applies_To_Add_on_Selections");
+	public void CTR_T87381_GATRT_15802_Validate_QTY_Key_Applies_To_Add_on_Selections() {
+		LoggerHelper.setTestName("CTR-T87381-GATRT-15802-[SES-26979] Verify QTY key applies to add-on selections");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Small Premium Roast Coffee", "Drinks");
@@ -392,8 +392,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons() {
-		LoggerHelper.setTestName("CTR_T87382_Validate_QTY_Key_Applies_To_Multiple_Add_ons");
+	public void CTR_T87382_GATRT_15803_Validate_QTY_Key_Applies_To_Multiple_Add_ons() {
+		LoggerHelper.setTestName("CTR-T87382-GATRT-15803-[SES-26979] Verify QTY key applies to multiple add-ons");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Small Premium Roast Coffee", "Drinks");
@@ -518,8 +518,8 @@ public class FCFunctional {
 	}
 
     @Test(groups = {"functional"})
-    public void CTR_T87275_Validate_Add_Item_Disabled_On_Initial_Load() {
-        LoggerHelper.setTestName("CTR_T87275_Validate_Add_Item_Disabled_On_Initial_Load");
+    public void CTR_T87275_GATRT_15770_Validate_Add_Item_Disabled_On_Initial_Load() {
+        LoggerHelper.setTestName("CTR-T87275-GATRT-15770-[SES-23331][AC#1][FC Order] Validate that add item button disabled on initial load");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectTakeout();
@@ -527,8 +527,8 @@ public class FCFunctional {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T87271_Validate_Header_Displayed_When_No_Item_Added() {
-        LoggerHelper.setTestName("CTR_T87271_Validate_Header_Displayed_When_No_Item_Added");
+    public void CTR_T87271_GATRT_15766_Validate_Header_Displayed_When_No_Item_Added() {
+        LoggerHelper.setTestName("CTR-T87271-GATRT-15766-[SES-23357][AC#1][FC]-Validate that header should be display when there is no item added");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validateHeaderDisplayedWhenNoItemAdded();
