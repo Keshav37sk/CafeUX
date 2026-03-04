@@ -124,8 +124,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86984_DT_Coupon_A() {
-		LoggerHelper.setTestName("CTR-T86984 Validate Coupon A at DT");
+	public void CTR_T86984_GATRT_15661_DT_Coupon_A() {
+		LoggerHelper.setTestName("CTR-T86984-GATRT-15661-[SES-24606] - Next - POS DT - Validate Coupon A");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -141,8 +141,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86126_DT_Coupon_B() {
-		LoggerHelper.setTestName("CTR-T86126 Validate Coupon B at DT");
+	public void CTR_T86126_GATRT_15570_DT_Coupon_B() {
+		LoggerHelper.setTestName("CTR-T86126-GATRT-15570- [SES-24606] - Next - POS DT - Validate Coupon B");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -158,8 +158,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86942_DT_Coupon_C() {
-		LoggerHelper.setTestName("CTR-T86942 Validate Coupon C at DT");
+	public void CTR_T86942_GATRT_15649_DT_Coupon_C() {
+		LoggerHelper.setTestName("CTR-T86942-GATRT-15649-[SES-24606] - Next - POS DT - Validate Coupon C");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -176,8 +176,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86981_DT_Coupon_D() {
-		LoggerHelper.setTestName("CTR-T86981 Validate Coupon D at DT");
+	public void CTR_T86981_GATRT_15659_DT_Coupon_D() {
+		LoggerHelper.setTestName("CTR-T86981-GATRT-15659-[SES-24606] - Next - POS DT - Validate Coupon D");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -193,8 +193,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86983_DT_Coupon_E() {
-		LoggerHelper.setTestName("CTR-T86983 Validate Coupon E at DT");
+	public void CTR_T86983_GATRT_15660_DT_Coupon_E() {
+		LoggerHelper.setTestName("CTR-T86983-GATRT-15660-[SES-24606] - Next - POS DT - Validate Coupon E");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -343,8 +343,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86978_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
-		LoggerHelper.setTestName("CTR-T86978 - Validate Edit Customization on Order Taking Screen on POS DT");
+	public void CTR_T86978_GATRT_15658_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
+		LoggerHelper.setTestName("CTR-T86978-GATRT-15658-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items on order taking screen");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -584,8 +584,8 @@ public class DTFunctional {
 		page.selectContinueToPaymentDT();
 	}
     @Test(groups = { "functional" })
-	public void CTR_T86973_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
-		LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
+	public void CTR_T86973_GATRT_15657_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
+		LoggerHelper.setTestName("CTR-T86973-GATRT-15657-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items when editing any order from recall page");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -863,8 +863,8 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
     @Test(groups = {"functional"})
-    public void CTR_T95963_Order_InProgress_Message_Validation() {
-        LoggerHelper.setTestName("CTR_T95963_Order_InProgress_Message_Validation");
+    public void CTR_T95963_GATRT_15808_Order_InProgress_Message_Validation() {
+        LoggerHelper.setTestName("CTR-T95963-GATRT-15808 [SES-28055][ Validate error message ' There is an order InProgress. You must first store or tender the order' should be displayed When the crew tries to recall an order while another order is in progress");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
