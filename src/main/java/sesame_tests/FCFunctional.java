@@ -350,15 +350,16 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected() {
-		LoggerHelper.setTestName("CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
+		LoggerHelper.setTestName("CTR_T86901, GATRT-15642 Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectProduct("Big Mac Meal");
+		page.selectMealWithoutChoice("Big Mac Meal");
 		page.selectDrinkRemainderAlert();
 		page.selectCategory("Drinks");
 		page.selectPremiumRoastCoffee();
 		page.validateDrinkIsChargedSeparately();
 		page.selectProductFromOrderItemList("Big Mac");
+		page.selectValidDrinkForMeal("Coke");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -622,6 +623,53 @@ public class FCFunctional {
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87040_GATRT_15685_Verify_Items_Not_part_of_promotion_remain_outside_the_Cart_Group() {
+		LoggerHelper.setTestName("CTR-T86774 - GATRT-15685 -Validate that items not part of the promotion remain outside the Cart Group");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Filet-O-Fish");
+		page.selectCategory("Sides");
+		page.selectSideChoice("French Fries");
+		page.promotionOnSalesPanel("2");
+		page.promotionItemOnSalesPanel("1", "Big Mac");
+		page.promotionItemOnSalesPanel("1", "Filet-O-Fish");
+		page.promotionNotApplied("1","Medium French Fries");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86987_Validate_that_crew_is_able_to_apply_$1_Gift_Certificate_successfully() {
+		LoggerHelper.setTestName("CTR-T86987 - GATRT-15664 [SES-24607] Validate that crew is able to apply $1_Gift_Certificate successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.applyGiftCertificate("$1");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $1 Gift Certif.", "-$1.00");
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86999_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
+		LoggerHelper.setTestName("CTR-T86999 - GATRT-15663 [SES-24607] Validate that crew is able to apply $5_Gift_Certificate successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.applyGiftCertificate("$5");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
 		page.navigateToOrderTakingFC();
 	}
 

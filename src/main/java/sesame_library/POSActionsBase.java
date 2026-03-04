@@ -4108,13 +4108,11 @@ public class POSActionsBase {
 		LoggerHelper.info(customizationType + " customization successfully validated as removed");
 	}
 
-    public void promotionNotApplied(String number, String productName) {
-        panelInfo = extractSalesPanelData();
-        String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
-                "Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
-    }
+	public void promotionNotApplied(String number, String productName) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
+				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
+	}
 
     // This method validates that when a user tries to add an item without being logged in, a login popup is displayed with the appropriate message. If the user is already logged in, it logs that information.
     public void validateLoginPopupWhenAddingItemWithoutLogin(String status) {
@@ -4229,6 +4227,60 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Clicked on minus button in quantity stepper");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSauceMissingSymbol"))), "Sauce missing symbol is visible", true, 0);
 	}
+
+	public void selectSideChoice(String productName){
+		ActionHelper.waitAndClick(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.selectSideChoice", productName))),
+				"Side Item is selected "  + productName +  "side item is selected");
+	}
+
+	public void promotionOnSalesPanel(String number) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionOnSalesPanel", number))),
+				"Promotion Applied Displayed " + number  + "Promotion item displayed on sales panel", true, 0);
+	}
+
+	public void promotionItemOnSalesPanel(String number, String productName) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))),
+				"Promotion Item Validated " + number + productName +  "promotion item validated on the sales panel", true, 0);
+	}
+
+	// Go to Order Action pane and click on the appropriate Gift Certificate
+	// @param giftCertificateValue, The readable value of the gift certificate (e.g., "$1", "$5").
+	public void applyGiftCertificate(String giftCertificateValue) {
+		if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
+			clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
+		} else {
+			LoggerHelper.error("Unsupported Gift Certificate: " + giftCertificateValue);
+		}
+	}
+
+	// Clicks a Gift Certificate button based on the locator key provided.
+	//@param actionKey The property key that resolves to the specific Gift Certificate button locator.
+	public void clickOrderActionsButton(String actionKey) {
+		McdLocator giftButton = new McdLocator(page.getByLocator(prop.getProperty(actionKey)));
+		ActionHelper.checkForElementVisibility(giftButton, 2000);
+		ActionHelper.waitAndClickOptionsTimeout(giftButton, "Clicked on Gift Certificate/order-action button for key '" + actionKey + "'", 2000);
+	}
+
+	// Validates that the applied Gift Certificate is displayed correctly on the Order Details page with the expected description and amount.
+	public void validateGiftCertificate(String expectedDescription, String expectedAmount) {
+		McdLocator giftDesc = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderDetailsGiftCertificate")));
+		McdLocator giftAmount = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderDetailsGiftCertificateAmount")));
+
+		// validate gift certificate description and amount on order details page
+		ActionHelper.waitAndAssertEquals(giftDesc, expectedDescription, "Gift Certificate description is expected ");
+		ActionHelper.waitAndAssertEquals(giftAmount, expectedAmount, "Gift Certificate amount is expected ");
+
+		//Order #(number of the order) Completed confirmation message displayed
+		if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).textContent().trim()) + " is displayed as order status on sales panel after applying gift certificate");
+		} else {
+			LoggerHelper.error("Order Number is not visible on sales panel");
+		}
+	}
+
 
 	public void incrementQuantityStepper() {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityStepper"))), "Clicked on qunatity stepper button to increase quantity ", 3000);
