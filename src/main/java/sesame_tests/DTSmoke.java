@@ -140,7 +140,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100269_GATRT_15344_Multi_Order() {
-		LoggerHelper.setTestName("CTR_T100269_GATRT_15344 DT - Multi Order");
+		LoggerHelper.setTestName("CTR-T100269 GATRT-15344 DT - Multi Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -186,7 +186,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100487_GATRT_15366_DT_Tendering_Options_Validation_Cash() {
-		LoggerHelper.setTestName("CTR_T100487_GATRT_15366 DT-Tendering Options Validation: Cash");
+		LoggerHelper.setTestName("CTR-T100487 GATRT-15366 DT-Tendering Options Validation: Cash");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -235,7 +235,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100489_GATRT_15367_DT_Tendering_Options_Validation_HALO_HILO() {
-		LoggerHelper.setTestName("CTR_T100489_GATRT_15367 DT-Tendering Options Validation HALO/HILO");
+		LoggerHelper.setTestName("CTR-T100489 GATRT-15367 DT-Tendering Options Validation HALO/HILO");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -363,7 +363,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100439_GATRT_15356_Breakfast_Items_With_Without_Customization() {
-		LoggerHelper.setTestName("CTR_T100439_GATRT_15356 Breakfast Items With Without Customization");
+		LoggerHelper.setTestName("CTR-T100439 GATRT-15356 Breakfast Items With Without Customization");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");

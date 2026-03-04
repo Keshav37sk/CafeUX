@@ -169,7 +169,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100287_GATRT_15351_FC_Tendering_Options_Validation_Cash() {
-		LoggerHelper.setTestName("CTR_T100287_GATRT_15351_FC-Tendering Options Validation: Cash");
+		LoggerHelper.setTestName("CTR-T100287 GATRT-15351 FC-Tendering Options Validation: Cash");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectDaypart("Lunch");
@@ -238,7 +238,7 @@ public class FCSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100290_GATRT_15352_FC_Tendering_Options_Validation_HALO_HILO() {
-		LoggerHelper.setTestName("CTR_T100290_GATRT_15352_FC-Tendering Options Validation HALO/HILO");
+		LoggerHelper.setTestName("CTR-T100290 GATRT-15352 FC-Tendering Options Validation HALO/HILO");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectDaypart("Lunch");
@@ -349,7 +349,7 @@ public class FCSmoke {
 
     @Test(groups = { "smoke" })
     public void CTR_T100235_GATRT_15474_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
-        LoggerHelper.setTestName("CTR_T100235_GATRT_15474_FC - ORB Monitor Display/bumping");
+        LoggerHelper.setTestName("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac","Sandwiches","Lunch","1");
