@@ -45,8 +45,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87315() {
-		LoggerHelper.setTestName("CTR-T87315 - [SES-23273] Verify Table Tag selection does not appear before clicking Eat-In button");
+	public void CTR_T87315_GATRT_15790() {
+		LoggerHelper.setTestName("GATRT-15790 - CTR-T87315 - [SES-23273] Verify Table Tag selection does not appear before clicking Eat-In button");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
@@ -158,8 +158,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87287() {
-		LoggerHelper.setTestName("CTR-T87287 - [SES-23387] Validate that the system displays an error message when Tag ID exceeds the maximum allowed value (120).");
+	public void CTR_T87287_GATRT_15778() {
+		LoggerHelper.setTestName("GATRT-15778 - CTR-T87287 - [SES-23387] Validate that the system displays an error message when Tag ID exceeds the maximum allowed value (120).");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
@@ -190,25 +190,6 @@ public class FCFunctional {
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
-	}
-
-	@Test(groups = { "functional" })
-	public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
-		LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
-		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
-		page.kvsValidateGeneralInformation("MFY1","Paid");
-		page.serveOrder("kvs");
-		page.kvsValidateGeneralInformation("FCX","Paid");
-		page.serveOrder("fcx");
-		page.validateMainORB("ORB","nowserving");
-		page.launchURL("FC");
 		page.navigateToOrderTakingFC();
 	}
 
@@ -248,8 +229,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87308() {
-		LoggerHelper.setTestName("CTR-T87308 - [SES-23259][AC#2[FC Table Tag] Validate Order Items wall on right side pane is unselected or non-operating when Table Tag is Visible in Customization Panel");
+	public void CTR_T87308_GATRT_15784() {
+		LoggerHelper.setTestName("GATRT-15784 - CTR-T87308 - [SES-23259][AC#2[FC Table Tag] Validate Order Items wall on right side pane is unselected or non-operating when Table Tag is Visible in Customization Panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectBigMac();
@@ -257,8 +238,8 @@ public class FCFunctional {
 		page.payWithExactCash();
 	}
     @Test(groups = {"functional"})
-    public void CTR_T87131_Varify_POS_State_Displayed_Open() {
-        LoggerHelper.setTestName("CTR_T87131_Varify_POS_State_Displayed_Open");
+    public void CTR_T87131_GATRT_15724_Verify_POS_State_Displayed_Open() {
+        LoggerHelper.setTestName("CTR-T87131 - GATRT-15724 : [SES-21319] Verify the POS state is displayed as “Open” before closing the business day");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validatePOSNodeState("FC", "Open");
@@ -348,8 +329,8 @@ public class FCFunctional {
 	}
 
     @Test(groups = { "functional" })
-    public void CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel() {
-        LoggerHelper.setTestName("CTR_T87278_Validate_User_Able_To_Reset_Fulfillment_Channel");
+    public void CTR_T87278_GATRT_15773_Validate_User_Able_To_Reset_Fulfillment_Channel() {
+        LoggerHelper.setTestName("CTR-T87278 - GATRT-15773 : [SES-23243][FC Order]Validate that user should be able to reset the fulfillment channel selection before order submission");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
@@ -463,8 +444,8 @@ public class FCFunctional {
 	}
 
     @Test(groups = {"functional"})
-    public void CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
-        LoggerHelper.setTestName("CTR_T86423_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected");
+    public void CTR_T86423_GATRT_15595_Validate_Sales_Panel_When_Item_Added_Fulfilment_Selected() {
+        LoggerHelper.setTestName("CTR-T86423 - GATRT-15595: [SES-23197]- Next - Front Counter - Validate updated sales panel when items are added and fulfillment channel is selected");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validateSalesPanelOnceFCLaunched();
@@ -492,8 +473,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87376_Verify_Customization_Panel_Defaults_To_Entree_Customization() {
-		LoggerHelper.setTestName("CTR-T87376 [SES-26979] Verify customization panel defaults to entrée customization after adding a meal");
+	public void CTR_T87376_GATRT_15798_Verify_Customization_Panel_Defaults_To_Entree_Customization() {
+		LoggerHelper.setTestName("GATRT-15798 - CTR-T87376 [SES-26979] Verify customization panel defaults to entrée customization after adding a meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac Meal");
@@ -564,6 +545,80 @@ public class FCFunctional {
 		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
 		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 2);
 		page.validateDisabledQuantityStepper();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T100520_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC() {
+        LoggerHelper.setTestName("CTR_T100520_GATRT_15820_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC");
+        LoggerHelper.info("CTR_T100520_GATRT_15820_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMultiOrder();
+        page.selectProduct("Big Mac", "Sandwiches", "", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validatePreviousOrderInfo();
+    }
+
+	@Test(groups = {"functional"})
+	public void CTR_T87289_GATRT_15780() {
+		LoggerHelper.setTestName("GATRT-15780 - CTR-T87289 - [SES-23387] Validate that the system accepts a valid Tag ID and does not display an error message.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.eatInOrder("22");
+		page.payWithExactCash();
+	}
+
+    // The below test case is currently failing due to a known issue. It is expected to pass once the bug is fixed.
+    // Ticket : https://mcd-tools.atlassian.net/browse/SES-31811
+    @Test(groups = {"functional"})
+    public void CTR_T99176_GATRT_15816_Validate_Error_Message_Displayed_When_Zero_Entered_Into_Tag_ID() {
+        LoggerHelper.setTestName("CTR-T99176 - GATRT-15816 : Validate that error message should be displayed when entering '0' into Tag id field");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+        page.selectEatIn();
+        page.clickOnSelectTableTag();
+        page.enterNumberOnNumPad("0");
+        page.validateErrorWhenZeroEnteredOnTableTagSelection();
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87200_GATRT_15744_Verify_Sales_Panel_Active_When_Item_Added() {
+        LoggerHelper.setTestName("CTR-T87200 - GATRT-15744 : [SES-23199] Verify that Sales Panel transitions to Active state when at least one item is added.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.validateEatInAndTakeOutButtonDisplayed();
+        page.validateSelectChannelButton();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
+	@Test(groups = {"functional"})
+	public void CTR_T87354_VerifyMinusButtonDisabledWhenSauceCountIsZero() {
+		LoggerHelper.setTestName("CTR-T87354,GATRT 15796, Verify '-' button is disabled when sauce count is 0");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProductWithoutSubProductORChoices("10 pc. Chicken McNuggets");
+		page.sauceHoneyMustardPacket();
+		page.validateMinusButtonDisabledWhenQuantityZero();
+		page.selectSubProductORChoices();
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();

@@ -69,7 +69,9 @@ public class PlaywrightManager {
 								"--disable-features=IsolateOrigins,site-per-process",
 								"--force-device-scale-factor=1",
 								"--disable-infobars",
-								"--no-default-browser-check"
+								"--no-default-browser-check",
+								"--trace-startup",
+								"--trace-startup-file=session_trace.json"
 							))
 							.build()
 				);
