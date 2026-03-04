@@ -964,7 +964,7 @@ public class DTFunctional {
 		page.selectLane("Lane 1");
 		page.selectProduct("Big Mac");
 		page.selectProduct("Big Mac");
-		page.validateMcPickPromotionStructure("McPick 2 for $5");;
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
 		page.validateReduceThePromoQuantity();
 		page.promotionNotApplied("1","Big Mac");
 		page.confirmAndSubmitOrder(false);
