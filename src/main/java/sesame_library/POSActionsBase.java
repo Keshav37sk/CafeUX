@@ -4179,7 +4179,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
 	}
 
-	public void validateHighContrast(){
+	public void validateHighContrast() {
 		pagePreferenceValidation();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastThemeText"))),
 				"Confirm high contrast text is visible", true, 2000);
@@ -4191,8 +4191,13 @@ public class POSActionsBase {
 				"Confirm high contrast text is visible indicating high contrast mode is applied", true, 2000);
 	}
 
+	public void defaultHighContrast() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastToggle"))), "Confirm high contrast toggle is turned off");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastThemeText"))),
+				"Confirm high contrast text is visible indicating high contrast mode is off", true, 0);
+	}
 
-	public void validateLargeText(){
+	public void validateLargeText() {
 		pagePreferenceValidation();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextThemeText"))),
 				"Confirm Large text is visible", true, 2000);
@@ -4204,7 +4209,7 @@ public class POSActionsBase {
 				"Confirm large text is visible indicating large text mode is applied", true, 2000);
 	}
 
-	public void defaultLargeText(){
+	public void defaultLargeText() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextToggle"))), "Confirm largeText toggle is turned off");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextThemeText"))),
 				"Confirm high contrast text is visible indicating LargeText mode is off", true, 0);
@@ -4328,9 +4333,4 @@ public class POSActionsBase {
 
 	}
 
-	public void defaultHighContrast(){
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastToggle"))), "Confirm high contrast toggle is turned off");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastThemeText"))),
-				"Confirm high contrast text is visible indicating high contrast mode is off", true, 0);
-	}
 }
