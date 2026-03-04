@@ -4246,4 +4246,40 @@ public class POSActionsBase {
 				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))),
 				"Promotion Item Validated " + number + productName +  "promotion item validated on the sales panel", true, 0);
 	}
+
+	// Go to Order Action pane and click on the appropriate Gift Certificate
+	// @param giftCertificateValue, The readable value of the gift certificate (e.g., "$1", "$5").
+	public void applyGiftCertificate(String giftCertificateValue) {
+		if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
+			clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
+		} else {
+			LoggerHelper.error("Unsupported Gift Certificate: " + giftCertificateValue);
+		}
+	}
+
+	// Clicks a Gift Certificate button based on the locator key provided.
+	//@param actionKey The property key that resolves to the specific Gift Certificate button locator.
+	public void clickOrderActionsButton(String actionKey) {
+		McdLocator giftButton = new McdLocator(page.getByLocator(prop.getProperty(actionKey)));
+		ActionHelper.checkForElementVisibility(giftButton, 2000);
+		ActionHelper.waitAndClickOptionsTimeout(giftButton, "Clicked on Gift Certificate/order-action button for key '" + actionKey + "'", 2000);
+	}
+
+	// Validates that the applied Gift Certificate is displayed correctly on the Order Details page with the expected description and amount.
+	public void validateGiftCertificate(String expectedDescription, String expectedAmount) {
+		McdLocator giftDesc = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderDetailsGiftCertificate")));
+		McdLocator giftAmount = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderDetailsGiftCertificateAmount")));
+
+		// validate gift certificate description and amount on order details page
+		ActionHelper.waitAndAssertEquals(giftDesc, expectedDescription, "Gift Certificate description is expected ");
+		ActionHelper.waitAndAssertEquals(giftAmount, expectedAmount, "Gift Certificate amount is expected ");
+
+		//Order #(number of the order) Completed confirmation message displayed
+		if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).textContent().trim()) + " is displayed as order status on sales panel after applying gift certificate");
+		} else {
+			LoggerHelper.error("Order Number is not visible on sales panel");
+		}
+	}
+
 }
