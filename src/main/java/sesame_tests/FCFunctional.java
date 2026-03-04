@@ -688,7 +688,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T87038_GATRT_15683_Validate_three_qualifying_items_are_ordered_only_2_grouped_under_promotion() {
-		LoggerHelper.setTestName("CTR-T86774 - GATRT-15683 - SES-25790 -Verify that when 3 qualifying items are ordered, only 2 are grouped under the promotion and the remaining item is outside the group");
+		LoggerHelper.setTestName("CTR-T87038 - GATRT-15683 - SES-25790 -Verify that when 3 qualifying items are ordered, only 2 are grouped under the promotion and the remaining item is outside the group");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.productQuantity("3");
