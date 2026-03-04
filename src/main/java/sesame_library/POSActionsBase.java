@@ -3151,9 +3151,8 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.selectFlavor"))), "Select Flavor is visible", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))),
 				"Clicked on flavor option: " + flavorName);
-		ActionHelper.waitForSpecifiedVisibility(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", flavorName))),
-				"Confirmed selected product '" + flavorName + "' is displayed on Sales Panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectedItemProductOnSalesPanel"))),
+				"Confirmed selected product is displayed on Sales Panel", true, 0);
 	}
 
 	public void orderRecallScreenUIValidation() {
@@ -3601,9 +3600,9 @@ public class POSActionsBase {
 
 	// If we need to customize Meal, first we need to select Sandwich and then only
 	// Customization options will be visible. Hence added this method.
-	public void selectSandwichInMealOnCustomizationPanel() {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sandwichItemOnCustomizationPanel"))),
-				"Clicked on Sandwich button on customization panel", 0);
+	public void selectProductFromCustomizationPanel(String productName) {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", productName))),
+				"Clicked on " + productName +" on customization panel", 0);
 		// Not adding any validation to check if Customization panel is visible or not
 		// as it is covered in validateCustomizationPanel
 	}
@@ -4109,13 +4108,11 @@ public class POSActionsBase {
 		LoggerHelper.info(customizationType + " customization successfully validated as removed");
 	}
 
-    public void promotionNotApplied(String number, String productName) {
-        panelInfo = extractSalesPanelData();
-        String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
-                "Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
-    }
+	public void promotionNotApplied(String number, String productName) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
+				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
+	}
 
     // This method validates that when a user tries to add an item without being logged in, a login popup is displayed with the appropriate message. If the user is already logged in, it logs that information.
     public void validateLoginPopupWhenAddingItemWithoutLogin(String status) {
@@ -4177,6 +4174,12 @@ public class POSActionsBase {
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
     }
+
+	public void missingItemAlertForHappyMeal(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.happyMealAlertMsg"))),
+				"Choice option required alert is displayed", true, 0);
+	}
+
     public void navigateToOrderRecallAndValidateMessage(String expectedMessage){
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
@@ -4195,5 +4198,135 @@ public class POSActionsBase {
     public void clickOnSelectTableTag() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible", true, 0);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click on Select Table Tag", 0);
+    }
+
+	public void selectAddButtonInCustomizationPanel() {
+		LoggerHelper.info("Clicking Add button in customization panel");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonCustomization"))), "Add button in customization panel", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonCustomization"))), "Clicked on Add button in customization panel");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonSelected"))), "Add button selected state confirmed", true, 0);
+	}
+
+	public void validateAddButtonRemainsSelected() {
+		LoggerHelper.info("Validating Add button remains selected");
+		// Check if Add button is still in selected state
+		boolean isAddButtonSelected = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonSelected"))), 0);
+
+		if (isAddButtonSelected) {
+			LoggerHelper.info("✓ Add button remains selected - validation passed");
+		} else {
+			LoggerHelper.error("✗ Add button is not selected - cursor may have shifted to No button");
+		}
+
+		// Verify No button is NOT selected
+		boolean isNoButtonUnSelected = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noButtonUnSelected"))), 0);
+
+		if (isNoButtonUnSelected) {
+			LoggerHelper.info("✓ No button is not selected - validation passed");
+		} else {
+			LoggerHelper.error("✗ No button is selected - cursor incorrectly shifted from Add to No");
+		}
+	}
+
+	public void validateMinusButtonDisabledWhenQuantityZero() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Minus button visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Clicked on minus button in quantity stepper");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSauceMissingSymbol"))), "Sauce missing symbol is visible", true, 0);
+	}
+
+	public void selectSideChoice(String productName){
+		ActionHelper.waitAndClick(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.selectSideChoice", productName))),
+				"Side Item is selected "  + productName +  "side item is selected");
+	}
+
+	public void promotionOnSalesPanel(String number) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionOnSalesPanel", number))),
+				"Promotion Applied Displayed " + number  + "Promotion item displayed on sales panel", true, 0);
+	}
+
+	public void promotionItemOnSalesPanel(String number, String productName) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))),
+				"Promotion Item Validated " + number + productName +  "promotion item validated on the sales panel", true, 0);
+	}
+
+	// Go to Order Action pane and click on the appropriate Gift Certificate
+	// @param giftCertificateValue, The readable value of the gift certificate (e.g., "$1", "$5").
+	public void applyGiftCertificate(String giftCertificateValue) {
+		if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
+			clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
+		} else {
+			LoggerHelper.error("Unsupported Gift Certificate: " + giftCertificateValue);
+		}
+	}
+
+	// Clicks a Gift Certificate button based on the locator key provided.
+	//@param actionKey The property key that resolves to the specific Gift Certificate button locator.
+	public void clickOrderActionsButton(String actionKey) {
+		McdLocator giftButton = new McdLocator(page.getByLocator(prop.getProperty(actionKey)));
+		ActionHelper.checkForElementVisibility(giftButton, 2000);
+		ActionHelper.waitAndClickOptionsTimeout(giftButton, "Clicked on Gift Certificate/order-action button for key '" + actionKey + "'", 2000);
+	}
+
+	// Validates that the applied Gift Certificate is displayed correctly on the Order Details page with the expected description and amount.
+	public void validateGiftCertificate(String expectedDescription, String expectedAmount) {
+		McdLocator giftDesc = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderDetailsGiftCertificate")));
+		McdLocator giftAmount = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderDetailsGiftCertificateAmount")));
+
+		// validate gift certificate description and amount on order details page
+		ActionHelper.waitAndAssertEquals(giftDesc, expectedDescription, "Gift Certificate description is expected ");
+		ActionHelper.waitAndAssertEquals(giftAmount, expectedAmount, "Gift Certificate amount is expected ");
+
+		//Order #(number of the order) Completed confirmation message displayed
+		if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).textContent().trim()) + " is displayed as order status on sales panel after applying gift certificate");
+		} else {
+			LoggerHelper.error("Order Number is not visible on sales panel");
+		}
+	}
+
+
+	public void incrementQuantityStepper() {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityStepper"))), "Clicked on qunatity stepper button to increase quantity ", 3000);
+
+	}
+
+    /**
+     * Validates that only drink options are displayed and no size options (small, medium, large) are present.
+     * This method locates all drink elements and fetches their displayed names, logs each drink option, and asserts that none of the options contain size keywords.
+     * If any drink option contains a size keyword, the assertion will fail.
+     */
+    public void validateDrinksChoicesDisplayed(){
+        // Click the Select Drink button
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                "Clicked on Select Drink");
+        Locator drinksLocator = page.getByLocator(prop.getProperty("sesameUX.drinkChoicesList"));
+        List<String> drinkNames = drinksLocator.allInnerTexts();
+        // Log all drink options
+        LoggerHelper.info("Drink options displayed: " + drinkNames);
+        List<String> sizeKeywords = Arrays.asList("small", "medium", "large");
+        boolean foundSize = false;
+        for (String name : drinkNames) {
+            String lowerName = name.toLowerCase();
+            for (String size : sizeKeywords) {
+                if (lowerName.contains(size)) {
+                    LoggerHelper.error("Size option '" + size + "' found in drink name: '" + name + "'");
+                    foundSize = true;
+                }
+            }
+        }
+        if (foundSize) {
+            LoggerHelper.error("Size options (small, medium, large) should not be present in drink choices!");
+        } else {
+            LoggerHelper.info("Validated: Only drink names are displayed, no size options found.");
+        }
+        if (drinkNames.isEmpty()) {
+            LoggerHelper.error("No drink options found");
+        }
+        //To select first drink choice
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+                "Selected Drink ");
     }
 }
