@@ -954,4 +954,19 @@ public class DTFunctional {
 		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86450_GATRT_15604_Validate_Size_Option_SalesPanel_CustomizationPanel() {
+		LoggerHelper.setTestName("CTR-T86450 GATRT-15604 [SES-24128][AC#1]-Validate that size options should be display for customized items on sales panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Small Latte", "McCafé");
+		page.validateSizesOnCustomizationPanel();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 }
