@@ -56,14 +56,17 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T86925_FC_Discount_displays_confirmation_alert() {
-		LoggerHelper.setTestName("CTR-T86925 FC-discount updates the order and displays confirmation alert");
+		LoggerHelper.setTestName("CTR-T86925-GATRT-15648-FC-discount updates the order and displays confirmation alert");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Fixed_3");
-		page.discountConfirmationAlert("$3");
+//		NOTE: discountConfirmationAlert assertion is commented out as per Donald's comment.
+//		Dev team is adding a parameter to keep the alert visible longer.
+//        TODO: Re‑enable this validation once the alert duration fix is implemented.
+//		page.discountConfirmationAlert("$3");
 		page.cashierButton();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
@@ -487,7 +490,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T87012_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
-		LoggerHelper.setTestName("CTR_T87012_Validate promotion grouping when multiple qualifying items are selected");
+		LoggerHelper.setTestName("CTR_T87012_GATRT-15676-Validate promotion grouping when multiple qualifying items are selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -669,4 +672,5 @@ public class FCFunctional {
 		page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
 		page.navigateToOrderTakingFC();
 	}
+
 }

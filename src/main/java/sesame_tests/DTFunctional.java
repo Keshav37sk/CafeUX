@@ -74,7 +74,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T85116_DT_Validate_Promo_Information_and_prices_in_Sale_Panel() {
-		LoggerHelper.setTestName("CTR-T85116 DT - Validate Promo 2 Big Mac for $5");
+		LoggerHelper.setTestName("CTR-T85116-GATRT-15560-DT - Validate Promo 2 Big Mac for $5");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -298,7 +298,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T85917_DT_Validate_Non_paid_order_through_order_recall_screen() {
-		LoggerHelper.setTestName("CTR-T85917-DT - Validate Edit Non-Paid Order through Order Recall screen");
+		LoggerHelper.setTestName("CTR-T85917-GATRT-15569-DT- Validate Edit Non-Paid Order through Order Recall screen");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -362,7 +362,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T100253_DTR_DTP_Validation_DT() {
-		LoggerHelper.setTestName("CTR-T100253 DT expo and presenter should not show \"Grilled\"");
+		LoggerHelper.setTestName("CTR-T100253-GATRT-15476- DT expo and presenter should not show \"Grilled\"");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -485,7 +485,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86442_validate_customization_panel_when_ordering_a_McCafé_Latte() {
-		LoggerHelper.setTestName("CTR-T86442 Validate that size options are displayed on the customization panel when ordering a McCafé Latte.");
+		LoggerHelper.setTestName("CTR-T86442-GATRT-15602-Validate that size options are displayed on the customization panel when ordering a McCafé Latte.");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -503,7 +503,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86865_Validate_customization_section_for_McCafe_item() {
-		LoggerHelper.setTestName("CTR-T86865 Validate customization section for McCafe item");
+		LoggerHelper.setTestName("CTR-T86865-GATRT-15636- Validate customization section for McCafe item");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -611,7 +611,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T87007_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
-		LoggerHelper.setTestName("CTR_T87007_Validate promotion grouping when multiple qualifying items are selected");
+		LoggerHelper.setTestName("CTR_T87007_GATRT-15671_Validate promotion grouping when multiple qualifying items are selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -894,6 +894,26 @@ public class DTFunctional {
 		page.selectAddButtonInCustomizationPanel();
 		page.selectCustomization("Item", "Add", "EXTRA", "Ketchup");
 		page.validateAddButtonRemainsSelected();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T8612_Validate_crew_member_is_able_to_update_product_quantity_using_Customization_Panel() {
+		LoggerHelper.setTestName("CTR_T8612_GATRT-15577_Validate crew member is able to update product quantity using Customization Panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Medium Vanilla Shake", "Sweets");
+		page.productQuantity("7");
+		page.incrementQuantityStepper();
+		page.selectProduct("Small Mocha***", "McCafé");
+		page.selectTempType("Hot");
+		page.selectFlavor("Plain");
+		page.selectCustomization("Item", "Add", "ADD", "Sugar");
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
