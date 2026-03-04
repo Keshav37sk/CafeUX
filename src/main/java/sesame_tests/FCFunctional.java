@@ -255,8 +255,8 @@ public class FCFunctional {
 	}
 
     @Test(groups = {"functional"})
-    public void CTR_T87277_Validate_Previous_Order_Preview() {
-        LoggerHelper.setTestName("CTR_T87277_Validate Previous Order Preview");
+    public void CTR_T87277_GATRT_15772_Validate_Previous_Order_Preview() {
+        LoggerHelper.setTestName("CTR_T87277_GATRT_15772_[SES_23290]_Validate Previous Order Preview");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac","Sandwiches","Lunch","1");
@@ -553,9 +553,9 @@ public class FCFunctional {
 	}
 
     @Test(groups = {"functional"})
-    public void CTR_T100520_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC() {
-        LoggerHelper.setTestName("CTR_T100520_GATRT_15820_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC");
-        LoggerHelper.info("CTR_T100520_GATRT_15820_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC");
+    public void CTR_T100520__GATRT_15820_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC() {
+        LoggerHelper.setTestName("CTR_T100520_GATRT_15820_[SES_27450]_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC");
+        LoggerHelper.info("CTR_T100520_GATRT_15820_[SES_27450]_Validate_MultiOrder_Button_Should_Not_Displayed_On_FC");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectMultiOrder();
