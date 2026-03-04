@@ -627,7 +627,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T87040_GATRT_15685_Verify_Items_Not_part_of_promotion_remain_outside_the_Cart_Group() {
-		LoggerHelper.setTestName("CTR-T86774 - GATRT-15685 - SES-25790 -Validate that items not part of the promotion remain outside the Cart Group");
+		LoggerHelper.setTestName("CTR-T87040 - GATRT-15685 - SES-25790 -Validate that items not part of the promotion remain outside the Cart Group");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
