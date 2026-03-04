@@ -4292,19 +4292,27 @@ public class POSActionsBase {
 
 	}
 
-    // This method allows payment with HiLo/Halo Cash amount. If the amount is not provided, it retrieves the total amount from the Sales Panel and uses that for payment. It then enters the amount on the numpad, confirms the amount, and performs manager authentication for HiLo/Halo payment.
-    // Finally, it waits for the cash tendered status to be visible to confirm that the payment process has completed.
-
-    public void payWithHiloHaloCashAmount(String amount) {
+    // This helper encapsulates the common "resolve amount → enter on numpad → confirm" flow.
+    // It is shared between regular cash payments and HALO/HILO cash payments to avoid duplication.
+    private void enterCashAmountAndConfirm(String amount) {
+        String resolvedAmount = amount;
         // If amount is not provided, get the total from SalesPanelInfo
-        if (amount.trim().isEmpty()) {
+        if (resolvedAmount == null || resolvedAmount.trim().isEmpty()) {
             SalesPanelInfo salesPanelInfo = extractSalesPanelData();
-            amount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
+            resolvedAmount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
         }
-        enterNumberOnNumPad(amount);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
+        enterNumberOnNumPad(resolvedAmount);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount"
+        );
+    }
+
+    // This method allows payment with HiLo/Halo Cash amount. If the amount is not provided, it retrieves the total amount
+    // from the Sales Panel and uses that for payment. It then enters the amount on the numpad, confirms the amount via the
+    // shared helper, performs manager authentication for HiLo/Halo payment, and finally waits for the cash tendered status.
+    public void payWithHiloHaloCashAmount(String amount) {
+        enterCashAmountAndConfirm(amount);
         callManagerAuthentication("authenticationHALOHILO");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
-                3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true, 3000
+        );
     }
 }
