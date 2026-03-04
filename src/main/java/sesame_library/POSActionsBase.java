@@ -4109,13 +4109,11 @@ public class POSActionsBase {
 		LoggerHelper.info(customizationType + " customization successfully validated as removed");
 	}
 
-    public void promotionNotApplied(String number, String productName) {
-        panelInfo = extractSalesPanelData();
-        String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
-                "Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
-    }
+	public void promotionNotApplied(String number, String productName) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionNotApplied", number, productName))),
+				"Promotion Not Applied " + number + productName +  "display on sales panel", true, 0);
+	}
 
     // This method validates that when a user tries to add an item without being logged in, a login popup is displayed with the appropriate message. If the user is already logged in, it logs that information.
     public void validateLoginPopupWhenAddingItemWithoutLogin(String status) {
@@ -4229,5 +4227,23 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Minus button visible", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Clicked on minus button in quantity stepper");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSauceMissingSymbol"))), "Sauce missing symbol is visible", true, 0);
+	}
+
+	public void selectSideChoice(String productName){
+		ActionHelper.waitAndClick(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.selectSideChoice", productName))),
+				"Side Item is selected "  + productName +  "side item is selected");
+	}
+
+	public void promotionOnSalesPanel(String number) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionOnSalesPanel", number))),
+				"Promotion Applied Displayed " + number  + "Promotion item displayed on sales panel", true, 0);
+	}
+
+	public void promotionItemOnSalesPanel(String number, String productName) {
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))),
+				"Promotion Item Validated " + number + productName +  "promotion item validated on the sales panel", true, 0);
 	}
 }
