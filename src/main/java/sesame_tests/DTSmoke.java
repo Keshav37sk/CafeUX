@@ -235,7 +235,7 @@ public class DTSmoke {
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100489_GATRT_15367_DT_Tendering_Options_Validation_HALO_HILO() {
-		LoggerHelper.setTestName("CTR-T100489 GATRT-15367 DT-Tendering Options Validation HALO/HIL");
+		LoggerHelper.setTestName("CTR-T100489 GATRT-15367 DT-Tendering Options Validation HALO/HILO");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");

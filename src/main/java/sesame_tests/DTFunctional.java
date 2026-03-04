@@ -89,8 +89,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
-		LoggerHelper.setTestName("CTR-T85115 GATRT-15559 Validate Hilo/Halo With Invalid & Valid Manager Authentication");
+	public void CTR_T85115_GATRT_15559_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
+		LoggerHelper.setTestName("CTR-T85115 GATRT-15559 [SES-21287] Validate Hilo/Halo With Invalid & Valid Manager Authentication");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -390,8 +390,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T85117_DT_Validate_UI_Preferences_Show_Price() {
-		LoggerHelper.setTestName("CTR-T85117 GATRT-15561 Validate UI Preferences: Show Price");
+	public void CTR_T85117_GATRT_15561_DT_Validate_UI_Preferences_Show_Price() {
+		LoggerHelper.setTestName("CTR-T85117 GATRT-15561 [SES-21287] Validate UI Preferences: Show Price");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.navigateToPagePreferences();
@@ -537,8 +537,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T85895_Validate_Add_Extra_Grill_InSaperate_list() {
-		LoggerHelper.setTestName("CTR_T85895_GATRT_15566_Validate_Add_Extra_Grill_InSaperate_list");
+	public void CTR_T85895_GATRT_15566_Validate_Add_Extra_Grill_InSaperate_list() {
+		LoggerHelper.setTestName("CTR-T85895 GATRT-15566 [SES-23105] Validate_Add_Extra_Grill_InSeparate_list");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -842,9 +842,9 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T86350_Validate_Previous_Order_Preview() {
+    public void CTR_T86350_GATRT_15591_Validate_Previous_Order_Preview() {
         LoggerHelper.setTestName("CTR_T86350_Validate Previous Order Preview");
-        LoggerHelper.info("CTR_T86350_GATRT_15591_Validate Previous Order Preview");
+        LoggerHelper.info("CTR-T86350 GATRT-15591 [SES-23998] Validate Previous Order Preview");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
