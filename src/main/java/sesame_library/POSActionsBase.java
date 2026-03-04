@@ -4282,4 +4282,8 @@ public class POSActionsBase {
 		}
 	}
 
+    public void validateGiftCertificateSelected(String expectedGiftCertificate, String expectedGiftAmount) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificate", expectedGiftCertificate))), "Validate " + expectedGiftCertificate + " displayed on sales panel of tender screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftAmount", expectedGiftAmount))), "Validate " + expectedGiftAmount + " amount displayed on sales panel of tender screen", true, 0);
+    }
 }

@@ -900,4 +900,22 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T86972_GATRT_15656_Validate_Gift_Certificate_Compatible_With_Other_Discount() {
+        LoggerHelper.setTestName("CTR-T86972 - GATRT-15656 : [SES-24566][DT Order] Validate that Gift Certificate is compatible with other discounts");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.applyGiftCertificate("$5");
+        page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
+        page.addAmountOrPercentDiscount("Percent_Custom", "5");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
