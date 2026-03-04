@@ -673,8 +673,8 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 	@Test(groups = {"functional"})
-	public void CTR_T87000_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificate_successfully() {
-		LoggerHelper.setTestName("CTR-T87000 - GATRT-15664 [SES-24607]-Validate that crew should be able to apply multiple Gift Certificate successfully");
+	public void CTR_T87000_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
+		LoggerHelper.setTestName("CTR-T87000 - GATRT-15664 [SES-24607] Validate that crew is able to apply multiple Gift_Certificates successfully");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
