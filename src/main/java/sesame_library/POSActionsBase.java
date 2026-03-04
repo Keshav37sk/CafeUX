@@ -4253,7 +4253,7 @@ public class POSActionsBase {
 		if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
 			clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
 		} else {
-			throw new IllegalArgumentException("Unsupported Gift Certificate: " + giftCertificateValue);
+			LoggerHelper.error("Unsupported Gift Certificate: " + giftCertificateValue);
 		}
 	}
 
