@@ -4287,9 +4287,24 @@ public class POSActionsBase {
 		}
 	}
 
-
 	public void incrementQuantityStepper() {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityStepper"))), "Clicked on qunatity stepper button to increase quantity ", 3000);
 
 	}
+
+    // This method allows payment with HiLo/Halo Cash amount. If the amount is not provided, it retrieves the total amount from the Sales Panel and uses that for payment. It then enters the amount on the numpad, confirms the amount, and performs manager authentication for HiLo/Halo payment.
+    // Finally, it waits for the cash tendered status to be visible to confirm that the payment process has completed.
+
+    public void payWithHiloHaloCashAmount(String amount) {
+        // If amount is not provided, get the total from SalesPanelInfo
+        if (amount.trim().isEmpty()) {
+            SalesPanelInfo salesPanelInfo = extractSalesPanelData();
+            amount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
+        }
+        enterNumberOnNumPad(amount);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
+        callManagerAuthentication("authenticationHALOHILO");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
+                3000);
+    }
 }

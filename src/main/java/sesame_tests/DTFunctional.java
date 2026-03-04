@@ -954,4 +954,24 @@ public class DTFunctional {
 		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
+
+    @Test(groups = { "functional" })
+    public void CTR_T86786_GATRT_15618_DT_Validate_HALO_Limit_Implementation() {
+        LoggerHelper.setTestName("CTR-T86786 GATRT-15618 [SES-23915]- Next - POS DT - Validate HALO Limit Implementation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.productQuantity("20");
+        page.selectBigMac();
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithHiloHaloCashAmount("");
+        page.navigateToOrderTakingDT();
+    }
+
 }
