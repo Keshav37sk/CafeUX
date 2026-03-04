@@ -4174,6 +4174,12 @@ public class POSActionsBase {
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"),"cursor", "pointer"), "Validate Eat In button displayed and clickable on sales panel");
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
     }
+
+	public void missingItemAlertForHappyMeal(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.happyMealAlertMsg"))),
+				"Choice option required alert is displayed", true, 0);
+	}
+
     public void navigateToOrderRecallAndValidateMessage(String expectedMessage){
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
