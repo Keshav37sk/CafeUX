@@ -606,4 +606,19 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
+	@Test(groups = {"functional"})
+	public void CTR_T87354_VerifyMinusButtonDisabledWhenSauceCountIsZero() {
+		LoggerHelper.setTestName("CTR-T87354,GATRT 15796, Verify '-' button is disabled when sauce count is 0");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProductWithoutSubProductORChoices("10 pc. Chicken McNuggets");
+		page.sauceHoneyMustardPacket();
+		page.validateMinusButtonDisabledWhenQuantityZero();
+		page.selectSubProductORChoices();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
