@@ -350,7 +350,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected() {
-		LoggerHelper.setTestName("CTR_T86901, GATRT-15642 Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
+		LoggerHelper.setTestName("CTR_T86901, GATRT-15642, SES-22530 Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectMealWithoutChoice("Big Mac Meal");
@@ -627,7 +627,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T87040_GATRT_15685_Verify_Items_Not_part_of_promotion_remain_outside_the_Cart_Group() {
-		LoggerHelper.setTestName("CTR-T86774 - GATRT-15685 -Validate that items not part of the promotion remain outside the Cart Group");
+		LoggerHelper.setTestName("CTR-T86774 - GATRT-15685 - SES-25790 -Validate that items not part of the promotion remain outside the Cart Group");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -683,6 +683,21 @@ public class FCFunctional {
 		page.applyGiftCertificate("$1");
 		page.payWithExactCash();
 		page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87038_GATRT_15683_Validate_three_qualifying_items_are_ordered_only_2_grouped_under_promotion() {
+		LoggerHelper.setTestName("CTR-T86774 - GATRT-15683 - SES-25790 -Verify that when 3 qualifying items are ordered, only 2 are grouped under the promotion and the remaining item is outside the group");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.productQuantity("3");
+		page.selectProduct("Big Mac");
+		page.promotionItemOnSalesPanel("2", "Big Mac");
+		page.promotionNotApplied("1","Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
 
