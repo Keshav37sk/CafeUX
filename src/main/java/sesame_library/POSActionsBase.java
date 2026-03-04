@@ -2983,7 +2983,7 @@ public class POSActionsBase {
 								new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultTempType"))), "Clicked on Default drink temperature", 1000);
 					}
 				}
-				}
+			}
 		}
 	}
 
