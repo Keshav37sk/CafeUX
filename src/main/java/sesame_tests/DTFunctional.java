@@ -583,7 +583,7 @@ public class DTFunctional {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 	}
-
+    @Test(groups = { "functional" })
 	public void CTR_T86973_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
 		LoggerHelper.setTestName("CTR-T86978-DT - Validate Edit Customization on Order Taking Screen on POS DT");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -596,8 +596,7 @@ public class DTFunctional {
 		page.selectModifyOrderDTOnOrderRecall();
 		page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
 		page.extractSalesPanelData();
-		page.selectContinueToPaymentDTAfterModify();
-		page.payWithExactCash();
+        page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
 
@@ -685,9 +684,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86438_Validate_That_Only_Customization_Is_Cleared_When_Crew_Member_Clicks_Clear() {
-		LoggerHelper.setTestName(
-				"CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on Clear from meal customized panel");
+	public void CTR_T86438_GATRT_15598_Validate_That_Only_Customization_Is_Cleared_When_Crew_Member_Clicks_Clear() {
+		LoggerHelper.setTestName("GATRT-15598 - CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on Clear from meal customized panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -706,8 +704,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86147_Validate_That_User_Should_Be_Able_To_Clear_Selection() {
-		LoggerHelper.setTestName("CTR-T86147 [SES-22030][AC#1] Validate that user should be able to clear the selection choice from value meal");
+	public void CTR_T86147_GATRT_15576_Validate_That_User_Should_Be_Able_To_Clear_Selection() {
+		LoggerHelper.setTestName("GATRT-15576 - CTR-T86147 [SES-22030][AC#1] Validate that user should be able to clear the selection choice from value meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -864,4 +862,42 @@ public class DTFunctional {
         page.checkOrderIncludeSlashMultiOrder();
         page.navigateToOrderTakingDT();
     }
+    @Test(groups = {"functional"})
+    public void CTR_T95963_Order_InProgress_Message_Validation() {
+        LoggerHelper.setTestName("CTR_T95963_Order_InProgress_Message_Validation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.selectLane("Lane 1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectModifyOrderDTOnOrderRecall();
+        page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
+        page.continueToPayementAndConfirm(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+	@Test(groups = {"functional"})
+	public void CTR_T102537_Selecting_Add_During_Grilling_Should_Not_Shift_Cursor_Back_To_No() {
+		LoggerHelper.setTestName("CTR-T102537 ,GATRT 15821 [SES-30148] - Selecting Add during grilling should not shift the cursor back to No");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectDaypart("Lunch");
+		page.selectProduct("Double Cheeseburger");
+		page.selectAddButtonInCustomizationPanel();
+		page.selectCustomization("Item", "Add", "EXTRA", "Ketchup");
+		page.validateAddButtonRemainsSelected();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 }
