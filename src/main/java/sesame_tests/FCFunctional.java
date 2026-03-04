@@ -489,7 +489,7 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87012_GATR_T15676_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
+	public void CTR_T87012_GATRT_15676_Validate_promotion_grouping_when_multiple_qualifying_items_are_selected() {
 		LoggerHelper.setTestName("CTR-T87012 GATRT-15676 [SES-22343] Validate promotion grouping when multiple qualifying items are selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
