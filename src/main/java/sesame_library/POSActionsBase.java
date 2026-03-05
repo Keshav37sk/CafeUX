@@ -481,10 +481,16 @@ public class POSActionsBase {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.tableTagMaxErrorMsg"))),
 					"Error: Maximum Tag ID Location is 120", true, 5000);
 			LoggerHelper.info("Error message displayed correctly: 'Maximum Tag ID Location is 120'");
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
-			clearTagId();
-			enterNumberOnNumPad("10");
-			clickConfirmTagId();
+			handleTableTagIdErrorAndRetry("10");
+		} else if (tableNum == 0) {
+			// Expect error message: "Tag ID should be greater than 0"
+			//TODO SES-31811: Test will fail due to this bug https://mcd-tools.atlassian.net/browse/SES-31811
+			LoggerHelper.info("⚠️ Table number is 0. Expecting error message... SES-31811: Test will fail due to this bug");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Error: Tag ID should be greater than 0", true, 0);
+			LoggerHelper.info("✓ Error message displayed correctly: 'Tag ID should be greater than 0'");
+
+			// Handle error scenario and retry with valid table number
+			handleTableTagIdErrorAndRetry("10");
 		}
 	}
 
@@ -500,6 +506,23 @@ public class POSActionsBase {
 	public void clearTagId() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id button", true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id");
+	}
+
+	/**
+	 * Handles the error scenario when an invalid table tag ID is entered.
+	 * Dismisses the error popup and re-enters a valid table number.
+	 *
+	 * @param validTableNumber The valid table number to enter after dismissing the error
+	 */
+	public void handleTableTagIdErrorAndRetry(String validTableNumber) {
+		LoggerHelper.info("Handling table tag ID error and retrying with valid number: " + validTableNumber);
+		// Click OK button to dismiss error popup
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
+		// Clear and re-enter valid table number
+		clearTagId();
+		enterNumberOnNumPad(validTableNumber);
+		clickConfirmTagId();
+		LoggerHelper.info("✓ Successfully entered valid table tag ID: " + validTableNumber);
 	}
 
 	/**
