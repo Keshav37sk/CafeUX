@@ -602,7 +602,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T85119_Verify_LeftSidePanel() {
-		LoggerHelper.setTestName("[SES-21287]_CTR-T85119_POS_DT_Validate UI Preferences: Left Side Panel");
+		LoggerHelper.setTestName("[SES-21287]_CTR-T85119_GATRT-15563_POS_DT_Validate UI Preferences: Left Side Panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.validateLeftSidePanel();
@@ -785,6 +785,22 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+	@Test(groups = {"functional"})
+	public void CTR_T86267_POS_DT_Validate_UI_Preferences_HighContrast() {
+		LoggerHelper.setTestName("[SES-23900]_CTR-T86267_GATRT-15588_POS_DT_Validate_UI_Preferences_HighContrast");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.validateHighContrast();
+		page.defaultHighContrast();
+	}
+	@Test(groups = {"functional"})
+	public void CTR_T86266_POS_DT_Validate_UI_Preferences_LargeText() {
+		LoggerHelper.setTestName("[SES-23900]_CTR-T86267_GATRT-15587_POS_DT_Validate_UI_Preferences_LargeText");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.validateLargeText();
+		page.defaultLargeText();
+	}
 
 	@Test(groups = {"functional"})
 	public void CTR_T86752_GATRT_15610_DT_Validate_No_Tax(){

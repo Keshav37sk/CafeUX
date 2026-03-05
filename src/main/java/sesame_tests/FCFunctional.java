@@ -247,7 +247,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T85118_Verify_DarkTheme() {
-		LoggerHelper.setTestName("[SES-21287]_CTR_T85119_Validate UI Preferences: Theme Dark");
+		LoggerHelper.setTestName("[SES-21287]_CTR-T85119_GATRT-15562_Validate UI Preferences: Theme Dark");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.validateDarkTheme();
@@ -368,7 +368,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T85119_Verify_ButtonIncrementChoice() {
-		LoggerHelper.setTestName("[SES-26979]_CTR-T87349_Validate UI Preferences: Button Increment Choice");
+		LoggerHelper.setTestName("[SES-26979]_CTR-T87349_GATRT-15793_Validate UI Preferences: Button Increment Choice");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.select10pcNuggetsMeal();
@@ -539,8 +539,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T87013_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached() {
-		LoggerHelper.setTestName("[SES-22343]_CTR_T87013_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached");
-		LoggerHelper.info("CTR_T87013_GATRT-15677_Validate_quantity_increase_stepper_is_disabled_when_McPick_2 for $5_limit_is_reached");
+		LoggerHelper.setTestName("[SES-22343]_CTR-T87013_GATRT-15677_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
