@@ -4089,7 +4089,7 @@ public class POSActionsBase {
      */
     public void completeMissingMealItems(String drink) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mealChoiceWithClearButton"))), "Clicked on Select Drink");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectDrinkOptions",drink))),"Selected "+drink+" drink option");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectDrinkOption",drink))),"Selected "+drink+" drink option");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Missing item warning was not displayed (Select text visible in sales panel)", false, 0);
     }
 
