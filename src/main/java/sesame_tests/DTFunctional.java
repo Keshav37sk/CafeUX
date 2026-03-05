@@ -1021,7 +1021,7 @@ public class DTFunctional {
 		page.selectProduct("Big Mac Meal");
 		page.selectProduct("Quarter Pounder with Cheese Meal");
 		page.selectProduct("Bacon Quarter Pounder with Cheese Meal");
-		page.selectProduct("Big Mac");
+		page.selectProduct("Hamburger");
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
