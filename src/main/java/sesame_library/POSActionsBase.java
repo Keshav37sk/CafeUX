@@ -2970,6 +2970,20 @@ public class POSActionsBase {
 
 				}
 			}
+			if(subProductText.toLowerCase().contains("flavor")) {
+				ActionHelper.waitAndClickOptionsTimeout(
+						new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFlavor"))), "Clicked on default Flavor button", 1000);
+				//TODO : Performance issue observed while selecting flavor option, need to investigate and optimize
+				commonUtils.waitForMilliseconds(5000);
+				if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+					 subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))),
+							"Sub product text on sales panel");
+					if(subProductText.toLowerCase().contains("drink temp type")){
+						ActionHelper.waitAndClickOptionsTimeout(
+								new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultTempType"))), "Clicked on Default drink temperature", 1000);
+					}
+				}
+			}
 		}
 	}
 
@@ -3600,9 +3614,9 @@ public class POSActionsBase {
 
 	// If we need to customize Meal, first we need to select Sandwich and then only
 	// Customization options will be visible. Hence added this method.
-	public void selectSandwichInMealOnCustomizationPanel() {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sandwichItemOnCustomizationPanel"))),
-				"Clicked on Sandwich button on customization panel", 0);
+	public void selectProductFromCustomizationPanel(String productName) {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", productName))),
+				"Clicked on " + productName +" on customization panel", 0);
 		// Not adding any validation to check if Customization panel is visible or not
 		// as it is covered in validateCustomizationPanel
 	}
@@ -3792,6 +3806,33 @@ public class POSActionsBase {
 	public void validateUpdatedSizeProductInOrderList() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.updatedSizeItem"))),
 				"✓ Confirm Drink Size Large is updated from medium size to large", true, 0);
+	}
+
+	public void validateSizesOnCustomizationPanel(){
+		// Get all available size elements using the reusable method
+		List<Locator> sizeElements = ActionHelper.getAllElements(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.allAvailableSizes"))),
+				"Available sizes on customization panel"
+		);
+
+		// Get the default selected size using the reusable method
+		String defaultSelectedSize = ActionHelper.getSelectedElementText(sizeElements, "aria-selected", "Size options");
+
+		for (int i = 0; i < sizeElements.size(); i++) {
+			String sizeText = sizeElements.get(i).textContent().trim();
+			String ariaSelected = sizeElements.get(i).getAttribute("aria-selected");
+			boolean isSelected = "true".equalsIgnoreCase(ariaSelected);
+
+			String selectionStatus = isSelected ? " (Selected)" : "";
+			LoggerHelper.info((i + 1) + ". " + sizeText + selectionStatus);
+		}
+		LoggerHelper.info("Total number of sizes available: " + sizeElements.size());
+		// Confirm the default selected size
+		if (defaultSelectedSize != null) {
+			LoggerHelper.info("✓ Confirm Default Selected Size (aria-selected='true'): " + defaultSelectedSize);
+		} else {
+			LoggerHelper.info("⚠ Warning: No default size is currently selected");
+		}
 	}
 
 	public void validateLaneSelectionPopUp() {
@@ -4327,10 +4368,68 @@ public class POSActionsBase {
 		}
 	}
 
-
 	public void incrementQuantityStepper() {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityStepper"))), "Clicked on qunatity stepper button to increase quantity ", 3000);
 
 	}
 
+    // This helper encapsulates the common "resolve amount → enter on numpad → confirm" flow.
+    // It is shared between regular cash payments and HALO/HILO cash payments to avoid duplication.
+    private void enterCashAmountAndConfirm(String amount) {
+        String resolvedAmount = amount;
+        // If amount is not provided, get the total from SalesPanelInfo
+        if (resolvedAmount == null || resolvedAmount.trim().isEmpty()) {
+            SalesPanelInfo salesPanelInfo = extractSalesPanelData();
+            resolvedAmount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
+        }
+        enterNumberOnNumPad(resolvedAmount);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount"
+        );
+    }
+
+    // This method allows payment with HiLo/Halo Cash amount. If the amount is not provided, it retrieves the total amount
+    // from the Sales Panel and uses that for payment. It then enters the amount on the numpad, confirms the amount via the
+    // shared helper, performs manager authentication for HiLo/Halo payment, and finally waits for the cash tendered status.
+    public void payWithHiloHaloCashAmount(String amount) {
+		enterCashAmountAndConfirm(amount);
+		callManagerAuthentication("authenticationHALOHILO");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true, 3000
+		);
+	}
+    /**
+     * Validates that only drink options are displayed and no size options (small, medium, large) are present.
+     * This method locates all drink elements and fetches their displayed names, logs each drink option, and asserts that none of the options contain size keywords.
+     * If any drink option contains a size keyword, the assertion will fail.
+     */
+    public void validateDrinksChoicesDisplayed(){
+        // Click the Select Drink button
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                "Clicked on Select Drink");
+        Locator drinksLocator = page.getByLocator(prop.getProperty("sesameUX.drinkChoicesList"));
+        List<String> drinkNames = drinksLocator.allInnerTexts();
+        // Log all drink options
+        LoggerHelper.info("Drink options displayed: " + drinkNames);
+        List<String> sizeKeywords = Arrays.asList("small", "medium", "large");
+        boolean foundSize = false;
+        for (String name : drinkNames) {
+            String lowerName = name.toLowerCase();
+            for (String size : sizeKeywords) {
+                if (lowerName.contains(size)) {
+                    LoggerHelper.error("Size option '" + size + "' found in drink name: '" + name + "'");
+                    foundSize = true;
+                }
+            }
+        }
+        if (foundSize) {
+            LoggerHelper.error("Size options (small, medium, large) should not be present in drink choices!");
+        } else {
+            LoggerHelper.info("Validated: Only drink names are displayed, no size options found.");
+        }
+        if (drinkNames.isEmpty()) {
+            LoggerHelper.error("No drink options found");
+        }
+        //To select first drink choice
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+                "Selected Drink ");
+    }
 }

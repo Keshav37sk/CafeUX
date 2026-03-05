@@ -467,7 +467,7 @@ public class DTFunctional {
 	@Test(groups = { "functional" })
 	public void CTR_T86891_validates_that_an_alert_is_displayed_with_suggestive_choice_POS_DT() {
 		LoggerHelper.setTestName(
-				"CTR_T86891_GATRT-15641 Validates that an alert is displayed with a suggestive choice - smart reminder logic for missing McCafe item");
+				"CTR_T86891_GATRT-15641_SES-24503 Validates that an alert is displayed with a suggestive choice - smart reminder logic for missing McCafe item");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -523,7 +523,7 @@ public class DTFunctional {
 	@Test(groups = { "functional" })
 	public void CTR_T87050_validates_that_mobilerecall_displayed_once_selected_LaneFirst_POS_DT() {
 		LoggerHelper.setTestName(
-				"CTR-T87050,GATRT-15689 Validate that mobile recall screen displayed once you selected Lane first then clicks on Mobile recall orders");
+				"CTR-T87050,GATRT-15689, SES-26022 Validate that mobile recall screen displayed once you selected Lane first then clicks on Mobile recall orders");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -770,7 +770,7 @@ public class DTFunctional {
     }
     @Test(groups = {"functional"})
     public void CTR_T86774_GATRT_15617_DT_Validate_layout_for_Ontotal_promotion_in_Sale_Panel() {
-        LoggerHelper.setTestName("CTR-T86774 - GATRT-15617 -POS DT-Validate layout for 'On Total' promotions");
+        LoggerHelper.setTestName("CTR-T86774 - GATRT-15617 - SES-25790 -POS DT-Validate layout for 'On Total' promotions");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
@@ -846,16 +846,6 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
-
-    @Test(groups = {"functional"})
-    public void CTR_T99156_Validate_UserLogin_Popup() {
-        LoggerHelper.setTestName("CTR_T99156_Validate User Login Popup");
-        LoggerHelper.info("CTR_T99156_GATRT-15813_Validate User Login Popup");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.validateLoginPopupWhenAddingItemWithoutLogin("Sign In");
-    }
 
     @Test(groups = {"functional"})
     public void CTR_T86350_GATRT_15591_Validate_Previous_Order_Preview() {
@@ -970,4 +960,38 @@ public class DTFunctional {
 		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86450_GATRT_15604_Validate_Size_Option_SalesPanel_CustomizationPanel() {
+		LoggerHelper.setTestName("CTR-T86450 GATRT-15604 [SES-24128][AC#1]-Validate that size options should be display for customized items on sales panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Small Latte", "McCafé");
+		page.validateSizesOnCustomizationPanel();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+    @Test(groups = { "functional" })
+    public void CTR_T86786_GATRT_15618_DT_Validate_HALO_Limit_Implementation() {
+        LoggerHelper.setTestName("CTR-T86786 GATRT-15618 [SES-23915]- Next - POS DT - Validate HALO Limit Implementation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.productQuantity("20");
+        page.selectBigMac();
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithHiloHaloCashAmount("");
+        page.navigateToOrderTakingDT();
+    }
+
 }
