@@ -492,10 +492,16 @@ public class POSActionsBase {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.tableTagMaxErrorMsg"))),
 					"Error: Maximum Tag ID Location is 120", true, 5000);
 			LoggerHelper.info("Error message displayed correctly: 'Maximum Tag ID Location is 120'");
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
-			clearTagId();
-			enterNumberOnNumPad("10");
-			clickConfirmTagId();
+			handleTableTagIdErrorAndRetry("10");
+		} else if (tableNum == 0) {
+			// Expect error message: "Tag ID should be greater than 0"
+			//TODO SES-31811: Test will fail due to this bug https://mcd-tools.atlassian.net/browse/SES-31811
+			LoggerHelper.info("⚠️ Table number is 0. Expecting error message... SES-31811: Test will fail due to this bug");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Error: Tag ID should be greater than 0", true, 0);
+			LoggerHelper.info("✓ Error message displayed correctly: 'Tag ID should be greater than 0'");
+
+			// Handle error scenario and retry with valid table number
+			handleTableTagIdErrorAndRetry("10");
 		}
 	}
 
@@ -511,6 +517,23 @@ public class POSActionsBase {
 	public void clearTagId() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id button", true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id");
+	}
+
+	/**
+	 * Handles the error scenario when an invalid table tag ID is entered.
+	 * Dismisses the error popup and re-enters a valid table number.
+	 *
+	 * @param validTableNumber The valid table number to enter after dismissing the error
+	 */
+	public void handleTableTagIdErrorAndRetry(String validTableNumber) {
+		LoggerHelper.info("Handling table tag ID error and retrying with valid number: " + validTableNumber);
+		// Click OK button to dismiss error popup
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
+		// Clear and re-enter valid table number
+		clearTagId();
+		enterNumberOnNumPad(validTableNumber);
+		clickConfirmTagId();
+		LoggerHelper.info("✓ Successfully entered valid table tag ID: " + validTableNumber);
 	}
 
 	/**
@@ -994,56 +1017,75 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
 	}
 
-	/**
-	 * Validates general information displayed on the KVS (Kitchen Video System)
-	 * screen Validate elements corresponding to: - KVS order number - KVS product
-	 * name - KVS product quantity - Paid - Timer These elements are dynamically
-	 * located using parameterized locators.
-	 *
-	 * @param monitorName name of monitor(kvs, fcx, dtp, etc.) on which operation to
-	 *                    be performed.
-	 */
-	public void kvsValidateGeneralInformation(String monitorName, String status) {
-		if (("MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName))) {
-			kvsValidation(monitorName, status);
-		} else if ("FCX".equalsIgnoreCase(monitorName)) {
-			kvsValidation(monitorName, status);
-		} else if ("DTR".equalsIgnoreCase(monitorName) || ("DTP".equalsIgnoreCase(monitorName))) {
-			kvsValidation(monitorName, status);
-		} else {
-			LoggerHelper.error("Monitor name is not matching for KVS validation, please check the monitor name provided: " + monitorName);
-		}
-	}
+    /**
+     * Validates general information displayed on the KVS (Kitchen Video System)
+     * screen Validate elements corresponding to: - KVS order number - KVS product
+     * name - KVS product quantity - Paid - Timer These elements are dynamically
+     * located using parameterized locators.
+     *
+     * @param monitorName name of monitor(kvs, fcx, dtp, etc.) on which operation to
+     *                    be performed.
+     */
 
-	public void kvsValidation(String monitorName, String Status) {
-		launchURL(monitorName);
-		LoggerHelper.error("Not Found Kvs Id is Null ----" + monitorName);
-		String kvsId = "";
-		if (monitorName.equalsIgnoreCase("FCX") || monitorName.equalsIgnoreCase("MFY1") || monitorName.equalsIgnoreCase("MFY2")) {
-			kvsId = "R01";
-		} else if (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DTP")) {
-			kvsId = "R12";
-		} else {
-			LoggerHelper.error("Not Found Kvs Id is Null");
-		}
+    public void kvsValidateGeneralInformation(String nodeName, String monitorName, String status) {
+        if (("MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName))) {
+            kvsValidation(nodeName, monitorName, status);
+        } else if ("FCX".equalsIgnoreCase(monitorName)) {
+            kvsValidation(nodeName, monitorName, status);
+        } else if ("DTR".equalsIgnoreCase(monitorName) || ("DTP".equalsIgnoreCase(monitorName))) {
+            kvsValidation(nodeName, monitorName, status);
+        } else {
+            LoggerHelper.error("Monitor name is not matching for KVS validation, please check the monitor name provided: " + monitorName);
+        }
+    }
 
-		String orderNum = currentOrderNumber();
-		String orderID = orderNum.replace("Order #", "").trim();
-		String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsId, orderID))),
-				"Confirm Order ID is present", true, 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible",
-				true, 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", quantity))),
-				"Confirm product quantity is visible", true, 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.timerVisibilityOnCell"))),
-				"Confirm product timer is visible", true, 0);
-		McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orderStatus", Status)));
-		String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvsOrderStatus";
-		McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty(orderStatus)));
-		ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
-		LoggerHelper.info("Confirm KVS Order Status is Visible");
-	}
+    /**
+     * Validates the general information displayed on the KVS (Kitchen Video System) screen for a given monitor and node. This method checks for the presence of key elements such as order number, product name, quantity, paid status, timer, and order status. The KVS ID is resolved based on the monitor and node names, and dynamic locators are used to verify the visibility of these elements.
+     *
+     * @param nodeName    The name of the node (e.g., "FC", "OT") to determine the KVS ID.
+     * @param monitorName The name of the monitor (e.g., "MFY1", "DTR") to determine the KVS ID and order status locator.
+     * @param Status      The expected order status to validate on the KVS screen.
+     */
+
+    public void kvsValidation(String nodeName, String monitorName, String Status) {
+        launchURL(monitorName);
+        LoggerHelper.info(" Lunch KVS ---- " + monitorName);
+        String kvsID = resolveKvsId(monitorName, nodeName);
+        LoggerHelper.info("KVS ID: " + kvsID);
+        String orderNum = currentOrderNumber();
+        String orderID = orderNum.replace("Order #", "").trim();
+        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsID, orderID))),
+                "Confirm Order ID is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible",
+                true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", quantity))),
+                "Confirm product quantity is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.timerVisibilityOnCell"))),
+                "Confirm product timer is visible", true, 0);
+        McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orderStatus", Status)));
+        String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvsOrderStatus";
+        McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty(orderStatus)));
+        ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
+        LoggerHelper.info("Confirm KVS Order Status is Visible");
+    }
+
+    /**
+     * Resolves the KVS ID based on the provided monitor and node names.
+     * This method determines the appropriate KVS ID to use for validation based on the combination of monitor and node.
+     * It checks specific conditions for "FC", "OT", and other nodes to return the corresponding KVS ID.
+     */
+
+    private String resolveKvsId(String monitorName, String nodeName) {
+        if ("FC".equalsIgnoreCase(nodeName)) {
+            return ("FCX".equalsIgnoreCase(monitorName) || "MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName) ? "R01" : "");
+        } else if ("OT".equalsIgnoreCase(nodeName)) {
+            return ("DTR".equalsIgnoreCase(monitorName) || "DTP".equalsIgnoreCase(monitorName) || "MFY1".equalsIgnoreCase(monitorName) ? "R12" : "");
+        } else {
+            LoggerHelper.error("Not Found KVS Id for: " + monitorName);
+            return ""; // or throw new IllegalStateException(...);
+        }
+    }
 
 	/**
 	 * Presses the Enter button on the POS screen. This method waits for the Enter
@@ -4458,6 +4500,14 @@ public class POSActionsBase {
 			LoggerHelper.error("'-' button did not reduce count as expected. Initial: " + initialCount + ", Updated: " + updatedCount);
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPopup"))), "Clicked on promotion popup popup to close");
+	}
+
+	public void validateSubmitOrderStatusOnPopup(){
+		if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim()) + " is correctly displayed as the submitted order status on the screen after submitting the order");
+		} else {
+			LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+		}
 	}
 
 }
