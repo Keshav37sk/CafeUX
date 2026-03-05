@@ -729,4 +729,19 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T87280_GATRT_15775_Validate_Roundup_Amount_on_Order_Total() {
+		LoggerHelper.setTestName("CTR-T87280- GATRT-15775 - [SES-28183] FC - Verify the preset button displays the correct rounded-up amount based on the order total.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectProduct("Quarter Pounder with Cheese Meal");
+		page.selectProduct("Bacon Quarter Pounder with Cheese Meal");
+		page.selectProduct("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithOrderTotalRoundUp();
+		page.navigateToOrderTakingFC();
+	}
+
 }

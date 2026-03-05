@@ -978,4 +978,21 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+	@Test(groups = { "functional" })
+	public void CTR_T87279_GATRT_15774_Validate_Roundup_Amount_on_Order_Total() {
+		LoggerHelper.setTestName("CTR-T87279 - GATRT-15774 - [SES-28183] DT - Verify the preset button displays the correct rounded-up amount based on the order total.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac Meal");
+		page.selectProduct("Quarter Pounder with Cheese Meal");
+		page.selectProduct("Bacon Quarter Pounder with Cheese Meal");
+		page.selectProduct("Big Mac");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithOrderTotalRoundUp();
+		page.navigateToOrderTakingDT();
+	}
+
 }
