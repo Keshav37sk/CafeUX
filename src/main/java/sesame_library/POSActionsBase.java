@@ -3867,12 +3867,7 @@ public class POSActionsBase {
 	}
 
     public void validateLeftSidePanel() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
-                "Confirm side nav menu button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
-                "Confirm pagePreferences button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+		pagePreferenceValidation();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.leftSidePanel"))),
                 "Confirm left side panel is visible", true, 3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.leftSidePanel"))), "Clicked on leftSidePanel button");
@@ -4227,6 +4222,51 @@ public class POSActionsBase {
        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"),"cursor", "pointer"), "Validate Take Out button displayed and clickable on sales panel");
     }
 
+	public void pagePreferenceValidation() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
+				"Confirm side nav menu button", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+				"Confirm pagePreferences button", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+	}
+
+	public void validateHighContrast() {
+		pagePreferenceValidation();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastThemeText"))),
+				"Confirm high contrast text is visible", true, 2000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastToggle"))), "Confirm high contrast toggle is applied on body");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferenceBackButton"))), "Clicked on pagePreferenceBackButton");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+		pagePreferenceValidation();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastToggle"))),
+				"Confirm high contrast text is visible indicating high contrast mode is applied", true, 2000);
+	}
+
+	public void defaultHighContrast() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastToggle"))), "Confirm high contrast toggle is turned off");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastThemeText"))),
+				"Confirm high contrast text is visible indicating high contrast mode is off", true, 0);
+	}
+
+	public void validateLargeText() {
+		pagePreferenceValidation();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextThemeText"))),
+				"Confirm Large text is visible", true, 2000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextToggle"))), "Confirm largeText toggle is applied on body");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferenceBackButton"))), "Clicked on pagePreferenceBackButton");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+		pagePreferenceValidation();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextToggle"))),
+				"Confirm large text is visible indicating large text mode is applied", true, 2000);
+	}
+
+	public void defaultLargeText() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextToggle"))), "Confirm largeText toggle is turned off");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextThemeText"))),
+				"Confirm high contrast text is visible indicating LargeText mode is off", true, 0);
+	}
+
 	public void missingItemAlertForHappyMeal(){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.happyMealAlertMsg"))),
 				"Choice option required alert is displayed", true, 0);
@@ -4403,4 +4443,21 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
                 "Selected Drink ");
     }
+
+	/**
+	 * Validates that clicking the '-' button reduces the promo quantity.
+	 **/
+	public void validateReduceThePromoQuantity() {
+		int initialCount = commonUtils.extractFirstInt(Objects.requireNonNull(ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))), "Initial count before clicking button").trim()));
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "Clicked on - button to reduce the quantity");
+		int updatedCount = commonUtils.extractFirstInt(Objects.requireNonNull(ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "Initial count before clicking button").trim()));
+
+		if (updatedCount < initialCount) {
+			LoggerHelper.info("'-' reduce correctly reduce  count from " + initialCount + " to " + updatedCount);
+		} else {
+			LoggerHelper.error("'-' button did not reduce count as expected. Initial: " + initialCount + ", Updated: " + updatedCount);
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPopup"))), "Clicked on promotion popup popup to close");
+	}
+
 }

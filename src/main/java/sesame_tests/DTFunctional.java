@@ -602,7 +602,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T85119_Verify_LeftSidePanel() {
-		LoggerHelper.setTestName("[SES-21287]_CTR-T85119_POS_DT_Validate UI Preferences: Left Side Panel");
+		LoggerHelper.setTestName("[SES-21287]_CTR-T85119_GATRT-15563_POS_DT_Validate UI Preferences: Left Side Panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.validateLeftSidePanel();
@@ -785,6 +785,22 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+	@Test(groups = {"functional"})
+	public void CTR_T86267_POS_DT_Validate_UI_Preferences_HighContrast() {
+		LoggerHelper.setTestName("[SES-23900]_CTR-T86267_GATRT-15588_POS_DT_Validate_UI_Preferences_HighContrast");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.validateHighContrast();
+		page.defaultHighContrast();
+	}
+	@Test(groups = {"functional"})
+	public void CTR_T86266_POS_DT_Validate_UI_Preferences_LargeText() {
+		LoggerHelper.setTestName("[SES-23900]_CTR-T86267_GATRT-15587_POS_DT_Validate_UI_Preferences_LargeText");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.validateLargeText();
+		page.defaultLargeText();
+	}
 
 	@Test(groups = {"functional"})
 	public void CTR_T86752_GATRT_15610_DT_Validate_No_Tax(){
@@ -979,6 +995,24 @@ public class DTFunctional {
     }
 
 	@Test(groups = { "functional" })
+	public void CTR_T87006_GATRT_15670_Validate_Promotion_should_be_removed_when_item_quantity_for_qualified_promotion_is_reduced() {
+		LoggerHelper.setTestName("CTR-T87006 GATRT-15670 [SES-22343] Validate Promotion should be removed when item quantity for qualified promotion is reduced");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Big Mac");
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.validateReduceThePromoQuantity();
+		page.promotionNotApplied("1","Big Mac");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+  @Test(groups = { "functional" })
 	public void CTR_T87279_GATRT_15774_Validate_Roundup_Amount_on_Order_Total() {
 		LoggerHelper.setTestName("CTR-T87279 - GATRT-15774 - [SES-28183] DT - Verify the preset button displays the correct rounded-up amount based on the order total.");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -994,5 +1028,4 @@ public class DTFunctional {
 		page.payWithOrderTotalRoundUp();
 		page.navigateToOrderTakingDT();
 	}
-
 }
