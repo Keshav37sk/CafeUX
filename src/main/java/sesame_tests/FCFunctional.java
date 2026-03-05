@@ -743,7 +743,7 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
- @Test(groups = {"functional"})
+    @Test(groups = {"functional"})
 	public void CTR_T87288_GATRT_15779_Validate_Error_Message_When_Tag_ID_Is_Zero() {
 		LoggerHelper.setTestName("GATRT-15779 - CTR-T87288 - [SES-23387] Validate that the system displays an error message when Tag ID is less than minimum allowed (e.g., 0).");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -751,5 +751,36 @@ public class FCFunctional {
 		page.selectProduct("Big Mac");
 		page.eatInOrder("0");
 		page.payWithExactCash();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87379_Verify_Ability_To_Switch_To_Drink_Selection_Manually() {
+		LoggerHelper.setTestName("CTR-T87379 [SES-26979] , GATRT 15800 Verify ability to switch to drink selection manually");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProduct("Big Mac Meal");
+		page.selectDrinkSize("Large");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87353_VerifyMinusButtonDecrementsChoiceAfterIncrement() {
+		LoggerHelper.setTestName("CTR-T87353,GATRT 15795, Verify '-' button decrements choice count after increment");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProductWithoutSubProductORChoices("10 pc. Chicken McNuggets");
+		page.sauceHoneyMustardPacket();
+		page.incrementChoice("Honey Mustard");
+		page.decrementChoice("Honey Mustard");
+		page.incrementChoice("Honey Mustard");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
 	}
 }
