@@ -4432,4 +4432,21 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
                 "Selected Drink ");
     }
+
+	/**
+	 * Validates that clicking the '-' button reduces the promo quantity.
+	 **/
+	public void validateReduceThePromoQuantity() {
+		int initialCount = commonUtils.extractFirstInt(Objects.requireNonNull(ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))), "Initial count before clicking button").trim()));
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "Clicked on - button to reduce the quantity");
+		int updatedCount = commonUtils.extractFirstInt(Objects.requireNonNull(ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "Initial count before clicking button").trim()));
+
+		if (updatedCount < initialCount) {
+			LoggerHelper.info("'-' reduce correctly reduce  count from " + initialCount + " to " + updatedCount);
+		} else {
+			LoggerHelper.error("'-' button did not reduce count as expected. Initial: " + initialCount + ", Updated: " + updatedCount);
+		}
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPopup"))), "Clicked on promotion popup popup to close");
+	}
+
 }
