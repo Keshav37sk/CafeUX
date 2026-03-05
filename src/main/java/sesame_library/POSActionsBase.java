@@ -4525,13 +4525,13 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkSizeConfirmation", size))), size + " size confirmed in sales panel", true, 0);
 	}
 
-	public void incrementChoice(String Sauce) {;
+	public void incrementChoice(String Sauce) {
 		LoggerHelper.info("Incrementing choice for sauce: " + Sauce);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.increaseChoiceButton", Sauce))), "Clicked on + button to increase quantity for " + Sauce);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceQuantityCount"))), "Updated choice count for ", true, 0);
 	}
 
-	public void decrementChoice(String Sauce) {;
+	public void decrementChoice(String Sauce) {
 		LoggerHelper.info("Decrementing choice for sauce: " + Sauce);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.minusButton", Sauce))), "Clicked on - button to decrease quantity for " + Sauce);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceDecreasedQuantityCount"))), "Updated choice count for ", true, 0);
