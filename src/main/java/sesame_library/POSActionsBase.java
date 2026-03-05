@@ -3390,9 +3390,10 @@ public class POSActionsBase {
 
 	public void selectSweetSize(String size) {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))),
-				"Confirm " + size + " Size button is present", true, 2000);
+				"Confirm " + size + " Size button is present", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))),
 				"Click on " + size + " Size Button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm RMHC button is present", true, 2000);
 	}
 
 	/*
