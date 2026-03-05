@@ -2970,6 +2970,20 @@ public class POSActionsBase {
 
 				}
 			}
+			if(subProductText.toLowerCase().contains("flavor")) {
+				ActionHelper.waitAndClickOptionsTimeout(
+						new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFlavor"))), "Clicked on default Flavor button", 1000);
+				//TODO : Performance issue observed while selecting flavor option, need to investigate and optimize
+				commonUtils.waitForMilliseconds(5000);
+				if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+					 subProductText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))),
+							"Sub product text on sales panel");
+					if(subProductText.toLowerCase().contains("drink temp type")){
+						ActionHelper.waitAndClickOptionsTimeout(
+								new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultTempType"))), "Clicked on Default drink temperature", 1000);
+					}
+				}
+			}
 		}
 	}
 
@@ -3792,6 +3806,33 @@ public class POSActionsBase {
 	public void validateUpdatedSizeProductInOrderList() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.updatedSizeItem"))),
 				"✓ Confirm Drink Size Large is updated from medium size to large", true, 0);
+	}
+
+	public void validateSizesOnCustomizationPanel(){
+		// Get all available size elements using the reusable method
+		List<Locator> sizeElements = ActionHelper.getAllElements(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.allAvailableSizes"))),
+				"Available sizes on customization panel"
+		);
+
+		// Get the default selected size using the reusable method
+		String defaultSelectedSize = ActionHelper.getSelectedElementText(sizeElements, "aria-selected", "Size options");
+
+		for (int i = 0; i < sizeElements.size(); i++) {
+			String sizeText = sizeElements.get(i).textContent().trim();
+			String ariaSelected = sizeElements.get(i).getAttribute("aria-selected");
+			boolean isSelected = "true".equalsIgnoreCase(ariaSelected);
+
+			String selectionStatus = isSelected ? " (Selected)" : "";
+			LoggerHelper.info((i + 1) + ". " + sizeText + selectionStatus);
+		}
+		LoggerHelper.info("Total number of sizes available: " + sizeElements.size());
+		// Confirm the default selected size
+		if (defaultSelectedSize != null) {
+			LoggerHelper.info("✓ Confirm Default Selected Size (aria-selected='true'): " + defaultSelectedSize);
+		} else {
+			LoggerHelper.info("⚠ Warning: No default size is currently selected");
+		}
 	}
 
 	public void validateLaneSelectionPopUp() {
