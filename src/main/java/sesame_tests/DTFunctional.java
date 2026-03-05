@@ -994,8 +994,6 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-
-
 	@Test(groups = { "functional" })
 	public void CTR_T87006_GATRT_15670_Validate_Promotion_should_be_removed_when_item_quantity_for_qualified_promotion_is_reduced() {
 		LoggerHelper.setTestName("CTR-T87006 GATRT-15670 [SES-22343] Validate Promotion should be removed when item quantity for qualified promotion is reduced");
