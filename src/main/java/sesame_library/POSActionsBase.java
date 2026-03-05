@@ -418,6 +418,17 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 	}
 
+	public void payWithOrderTotalRoundUp() {
+		String orderTotal = String.valueOf(panelInfo.getTotal());
+		String orderTotalRoundedUp = "$" + (int) Math.ceil(Double.parseDouble(orderTotal));
+		LoggerHelper.info(orderTotalRoundedUp);
+		String zeroTotal = "Total: $0.00";
+		LoggerHelper.info("Value for xpath:" + commonUtils.replaceParamValues("sesameUX.roundUpTotalButton", orderTotalRoundedUp));
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.roundUpTotalButton", orderTotalRoundedUp))), "Clicked on Roundup Button " + orderTotalRoundedUp);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.cashTenderedInSalesPanel", orderTotalRoundedUp))), "Cash Tendered is available on salesPanel" + orderTotalRoundedUp, true, 0);
+	}
+
 	/**
 	 * BBI-387, BBI-388
 	 *

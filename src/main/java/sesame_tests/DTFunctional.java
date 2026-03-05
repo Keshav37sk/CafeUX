@@ -994,8 +994,6 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-
-
 	@Test(groups = { "functional" })
 	public void CTR_T87006_GATRT_15670_Validate_Promotion_should_be_removed_when_item_quantity_for_qualified_promotion_is_reduced() {
 		LoggerHelper.setTestName("CTR-T87006 GATRT-15670 [SES-22343] Validate Promotion should be removed when item quantity for qualified promotion is reduced");
@@ -1014,6 +1012,22 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
+  @Test(groups = { "functional" })
+	public void CTR_T87279_GATRT_15774_Validate_Roundup_Amount_on_Order_Total() {
+		LoggerHelper.setTestName("CTR-T87279 - GATRT-15774 - [SES-28183] DT - Verify the preset button displays the correct rounded-up amount based on the order total.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac Meal");
+		page.selectProduct("Quarter Pounder with Cheese Meal");
+		page.selectProduct("Bacon Quarter Pounder with Cheese Meal");
+		page.selectProduct("Hamburger");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithOrderTotalRoundUp();
+		page.navigateToOrderTakingDT();
+	}
 	@Test(groups = { "functional" })
 	public void CTR_T86966_GATRT_15650_DT_Validate_that_crew_is_able_to_apply_$1_Gift_Certificate_successfully() {
 		LoggerHelper.setTestName("CTR_T86966 GATRT-15650 [SES-24566][AC#1][DT Order]-Validate that crew is able to apply $1 Gift Certificate successfully");
