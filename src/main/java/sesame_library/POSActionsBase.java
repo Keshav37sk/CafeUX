@@ -4449,4 +4449,12 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPopup"))), "Clicked on promotion popup popup to close");
 	}
 
+	public void validateSubmitOrderStatusOnPopup(){
+		if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim()) + " is correctly displayed as the submitted order status on the screen after submitting the order");
+		} else {
+			LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+		}
+	}
+
 }

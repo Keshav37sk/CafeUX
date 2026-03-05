@@ -461,8 +461,8 @@ public class FCFunctional {
     }
 
 	@Test(groups = {"functional"})
-	public void CTR_T87090_Validate_Loyalty_Option_Is_Displayed() {
-		LoggerHelper.setTestName("CTR_T87090_Validate that the Loyalty option is displayed");
+	public void CTR_T87090_GATRT_15703_Validate_Loyalty_Option_Is_Displayed() {
+		LoggerHelper.setTestName("CTR_T87090 GATRT-15703 [SES-24059] Validate that the Loyalty option is displayed");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");

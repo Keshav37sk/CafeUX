@@ -451,8 +451,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86850_Validate_Choice_Suggestion_Alert() {
-		LoggerHelper.setTestName("CTR-T86850_GATRT-15630_Validate choice suggestions alert is displayed for Desert item");
+	public void CTR_T86850_GATRT_15630_Validate_Choice_Suggestion_Alert() {
+		LoggerHelper.setTestName("CTR-T86850 GATRT-15630 [SES-24526][AC#1] - Next - Validate choice suggestions alert is displayed for Desert item");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -556,8 +556,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86455_Validate_Choice_Suggestion_Alert_for_McNuggets() {
-		LoggerHelper.setTestName("CTR-T86455_GATRT-15606_Validate_Choice_Suggestion_Alert_for_McNuggets");
+	public void CTR_T86455_GATRT_15606_Validate_Choice_Suggestion_Alert_for_McNuggets() {
+		LoggerHelper.setTestName("CTR-T86455 GATRT-15606 [SES-24503][AC#3]Validate that alert message should be displayed when choice is missing for McNuggets");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -928,8 +928,8 @@ public class DTFunctional {
 	}
 
 @Test(groups = { "functional" })
-	public void CTR_T86760_validate_Redirect_to_Order_Taking_on_Edit_Order_from_Tender_Menu() {
-		LoggerHelper.setTestName("CTR_T86760 GATRT-15615 Validate that system should redirect the cashier to the Order Taking screen for that order when selecting edit order from tender menu");
+	public void CTR_T86760_GATRT_15615_validate_Redirect_to_Order_Taking_on_Edit_Order_from_Tender_Menu() {
+		LoggerHelper.setTestName("CTR_T86760 GATRT-15615 [SES-23996][AC#2][Edit Order]-Validate that system should redirect the cashier to the Order Taking screen for that order when selecting edit order from tender menu");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -945,8 +945,8 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T86456_Validate_smart_reminder_alert_missing_for_happy_meal() {
-		LoggerHelper.setTestName("CTR-T86456_GATRT-15607_Validate that smart reminder alert message should be displayed when a choice is missing for happy meal");
+	public void CTR_T86456_GATRT_15607_Validate_smart_reminder_alert_missing_for_happy_meal() {
+		LoggerHelper.setTestName("CTR-T86456 GATRT-15607 [SES-24503][AC#4] Validate that smart reminder alert message should be displayed when a choice is missing for happy meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -1013,4 +1013,22 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86966_GATRT_15650_DT_Validate_that_crew_is_able_to_apply_$1_Gift_Certificate_successfully() {
+		LoggerHelper.setTestName("CTR_T86966 GATRT-15650 [SES-24566][AC#1][DT Order]-Validate that crew is able to apply $1 Gift Certificate successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.validateSubmitOrderStatusOnPopup();
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.applyGiftCertificate("$1");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $1 Gift Certif.", "-$1.00");
+		page.navigateToOrderTakingDT();
+	}
+
 }
