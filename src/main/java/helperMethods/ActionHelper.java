@@ -4,6 +4,7 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 import static org.testng.Assert.fail;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import com.microsoft.playwright.Locator;
@@ -371,6 +372,53 @@ public class ActionHelper {
             LoggerHelper.info(message);
         } else {
             LoggerHelper.error("Failed to " + message);
+        }
+    }
+
+    /**
+     * Retrieves all matching elements for a given locator.
+     * This is a reusable method to get a list of all Locator elements that match the given selector.
+     *
+     * @param mcdLocator  McdLocator to get all elements from
+     * @param description Description for logging
+     * @return List of Locator elements
+     */
+    public static List<Locator> getAllElements(McdLocator mcdLocator, String description) {
+        checkLocatorNotNull(mcdLocator);
+        try {
+            List<Locator> elements = mcdLocator.getLocator().all();
+            LoggerHelper.info("Retrieved " + elements.size() + " elements for: " + description);
+            return elements;
+        } catch (Exception e) {
+            LoggerHelper.error("Failed to retrieve elements for " + description + ": " + e.getMessage());
+            throw new RuntimeException("Failed to get all elements for: " + description, e);
+        }
+    }
+
+    /**
+     * Finds and returns the text of the selected element from a list of elements.
+     * Checks for the specified attribute (e.g., "aria-selected") to be "true".
+     *
+     * @param elements        List of Locator elements to search through
+     * @param attributeName   Name of the attribute to check (e.g., "aria-selected")
+     * @param description     Description for logging
+     * @return Text content of the selected element, or null if no element is selected
+     */
+    public static String getSelectedElementText(List<Locator> elements, String attributeName, String description) {
+        try {
+            for (Locator element : elements) {
+                String attributeValue = element.getAttribute(attributeName);
+                if ("true".equalsIgnoreCase(attributeValue)) {
+                    String selectedText = element.textContent().trim();
+                    LoggerHelper.info("Found selected element for " + description + ": " + selectedText);
+                    return selectedText;
+                }
+            }
+            LoggerHelper.info("No selected element found for: " + description);
+            return null;
+        } catch (Exception e) {
+            LoggerHelper.error("Failed to get selected element for " + description + ": " + e.getMessage());
+            return null;
         }
     }
 }
