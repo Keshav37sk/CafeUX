@@ -3,6 +3,7 @@ package sesame_library;
 import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.*;
 
 import FOEHelperMethods.FOEMethodHelper;
@@ -52,6 +53,7 @@ public class POSActionsBase {
 	RecallOrderInfo recallOrderInfo;
 	String shortCode;
 	String productPriceBeforeSelectingChoice;
+    String totalValueOfOrder;
 
 	public POSActionsBase(Properties inProp, String inMarket) {
 		prop = inProp;
@@ -4250,6 +4252,7 @@ public class POSActionsBase {
 	// Go to Order Action pane and click on the appropriate Gift Certificate
 	// @param giftCertificateValue, The readable value of the gift certificate (e.g., "$1", "$5").
 	public void applyGiftCertificate(String giftCertificateValue) {
+        totalValueOfOrder =  ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
 		if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
 			clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
 		} else {
@@ -4285,5 +4288,16 @@ public class POSActionsBase {
     public void validateGiftCertificateSelected(String expectedGiftCertificate, String expectedGiftAmount) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificate", expectedGiftCertificate))), "Validate " + expectedGiftCertificate + " displayed on sales panel of tender screen", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftAmount", expectedGiftAmount))), "Validate " + expectedGiftAmount + " amount displayed on sales panel of tender screen", true, 0);
+    }
+
+    public void validateOrderTotalValueUpdated() {
+        BigDecimal totalOrderValue = commonUtils.extractDecimalValue(totalValueOfOrder);
+        BigDecimal updatedTotalValue = commonUtils.extractDecimalValue(ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total"));
+        ActionHelper.booleanAssertEquals(updatedTotalValue.compareTo(totalOrderValue) < 0, "Validate total amount updated on sales panel total value before=" + totalOrderValue + " and updated total value="+ updatedTotalValue);
+    }
+
+    public void validateGiftCertificateNotPresentOnSalesPanel(String expectedGiftCertificate) {
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.booleanAssertEquals(!page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificate", expectedGiftCertificate)).isVisible(), "Validating '" + expectedGiftCertificate + "' gift certificate not present");
     }
 }
