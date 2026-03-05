@@ -4351,10 +4351,11 @@ public class POSActionsBase {
     // from the Sales Panel and uses that for payment. It then enters the amount on the numpad, confirms the amount via the
     // shared helper, performs manager authentication for HiLo/Halo payment, and finally waits for the cash tendered status.
     public void payWithHiloHaloCashAmount(String amount) {
-        enterCashAmountAndConfirm(amount);
-        callManagerAuthentication("authenticationHALOHILO");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true, 3000
-        );
+		enterCashAmountAndConfirm(amount);
+		callManagerAuthentication("authenticationHALOHILO");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true, 3000
+		);
+	}
     /**
      * Validates that only drink options are displayed and no size options (small, medium, large) are present.
      * This method locates all drink elements and fetches their displayed names, logs each drink option, and asserts that none of the options contain size keywords.
