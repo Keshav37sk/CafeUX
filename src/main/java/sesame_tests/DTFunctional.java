@@ -993,6 +993,14 @@ public class DTFunctional {
         page.payWithHiloHaloCashAmount("");
         page.navigateToOrderTakingDT();
     }
+	@Test(groups = { "functional" })
+	public void CTR_T86456_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order() {
+		LoggerHelper.setTestName("CTR_T86456_GATRT-15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order()");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.quantitySelector();
+	}
 
 
 
