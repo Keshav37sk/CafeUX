@@ -357,9 +357,9 @@ public class FCSmoke {
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
-        page.kvsValidateGeneralInformation("MFY1","Paid");
+        page.kvsValidateGeneralInformation("FC","MFY1","Paid");
         page.serveOrder("kvs");
-        page.kvsValidateGeneralInformation("FCX","Paid");
+        page.kvsValidateGeneralInformation("FC","FCX","Paid");
         page.serveOrder("fcx");
         page.validateMainORB("ORB","nowserving");
         page.launchURL("FC");
