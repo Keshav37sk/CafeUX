@@ -247,7 +247,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T85118_Verify_DarkTheme() {
-		LoggerHelper.setTestName("[SES-21287]_CTR_T85119_Validate UI Preferences: Theme Dark");
+		LoggerHelper.setTestName("[SES-21287]_CTR-T85119_GATRT-15562_Validate UI Preferences: Theme Dark");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.validateDarkTheme();
@@ -350,7 +350,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T86901_Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected() {
-		LoggerHelper.setTestName("CTR_T86901, GATRT-15642 Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
+		LoggerHelper.setTestName("CTR_T86901, GATRT-15642, SES-22530 Validate_that_reminder_alert_is_displayed_when_an_invalid_drink_is_selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectMealWithoutChoice("Big Mac Meal");
@@ -368,7 +368,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T85119_Verify_ButtonIncrementChoice() {
-		LoggerHelper.setTestName("[SES-26979]_CTR-T87349_Validate UI Preferences: Button Increment Choice");
+		LoggerHelper.setTestName("[SES-26979]_CTR-T87349_GATRT-15793_Validate UI Preferences: Button Increment Choice");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.select10pcNuggetsMeal();
@@ -461,8 +461,8 @@ public class FCFunctional {
     }
 
 	@Test(groups = {"functional"})
-	public void CTR_T87090_Validate_Loyalty_Option_Is_Displayed() {
-		LoggerHelper.setTestName("CTR_T87090_Validate that the Loyalty option is displayed");
+	public void CTR_T87090_GATRT_15703_Validate_Loyalty_Option_Is_Displayed() {
+		LoggerHelper.setTestName("CTR_T87090 GATRT-15703 [SES-24059] Validate that the Loyalty option is displayed");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
@@ -539,8 +539,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T87013_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached() {
-		LoggerHelper.setTestName("[SES-22343]_CTR_T87013_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached");
-		LoggerHelper.info("CTR_T87013_GATRT-15677_Validate_quantity_increase_stepper_is_disabled_when_McPick_2 for $5_limit_is_reached");
+		LoggerHelper.setTestName("[SES-22343]_CTR-T87013_GATRT-15677_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
@@ -627,7 +626,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T87040_GATRT_15685_Verify_Items_Not_part_of_promotion_remain_outside_the_Cart_Group() {
-		LoggerHelper.setTestName("CTR-T86774 - GATRT-15685 -Validate that items not part of the promotion remain outside the Cart Group");
+		LoggerHelper.setTestName("CTR-T87040 - GATRT-15685 - SES-25790 -Validate that items not part of the promotion remain outside the Cart Group");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
@@ -714,4 +713,74 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
+	@Test(groups = {"functional"})
+	public void CTR_T87038_GATRT_15683_Validate_three_qualifying_items_are_ordered_only_2_grouped_under_promotion() {
+		LoggerHelper.setTestName("CTR-T87038 - GATRT-15683 - SES-25790 -Verify that when 3 qualifying items are ordered, only 2 are grouped under the promotion and the remaining item is outside the group");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.productQuantity("3");
+		page.selectProduct("Big Mac");
+		page.promotionItemOnSalesPanel("2", "Big Mac");
+		page.promotionNotApplied("1","Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87280_GATRT_15775_Validate_Roundup_Amount_on_Order_Total() {
+		LoggerHelper.setTestName("CTR-T87280- GATRT-15775 - [SES-28183] FC - Verify the preset button displays the correct rounded-up amount based on the order total.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac Meal");
+		page.selectProduct("Quarter Pounder with Cheese Meal");
+		page.selectProduct("Bacon Quarter Pounder with Cheese Meal");
+		page.selectProduct("Hamburger");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithOrderTotalRoundUp();
+		page.navigateToOrderTakingFC();
+	}
+
+    @Test(groups = {"functional"})
+	public void CTR_T87288_GATRT_15779_Validate_Error_Message_When_Tag_ID_Is_Zero() {
+		LoggerHelper.setTestName("GATRT-15779 - CTR-T87288 - [SES-23387] Validate that the system displays an error message when Tag ID is less than minimum allowed (e.g., 0).");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.eatInOrder("0");
+		page.payWithExactCash();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87379_Verify_Ability_To_Switch_To_Drink_Selection_Manually() {
+		LoggerHelper.setTestName("CTR-T87379 [SES-26979] , GATRT 15800 Verify ability to switch to drink selection manually");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProduct("Big Mac Meal");
+		page.selectDrinkSize("Large");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87353_VerifyMinusButtonDecrementsChoiceAfterIncrement() {
+		LoggerHelper.setTestName("CTR-T87353,GATRT 15795, Verify '-' button decrements choice count after increment");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProductWithoutSubProductORChoices("10 pc. Chicken McNuggets");
+		page.sauceHoneyMustardPacket();
+		page.incrementChoice("Honey Mustard");
+		page.decrementChoice("Honey Mustard");
+		page.incrementChoice("Honey Mustard");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
