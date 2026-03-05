@@ -4468,4 +4468,9 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPopup"))), "Clicked on promotion popup popup to close");
 	}
 
+	public void validateSmartRemainderAlertFloatingScreen(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertToy"))), "Smart Remainder Alert to select Toy is displayed on the screen", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))), "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
+	}
+
 }
