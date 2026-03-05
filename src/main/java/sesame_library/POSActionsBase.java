@@ -4455,6 +4455,6 @@ public class POSActionsBase {
         productName = sizeDisplayedOnSalesPanel +" " + productName;
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
-                "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 5000);
+                "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
     }
 }
