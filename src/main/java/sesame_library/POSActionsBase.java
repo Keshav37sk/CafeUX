@@ -4287,12 +4287,33 @@ public class POSActionsBase {
 		}
 	}
 
-
 	public void incrementQuantityStepper() {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityStepper"))), "Clicked on qunatity stepper button to increase quantity ", 3000);
 
 	}
 
+    // This helper encapsulates the common "resolve amount → enter on numpad → confirm" flow.
+    // It is shared between regular cash payments and HALO/HILO cash payments to avoid duplication.
+    private void enterCashAmountAndConfirm(String amount) {
+        String resolvedAmount = amount;
+        // If amount is not provided, get the total from SalesPanelInfo
+        if (resolvedAmount == null || resolvedAmount.trim().isEmpty()) {
+            SalesPanelInfo salesPanelInfo = extractSalesPanelData();
+            resolvedAmount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
+        }
+        enterNumberOnNumPad(resolvedAmount);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount"
+        );
+    }
+
+    // This method allows payment with HiLo/Halo Cash amount. If the amount is not provided, it retrieves the total amount
+    // from the Sales Panel and uses that for payment. It then enters the amount on the numpad, confirms the amount via the
+    // shared helper, performs manager authentication for HiLo/Halo payment, and finally waits for the cash tendered status.
+    public void payWithHiloHaloCashAmount(String amount) {
+        enterCashAmountAndConfirm(amount);
+        callManagerAuthentication("authenticationHALOHILO");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true, 3000
+        );
     /**
      * Validates that only drink options are displayed and no size options (small, medium, large) are present.
      * This method locates all drink elements and fetches their displayed names, logs each drink option, and asserts that none of the options contain size keywords.

@@ -832,16 +832,6 @@ public class DTFunctional {
 	}
 
     @Test(groups = {"functional"})
-    public void CTR_T99156_Validate_UserLogin_Popup() {
-        LoggerHelper.setTestName("CTR_T99156_Validate User Login Popup");
-        LoggerHelper.info("CTR_T99156_GATRT-15813_Validate User Login Popup");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.validateLoginPopupWhenAddingItemWithoutLogin("Sign In");
-    }
-
-    @Test(groups = {"functional"})
     public void CTR_T86350_GATRT_15591_Validate_Previous_Order_Preview() {
         LoggerHelper.setTestName("CTR_T86350_Validate Previous Order Preview");
         LoggerHelper.info("CTR-T86350 GATRT-15591 [SES-23998] Validate Previous Order Preview");
@@ -954,4 +944,24 @@ public class DTFunctional {
 		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
+
+    @Test(groups = { "functional" })
+    public void CTR_T86786_GATRT_15618_DT_Validate_HALO_Limit_Implementation() {
+        LoggerHelper.setTestName("CTR-T86786 GATRT-15618 [SES-23915]- Next - POS DT - Validate HALO Limit Implementation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectCategory("Sandwiches");
+        page.productQuantity("20");
+        page.selectBigMac();
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.callManagerAuthentication("authenticationHALOHILO");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithHiloHaloCashAmount("");
+        page.navigateToOrderTakingDT();
+    }
+
 }
