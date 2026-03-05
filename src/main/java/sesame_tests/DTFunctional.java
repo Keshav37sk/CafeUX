@@ -378,7 +378,8 @@ public class DTFunctional {
 		page.launchURL("OT");
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
-		page.selectExactCash();
+//		page.selectExactCash();
+		page.payWithExactCash();
 		page.kvsValidateGeneralInformation("OT","MFY1", "Paid");
 		page.serveOrder("kvs");
 		page.kvsValidateGeneralInformation("OT","DTR", "Paid");
