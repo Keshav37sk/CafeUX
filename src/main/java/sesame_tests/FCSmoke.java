@@ -348,8 +348,8 @@ public class FCSmoke {
 	}
 
     @Test(groups = { "smoke" })
-    public void CTR_T100235_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
-        LoggerHelper.setTestName("CTR-T100235 FC - ORB Monitor Display/bumping");
+    public void CTR_T100235_GATRT_15474_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
+        LoggerHelper.setTestName("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac","Sandwiches","Lunch","1");
