@@ -199,7 +199,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac Meal");
-		page.selectSandwichInMealOnCustomizationPanel();
+        page.selectProductFromCustomizationPanel("Big Mac");
 		page.validateCustomizationPanel( "Light", true,true,true,true);  // true = validate Show More button
 		page.selectCustomization("Meal", "Light", "LIGHT", "Mac Sauce");
 		page.clickButtonAndValidateCustomization("Ask Me", "ADD Special Request");
@@ -479,7 +479,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac Meal");
-		page.selectSandwichInMealOnCustomizationPanel();
+		page.selectProductFromCustomizationPanel("Big Mac");
 		String[] customizationOptions = {"Mac Sauce", "Diced Onions", "Shredded Lettuce", "Pickle"};
 		page.validateDefaultCustomizations(customizationOptions);
 		page.selectTakeout();
@@ -685,6 +685,34 @@ public class FCFunctional {
 		page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T104423_GATRT_16209_Validate_WellDone_Drink_Meal() {
+        LoggerHelper.setTestName("CTR-T104423-GATRT-16209 [SES-30060]- Next - Well Done grill should work correctly for drink selection in Big Mac Meal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectTakeout();
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectProductFromCustomizationPanel("Coke");
+        page.clickButtonAndValidateCustomization("Ask Me", "ADD Special Request");
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T104141_GATRT_16197_Validate_Choices_ShouldNot_Display_Size() {
+        LoggerHelper.setTestName("CTR-T104141-GATRT-16197 [SES-30060]- Next - Choices should not display size detail");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectTakeout();
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.validateDrinksChoicesDisplayed();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 
 	@Test(groups = {"functional"})
 	public void CTR_T87038_GATRT_15683_Validate_three_qualifying_items_are_ordered_only_2_grouped_under_promotion() {
