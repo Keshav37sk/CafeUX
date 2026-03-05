@@ -485,6 +485,18 @@ public class POSActionsBase {
 			clearTagId();
 			enterNumberOnNumPad("10");
 			clickConfirmTagId();
+		} else if (tableNum == 0) {
+			// Expect error message: "Tag ID should be greater than 0"
+			//TODO SES-31811: Test will fail due to this bug https://mcd-tools.atlassian.net/browse/SES-31811
+			LoggerHelper.info("⚠️ Table number is 0. Expecting error message... SES-31811: Test will fail due to this bug");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Error: Tag ID should be greater than 0", true, 0);
+			LoggerHelper.info("✓ Error message displayed correctly: 'Tag ID should be greater than 0'");
+
+			// Test should handle this error scenario
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
+			clearTagId();
+			enterNumberOnNumPad("10");
+			clickConfirmTagId();
 		}
 	}
 

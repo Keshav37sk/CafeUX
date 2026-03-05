@@ -728,4 +728,13 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T87288_GATRT_15779() {
+		LoggerHelper.setTestName("GATRT-15779 - CTR-T87288 - [SES-23387] Validate that the system displays an error message when Tag ID is less than minimum allowed (e.g., 0).");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.eatInOrder("0");
+		page.payWithExactCash();
+	}
 }
