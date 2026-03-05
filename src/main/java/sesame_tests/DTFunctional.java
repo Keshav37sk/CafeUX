@@ -1045,4 +1045,45 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
+
+    @Test(groups = { "functional" })
+    public void CTR_T102624_GATRT_16190_Validate_Two_Different_Snack_Wraps() {
+        LoggerHelper.setTestName("CTR-T102624 GATRT-16190 [SesameNext] - Two different Snack wraps should get added when user selects 2 Mix & Match Snack Wrap Meal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMealWithoutChoice("2 Mix & Match Snack Wrap Meal");
+        page.validateCustomizationPanel("No",false, true, true, true);
+        page.selectValidDrinkForMeal("Coke");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "functional" })
+    public void CTR_T104587_GATRT_16222_Validate_Switch_Drinks_Size() {
+        LoggerHelper.setTestName("CTR-T104587 GATRT-16222 [SES-27425] - Validate that user should be able to switch drinks size");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectCategory("Drinks");
+        page.selectProduct("Medium Coke");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Small", "Small", "Coke");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Child", "Extra Small", "Coke");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Senior", "Senior", "Coke");
+        page.selectCategory("McCafÃ©");
+        page.selectProductWithoutSubProductORChoices("Small Latte");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Latte");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Latte");
+        page.selectTempType("Cold");
+        page.selectFlavor("French Vanilla Syrup");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }

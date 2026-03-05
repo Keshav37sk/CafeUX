@@ -4510,4 +4510,12 @@ public class POSActionsBase {
 		}
 	}
 
+    //To select the drink size on customization panel and validate the selected size is displayed on sales panel
+    public void selectDrinkSizeAndValidateOnSalesPanel(String size, String sizeDisplayedOnSalesPanel, String productName){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))), "Selected " + size + " size for the drink");
+        productName = sizeDisplayedOnSalesPanel +" " + productName;
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
+                "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
+    }
 }
