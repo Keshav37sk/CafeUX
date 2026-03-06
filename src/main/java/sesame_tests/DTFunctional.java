@@ -1146,7 +1146,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac", "Sandwiches");
-        page.validateMainMenuButtonsWithPromoOrderBtn();
+        page.validateMainMenuButtonWithPromoOrderBtn();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();

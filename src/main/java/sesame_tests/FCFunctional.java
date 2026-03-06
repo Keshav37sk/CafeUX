@@ -798,7 +798,7 @@ public class FCFunctional {
 	}
 
     @Test(groups = {"functional"})
-    public void CTR_T87273_GATRT_15768_Validate_AddItem_Button_IsDisable() {
+    public void CTR_T87273_GATRT_15768_Validate_AddItem_Button_IsDisabled() {
         LoggerHelper.setTestName("CTR-T87273 GATRT-15768 [SES-23347] FC -Validate that Add item button should be in disabled state when no items added in the list");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");

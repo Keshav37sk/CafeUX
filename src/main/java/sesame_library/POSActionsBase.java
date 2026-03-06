@@ -4573,14 +4573,14 @@ public class POSActionsBase {
      * Validates that the main menu buttons (Refund Order, Void Order, Promo Order) are displayed for an active order and that clicking each button opens the corresponding screen.
      * It checks for the visibility of each button in the main menu, clicks on them, and then validates that the expected screen is displayed after each click.
      */
-    public void validateMainMenuButtonsWithPromoOrderBtn() {
+    public void validateMainMenuButtonWithPromoOrderBtn() {
         // click on Order Menu button
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), " Order Menu button is visible in sales panel", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), "Clicked on Order Menu button in sales panel");
         // Validate Promo Order button is visible and click on it
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))), "Promo Order button is visible in main menu", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))), "Clicked on Promo Order button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoOrderScreen"))), "Promo Order screen is displayed after clicking Promo Order button", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))), "Promo Order screen is displayed after clicking Promo Order button", true, 0);
         // Go back to main menu
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mainMenuBackButton"))), "Clicked on back button to return to main menu");
     }
@@ -4595,10 +4595,10 @@ public class POSActionsBase {
         String selector = prop.getProperty("sesameUX.FCSalesPanelAddItemsButton");
         McdLocator addItemsBtn = new McdLocator(page.getByLocator(selector));
         ActionHelper.waitForSpecifiedVisibility(addItemsBtn, " Add Items button on sales panel", true, 0);
-        if (addItemsBtn.getLocator().isDisabled()) {
+        boolean isDisabled = addItemsBtn.getLocator().isDisabled();
+        ActionHelper.booleanAssertEquals(isDisabled, "Validating 'Add Items' button is disabled on sales panel");
+        if (isDisabled) {
             LoggerHelper.info("✓ Add Items button is disabled as expected");
-        } else {
-            LoggerHelper.error("✗ Add Items button is not disabled when it should be");
         }
     }
 }
