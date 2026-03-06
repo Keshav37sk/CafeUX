@@ -1138,4 +1138,21 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86967_GATRT_15651_DT_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
+		LoggerHelper.setTestName("CTR_T86967 GATRT-15651 [SES-24566][AC#2][DT Order]-Validate that crew is able to apply $5 Gift Certificate successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.validateSubmitOrderStatusOnPopup();
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.applyGiftCertificate("$5");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
+		page.navigateToOrderTakingDT();
+	}
 }
