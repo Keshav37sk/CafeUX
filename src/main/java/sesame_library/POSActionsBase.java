@@ -4570,7 +4570,7 @@ public class POSActionsBase {
 	}
 
 	public void validateDiscountDisableButton(String Discount){
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))), "Validate discount " + Discount + "button is disable",true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))), "Validate discount " + Discount + "button is disabled",true, 0);
 
 	}
 
