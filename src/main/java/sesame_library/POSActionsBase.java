@@ -1289,14 +1289,11 @@ public class POSActionsBase {
     public void selectTakeout() {
         if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
                     "Confirm Continue to payment button is visible ", true, 0);
         } else if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
             validateTakeOutFulfillmentChannelSelection();
-        } else {
-            LoggerHelper.error("Takeout option or EatIn option is not visible on sales panel");
         }
     }
 
