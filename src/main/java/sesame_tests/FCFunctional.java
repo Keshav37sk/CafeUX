@@ -783,4 +783,17 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = {"functional"})
+	public void CTR_T87010_GATRT_15674_Validate_On_the_fly_promotion_McPick_2_for_$5_should_be_applied_When_item_Quantity_Matches_Condition() {
+		LoggerHelper.setTestName("CTR_T87010 GATRT-15674 [SES-22343]-ValidateOn the fly promotion McPick 2 for $5 should be applied When item Quantity Matches Condition");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Big Mac");
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
