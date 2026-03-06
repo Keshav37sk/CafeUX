@@ -4569,4 +4569,12 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))), "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
 	}
 
+	public void validateCardPaymentPopup(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))), "Clicked on Credit/Debit/Gift Card button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))), "Credit/Debit/Gif Card payment processing pop-up is opened", true, 30000); //Pop-up is taking time load and validate and hence added wait
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentModalPopup"))),
+				"Payment modal popup is visible ", true, 50000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cancelPaymentButton"))), "Clicked on Cancel button on payment popup");
+	}
+
 }
