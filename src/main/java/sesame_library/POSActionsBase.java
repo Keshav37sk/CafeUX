@@ -420,6 +420,17 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 	}
 
+	public void payWithOrderTotalRoundUp() {
+		String orderTotal = String.valueOf(panelInfo.getTotal());
+		String orderTotalRoundedUp = "$" + (int) Math.ceil(Double.parseDouble(orderTotal));
+		LoggerHelper.info(orderTotalRoundedUp);
+		String zeroTotal = "Total: $0.00";
+		LoggerHelper.info("Value for xpath:" + commonUtils.replaceParamValues("sesameUX.roundUpTotalButton", orderTotalRoundedUp));
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.roundUpTotalButton", orderTotalRoundedUp))), "Clicked on Roundup Button " + orderTotalRoundedUp);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.cashTenderedInSalesPanel", orderTotalRoundedUp))), "Cash Tendered is available on salesPanel" + orderTotalRoundedUp, true, 0);
+	}
+
 	/**
 	 * BBI-387, BBI-388
 	 *
@@ -483,10 +494,16 @@ public class POSActionsBase {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.tableTagMaxErrorMsg"))),
 					"Error: Maximum Tag ID Location is 120", true, 5000);
 			LoggerHelper.info("Error message displayed correctly: 'Maximum Tag ID Location is 120'");
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
-			clearTagId();
-			enterNumberOnNumPad("10");
-			clickConfirmTagId();
+			handleTableTagIdErrorAndRetry("10");
+		} else if (tableNum == 0) {
+			// Expect error message: "Tag ID should be greater than 0"
+			//TODO SES-31811: Test will fail due to this bug https://mcd-tools.atlassian.net/browse/SES-31811
+			LoggerHelper.info("⚠️ Table number is 0. Expecting error message... SES-31811: Test will fail due to this bug");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Error: Tag ID should be greater than 0", true, 0);
+			LoggerHelper.info("✓ Error message displayed correctly: 'Tag ID should be greater than 0'");
+
+			// Handle error scenario and retry with valid table number
+			handleTableTagIdErrorAndRetry("10");
 		}
 	}
 
@@ -502,6 +519,23 @@ public class POSActionsBase {
 	public void clearTagId() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id button", true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id");
+	}
+
+	/**
+	 * Handles the error scenario when an invalid table tag ID is entered.
+	 * Dismisses the error popup and re-enters a valid table number.
+	 *
+	 * @param validTableNumber The valid table number to enter after dismissing the error
+	 */
+	public void handleTableTagIdErrorAndRetry(String validTableNumber) {
+		LoggerHelper.info("Handling table tag ID error and retrying with valid number: " + validTableNumber);
+		// Click OK button to dismiss error popup
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
+		// Clear and re-enter valid table number
+		clearTagId();
+		enterNumberOnNumPad(validTableNumber);
+		clickConfirmTagId();
+		LoggerHelper.info("✓ Successfully entered valid table tag ID: " + validTableNumber);
 	}
 
 	/**
@@ -985,56 +1019,75 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
 	}
 
-	/**
-	 * Validates general information displayed on the KVS (Kitchen Video System)
-	 * screen Validate elements corresponding to: - KVS order number - KVS product
-	 * name - KVS product quantity - Paid - Timer These elements are dynamically
-	 * located using parameterized locators.
-	 *
-	 * @param monitorName name of monitor(kvs, fcx, dtp, etc.) on which operation to
-	 *                    be performed.
-	 */
-	public void kvsValidateGeneralInformation(String monitorName, String status) {
-		if (("MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName))) {
-			kvsValidation(monitorName, status);
-		} else if ("FCX".equalsIgnoreCase(monitorName)) {
-			kvsValidation(monitorName, status);
-		} else if ("DTR".equalsIgnoreCase(monitorName) || ("DTP".equalsIgnoreCase(monitorName))) {
-			kvsValidation(monitorName, status);
-		} else {
-			LoggerHelper.error("Monitor name is not matching for KVS validation, please check the monitor name provided: " + monitorName);
-		}
-	}
+    /**
+     * Validates general information displayed on the KVS (Kitchen Video System)
+     * screen Validate elements corresponding to: - KVS order number - KVS product
+     * name - KVS product quantity - Paid - Timer These elements are dynamically
+     * located using parameterized locators.
+     *
+     * @param monitorName name of monitor(kvs, fcx, dtp, etc.) on which operation to
+     *                    be performed.
+     */
 
-	public void kvsValidation(String monitorName, String Status) {
-		launchURL(monitorName);
-		LoggerHelper.error("Not Found Kvs Id is Null ----" + monitorName);
-		String kvsId = "";
-		if (monitorName.equalsIgnoreCase("FCX") || monitorName.equalsIgnoreCase("MFY1") || monitorName.equalsIgnoreCase("MFY2")) {
-			kvsId = "R01";
-		} else if (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DTP")) {
-			kvsId = "R12";
-		} else {
-			LoggerHelper.error("Not Found Kvs Id is Null");
-		}
+    public void kvsValidateGeneralInformation(String nodeName, String monitorName, String status) {
+        if (("MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName))) {
+            kvsValidation(nodeName, monitorName, status);
+        } else if ("FCX".equalsIgnoreCase(monitorName)) {
+            kvsValidation(nodeName, monitorName, status);
+        } else if ("DTR".equalsIgnoreCase(monitorName) || ("DTP".equalsIgnoreCase(monitorName))) {
+            kvsValidation(nodeName, monitorName, status);
+        } else {
+            LoggerHelper.error("Monitor name is not matching for KVS validation, please check the monitor name provided: " + monitorName);
+        }
+    }
 
-		String orderNum = currentOrderNumber();
-		String orderID = orderNum.replace("Order #", "").trim();
-		String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsId, orderID))),
-				"Confirm Order ID is present", true, 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible",
-				true, 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", quantity))),
-				"Confirm product quantity is visible", true, 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.timerVisibilityOnCell"))),
-				"Confirm product timer is visible", true, 0);
-		McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orderStatus", Status)));
-		String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvsOrderStatus";
-		McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty(orderStatus)));
-		ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
-		LoggerHelper.info("Confirm KVS Order Status is Visible");
-	}
+    /**
+     * Validates the general information displayed on the KVS (Kitchen Video System) screen for a given monitor and node. This method checks for the presence of key elements such as order number, product name, quantity, paid status, timer, and order status. The KVS ID is resolved based on the monitor and node names, and dynamic locators are used to verify the visibility of these elements.
+     *
+     * @param nodeName    The name of the node (e.g., "FC", "OT") to determine the KVS ID.
+     * @param monitorName The name of the monitor (e.g., "MFY1", "DTR") to determine the KVS ID and order status locator.
+     * @param Status      The expected order status to validate on the KVS screen.
+     */
+
+    public void kvsValidation(String nodeName, String monitorName, String Status) {
+        launchURL(monitorName);
+        LoggerHelper.info(" Lunch KVS ---- " + monitorName);
+        String kvsID = resolveKvsId(monitorName, nodeName);
+        LoggerHelper.info("KVS ID: " + kvsID);
+        String orderNum = currentOrderNumber();
+        String orderID = orderNum.replace("Order #", "").trim();
+        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsID, orderID))),
+                "Confirm Order ID is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible",
+                true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", quantity))),
+                "Confirm product quantity is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.timerVisibilityOnCell"))),
+                "Confirm product timer is visible", true, 0);
+        McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orderStatus", Status)));
+        String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvsOrderStatus";
+        McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty(orderStatus)));
+        ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
+        LoggerHelper.info("Confirm KVS Order Status is Visible");
+    }
+
+    /**
+     * Resolves the KVS ID based on the provided monitor and node names.
+     * This method determines the appropriate KVS ID to use for validation based on the combination of monitor and node.
+     * It checks specific conditions for "FC", "OT", and other nodes to return the corresponding KVS ID.
+     */
+
+    private String resolveKvsId(String monitorName, String nodeName) {
+        if ("FC".equalsIgnoreCase(nodeName)) {
+            return ("FCX".equalsIgnoreCase(monitorName) || "MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName) ? "R01" : "");
+        } else if ("OT".equalsIgnoreCase(nodeName)) {
+            return ("DTR".equalsIgnoreCase(monitorName) || "DTP".equalsIgnoreCase(monitorName) || "MFY1".equalsIgnoreCase(monitorName) ? "R12" : "");
+        } else {
+            LoggerHelper.error("Not Found KVS Id for: " + monitorName);
+            return ""; // or throw new IllegalStateException(...);
+        }
+    }
 
 	/**
 	 * Presses the Enter button on the POS screen. This method waits for the Enter
@@ -1772,7 +1825,7 @@ public class POSActionsBase {
 	 */
 	public void selectCategory(String category) {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
-				"Confirm " + category + " button is present", true, 1000);
+				"Confirm " + category + " button is present", true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
 				"Click on " + category + " Button");
 
@@ -3339,9 +3392,10 @@ public class POSActionsBase {
 
 	public void selectSweetSize(String size) {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))),
-				"Confirm " + size + " Size button is present", true, 2000);
+				"Confirm " + size + " Size button is present", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))),
 				"Click on " + size + " Size Button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm RMHC button is present", true, 2000);
 	}
 
 	/*
@@ -4038,7 +4092,7 @@ public class POSActionsBase {
      */
     public void completeMissingMealItems(String drink) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mealChoiceWithClearButton"))), "Clicked on Select Drink");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectDrinkOptions",drink))),"Selected "+drink+" drink option");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectDrinkOption",drink))),"Selected "+drink+" drink option");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))), "Missing item warning was not displayed (Select text visible in sales panel)", false, 0);
     }
 
@@ -4450,6 +4504,41 @@ public class POSActionsBase {
 			LoggerHelper.error("'-' button did not reduce count as expected. Initial: " + initialCount + ", Updated: " + updatedCount);
 		}
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPopup"))), "Clicked on promotion popup popup to close");
+	}
+
+	public void validateSubmitOrderStatusOnPopup(){
+		if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim()) + " is correctly displayed as the submitted order status on the screen after submitting the order");
+		} else {
+			LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+		}
+	}
+
+    //To select the drink size on customization panel and validate the selected size is displayed on sales panel
+    public void selectDrinkSizeAndValidateOnSalesPanel(String size, String sizeDisplayedOnSalesPanel, String productName){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))), "Selected " + size + " size for the drink");
+        productName = sizeDisplayedOnSalesPanel +" " + productName;
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
+                "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
+    }
+
+	public void selectDrinkSize(String size) {
+		LoggerHelper.info("Selecting drink size: " + size);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkSizeButton", size))), "Clicked on " + size + " size button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkSizeConfirmation", size))), size + " size confirmed in sales panel", true, 0);
+	}
+
+	public void incrementChoice(String Sauce) {
+		LoggerHelper.info("Incrementing choice for sauce: " + Sauce);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.increaseChoiceButton", Sauce))), "Clicked on + button to increase quantity for " + Sauce);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceQuantityCount"))), "Updated choice count for ", true, 0);
+	}
+
+	public void decrementChoice(String Sauce) {
+		LoggerHelper.info("Decrementing choice for sauce: " + Sauce);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.minusButton", Sauce))), "Clicked on - button to decrease quantity for " + Sauce);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceDecreasedQuantityCount"))), "Updated choice count for ", true, 0);
 	}
 
     public void validateGiftCertificateSelected(String expectedGiftCertificate, String expectedGiftAmount) {
