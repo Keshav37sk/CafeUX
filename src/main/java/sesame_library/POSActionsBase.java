@@ -4395,7 +4395,6 @@ public class POSActionsBase {
 	// Go to Order Action pane and click on the appropriate Gift Certificate
 	// @param giftCertificateValue, The readable value of the gift certificate (e.g., "$1", "$5").
 	public void applyGiftCertificate(String giftCertificateValue) {
-        totalValueOfOrder =  ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
 		if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
 			clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
 		} else {
@@ -4570,6 +4569,10 @@ public class POSActionsBase {
 	public void validateSmartRemainderAlertFloatingScreen(){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertToy"))), "Smart Remainder Alert to select Toy is displayed on the screen", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))), "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
+	}
+
+	public void validateOrderTotalAmount(String expectedOrderTotal) {
+		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), expectedOrderTotal,"Total order amount is as expected.");
 	}
 
 }
