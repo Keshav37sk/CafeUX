@@ -4464,10 +4464,7 @@ public class POSActionsBase {
     }
 
     public void validateGiftCertificateNotPresentOnSalesPanel(String expectedGiftCertificate) {
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificate", expectedGiftCertificate))),
-                "Validate '" + expectedGiftCertificate + "' gift certificate not present on sales panel of tender screen",
-                false,
-                0);
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.booleanAssertEquals(!page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificate", expectedGiftCertificate)).isVisible(), "Validating '" + expectedGiftCertificate + "' gift certificate not present");
     }
 }
