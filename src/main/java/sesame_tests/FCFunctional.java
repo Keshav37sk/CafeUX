@@ -808,6 +808,26 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
+	@Test(groups = { "functional" })
+	public void CTR_T87291_GATRT_15782_Validate_Tender_Screen_Displayed_With_No_Table_Service_EatIn() {
+		LoggerHelper.setTestName("CTR-T87291 GATRT-15782 [SES-23275][AC#1][FC Table Tag][Validate tender screen displayed when selecting \"No Table Service \" option for Eat IN");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInWithoutTableService();
+		page.payWithExactCash();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87307_GATRT_15783_Validate_Table_Tag_Selection_Button_Activated_When_EatIn_Selected() {
+		LoggerHelper.setTestName("CTR-T87307 - GATRT-15783 - [SES-23259][AC#1,AC#4,AC#5][FC Table Tag] Validate table tag selection button activated when Fulfillment channel \"Eat IN\" selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.eatInOrder("10");
+		page.payWithExactCash();
+	}
+
     @Test(groups = {"functional"})
     public void CTR_T87274_GATRT_15769_Validate_ContinuePayment_Button_Active_ChannelAsTakeOut() {
         LoggerHelper.setTestName("CTR-T87274 GATRT-15769 [SES-23333] FC Validate Continue to Payment button is activated once fulfillment channel selected as take out");
