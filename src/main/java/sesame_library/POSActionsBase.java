@@ -4568,8 +4568,8 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))), "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
 	}
 
-	public void validateTotalDueAmount(String totalDue) {
-		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), totalDue,"Total due amount is as expected.");
+	public void validateOrderTotalAmount(String expectedOrderTotal) {
+		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), expectedOrderTotal,"Total order amount is as expected.");
 	}
 
 }

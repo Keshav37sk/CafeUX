@@ -797,15 +797,14 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 	@Test(groups = {"functional"})
-	public void CTR_T87001_Verify_that_if_a_Gift_Certificate_exceeds_the_subtotal_or_due_amount_the_system_returns_the_correct_change() {
-		LoggerHelper.setTestName("CTR-T87001 - GATRT-15664 [SES-24607] Verify that if a Gift Certificate exceeds the subtotal or due amount, the system returns the correct change");
+	public void CTR_T87003_Validate_that_Gift_Certificate_is_removed_after_modifying_order() {
+		LoggerHelper.setTestName("CTR-T87003 - GATRT-15667 [SES-24607][AC#7][FC Order]{Gift Certificate] -Validate that Gift Certificate is removed after modifying order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.applyGiftCertificate("$1");
-		page.validateTotalDueAmount("$5.74");
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
 		page.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
