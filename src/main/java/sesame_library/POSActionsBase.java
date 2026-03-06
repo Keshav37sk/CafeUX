@@ -4559,4 +4559,17 @@ public class POSActionsBase {
         commonUtils.waitForMilliseconds(5000);
         ActionHelper.booleanAssertEquals(!page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificate", expectedGiftCertificate)).isVisible(), "Validating '" + expectedGiftCertificate + "' gift certificate not present");
     }
+	public void quantitySelector(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))), "Quantity selector is visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))), "Clicked on quantity selector");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMMobileOrder"))), "myMMobileOrder is Visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMMobileOrder"))), "Clicked on myMMobileOrder");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityInput"))), "Quanitity Input header is reset to zero", true, 0);
+	}
+
+	public void validateSmartRemainderAlertFloatingScreen(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertToy"))), "Smart Remainder Alert to select Toy is displayed on the screen", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))), "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
+	}
+
 }
