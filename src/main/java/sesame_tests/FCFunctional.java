@@ -805,7 +805,7 @@ public class FCFunctional {
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Fixed_1");
-		page.validateDiscountDisableButton("Fixed_1");
+		page.validateDiscountDisableButton("Fixed_3");
 		page.cashierButton();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
