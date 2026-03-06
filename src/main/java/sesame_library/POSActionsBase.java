@@ -4569,4 +4569,9 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))), "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
 	}
 
+	public void validateDiscountDisableButton(String Discount){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))), "Validate discount " + Discount + "button is disable",true, 0);
+
+	}
+
 }

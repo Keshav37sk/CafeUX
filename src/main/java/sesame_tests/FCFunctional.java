@@ -796,4 +796,18 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = {"functional"})
+	public void CTR_T86924_GATRT_15647_FC_Next_Verify_that_entering_a_discount_amount_enables_the_Confirm_Discount_button() {
+		LoggerHelper.setTestName("CTR-T86924 GATRT-15647 [SES-24667] - FC- Next - Verify that entering a discount amount enables the Confirm Discount button.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.addAmountOrPercentDiscount("Fixed_1");
+		page.validateDiscountDisableButton("Fixed_1");
+		page.cashierButton();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
