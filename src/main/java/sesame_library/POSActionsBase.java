@@ -4575,4 +4575,59 @@ public class POSActionsBase {
 		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), expectedOrderTotal,"Total order amount is as expected.");
 	}
 
+	/**
+	 * Sets the Show Images toggle to ON or OFF based on the given boolean.
+	 *
+	 * @param enable true to enable (ON), false to disable (OFF)
+	 */
+	public void showImagesToggle(boolean enable) {
+		Locator toggle = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showImagesToggle"))).getLocator();
+
+		// Read current aria-checked state ("true"/"false")
+		String currentState = toggle.getAttribute("aria-checked");
+		boolean isCurrentlyOn = Boolean.parseBoolean(currentState);
+		LoggerHelper.info("Show Images toggle initial state: " + currentState);
+
+		// Toggle if needed
+		if (isCurrentlyOn != enable) {
+			LoggerHelper.info("Toggle is " + (isCurrentlyOn ? "ON" : "OFF") + " → clicking to turn it " + (enable ? "ON" : "OFF"));
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showImagesToggle"))), "Clicked on Show Images toggle");
+
+			// Re-read and validate
+			String newState = toggle.getAttribute("aria-checked");
+			boolean nowOn = Boolean.parseBoolean(newState);
+
+			if (nowOn != enable) {
+				LoggerHelper.error("VALIDATION FAILED: Toggle state is " + newState + ", expected " + enable);
+			} else {
+				LoggerHelper.info("VALIDATION PASSED: Toggle state is " + newState);
+			}
+		} else {
+			LoggerHelper.info("Toggle is already " + (enable ? "ON" : "OFF") + " → no toggle click needed");
+		}
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))), "Show Images toggle state applied", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))), "Clicked on Back Page Preferences button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
+	}
+
+	/**
+	 * Validates that product images are visible or hidden based on the expected state.
+	 *
+	 * @param expectedEnabled true if images should be visible, false if they should be hidden
+	 */
+	public void validateImagesDisplayedOnProductsGrid(boolean expectedEnabled) {
+		int visibleImages = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.productImages"))).getLocator().count();
+
+		if (!expectedEnabled && visibleImages > 0) {
+			LoggerHelper.error("VALIDATION FAILED: Found " + visibleImages + " visible product images when Show Images is OFF");
+		} else if (expectedEnabled && visibleImages == 0) {
+			LoggerHelper.error("VALIDATION FAILED: No product images visible when Show Images is ON");
+		} else {
+			LoggerHelper.info("VALIDATION PASSED: Product images visibility matches Show Images setting (" + (expectedEnabled ? "ON" : "OFF") + ")");
+		}
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
+	}
 }

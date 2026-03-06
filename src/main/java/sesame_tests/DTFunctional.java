@@ -1155,4 +1155,17 @@ public class DTFunctional {
 		page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
 		page.navigateToOrderTakingDT();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T85120_DT_Validate_UI_Preferences_Disable_Show_Images() {
+		LoggerHelper.setTestName("CTR-T85120,GATRT-15564 ,[SES-21287] - Next - POS DT - Validate UI Preferences: Disable Show Images");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.navigateToPagePreferences();
+		page.showImagesToggle(false);
+		page.validateImagesDisplayedOnProductsGrid(false);
+		page.navigateToPagePreferences();
+		page.showImagesToggle(true);
+		page.validateImagesDisplayedOnProductsGrid(true);
+	}
 }
