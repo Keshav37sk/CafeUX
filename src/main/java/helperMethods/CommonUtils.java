@@ -2,6 +2,7 @@ package helperMethods;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Properties;
@@ -516,4 +517,24 @@ public class CommonUtils {
 		return 0;
 	}
 
+
+    /**
+     * Extracts the numeric amount from a string containing currency text.
+     *
+     * This method:
+     * 1. Removes everything except digits, decimal point, + or - symbols.
+     *    Example: "Total: $5.00" → "5.00"
+     * 2. Converts that cleaned numeric string into a BigDecimal (best for currency).
+     *
+     * It supports:
+     * - Values like "$5.00", "Total: $0.00", "$123", "Amount: -$7.50"
+     * - Zero values like "0", "0.00", "$0.00"
+     *
+     * @param value The full string containing the currency value.
+     * @return BigDecimal representation of the extracted amount.
+     */
+    public BigDecimal extractDecimalValue(String value) {
+        String numeric = value.replaceAll("[^0-9.\\-+]", "");
+        return new BigDecimal(numeric);
+    }
 }
