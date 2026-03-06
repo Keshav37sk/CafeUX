@@ -813,4 +813,51 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T87291_GATRT_15782_Validate_Tender_Screen_Displayed_With_No_Table_Service_EatIn() {
+		LoggerHelper.setTestName("CTR-T87291 GATRT-15782 [SES-23275][AC#1][FC Table Tag][Validate tender screen displayed when selecting \"No Table Service \" option for Eat IN");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInWithoutTableService();
+		page.payWithExactCash();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87307_GATRT_15783_Validate_Table_Tag_Selection_Button_Activated_When_EatIn_Selected() {
+		LoggerHelper.setTestName("CTR-T87307 - GATRT-15783 - [SES-23259][AC#1,AC#4,AC#5][FC Table Tag] Validate table tag selection button activated when Fulfillment channel \"Eat IN\" selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.eatInOrder("10");
+		page.payWithExactCash();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87199_GATRT_15743_Verify_Sales_Panel_Inactive_when_No_Item_And_Channel_Selected() {
+        LoggerHelper.setTestName("CTR-T87199 - GATRT-15743 : [SES-23199] Verify that Sales Panel is inactive when no items are added and no channel is selected");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86389_GATRT_15594_Validate_Fulfillment_Options_In_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T86389 - GATRT-15594 : [SES-23182] - Next - Front Counter - Validate selection of fulfillment channel options in Sales Panel when starting an order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.validateSalesPanelOnceFulfilmentSelected();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
 }
