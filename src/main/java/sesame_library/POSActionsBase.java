@@ -4564,4 +4564,9 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityInput"))), "Quanitity Input header is reset to zero", true, 0);
 	}
 
+	public void validateSmartRemainderAlertFloatingScreen(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertToy"))), "Smart Remainder Alert to select Toy is displayed on the screen", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))), "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
+	}
+
 }

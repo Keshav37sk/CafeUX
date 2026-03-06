@@ -1119,4 +1119,23 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+	@Test(groups = { "functional" })
+	public void CTR_T86141_Validate_smart_remainder_alert_floating_screen_display_submiting_Happy_meal_with_missing_items() {
+		LoggerHelper.setTestName("CTR-T86141_GATRT-15571_SES-22030_Validate that Smart reminder should display when crew member submitting a happy meal with missing items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectHappyMeal();
+		page.selectHamburgerHappyMeal();
+		page.validateSmartRemainderAlertFloatingScreen();
+		page.selectToyButton();
+		page.selectHappyMealDrink("DASANI Bottled Water");
+		page.confirmAndSubmitOrder(false);
+		page.submitOrderPopupMsg();
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 }
