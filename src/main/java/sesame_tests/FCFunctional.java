@@ -317,7 +317,7 @@ public class FCFunctional {
 		LoggerHelper.setTestName("CTR T102539 McCafe Quantity Stepper should displayed");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectCategory("McCafé");
+		page.selectCategory("McCafÃ©");
 		page.selectProduct("Small Premium Roast Coffee");
 		page.validateCustomizationPanel("Add", true,false,true,false);
 		page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
@@ -791,6 +791,24 @@ public class FCFunctional {
 		page.selectProduct("Big Mac");
 		page.selectProduct("Big Mac");
 		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+	@Test(groups = {"functional"})
+	public void CTR_T87001_Verify_that_if_a_Gift_Certificate_exceeds_the_subtotal_or_due_amount_the_system_returns_the_correct_change() {
+		LoggerHelper.setTestName("CTR-T87001 - GATRT-15664 [SES-24607] Verify that if a Gift Certificate exceeds the subtotal or due amount, the system returns the correct change");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.applyGiftCertificate("$1");
+		page.validateTotalDueAmount("$5.74");
+		page.clickOrderHeaderMenuButton();
+		page.clickEditOrderButton();
+		page.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
