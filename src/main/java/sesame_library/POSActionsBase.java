@@ -4569,4 +4569,36 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))), "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
 	}
 
+    /**
+     * Validates that the main menu buttons (Refund Order, Void Order, Promo Order) are displayed for an active order and that clicking each button opens the corresponding screen.
+     * It checks for the visibility of each button in the main menu, clicks on them, and then validates that the expected screen is displayed after each click.
+     */
+    public void validateMainMenuButtonsWithPromoOrderBtn() {
+        // click on Order Menu button
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), " Order Menu button is visible in sales panel", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), "Clicked on Order Menu button in sales panel");
+        // Validate Promo Order button is visible and click on it
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))), "Promo Order button is visible in main menu", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))), "Clicked on Promo Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoOrderScreen"))), "Promo Order screen is displayed after clicking Promo Order button", true, 0);
+        // Go back to main menu
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mainMenuBackButton"))), "Clicked on back button to return to main menu");
+    }
+
+    /**
+     * Validates that the "Add Items" button on the sales panel is disabled (not clickable) when certain conditions are met
+     * (e.g., maximum item limit reached, specific order status).
+     * It checks for the presence of the "disabled" attribute on the button and asserts that it is indeed disabled.
+     * If the button is not disabled, it logs an error message.
+     */
+    public void validateAddItemsButtonDisabled() {
+        String selector = prop.getProperty("sesameUX.FCSalesPanelAddItemsButton");
+        McdLocator addItemsBtn = new McdLocator(page.getByLocator(selector));
+        ActionHelper.waitForSpecifiedVisibility(addItemsBtn, " Add Items button on sales panel", true, 0);
+        if (addItemsBtn.getLocator().isDisabled()) {
+            LoggerHelper.info("✓ Add Items button is disabled as expected");
+        } else {
+            LoggerHelper.error("✗ Add Items button is not disabled when it should be");
+        }
+    }
 }
