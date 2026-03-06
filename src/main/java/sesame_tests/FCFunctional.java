@@ -840,4 +840,31 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
         page.validatePreviousOrderInfo();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87199_GATRT_15743_Verify_Sales_Panel_Inactive_when_No_Item_And_Channel_Selected() {
+        LoggerHelper.setTestName("CTR-T87199 - GATRT-15743 : [SES-23199] Verify that Sales Panel is inactive when no items are added and no channel is selected");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86389_GATRT_15594_Validate_Fulfillment_Options_In_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T86389 - GATRT-15594 : [SES-23182] - Next - Front Counter - Validate selection of fulfillment channel options in Sales Panel when starting an order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.validateSalesPanelOnceFulfilmentSelected();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+    }
 }

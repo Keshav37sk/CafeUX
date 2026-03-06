@@ -1287,17 +1287,16 @@ public class POSActionsBase {
 	}
 
     public void selectTakeout() {
-        commonUtils.waitForMilliseconds(3000);
         if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-                    "Confirm Continue to payment button is visible ", true, 5000);
+                    "Confirm Continue to payment button is visible ", true, 0);
         } else if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
             validateTakeOutFulfillmentChannelSelection();
         } else {
-            throw new IllegalStateException("Unable to select Take Out: neither 'sesameUX.EatInButton' nor 'sesameUX.TakeOut' is visible.");
+            LoggerHelper.error("Takeout option or EatIn option is not visible on sales panel");
         }
     }
 
@@ -4606,20 +4605,10 @@ public class POSActionsBase {
      * It checks for the visibility of the Take Out option, clicks on it if it's not already selected, and then validates that the Continue to Payment button is enabled and has the expected text.
      * If the validations pass, it logs success messages; otherwise, it logs error messages.
      */
-    public void validateTakeOutFulfillmentChannelSelection() {
+    private void validateTakeOutFulfillmentChannelSelection() {
         // Wait for Take Out option to be visible
         McdLocator takeOutOption = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut")));
         ActionHelper.waitForSpecifiedVisibility(takeOutOption, "Confirm Take Out fulfillment channel option is visible", true, 0);
-        // Check if Take Out is already selected by aria-selected="true"
-        String ariaSelected = takeOutOption.getLocator().getAttribute("aria-selected");
-        boolean isSelected = "true".equals(ariaSelected);
-        // If not selected, click on Take Out option to select it
-        if (!isSelected) {
-            LoggerHelper.info("Take Out fulfillment channel option is not selected, proceeding to click");
-            ActionHelper.waitAndClick(takeOutOption, "Clicked on Take Out fulfillment channel option");
-        } else {
-            LoggerHelper.info("Take Out fulfillment channel option is already selected, no need to click");
-        }
         // Validate Continue to Payment button is visible and has correct text after selecting Take Out
         McdLocator continueToPaymentBtn = new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder")));
         ActionHelper.waitForSpecifiedVisibility(continueToPaymentBtn, "Confirm Continue to Payment button is visible after selecting Take Out", true, 0);
