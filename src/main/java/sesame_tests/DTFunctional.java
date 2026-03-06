@@ -319,7 +319,7 @@ public class DTFunctional {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectProduct("Big Mac Meal");
-		page.selectProduct("Big Mac", "Sandwiches");
+		page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
 		page.makeMeal();
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();

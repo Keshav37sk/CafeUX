@@ -250,7 +250,7 @@ public class ActionHelper {
 					fail("Failed to " + description);
 				} else {
 					try {
-						Thread.sleep(500);
+						Thread.sleep(1000);
 						LoggerHelper.info("Retrying: " + description);
 					} catch (InterruptedException e1) {
 						e1.printStackTrace();
