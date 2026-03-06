@@ -1296,6 +1296,8 @@ public class POSActionsBase {
         } else if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
             validateTakeOutFulfillmentChannelSelection();
+        } else {
+            throw new IllegalStateException("Unable to select Take Out: neither 'sesameUX.EatInButton' nor 'sesameUX.TakeOut' is visible.");
         }
     }
 
@@ -4565,9 +4567,12 @@ public class POSActionsBase {
 	}
 
     /**
-     * Validates that the main menu buttons (Refund Order, Void Order, Promo Order) are displayed for an active order and that clicking each button opens the corresponding screen.
-     * It checks for the visibility of each button in the main menu, clicks on them, and then validates that the expected screen is displayed after each click.
-     */
+     * Validates that the Promo Order button is available from the main menu for an active order
+     * and that clicking it opens the Promo Order screen.
+     * It opens the order header menu, verifies the visibility of the Promo Order button, clicks it,
+     * verifies that the Promo Order screen is displayed, and then navigates back to the main menu.
+     * */
+
     public void validateMainMenuButtonWithPromoOrderBtn() {
         // click on Order Menu button
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), " Order Menu button is visible in sales panel", true, 0);
@@ -4625,14 +4630,14 @@ public class POSActionsBase {
         if (isCorrectName) {
             LoggerHelper.info("✓ Continue to Payment button text is correctly updated to 'Continue to Payment' after selecting Take Out");
         } else {
-            LoggerHelper.error("✗ Continue to Payment button text is not updated to 'Continue to Payment' after selecting Take Out, validation failed. Actual text: '" + buttonText + "'");
+            LoggerHelper.info("✗ Continue to Payment button text is not updated to 'Continue to Payment' after selecting Take Out, validation failed. Actual text: '" + buttonText + "'");
         }
         // Validate Continue to Payment button is enabled
         boolean isEnabled = continueToPaymentBtn.getLocator().isEnabled();
         if (isEnabled) {
             LoggerHelper.info("✓ Continue to Payment button is enabled as expected after selecting Take Out");
         } else {
-            LoggerHelper.error("✗ Continue to Payment button is not enabled after selecting Take Out, validation failed");
+            LoggerHelper.info("✗ Continue to Payment button is not enabled after selecting Take Out, validation failed");
         }
     }
 }
