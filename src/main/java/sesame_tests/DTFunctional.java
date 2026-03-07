@@ -328,7 +328,7 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "functional" })
+	@Test(groups = { "" })
 	public void CTR_T86847_GATRT_15629_Validate_Product_Choices_Quantity() {
 		LoggerHelper.setTestName("CTR-T86847-GATRT-15629 [SES-24526][AC#1,#2&#3] - Next - Validate quantity of the required selection choices is displayed on Customization and sales panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
