@@ -4713,11 +4713,12 @@ public class POSActionsBase {
 
 	public void clickEnterMobileOrLoyaltyCodeButton(){
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterLoyaltyCode"))), "Clicked on Enter Mobile/Loyalty Code button on customization screen");
-
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.laneSelectionPopup"))), "Lane Selection Pop-up is displayed", true, 0);
 	}
 
 	public void closeLoyaltyCodePopup(){
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))),"Closed Loyalty code window");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterLoyaltyCode"))), "Loyalty code window closed successfully", true, 0);
 	}
 
 }
