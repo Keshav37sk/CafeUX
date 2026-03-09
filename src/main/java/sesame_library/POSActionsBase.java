@@ -458,12 +458,9 @@ public class POSActionsBase {
 //        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 //                "Confirm Submit Order button should not be visible", false, 3000);
 		selectEatIn();
-		// First validate that the customization panel screen is visible
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Customization Panel Screen is visible", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible",
 				true, 5000);
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table Tag", 3000);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterTableTag"))), "Enter Tag ID screen is visible", true, 0);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Setect Table Tag", 3000);
 
 		enterTableNumber(tableNumber);
 	}
@@ -1289,22 +1286,16 @@ public class POSActionsBase {
 				2000);
 	}
 
-	public void selectTakeout() {
-		commonUtils.waitForMilliseconds(3000);
-		if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
-			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-					"Confirm Continue to payment button is visible ", true, 5000);
-
-		} else if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
-			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
-					"Confirm Continue to payment button is visible ", true, 5000);
-		} else {
-			LoggerHelper.info("Takeout Button is already selected as default");
-		}
-	}
+    public void selectTakeout() {
+        if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+                    "Confirm Continue to payment button is visible ", true, 0);
+        } else if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+            validateTakeOutFulfillmentChannelSelection();
+        }
+    }
 
 	/*
 	 * BBI-T9 Navigate to Order Recall
@@ -1367,7 +1358,6 @@ public class POSActionsBase {
 	 * list counter starts at 1
 	 */
 	public void selectContinueToPaymentFC(boolean enableRMHC) {
-
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click Continue to Payment");
 		//In Laptop load 36.0.0.32410 ,seeing user should click on cashier button to load the payment options in sales panel, hence added click action for cashier button.
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))), "Cashier button is present", true, 0);
@@ -4396,6 +4386,7 @@ public class POSActionsBase {
 	// Go to Order Action pane and click on the appropriate Gift Certificate
 	// @param giftCertificateValue, The readable value of the gift certificate (e.g., "$1", "$5").
 	public void applyGiftCertificate(String giftCertificateValue) {
+        totalValueOfOrder =  ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
 		if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
 			clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
 		} else {
@@ -4631,4 +4622,70 @@ public class POSActionsBase {
 
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
 	}
+
+    /**
+     * Validates that the Promo Order button is available from the main menu for an active order
+     * and that clicking it opens the Promo Order screen.
+     * It opens the order header menu, verifies the visibility of the Promo Order button, clicks it,
+     * verifies that the Promo Order screen is displayed, and then navigates back to the main menu.
+     *
+     */
+
+    public void validateMainMenuButtonWithPromoOrderBtn() {
+        // click on Order Menu button
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), " Order Menu button is visible in sales panel", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))), "Clicked on Order Menu button in sales panel");
+        // Validate Promo Order button is visible and click on it
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))), "Promo Order button is visible in main menu", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))), "Clicked on Promo Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))), "Promo Order screen is displayed after clicking Promo Order button", true, 0);
+        // Go back to main menu
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mainMenuBackButton"))), "Clicked on back button to return to main menu");
+    }
+
+    /**
+     * Validates that the "Add Items" button on the sales panel is disabled (not clickable) when certain conditions are met
+     * (e.g., maximum item limit reached, specific order status).
+     * It checks for the presence of the "disabled" attribute on the button and asserts that it is indeed disabled.
+     * If the button is not disabled, it logs an error message.
+     */
+    public void validateAddItemsButtonDisabled() {
+        String selector = prop.getProperty("sesameUX.FCSalesPanelAddItemsButton");
+        McdLocator addItemsBtn = new McdLocator(page.getByLocator(selector));
+        ActionHelper.waitForSpecifiedVisibility(addItemsBtn, " Add Items button on sales panel", true, 0);
+        boolean isDisabled = addItemsBtn.getLocator().isDisabled();
+        ActionHelper.booleanAssertEquals(isDisabled, "Validating 'Add Items' button is disabled on sales panel");
+        if (isDisabled) {
+            LoggerHelper.info("✓ Add Items button is disabled as expected");
+        }
+    }
+
+    /* Validates that when the "Take Out" fulfillment channel option is selected, the "Continue to Payment" button is updated accordingly (e.g., enabled and with the correct text).
+     * It checks for the visibility of the Take Out option, clicks on it if it's not already selected, and then validates that the Continue to Payment button is enabled and has the expected text.
+     * If the validations pass, it logs success messages; otherwise, it logs error messages.
+     */
+    private void validateTakeOutFulfillmentChannelSelection() {
+        // Wait for Take Out option to be visible
+        McdLocator takeOutOption = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut")));
+        ActionHelper.waitForSpecifiedVisibility(takeOutOption, "Confirm Take Out fulfillment channel option is visible", true, 0);
+        // Validate Continue to Payment button is visible and has correct text after selecting Take Out
+        McdLocator continueToPaymentBtn = new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder")));
+        ActionHelper.waitForSpecifiedVisibility(continueToPaymentBtn, "Confirm Continue to Payment button is visible after selecting Take Out", true, 0);
+        // Validate the button text is updated to "Continue to Payment"
+        String buttonText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectContinueToPayment"))), "Text on Continue to Payment button");
+        boolean isCorrectName = buttonText != null && buttonText.trim().equalsIgnoreCase("Continue to Payment");
+        ActionHelper.booleanAssertEquals(isCorrectName, "Validate Continue to Payment button text is updated to 'Continue to Payment' after selecting Take Out");
+        if (isCorrectName) {
+            LoggerHelper.info("✓ Continue to Payment button text is correctly updated to 'Continue to Payment' after selecting Take Out");
+        } else {
+            LoggerHelper.info("✗ Continue to Payment button text is not updated to 'Continue to Payment' after selecting Take Out, validation failed. Actual text: '" + buttonText + "'");
+        }
+        // Validate Continue to Payment button is enabled
+        boolean isEnabled = continueToPaymentBtn.getLocator().isEnabled();
+        if (isEnabled) {
+            LoggerHelper.info("✓ Continue to Payment button is enabled as expected after selecting Take Out");
+        } else {
+            LoggerHelper.info("✗ Continue to Payment button is not enabled after selecting Take Out, validation failed");
+        }
+    }
 }

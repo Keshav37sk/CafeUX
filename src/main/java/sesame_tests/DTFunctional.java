@@ -1137,7 +1137,22 @@ public class DTFunctional {
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
-	}
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86349_GATRT_15590_Validate_MainMenu_Buttons_When_Order_Is_Active() {
+        LoggerHelper.setTestName("CTR-T86349 GATRT-15590 [SES-23016]- Next - POS DT - Validate Main Menu buttons when order is active");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateMainMenuButtonWithPromoOrderBtn();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
 	@Test(groups = { "functional" })
 	public void CTR_T86967_GATRT_15651_DT_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
