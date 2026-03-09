@@ -1199,4 +1199,40 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
+
+	@Test(groups = { "functional" })
+	public void CTR_T86968_GATRT_15652_DT_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
+		LoggerHelper.setTestName("CTR_T86968 GATRT-15652 [SES-24566][AC#3][DT Order]-Validate that crew should be able to apply multiple Gift Certificates successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.validateSubmitOrderStatusOnPopup();
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.applyGiftCertificate("$1");
+		page.applyGiftCertificate("$1");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87049_GATRT_15688_validate_lane_selection_popup_should_be_displayed_before_accessing_mobile_recall_page() {
+		LoggerHelper.setTestName("CTR-T87049,GATRT-15688 [SES-26022][AC#2][Mobile Order]-Validate that lane selection popup should be displayed before accessing the mobile recall page");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.clickEnterMobileOrLoyaltyCodeButton();
+		page.validateLaneSelectionPopUp();
+		page.selectLaneFromPopUpWindow("Lane1");
+		page.closeLoyaltyCodePopup();
+		page.selectProduct("Big Mac");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 }
