@@ -460,7 +460,12 @@ public class POSActionsBase {
 		selectEatIn();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible",
 				true, 5000);
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Setect Table Tag", 3000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table Tag", 3000);
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterTableTag"))), "Enter Tag ID screen is visible", true, 0);
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmTagIdDisabled"))), "Confirm Tag ID button is initially disabled", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))), "No Table Service Button is Visible", true, 0);
 
 		enterTableNumber(tableNumber);
 	}
@@ -483,6 +488,7 @@ public class POSActionsBase {
 		}
 		// Enter the number on numpad
 		enterNumberOnNumPad(tableNumber);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Enter Tag ID text box with -(x)  icon Is Visible", true, 3000);
 
 		// Wait for and click Confirm Tag ID button
 		clickConfirmTagId();
@@ -2718,15 +2724,16 @@ public class POSActionsBase {
 	 *          </pre>
 	 */
 	public void selectProduct(String productName) {
-		String buttonId = " (//div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "'])[1]";
+	    //TODO Keeping inline locator for Backup
+		//String buttonId = " (//div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "'])[1]";
+	    String buttonId="(//h2[text()='"+productName+"'])[1]";
 		LoggerHelper.info("Looking for button with ID: " + buttonId);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(buttonId)), "Confirm button for product '" + productName + "' is present",
 				true, 2000);
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected menu item: " + productName, 3000);
-//		//TODO recover this check
-//		ActionHelper.waitForSpecifiedVisibility(
-//				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
-//				"Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 2000);
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
+				"Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 2000);
 		// If there are sub-product choices, select the first available option
 		selectSubProductORChoices();
 	}
@@ -2998,7 +3005,7 @@ public class POSActionsBase {
 					LoggerHelper.info("Cookie selection status: " + selectedCount + " of " + totalCount + " cookies selected");
 
 					// Click on Select Cookie button to open cookie selection
-					ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+					ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
 							"Clicked on Select Default Cookie button", 3000);
 
 					// Select cookies until the required count is reached
@@ -3193,7 +3200,9 @@ public class POSActionsBase {
 	 * @param productName the name of the product to select
 	 */
 	public void selectProductWithoutSubProductORChoices(String productName) {
-		String buttonId = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']";
+		//TODO keeping inline Locator for Backup
+		//String buttonId = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']";
+		String buttonId="(//h2[text()='"+productName+"'])[1]";
 		LoggerHelper.info("Looking for button with ID: " + buttonId);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(buttonId)), "Confirm button for product '" + productName + "' is present",
 				true, 0);
@@ -3211,7 +3220,7 @@ public class POSActionsBase {
 	}
 
 	public void selectFlavor(String flavorName) {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.selectFlavor"))), "Select Flavor is visible", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.selectFlavor"))), "Select Flavor is visible", true, 3000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))),
 				"Clicked on flavor option: " + flavorName);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectedItemProductOnSalesPanel"))),

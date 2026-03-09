@@ -217,7 +217,7 @@ public class DTFunctional {
 		page.selectLane("Lane 1");
 		page.selectProduct("Big Mac", "Sandwiches");
 		page.selectSize("L");
-		page.selectProduct("Medium Minute Maid Orange Juice", "Drinks");
+		page.selectProduct("Minute Maid Orange Juice", "Drinks");
 		page.confirmAndSubmitOrder(true);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
@@ -263,7 +263,7 @@ public class DTFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.selectProduct("Small Premium Roast Coffee");
+		page.selectProduct("Premium Roast Coffee");
 		page.validateCustomizationPanel("Add", true, false, true, false); // true = validate Show More button
 		page.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
 		page.confirmAndSubmitOrder(false);
@@ -274,21 +274,21 @@ public class DTFunctional {
 	}
 
 	@Test(groups = { "functional" })
-	public void CTR_T85087_validate_McCafeand_short_cut_quantity_POS_DT() {
+	public void CTR_T85087_validate_McCafe_and_short_cut_quantity_POS_DT() {
 		LoggerHelper.setTestName("CTR_T85087,GATRT-15558 Validate McCafe and short cut quantity POS DT");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectCategory("McCafé");
-		page.selectProductWithoutSubProductORChoices("Small Latte");
-		page.selectTempType("Cold");
+		page.selectProductWithoutSubProductORChoices("Latte");
 		page.selectFlavor("French Vanilla Syrup");
-		page.selectProductWithoutSubProductORChoices("Small Mocha***");
+		page.selectTempType("Cold");
+		page.selectProductWithoutSubProductORChoices("Mocha");
 		page.selectTempType("Hot");
 		page.selectFlavor("Plain");
 		page.selectFlavor("Whipped Cream");
 		page.productQuantity("5");
-		page.selectProductWithoutSubProductORChoices("Medium Americano");
+		page.selectProductWithoutSubProductORChoices("Americano");
 		page.confirmAndSubmitOrder(true);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
@@ -401,7 +401,7 @@ public class DTFunctional {
 		page.selectDaypart("Lunch");
 		page.selectCategory("Sandwiches");
 		page.selectProduct("Big Mac", "Sandwiches");
-		page.selectProduct("Medium Coke", "Drinks");
+		page.selectProduct("Coke", "Drinks");
 		page.validateAllProductPrices();
 		page.confirmAndSubmitOrder(false);
 		page.navigateToPagePreferences();
@@ -473,7 +473,7 @@ public class DTFunctional {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectCategory("McCafé");
-		page.selectProductWithoutSubProductORChoices("Small Latte");
+		page.selectProductWithoutSubProductORChoices("Latte");
 		page.missingItemAlert();
 		page.selectTempType("Cold");
 		page.selectFlavor("French Vanilla Syrup");
@@ -491,7 +491,7 @@ public class DTFunctional {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectCategory("McCafé");
-		page.selectProductWithoutSubProductORChoices("Small Latte");
+		page.selectProductWithoutSubProductORChoices("Latte");
 		page.selectTempType("Hot");
 		page.selectFlavor("Caramel Syrup");
 		page.selectCustomization("Item", "Add", "ADD", "Sugar");
@@ -509,7 +509,7 @@ public class DTFunctional {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectCategory("McCafé");
-		page.selectProductWithoutSubProductORChoices("Medium Macchiato***");
+		page.selectProductWithoutSubProductORChoices("Macchiato");
 		page.missingItemAlert();
 		page.selectTempType("Cold");
 		page.selectFlavor("Caramel Syrup");
@@ -815,7 +815,7 @@ public class DTFunctional {
 		page.selectProduct("Quarter Pounder with Cheese");
 		page.selectCustomization("Item", "Add", "EXTRA", "American Cheese","Pickle");
 		page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
-		page.selectProduct("Medium Vanilla Shake");
+		page.selectProduct("Vanilla Shake");
 		page.selectCustomization("Item", "Add", "EXTRA", "Whipped Cream");
 		page.selectCustomization("Item", "Add", "ADD", "Pink Whipped Cream");
 		page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
@@ -840,7 +840,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac Meal", "Meals", "Lunch", "5");
-        page.selectProduct("Medium Coke", "Drinks", "Lunch", "4");
+        page.selectProduct("Coke", "Drinks", "Lunch", "4");
         page.confirmAndSubmitOrder(false);
         page.validatePreviousOrderInfo();
         page.selectMultiOrder();
@@ -898,10 +898,10 @@ public class DTFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.selectProduct("Medium Vanilla Shake", "Sweets");
+		page.selectProduct("Vanilla Shake", "Sweets");
 		page.productQuantity("7");
 		page.incrementQuantityStepper();
-		page.selectProduct("Small Mocha***", "McCafé");
+		page.selectProduct("Mocha", "McCafé");
 		page.selectTempType("Hot");
 		page.selectFlavor("Plain");
 		page.selectCustomization("Item", "Add", "ADD", "Sugar");
@@ -924,7 +924,7 @@ public class DTFunctional {
 		page.selectContinueToPaymentDT();
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
-		page.selectProduct("Medium Minute Maid Orange Juice", "Drinks");
+		page.selectProduct("Minute Maid Orange Juice", "Drinks");
 		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
@@ -952,7 +952,7 @@ public class DTFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.selectProduct("Small Latte", "McCafé");
+		page.selectProduct("Latte", "McCafé");
 		page.validateSizesOnCustomizationPanel();
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
@@ -1062,13 +1062,13 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectCategory("Drinks");
-        page.selectProduct("Medium Coke");
+        page.selectProduct("Coke");
         page.selectDrinkSizeAndValidateOnSalesPanel("Small", "Small", "Coke");
         page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
         page.selectDrinkSizeAndValidateOnSalesPanel("Child", "Extra Small", "Coke");
         page.selectDrinkSizeAndValidateOnSalesPanel("Senior", "Senior", "Coke");
-        page.selectCategory("McCafÃ©");
-        page.selectProductWithoutSubProductORChoices("Small Latte");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Latte");
         page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Latte");
         page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Latte");
         page.selectTempType("Cold");
