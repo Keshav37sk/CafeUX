@@ -107,6 +107,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac");
+		page.selectProduct("Big Mac");
 		page.validateCustomizationPanel("Add", true,true,true,true);  // true = validate Show More button
 		page.selectCustomization("Item","Add","EXTRA","Mac Sauce","Shredded Lettuce");
 		page.selectTakeout();
@@ -184,7 +185,7 @@ public class FCFunctional {
 		LoggerHelper.setTestName("CTR-T86836_GATRT-15628_[SES-25993][AC#14][FC Order]Grill Customization-: Validate toggling between grilling instruction pages using Show More button");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectProduct("Small Premium Roast Coffee");
+		page.selectProduct("Premium Roast Coffee");
 		page.validateCustomizationPanel("Add", true,false,true,false);  // true = validate Show More button
 		page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
 		page.selectTakeout();
@@ -306,7 +307,7 @@ public class FCFunctional {
 		page.selectSize("L");
 		page.selectCoke();
 		page.validateUpdatedSizeProductInOrderList();
-		page.selectProduct("Medium Sprite");
+		page.selectProduct("Sprite");
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
@@ -317,8 +318,8 @@ public class FCFunctional {
 		LoggerHelper.setTestName("CTR T102539 McCafe Quantity Stepper should displayed");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectCategory("McCafÃ©");
-		page.selectProduct("Small Premium Roast Coffee");
+		page.selectCategory("McCafé");
+		page.selectProduct("Premium Roast Coffee");
 		page.validateCustomizationPanel("Add", true,false,true,false);
 		page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
 		page.validateQuantityStepperDisplayed();
@@ -385,7 +386,7 @@ public class FCFunctional {
 		LoggerHelper.setTestName("CTR-T87381-GATRT-15802-[SES-26979] Verify QTY key applies to add-on selections");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectProduct("Small Premium Roast Coffee", "Drinks");
+		page.selectProduct("Premium Roast Coffee", "Drinks");
 		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Cream");
 		page.validateQuantityResetAfterProductSelection();
 		page.selectTakeout();
@@ -399,7 +400,7 @@ public class FCFunctional {
 		LoggerHelper.setTestName("CTR-T87382-GATRT-15803-[SES-26979] Verify QTY key applies to multiple add-ons");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectProduct("Small Premium Roast Coffee", "Drinks");
+		page.selectProduct("Premium Roast Coffee", "Drinks");
 		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Cream");
 		page.selectCustomizationWithQuantity("Add", "ADD",  "3", "Sugar");
 		page.validateQuantityResetAfterProductSelection();
