@@ -460,7 +460,12 @@ public class POSActionsBase {
 		selectEatIn();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible",
 				true, 5000);
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Setect Table Tag", 3000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table Tag", 3000);
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterTableTag"))), "Enter Tag ID screen is visible", true, 0);
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmTagIdDisabled"))), "Confirm Tag ID button is initially disabled", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))), "No Table Service Button is Visible", true, 0);
 
 		enterTableNumber(tableNumber);
 	}
@@ -483,6 +488,7 @@ public class POSActionsBase {
 		}
 		// Enter the number on numpad
 		enterNumberOnNumPad(tableNumber);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Enter Tag ID text box with -(x)  icon Is Visible", true, 3000);
 
 		// Wait for and click Confirm Tag ID button
 		clickConfirmTagId();
