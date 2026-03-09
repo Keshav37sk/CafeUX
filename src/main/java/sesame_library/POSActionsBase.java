@@ -4659,6 +4659,14 @@ public class POSActionsBase {
             LoggerHelper.info("✓ Add Items button is disabled as expected");
         }
     }
+	public void validateCardPaymentPopup(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))), "Clicked on Credit/Debit/Gift Card button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))), "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000); //Pop-up is taking time load and validate and hence added wait
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentModalPopup"))),
+				"Payment modal popup is visible ", true, 50000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cancelPaymentButton"))), "Clicked on Cancel button on payment popup");
+	}
+
 
     /* Validates that when the "Take Out" fulfillment channel option is selected, the "Continue to Payment" button is updated accordingly (e.g., enabled and with the correct text).
      * It checks for the visibility of the Take Out option, clicks on it if it's not already selected, and then validates that the Continue to Payment button is enabled and has the expected text.
@@ -4688,4 +4696,5 @@ public class POSActionsBase {
             LoggerHelper.info("✗ Continue to Payment button is not enabled after selecting Take Out, validation failed");
         }
     }
+
 }

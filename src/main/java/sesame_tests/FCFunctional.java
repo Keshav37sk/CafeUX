@@ -884,4 +884,19 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
     }
+
+	@Test(groups = {"functional"})
+	public void CTR_T87041_GATRT_15686_Validate_Promotion_Not_Applied_During_Order_Building() {
+		LoggerHelper.setTestName("CTR_T87041 GATRT-15686 - SES-25790 - Validate Promotion Not Applied During Order Building");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.promotionNotApplied("1", "Big Mac");
+		page.selectProduct("Big Mac");
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
