@@ -568,6 +568,7 @@ public class POSActionsBase {
 	/**
 	 * BBI-T10, BBI-T3 Takeout on POS
 	 */
+	@Deprecated
 	public void takeOutTotal() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.takeOut"))), "Take-out Button");
 	}
@@ -1311,13 +1312,14 @@ public class POSActionsBase {
 	}
 
 	public void selectTakeout() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
 //        if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
 //            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
 //            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
 //                    "Confirm Continue to payment button is visible ", true, 0);
 //        } else
 //        if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+//		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
 		// validateTakeOutFulfillmentChannelSelection(); //TODO this method doesn't
 		// work. it verifies take out text, but remaining logic will fail
 //        }
