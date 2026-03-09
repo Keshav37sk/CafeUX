@@ -1203,7 +1203,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86968_GATRT_15652_DT_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
-		LoggerHelper.setTestName("CTR_T86968 GATRT-15652 [[SES-24566][AC#3][DT Order]-Validate that crew should be able to apply multiple Gift Certificate successfully");
+		LoggerHelper.setTestName("CTR_T86968 GATRT-15652 [SES-24566][AC#3][DT Order]-Validate that crew should be able to apply multiple Gift Certificates successfully");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
