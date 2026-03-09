@@ -913,4 +913,20 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T87011_GATRT_15675_Promotion_should_be_removed_when_item_quantity_for_qualified_promotion_is_reduced() {
+		LoggerHelper.setTestName("CTR_T87011 GATRT-15675 [SES-30144] Validate Promotion should be removed when item quantity for qualified promotion is reduced .");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Big Mac");
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.validateReduceThePromoQuantity();
+		page.promotionNotApplied("1","Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
