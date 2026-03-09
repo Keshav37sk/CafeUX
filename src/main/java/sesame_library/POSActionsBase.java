@@ -4702,15 +4702,13 @@ public class POSActionsBase {
 		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page,commonUtils.replaceParamValues("sesameUX.discountType",Discount),"cursor", "not-allowed"), "Validate Discount  button Disabled on sales panel");
 	}
 
-	public void mobileOrderRecallAndCodeEntry(){
+	public void clickEnterMobileOrLoyaltyCodeButton(){
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterLoyaltyCode"))), "Clicked on Enter Mobile/Loyalty Code button on customization screen");
 
 	}
 
 	public void closeLoyaltyCodePopup(){
-		ActionHelper.waitAndClickOptionsTimeout(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))),
-				"Closed Loyalty code window", 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))),"Closed Loyalty code window");
 	}
 
 }

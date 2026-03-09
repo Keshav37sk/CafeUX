@@ -1224,7 +1224,7 @@ public class DTFunctional {
 		LoggerHelper.setTestName("CTR-T87049,GATRT-15688 [SES-26022][AC#2][Mobile Order]-Validate that lane selection popup should be displayed before accessing the mobile recall page");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
-		page.mobileOrderRecallAndCodeEntry();
+		page.clickEnterMobileOrLoyaltyCodeButton();
 		page.validateLaneSelectionPopUp();
 		page.selectLaneFromPopUpWindow("Lane1");
 		page.closeLoyaltyCodePopup();
