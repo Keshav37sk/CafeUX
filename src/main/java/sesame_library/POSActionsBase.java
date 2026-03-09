@@ -4700,4 +4700,9 @@ public class POSActionsBase {
         }
     }
 
+	public void validateDiscountDisableButton(String Discount){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", Discount))), "Validate discount " + Discount + "button is disabled",true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page,commonUtils.replaceParamValues("sesameUX.discountType",Discount),"cursor", "not-allowed"), "Validate Discount  button Disabled on sales panel");
+	}
+
 }
