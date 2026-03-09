@@ -317,7 +317,7 @@ public class FCFunctional {
 		LoggerHelper.setTestName("CTR T102539 McCafe Quantity Stepper should displayed");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
-		page.selectCategory("McCafé");
+		page.selectCategory("McCafÃ©");
 		page.selectProduct("Small Premium Roast Coffee");
 		page.validateCustomizationPanel("Add", true,false,true,false);
 		page.selectCustomization("Item", "Add","ADD","Cream","Sugar");
@@ -791,6 +791,23 @@ public class FCFunctional {
 		page.selectProduct("Big Mac");
 		page.selectProduct("Big Mac");
 		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+	@Test(groups = {"functional"})
+	public void CTR_T87003_Validate_that_Gift_Certificate_is_removed_after_modifying_order() {
+		LoggerHelper.setTestName("CTR-T87003 - GATRT-15667 [SES-24607][AC#7][FC Order]{Gift Certificate] -Validate that Gift Certificate is removed after modifying order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.applyGiftCertificate("$1");
+		page.clickOrderHeaderMenuButton();
+		page.clickEditOrderButton();
+		page.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
