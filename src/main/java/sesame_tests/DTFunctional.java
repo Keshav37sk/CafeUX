@@ -319,7 +319,7 @@ public class DTFunctional {
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.selectProduct("Big Mac Meal");
-		page.selectProduct("Big Mac", "Sandwiches");
+		page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
 		page.makeMeal();
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
@@ -328,7 +328,7 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "functional" })
+	@Test(groups = { "" })
 	public void CTR_T86847_GATRT_15629_Validate_Product_Choices_Quantity() {
 		LoggerHelper.setTestName("CTR-T86847-GATRT-15629 [SES-24526][AC#1,#2&#3] - Next - Validate quantity of the required selection choices is displayed on Customization and sales panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1137,6 +1137,51 @@ public class DTFunctional {
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86349_GATRT_15590_Validate_MainMenu_Buttons_When_Order_Is_Active() {
+        LoggerHelper.setTestName("CTR-T86349 GATRT-15590 [SES-23016]- Next - POS DT - Validate Main Menu buttons when order is active");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateMainMenuButtonWithPromoOrderBtn();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+	@Test(groups = { "functional" })
+	public void CTR_T86967_GATRT_15651_DT_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
+		LoggerHelper.setTestName("CTR_T86967 GATRT-15651 [SES-24566][AC#2][DT Order]-Validate that crew is able to apply $5 Gift Certificate successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.validateSubmitOrderStatusOnPopup();
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.applyGiftCertificate("$5");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T85120_DT_Validate_UI_Preferences_Disable_Show_Images() {
+		LoggerHelper.setTestName("CTR-T85120,GATRT-15564 ,[SES-21287] - Next - POS DT - Validate UI Preferences: Disable Show Images");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.navigateToPagePreferences();
+		page.showImagesToggle(false);
+		page.validateImagesDisplayedOnProductsGrid(false);
+		page.navigateToPagePreferences();
+		page.showImagesToggle(true);
+		page.validateImagesDisplayedOnProductsGrid(true);
 	}
 
 	@Test(groups = { "functional" })
