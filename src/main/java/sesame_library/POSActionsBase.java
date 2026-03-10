@@ -2063,7 +2063,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.additionalDiscountOkBtn"))), "Clicked on  Ok Button");
 
 		//Validate Meal Type Should not be visible on Sales Panel Total
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountSectionSalesPanel",mealType))),"Confirmed - Meal Type -"+ mealType +" is not visible on Sales panel", false, 0);;
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountSectionSalesPanel", mealType))), "Confirmed - Meal Type -" + mealType + " is not visible on Sales panel", false, 0);
 
 	}
 
