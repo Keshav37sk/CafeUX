@@ -1000,5 +1000,30 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = { "functional" })
+	public void CTR_T86540_GATRT_16136_No_Tax_Cannot_Applied_With_Crew_Meal() {
+		LoggerHelper.setTestName("CTR-T86540 GATRT-16136 [SES-24423][AC#7]FC Order -No Tax can not be applied with Crew Meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnNoTax();
+		page.validateNoTaxNotCombinedWithOtherDiscounts("Crew Meal");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86543_GATRT_16139_Crew_Meal_Discount() {
+		LoggerHelper.setTestName("CTR-T86543 GATRT-16139 [SES-24423][AC#1,AC#2,AC#3) Sesame Next UI _FC order:- Validate Crew meal discount in an order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnCrewMeal();
+		page.navigateToOrderTakingFC();
+	}
 
 }
