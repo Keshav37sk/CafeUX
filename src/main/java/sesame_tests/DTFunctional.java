@@ -11,6 +11,7 @@ import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.Properties;
 
 public class DTFunctional {
@@ -1233,6 +1234,21 @@ public class DTFunctional {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87172_GATRT_15740_DT_Mobile_Cancel_button_takes_to_Mobile_order_recall_screen() throws IOException, InterruptedException {
+		LoggerHelper.setTestName("CTR-T87172_GATRT-15740_[SES-25946]_Validate that selecting Cancel button or X takes back to mobile order recall screen");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.injectMobileOrder("storeOrder","ProdInfo.xml");
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.enterMobileCodeAndSubmitOrder();
+		page.submitMobileOrderAndValidate();
+		page.navigateToOrderRecall();
+		page.validateCancelOrderOnRecallOrderPage();
+		page.finalizeMobileOrderPaymentDT();
 		page.navigateToOrderTakingDT();
 	}
 }
