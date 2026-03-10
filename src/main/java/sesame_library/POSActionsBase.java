@@ -4579,7 +4579,7 @@ public class POSActionsBase {
 
     public void clickOnQuantityStepper() {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
-                "Clicked on qunatity stepper button to increase quantity ", 3000);
+                "Clicked on quantity stepper button to increase quantity ", 3000);
 
     }
 
