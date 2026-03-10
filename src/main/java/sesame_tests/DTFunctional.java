@@ -900,7 +900,7 @@ public class DTFunctional {
 		page.selectLane("Lane 1");
 		page.selectProduct("Vanilla Shake", "Sweets");
 		page.productQuantity("7");
-		page.incrementQuantityStepper();
+		page.clickOnQuantityStepper();
 		page.selectProduct("Mocha", "McCafé");
 		page.selectTempType("Hot");
 		page.selectFlavor("Plain");
@@ -1244,6 +1244,30 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
         page.clickMyMMenuButton();
         page.validateMyMButtonMobileOrderFunctionality("Lane1");
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "functional" })
+    public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
+        LoggerHelper.setTestName("CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Root Beer");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Diet Coke");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Fanta Orange");
+        page.clickQuantityStepper("Big Mac Meal", "increment", "2");
+        page.selectValidDrinkForMeal("Fanta Orange");
+        page.validateProductCountUpdated("Big Mac Meal", "2");
+        page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
+        page.validateProductCountUpdated("Big Mac Meal", "1");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 }
