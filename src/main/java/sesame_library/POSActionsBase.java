@@ -2051,7 +2051,7 @@ public class POSActionsBase {
 		String mealButtonProperty = switch (mealType.toLowerCase().replace(" ", "")) {
 			case "crewmeal" -> "sesameUX.crewMealBtn";
 			case "managermeal" -> "sesameUX.managerMealBtn";
-			default -> throw new IllegalArgumentException("Invalid meal type: " + mealType);
+			default -> "Invalid meal type: " + mealType;
 		};
 		//click on the specified meal button
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(mealButtonProperty))),
@@ -2070,7 +2070,7 @@ public class POSActionsBase {
 		String mealButtonProperty = switch (mealType.toLowerCase().replace(" ", "")) {
 			case "crewmeal" -> "sesameUX.crewMealBtn";
 			case "managermeal" -> "sesameUX.managerMealBtn";
-			default -> throw new IllegalArgumentException("Invalid meal type: " + mealType);
+			default -> "Invalid meal type: " + mealType;
 		};
 		//click on the specified meal button
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(mealButtonProperty))),
