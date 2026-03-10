@@ -1235,4 +1235,24 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
+    @Test(groups = { "functional" })
+    public void CTR_T87145_GATRT_15726_Validate_Promo_Item_Functionality() {
+        LoggerHelper.setTestName("CTR-T87145 - GATRT-15726 : [SES-25806][DT Order] Validate promo item functionality");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(2);
+        page.selectFirstPromoItemList();
+        page.validatePromoPriceTag();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
