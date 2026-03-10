@@ -4764,7 +4764,7 @@ public class POSActionsBase {
 	}
 
 	public void validateAutoSubmittedOrderExceedingValue() {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "Oder submission message has been displayed on the screen", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "Order submission message has been displayed on the screen", true, 0);
 	}
 
 	/**

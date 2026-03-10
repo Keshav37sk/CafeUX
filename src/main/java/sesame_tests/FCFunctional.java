@@ -970,8 +970,8 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T87002_Validate_manager_approval_is_required_when_the_change_amount_exceeds_the_configured_maxAllowed_threshold() {
-		LoggerHelper.setTestName("CTR-T87002 - GATRT-15666 [SES-24607] - Validate that manager approval is required when the change amount exceeds the configured maxAllowed threshold");
+	public void CTR_T87002_Validate_manager_approval_is_not_required_when_the_change_amount_exceeds_the_configured_maxAllowed_threshold() {
+		LoggerHelper.setTestName("CTR-T87002 - GATRT-15666 [SES-24607] - Validate that manager approval is not required when the change amount exceeds the configured maxAllowed threshold");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
