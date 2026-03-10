@@ -4936,13 +4936,46 @@ public class POSActionsBase {
 				"Loyalty code window closed successfully", true, 0);
 	}
 
-    public void validateMakeMealButtonApplicable(String productName, boolean makeMealApplicable) {
-        if (makeMealApplicable) {
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is applicable for  " + productName + " product", makeMealApplicable, 0);
-        } else {
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is not applicable for " + productName + " product", makeMealApplicable, 0);
-        }
-    }
+	public void validateMakeMealButtonApplicable(String productName, boolean makeMealApplicable) {
+		if (makeMealApplicable) {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is applicable for  " + productName + " product", makeMealApplicable, 0);
+		} else {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is not applicable for " + productName + " product", makeMealApplicable, 0);
+		}
+	}
+
+	/**
+	 * Validates sales panel state when item is added but fulfillment channel is not yet selected.
+	 * Verifies that:
+	 * - Item is added to sales panel
+	 * - Customization panel is displayed
+	 * - Subtotal is displayed at the bottom
+	 * - Eat In and Take Out buttons are displayed and clickable
+	 * - Submit button shows 'Select Channel' text and is in disabled state
+	 *
+	 * @param productName Name of the product to validate in sales panel
+	 */
+	public void validateSalesPanelWhenItemAddedBeforeFulfillment(String productName) {
+		// Validate item is added to sales panel
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),"Validate " + productName + " is added to sales panel", true, 0);
+
+		// Validate customization panel is displayed
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),"Validate customization panel is displayed", true, 0);
+
+		// Validate subtotal is displayed
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubTotalAmount"))),"Validate subtotal is displayed at the bottom", true, 0);
+
+		// Validate Eat In and Take Out buttons are displayed and clickable
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),"Validate Eat In button is displayed", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"), "cursor", "pointer"),"Validate Eat In button is clickable");
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),"Validate Take Out button is displayed", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "cursor", "pointer"),"Validate Take Out button is clickable");
+
+		// Validate Submit button has 'Select Channel' text and is disabled
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))),"Validate Submit button displays 'Select Channel' text", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectChannelButton"), "cursor", "auto"),"Validate Submit button is in disabled state");
+	}
 
     /* Validates the functionality of the MyM Mobile Order Recall and Code Entry screen when accessed from the sales panel.
      * It selects a lane number, confirms the selection, verifies that the MyM Mobile Order Recall and Code Entry screen is displayed, and then closes the screen to return to the sales panel.
