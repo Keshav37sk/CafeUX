@@ -968,4 +968,37 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86542_GATRT_16138_ManagerMeal_with_Other_Discounts() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T86542 GATRT-16138 [SES-24223][AC#8]- Next - Front Counter - Validate manager meal discount is not combined with any other discount");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectProduct("Big Mac");
+		page.selectProduct("Cheeseburger");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.validateMealDiscountNotCombinedWithOtherDiscounts("Crew Meal");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86541_GATRT_16137_ManagerMeal_with_No_Tax() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T86541 GATRT-16137 [SES-24223][AC#7]- Next - Front Counter - Validate manager meal discount is combined with 'No Tax'");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectProduct("Big Mac");
+		page.selectProduct("Cheeseburger");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.clickOnNoTax();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
 }
