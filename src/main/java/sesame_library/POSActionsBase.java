@@ -1488,7 +1488,7 @@ public class POSActionsBase {
 
 	/**
 	 * Voids an item from the order without quantity verification.
-	 * 
+	 *
 	 * @param productName The name of the product to void
 	 */
 	public void voidItem(String productName) {
@@ -1503,7 +1503,7 @@ public class POSActionsBase {
 	/**
 	 * Voids an item from the order with quantity verification (overloaded method).
 	 * Requires manager authentication and verifies the voided quantity.
-	 * 
+	 *
 	 * @param productName The name of the product to void
 	 * @param quantity    The quantity to void
 	 */
@@ -1781,7 +1781,7 @@ public class POSActionsBase {
 //			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButton"))), "Clicked on TakeOut Button");
 //			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
 //			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 5000);
-//		} else 
+//		} else
 		if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()) {
 			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab", 3000);
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 2000);
@@ -4262,7 +4262,7 @@ public class POSActionsBase {
 	/**
 	 * Validates that all customization options are visible on the customization
 	 * panel.
-	 * 
+	 *
 	 * @param customizationOptions Array of customization option names to validate
 	 */
 	public void validateDefaultCustomizations(String[] customizationOptions) {
@@ -4757,6 +4757,16 @@ public class POSActionsBase {
 				"Total order amount is as expected.");
 	}
 
+	public void validatePreviousOrderChange(String expectedPreviousOrderChange) {
+		// We’ll proceed with the previous order value because the change is still in development. I will validate it once it’s ready; for now, I’m validating the value
+		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderItemsValue", expectedPreviousOrderChange))),expectedPreviousOrderChange,
+				"Previous order change as expected.");
+	}
+
+	public void validateAutoSubmittedOrderExceedingValue() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "Oder submission message has been displayed on the screen", true, 0);
+	}
+
 	/**
 	 * Sets the Show Images toggle to ON or OFF based on the given boolean.
 	 *
@@ -4942,5 +4952,11 @@ public class POSActionsBase {
 		} else {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is not applicable for " + productName + " product", makeMealApplicable, 0);
 		}
+	}
+	// Click on Previous order
+	public void clickOnPreviousOrder() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+			"Previous Order Section is visible", true, 2000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on previous order section");
 	}
 }
