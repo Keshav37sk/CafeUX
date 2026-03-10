@@ -4936,4 +4936,11 @@ public class POSActionsBase {
 				"Loyalty code window closed successfully", true, 0);
 	}
 
+	public void validateMakeMealButtonApplicable(String productName, boolean makeMealApplicable) {
+		if (makeMealApplicable) {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is applicable for  " + productName + " product", makeMealApplicable, 0);
+		} else {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is not applicable for " + productName + " product", makeMealApplicable, 0);
+		}
+	}
 }
