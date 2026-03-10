@@ -968,4 +968,21 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = {"functional"})
+	public void CTR_T86910_remove_Item_After_Reaching_Reduction_limit() {
+		LoggerHelper.setTestName("[SES-26664]_CTR-T86910_GATRT-15645_Reduction_limit_reached_Manager_authorization_required");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+		page.selectProduct("Cheeseburger", "Sandwiches", "", "1");
+		page.voidItem( "Cheeseburger");
+		page.voidItem("Big Mac");
+		page.validateRemoveItemWithManagerAuth();
+		page.validateSalesPanelWithVoidItems();
+		page.eatInOrder("20");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
