@@ -968,4 +968,17 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86454_GATRT_15605_Validate_Submit_Button_Disabled_When_No_Channel_Selected() {
+		LoggerHelper.setTestName("CTR-T86454 - GATRT-15605 - [SES-23256][AC#1] - Next - Front Counter - Validate Submit button is disabled if no channel is selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.validateSalesPanelWhenItemAddedBeforeFulfillment("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+	}
 }
