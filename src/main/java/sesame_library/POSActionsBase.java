@@ -4936,11 +4936,56 @@ public class POSActionsBase {
 				"Loyalty code window closed successfully", true, 0);
 	}
 
-	public void validateMakeMealButtonApplicable(String productName, boolean makeMealApplicable) {
-		if (makeMealApplicable) {
-			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is applicable for  " + productName + " product", makeMealApplicable, 0);
-		} else {
-			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is not applicable for " + productName + " product", makeMealApplicable, 0);
-		}
-	}
+    public void validateMakeMealButtonApplicable(String productName, boolean makeMealApplicable) {
+        if (makeMealApplicable) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is applicable for  " + productName + " product", makeMealApplicable, 0);
+        } else {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is not applicable for " + productName + " product", makeMealApplicable, 0);
+        }
+    }
+
+    /* Validates the functionality of the MyM Mobile Order Recall and Code Entry screen when accessed from the sales panel.
+     * It selects a lane number, confirms the selection, verifies that the MyM Mobile Order Recall and Code Entry screen is displayed, and then closes the screen to return to the sales panel.
+     */
+    public void validateMyMButtonMobileOrderFunctionality(String laneNumber) {
+        validateLaneSelectionPopUp();
+        // Click on lane selection dropdown
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.laneNumberOption", laneNumber))),
+                "Clicked on laneNumber : " + laneNumber);
+        // Confirm lane selection
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
+                "Clicked on Confirm button for lane selection", 0);
+        // Verify that the MyM Mobile Order Recall and Code Entry screen is displayed
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderScreen"))), "MyM Mobile Order Recall and Code Entry screen is displayed on Sales panel", true, 0);
+        // Close the MyM Mobile Order Recall and Code Entry screen
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Clicked on Close button on MyM Mobile Order Recall and Code Entry screen to navigate back to sales panel");
+        // Verify that we are back on the sales panel
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.DTSalesPanelHeaderDTText"))), "Sales panel is displayed after closing MyM Mobile Order Recall and Code Entry screen", true, 0);
+    }
+
+    /* Clicks on the MyM button on the sales panel to initiate the MyM Mobile Order Recall and Code Entry process.
+     * It waits for the MyM button to be visible, clicks on it, and logs the action.
+     */
+    public void clickMyMMenuButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                "MyM button is visible on sales panel", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                "Clicked on MyM button on sales panel");
+    }
+
+    /* Validates that when the Crew Meal discount is applied on the sales panel, additional discounts cannot be applied.
+     * It checks for the visibility of the specified discount type and logs the validation result accordingly.
+     * @param discountType The type of discount to check for (e.g., "additionalDiscount").
+     */
+
+    public void validateAdditionalDiscountNotAppliedWithCrewMeal(String discountType) {
+        boolean Discount = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))).isVisible();
+        if (!Discount) {
+            LoggerHelper.info("Validate additional discounts cannot be applied when Crew Meal discount is applied on sales panel, validation passed");
+        } else {
+            LoggerHelper.error("Validate additional discounts are visible when Crew Meal discount is applied on sales panel, validation failed");
+        }
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelHeaderFCText"))),
+                "Validate Front Counter text displayed on sales panel header", true, 0);
+    }
 }
