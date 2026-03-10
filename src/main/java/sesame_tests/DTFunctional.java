@@ -1235,4 +1235,16 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87070_GATRT_15824_Validate_Lane_Requested_OnClick_MyM_Button() {
+        LoggerHelper.setTestName("CTR-T87070 GATRT-15824 [SES-26022][Mobile Order]-Validate the lane is requested when clicking on the ‘MyM’ button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.navigateToOrderTakingDT();
+        page.clickMyMMenuButton();
+        page.validateMyMButtonMobileOrderFunctionality("Lane1");
+        page.navigateToOrderTakingDT();
+    }
+
 }
