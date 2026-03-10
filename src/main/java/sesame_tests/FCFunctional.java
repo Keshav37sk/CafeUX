@@ -950,4 +950,22 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T104381_GATRT_16205_Validate_MakeAMeal_Not_Applicable_Ala_Carte_Items() {
+		LoggerHelper.setTestName("CTR-T104381 - GATRT-16205 [SES-28153] Validate Make it a meal option should not be available for Ala carte items.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Breakfast");
+		page.selectProduct("Folded Egg", "Other");
+		page.validateMakeMealButtonApplicable("Folded Egg", false);
+		page.selectProduct("Round Egg", "Other");
+		page.validateMakeMealButtonApplicable("Round Egg", false);
+		page.selectProduct("Roma Tomato - 3 Slices", "Other");
+		page.validateMakeMealButtonApplicable("Roma Tomato - 3 Slices", false);
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
