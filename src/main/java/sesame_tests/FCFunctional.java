@@ -1179,6 +1179,7 @@ public class FCFunctional {
         page.selectFirstPromoItemList();
         page.validatePromoPriceTag();
         page.validatePromoItemNotRemoved();
+        page.validateItemRemovedMessageNotDisplayed();
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
