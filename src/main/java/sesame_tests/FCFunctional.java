@@ -1068,4 +1068,50 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87002_Validate_manager_approval_is_not_required_when_the_change_amount_exceeds_the_configured_maxAllowed_threshold() {
+		LoggerHelper.setTestName("CTR-T87002 - GATRT-15666 [SES-24607] - Validate that manager approval is not required when the change amount exceeds the configured maxAllowed threshold");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.applyGiftCertificate("$5");
+		page.applyGiftCertificate("$5");
+		page.validateAutoSubmittedOrderExceedingValue();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87001_Verify_that_if_a_Gift_Certificate_exceeds_the_subtotal_or_due_amount_the_system_returns_the_correct_change() {
+		LoggerHelper.setTestName("CTR-T87001 - GATRT-15665 [SES-24607] Verify that if a Gift Certificate exceeds the subtotal or due amount, the system returns the correct change");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.applyGiftCertificate("$5");
+		page.applyGiftCertificate("$5");
+		page.validateAutoSubmittedOrderExceedingValue();
+		page.navigateToOrderTakingFC();
+		page.clickOnPreviousOrder();
+		page.validatePreviousOrderChange("$5.29");
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87004_Validate_that_Gift_Certificate_is_compatible_with_other_discounts() {
+		LoggerHelper.setTestName("CTR-T87004 - GATRT-15668 [SES-24607] - Validate that Gift Certificate is compatible with other discounts");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.applyGiftCertificate("$1");
+		page.addAmountOrPercentDiscount("Percent_Custom", "5");
+		page.cashierButton();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
 }
