@@ -1127,7 +1127,7 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = { "functional" })
 	public void CTR_T86544_GATRT_16140_ManagerMeal_With_Invalid_Credentials() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T86544 GATRT-16140 [SES-24223][AC#9]- Next - Front Counter - Validate manager meal discount is not applied if invalid credentials are entered");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
