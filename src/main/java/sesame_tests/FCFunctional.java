@@ -1114,4 +1114,31 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = { "functional" })
+	public void CTR_T86550_GATRT_16141_Promotion_Cannot_Be_Applied_With_Crew_Meal() {
+		LoggerHelper.setTestName("CTR-T86550 GATRT-16141 [SES-24423][AC#4] FC order -Validate that an error message is displayed when a Crew Meal is applied to an order that already has a promotion.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","2");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.validatePromotionNotCombinedWithMeal("Crew Meal");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "smoke" })
+	public void CTR_T86544_GATRT_16140_ManagerMeal_With_Invalid_Credentials() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T86544 GATRT-16140 [SES-24223][AC#9]- Next - Front Counter - Validate manager meal discount is not applied if invalid credentials are entered");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Cheeseburger");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.validateMealWithInvalidManagerCredentials("Manager Meal");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
 }
