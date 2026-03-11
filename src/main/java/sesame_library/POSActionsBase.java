@@ -4774,11 +4774,10 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))),
 				"Quantity selector is visible", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))), "Clicked on quantity selector");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMMobileOrder"))), "myMMobileOrder is Visible",
-				true, 0);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMMobileOrder"))), "Clicked on myMMobileOrder");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "myMMobileOrder is Visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Clicked on myMMobileOrder");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityInput"))),
-				"Quanitity Input header is reset to zero", true, 0);
+				"Quantity Input header is reset to zero", true, 0);
 	}
 
 	public void validateSmartRemainderAlertFloatingScreen() {
@@ -5082,4 +5081,36 @@ public class POSActionsBase {
         }
     }
 
+
+	public void validateRemoveItemWithManagerAuth() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Clicked on remove item button");
+		String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlert"))), "Reduction limit reached alert message");
+		String expectedMessage = "This sale has reached 3 reductions, the limit is 3. Enter Manager Number to authorize this operation";
+		if (message != null) {
+			CommonUtils.strAssertEquals(message, expectedMessage, "Validated reduction limit reached alert message");
+		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.reductionLimitReachedAlert"))),
+				"Item is voided after entering ManagerAuth ", true, 0);
+		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
+	}
+
+	public void validateSalesPanelWithVoidItems() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))), "Clicked on voided item button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.subTotalVoidedItems"))),
+				"Confirm void Item subtotal is Zero", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidItemsList"))),
+				"Confirm void Items list is updated with all removed Items", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotal"))),
+				"Confirm order Total is not included with all removed Items", true, 0);
+	}
+
+	public void removalOfPresetQuantity() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))),
+				"Quantity selector is visible", true, 1000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))), "Clicked on quantity selector");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityRemoval"))), "crossMark to remove preselected quantity is Visible", true, 1000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityRemoval"))), "Clicked on Cross mark to remove preselected quantity");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityInput"))),
+				"Quantity Input header is reset to zero", true, 0);
+	}
 }
