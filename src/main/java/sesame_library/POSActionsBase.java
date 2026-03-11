@@ -5132,7 +5132,7 @@ public class POSActionsBase {
 
 	public void selectAndValidatePromoItem(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectPromoItem", productName))), "Item selected from promo item list");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmSelectionButton"))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))),
 				"Selected " + productName + " From Promo Item List");
 	}
 
