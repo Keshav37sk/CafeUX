@@ -969,6 +969,63 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = { "functional" })
+	public void CTR_T86542_GATRT_16138_ManagerMeal_with_Other_Discounts() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T86542 GATRT-16138 [SES-24223][AC#8]- Next - Front Counter - Validate manager meal discount is not combined with any other discount");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectProduct("Big Mac");
+		page.selectProduct("Cheeseburger");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.validateMealDiscountNotCombinedWithOtherDiscounts("Crew Meal");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86541_GATRT_16137_ManagerMeal_with_No_Tax() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T86541 GATRT-16137 [SES-24223][AC#7]- Next - Front Counter - Validate manager meal discount is combined with 'No Tax'");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectProduct("Big Mac");
+		page.selectProduct("Cheeseburger");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.clickOnNoTax();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+	@Test(groups = { "functional" })
+	public void CTR_T86540_GATRT_16136_No_Tax_Cannot_Applied_With_Crew_Meal() {
+		LoggerHelper.setTestName("CTR-T86540 GATRT-16136 [SES-24423][AC#7]FC Order -No Tax can not be applied with Crew Meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnNoTax();
+		page.validateNoTaxNotCombinedWithOtherDiscounts("Crew Meal");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86543_GATRT_16139_Crew_Meal_Discount() {
+		LoggerHelper.setTestName("CTR-T86543 GATRT-16139 [SES-24423][AC#1,AC#2,AC#3) Sesame Next UI _FC order:- Validate Crew meal discount in an order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnCrewMeal();
+		page.navigateToOrderTakingFC();
+	}
+
     @Test(groups = {"functional"})
     public void CTR_T86555_GATRT_16143_ValidateAdditional_DiscountNotApplied_After_AppliedCrewMealDiscount() {
         LoggerHelper.setTestName("CTR-T86555 GATRT-16143 [SES-24423] FC Order - Validate additional discount should not be applied when selecting Crew Meal discount");

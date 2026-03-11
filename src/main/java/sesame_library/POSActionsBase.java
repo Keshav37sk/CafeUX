@@ -2046,6 +2046,42 @@ public class POSActionsBase {
 		}
 	}
 
+	public void validateMealDiscountNotCombinedWithOtherDiscounts(String mealType){
+		// mealType should be passed as "Crew Meal", "Manager Meal"  (case-insensitive)
+		String mealButtonProperty = getMealButtonProperty(mealType);
+		//click on the specified meal button
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(mealButtonProperty))),
+				"Clicked on " + mealType + " Button");
+		// perform validation for Additional Discount popup
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.additionalDiscountPopupMsg"))),
+				"Confirmed Message visible - Additional Discounts cannot be applied within the same order", true, 0);
+		// Click on Ok button of the popup
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.additionalDiscountOkBtn"))), "Clicked on  Ok Button");
+		//Validate Meal mealTypeType Should not be visible on Sales Panel Total
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountSectionSalesPanel",mealType.equalsIgnoreCase("Crew Meal")?"Employee Meal":mealType))),"Confirmed - Meal Type -"+ mealType +" is not visible on Sales panel", false, 0);;
+	}
+
+	public void validateNoTaxNotCombinedWithOtherDiscounts(String mealType){
+		// mealType should be passed as "Crew Meal", "Manager Meal"  (case-insensitive)
+		String mealButtonProperty = getMealButtonProperty(mealType);
+		//click on the specified meal button
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(mealButtonProperty))),
+				"Clicked on " + mealType + " Button");
+		// perform validation for Additional Discount popup
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.msgNoTaxCanNotApplyWithMeal"))),
+				"Confirmed Message visible -An Employee Discount is not allowed with a No Tax Order. ", true, 0);
+		//Validate Meal Type Should not be visible on Sales Panel Total
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountSectionSalesPanel",mealType.equalsIgnoreCase("Crew Meal")?"Employee Meal":mealType))),"Confirmed - Meal Type -"+ mealType +" is not visible on Sales panel", false, 0);;
+	}
+
+	private String getMealButtonProperty(String mealType) {
+		return switch (mealType.toLowerCase().replace(" ", "")) {
+			case "crewmeal" -> "sesameUX.crewMealBtn";
+			case "managermeal" -> "sesameUX.managerMealBtn";
+			default -> "Invalid meal type: " + mealType;
+		};
+	}
+
 	public void selectCustomization(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
 		// Click on customization type (e.g., "Add")
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
