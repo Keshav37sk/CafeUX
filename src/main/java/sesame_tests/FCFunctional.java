@@ -1116,6 +1116,42 @@ public class FCFunctional {
 
 
 	@Test(groups = {"functional"})
+	public void CTR_T86388_GATRT_15593_Validate_Fulfillment_Channel_Options_In_SalesPanel_When_Starting_Order() {
+		LoggerHelper.setTestName("CTR-T86388 - GATRT-15593: [SES-23160][AC#1] - Next - Front Counter - Validate fulfillment channel options in Sales Panel when starting an order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87201_GATRT_15745_Verify_Selecting_Channel_Updates_SalesPanel_And_Disables_SelectChannel_Button() {
+		LoggerHelper.setTestName("CTR-T87201 - GATRT-15745: [SES-23199] Verify that selecting channel updates sales panel and disables “Select Channel” button.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.validateSalesPanelWhenItemAddedBeforeFulfillment("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T102496_GATRT_16185_Validate_Missing_Item_not_Duplicated() {
+        LoggerHelper.setTestName("CTR-T102496 - GATRT-16185 [SES-30173]FC Order: Validate missing item is not duplicated");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMealWithoutChoice("Cheeseburger Happy Meal");
+        page.validateMissingItemsAreUnique();
+        page.selectToyButton();
+        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+	@Test(groups = {"functional"})
 	public void CTR_T87272_GATRT_15767_Validate_Notification_Displayed_When_No_FulfillmentChannel_Selected() {
 		LoggerHelper.setTestName("CTR-T87272 - GATRT-15767 - [SES-23257][AC#1][FC Channel]-Validate notification message displayed when no fulfillment channel is selected");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
