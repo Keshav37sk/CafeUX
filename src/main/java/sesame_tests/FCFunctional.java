@@ -1135,4 +1135,19 @@ public class FCFunctional {
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T102496_GATRT_16185_Validate_Missing_Item_not_Duplicated() {
+        LoggerHelper.setTestName("CTR-T102496 - GATRT-16185 [SES-30173]FC Order: Validate missing item is not duplicated");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMealWithoutChoice("Cheeseburger Happy Meal");
+        page.validateMissingItemsAreUnique();
+        page.selectToyButton();
+        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }
