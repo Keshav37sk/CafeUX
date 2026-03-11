@@ -4979,4 +4979,107 @@ public class POSActionsBase {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal is not applicable for " + productName + " product", makeMealApplicable, 0);
 		}
 	}
+
+	/**
+	 * Validates sales panel state when item is added but fulfillment channel is not yet selected.
+	 * Verifies that:
+	 * - Item is added to sales panel
+	 * - Customization panel is displayed
+	 * - Subtotal is displayed at the bottom
+	 * - Eat In and Take Out buttons are displayed and clickable
+	 * - Submit button shows 'Select Channel' text and is in disabled state
+	 *
+	 * @param productName Name of the product to validate in sales panel
+	 */
+	public void validateSalesPanelWhenItemAddedBeforeFulfillment(String productName) {
+		// Validate item is added to sales panel
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),"Validate " + productName + " is added to sales panel", true, 0);
+
+		// Validate customization panel is displayed
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),"Validate customization panel is displayed", true, 0);
+
+		// Validate subtotal is displayed
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubTotalAmount"))),"Validate subtotal is displayed at the bottom", true, 0);
+
+		// Validate Eat In and Take Out buttons are displayed and clickable
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),"Validate Eat In button is displayed", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"), "cursor", "pointer"),"Validate Eat In button is clickable");
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),"Validate Take Out button is displayed", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "cursor", "pointer"),"Validate Take Out button is clickable");
+
+		// Validate Submit button has 'Select Channel' text and is disabled
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))),"Validate Submit button displays 'Select Channel' text", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectChannelButton"), "cursor", "auto"),"Validate Submit button is in disabled state");
+	}
+
+    /* Validates the functionality of the MyM Mobile Order Recall and Code Entry screen when accessed from the sales panel.
+     * It selects a lane number, confirms the selection, verifies that the MyM Mobile Order Recall and Code Entry screen is displayed, and then closes the screen to return to the sales panel.
+     */
+    public void validateMyMButtonMobileOrderFunctionality(String laneNumber) {
+        validateLaneSelectionPopUp();
+        // Click on lane selection dropdown
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.laneNumberOption", laneNumber))),
+                "Clicked on laneNumber : " + laneNumber);
+        // Confirm lane selection
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
+                "Clicked on Confirm button for lane selection", 0);
+        // Verify that the MyM Mobile Order Recall and Code Entry screen is displayed
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderScreen"))), "MyM Mobile Order Recall and Code Entry screen is displayed on Sales panel", true, 0);
+        // Close the MyM Mobile Order Recall and Code Entry screen
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Clicked on Close button on MyM Mobile Order Recall and Code Entry screen to navigate back to sales panel");
+        // Verify that we are back on the sales panel
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.DTSalesPanelHeaderDTText"))), "Sales panel is displayed after closing MyM Mobile Order Recall and Code Entry screen", true, 0);
+    }
+
+    /* Clicks on the MyM button on the sales panel to initiate the MyM Mobile Order Recall and Code Entry process.
+     * It waits for the MyM button to be visible, clicks on it, and logs the action.
+     */
+    public void clickMyMMenuButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                "MyM button is visible on sales panel", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                "Clicked on MyM button on sales panel");
+    }
+
+    /* Validates that when the Crew Meal discount is applied on the sales panel, additional discounts cannot be applied.
+     * It checks for the visibility of the specified discount type and logs the validation result accordingly.
+     * @param discountType The type of discount to check for (e.g., "additionalDiscount").
+     */
+
+    public void validateAdditionalDiscountNotAppliedWithCrewMeal(String discountType) {
+        boolean Discount = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))).isVisible();
+        if (!Discount) {
+            LoggerHelper.info("Validate additional discounts cannot be applied when Crew Meal discount is applied on sales panel, validation passed");
+        } else {
+            LoggerHelper.error("Validate additional discounts are visible when Crew Meal discount is applied on sales panel, validation failed");
+        }
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelHeaderFCText"))),
+                "Validate Front Counter text displayed on sales panel header", true, 0);
+    }
+	public void validateCancelOrderOnRecallOrderPage(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
+				"Confirm Finalize Order Button is present", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Click on Finalize Order");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderPopup"))),
+				"Finalize order popup is displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cancelPaymentButton"))), "Click on Cancel Button on finalize order popup");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))),
+				"Order Recall screen is displayed", true, 0);
+	}
+
+    public void validatePromoItemModel(int numberOfItemOnSalesPanel) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))), "Validate 'Select the items you want to promo' heading displayed on promo item model", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoModelSubHeading"))), "Validate 'Select items from the cart to promo' heading displayed on promo item model", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))), "Validate Confirm Selection button visible on promo item model", true, 0);
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("fc.confirmPromoItemSelectionButton"), "cursor", "auto"), "Validate Confirm Selection button disabled on promo item model");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mainMenuBackButton"))), "Validate Cancel button visible on promo item model", true, 0);
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mainMenuBackButton"), "cursor", "pointer"), "Validate Cancel button clickable on sales panel");
+        ActionHelper.booleanAssertEquals(!page.getByLocator(prop.getProperty("sesameUX.currentItemPanel")).isVisible(), "Validate sales panel access is blocked");
+
+        for(int i=1; i <= numberOfItemOnSalesPanel; i++) {
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.promoItemsOnPromoModel", String.valueOf(i)) , "background", "rgba(0, 0, 0, 0)"), "Validate all promo item on promo model are not selected by default");
+        }
+    }
+
 }

@@ -1026,4 +1026,29 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+    @Test(groups = {"functional"})
+    public void CTR_T86555_GATRT_16143_ValidateAdditional_DiscountNotApplied_After_AppliedCrewMealDiscount() {
+        LoggerHelper.setTestName("CTR-T86555 GATRT-16143 [SES-24423] FC Order - Validate additional discount should not be applied when selecting Crew Meal discount");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.clickOnCrewMeal();
+        page.validateAdditionalDiscountNotAppliedWithCrewMeal("Percent_10");
+        page.navigateToOrderTakingFC();
+    }
+
+	@Test(groups = {"functional"})
+	public void CTR_T86454_GATRT_15605_Validate_Submit_Button_Disabled_When_No_Channel_Selected() {
+		LoggerHelper.setTestName("CTR-T86454 - GATRT-15605 - [SES-23256][AC#1] - Next - Front Counter - Validate Submit button is disabled if no channel is selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.validateSalesPanelWhenItemAddedBeforeFulfillment("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+	}
 }
