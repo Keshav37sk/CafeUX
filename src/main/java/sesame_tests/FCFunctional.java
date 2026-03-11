@@ -994,4 +994,12 @@ public class FCFunctional {
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86388_GATRT_15590_Validate_Fulfillment_Channel_Options_On_FC_Launch() {
+		LoggerHelper.setTestName("CTR-T86388 - GATRT-15590: [SES-23160][AC#1] - Next - Front Counter - Validate fulfillment channel options in Sales Panel when starting an order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+	}
 }
