@@ -5129,4 +5129,14 @@ public class POSActionsBase {
 			"Previous Order Section is visible", true, 2000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on previous order section");
 	}
+
+	public void selectAndValidatePromoItem(String productName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectPromoItem", productName))), "Item selected from promo item list");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmSelectionButton"))),
+				"Selected " + productName + " From Promo Item List");
+	}
+
+	public void validateSelectedPromoItemOnSalesPanel(String Quantity) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedPromoItemOnSalesPanel", Quantity))), "Validate selected promo item is displayed on sales panel", true, 0);
+	}
 }
