@@ -1114,4 +1114,22 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = { "functional" })
+	public void  CTR_T99864_GATRT_16168_After_trying_to_combine_manager_meal_discount_with_discounts_should_not_display_the_popup_discount_applied() {
+		LoggerHelper.setTestName(" CTR-T99864 GATRT-16168 [SES-29838] After trying to combine manager meal discount with $ or % discounts, should not display the popup \"discount applied\"");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.validateSalesPanelOnceFulfilmentSelected();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.clickDiscountButton();
+		page.additionalDiscountNotAppliedPopUP("Fixed_1");
+		page.additionalDiscountNotAppliedPopUP("Fixed_5");
+		page.cashierButton();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
 }

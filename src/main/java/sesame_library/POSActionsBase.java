@@ -5129,4 +5129,13 @@ public class POSActionsBase {
 			"Previous Order Section is visible", true, 2000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on previous order section");
 	}
+
+	public void additionalDiscountNotAppliedPopUP(String discountType) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))),
+				"Select discount type " + discountType);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.loginOkButton", discountType))),
+				"Additional Discount Not Applied pop-up is displayed when trying to apply " + discountType + " discount", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))),
+				"Clicked on OK button on Additional Discount Not Applied pop-up");
+	}
 }
