@@ -4014,6 +4014,10 @@ public class POSActionsBase {
 				commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectTableTag"), "background", "rgba(255, 188, 13, 0.4)"),
 				"Validate select channel button in disabled state");
 	}
+    public void validateSelectChannelButtonNotVisible(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))),
+                "Verify Select Channel Button is not displayed after selecting Fulfillment channel", false, 0);
+    }
 
 	public void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))), "Clicked takeout reset button");
@@ -5129,4 +5133,15 @@ public class POSActionsBase {
 			"Previous Order Section is visible", true, 2000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on previous order section");
 	}
+
+    public void validatePromoItemNotRemoved(){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))), "Selected Promo Item From Sales panel");
+        commonUtils.waitForMilliseconds(1000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Clicked on remove item button to remove promo item from sales panel" );
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoRemoveDialog"))), "Promo item remove confirmation dialog is displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.additionalDiscountOkBtn"))), "Clicked on OK button on promo item remove confirmation dialog");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+                "Validate selected promo item is not removed from sales panel", true, 0);
+    }
 }
+

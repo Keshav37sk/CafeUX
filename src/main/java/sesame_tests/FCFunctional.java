@@ -1125,8 +1125,27 @@ public class FCFunctional {
 		page.validateSelectChannelButton();
 		page.validateEatInAndTakeOutButtonDisplayed();
 		page.selectTakeout();
+        page.validateSelectChannelButtonNotVisible();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = { "functional" })
+    public void CTR_T104425_GATRT_16210_Validate_Promo_Item_Cannot_Be_Removed() {
+        LoggerHelper.setTestName("CTR-T104425 - GATRT-16210 : Validate Promo Item cannot be removed using remove item button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectFirstPromoItemList();
+        page.validatePromoPriceTag();
+        page.validatePromoItemNotRemoved();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }
