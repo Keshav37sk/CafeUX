@@ -1742,7 +1742,7 @@ public class POSActionsBase {
 				break;
 			case "authenticationHALOHILO":
 				commonUtils.waitForMilliseconds(1000);
-				String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authantication Message");
+				String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authentication Message");
 
 				managerAuthentication(message, "Please enter Manager Password to authorize this operation.",true);
 				break;
