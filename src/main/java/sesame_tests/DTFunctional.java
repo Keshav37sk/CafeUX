@@ -1305,6 +1305,23 @@ public class DTFunctional {
 		page.removalOfPresetQuantity();
 	}
 
+	@Test(groups = { "functional" })
+	public void CTR_T102620_GATRT_16189_DT_Should_store_order_and_go_back_on_back_click() {
+		LoggerHelper.setTestName("CTR-T102620 GATRT-16189 [SES-27134]- Next - POS DT - Should store order and go back on 'back click'");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.orderRecallScreenUIValidation();
+		page.selectContinueToPaymentDT();
+		page.clickBackArrowButton();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
     @Test(groups = { "functional" })
     public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
         LoggerHelper.setTestName("CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
