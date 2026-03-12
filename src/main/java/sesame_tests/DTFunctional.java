@@ -1399,7 +1399,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86909_GATRT_15644_Validate_Manager_Authentication_When_Reduction_Limit_Reached() {
-		LoggerHelper.setTestName("CTR-T86909-GATRT-15644 - [SES-26664][AC#1][DT Order]-A Manager Authentication popup appears with a message: “Reduction limit reached. Manager authorization required. ”when remove item after reaching reduction limit");
+		LoggerHelper.setTestName("CTR-T86909-GATRT-15644 - [SES-26664][AC#1][DT Order]-A Manager Authentication popup appears with a message: \"Reduction limit reached. Manager authorization required.\" when remove item after reaching reduction limit");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
