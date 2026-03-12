@@ -5347,7 +5347,7 @@ public class POSActionsBase {
 		}
 	}
 
-	public void validatePreviousOrderProductNotDisplayed(String productName) {;
+	public void validatePreviousOrderProductNotDisplayed(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderButton"))), "Clicked on previous order section");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderItems"))), "Previous Order list is Visible", true, 0);
 
@@ -5449,31 +5449,14 @@ public class POSActionsBase {
 	 */
 	public void validateItemNotAddedAsMeal(String productName) {
 		LoggerHelper.info("Validating that '" + productName + "' is added as single item, not as meal");
-
 		// Locator for the product in order list
 		String productLocatorKey = prop.getProperty("fc.orderList.product").replace("{productName}", productName);
 		McdLocator productLocator = new McdLocator(page.getByLocator(productLocatorKey));
-
 		// Wait for product to be visible in order list
 		ActionHelper.waitForSpecifiedVisibility(productLocator, "Waiting for product '" + productName + "' to be visible in order list", true, 0);
-
-		// Check that product is visible
-		boolean isProductVisible = ActionHelper.checkForElementVisibility(productLocator, 3000);
-		if (!isProductVisible) {
-			LoggerHelper.error("Product '" + productName + "' not found in order list");
-		}
-
-		// Locator for meal indicator icon (if present, item is a meal)
-		String mealIndicatorKey = prop.getProperty("fc.orderList.mealIndicator").replace("{productName}", productName);
-		McdLocator mealIndicatorLocator = new McdLocator(page.getByLocator(mealIndicatorKey));
-
 		// Check that meal indicator is NOT present
-		boolean isMealIndicatorPresent = ActionHelper.checkForElementVisibility(mealIndicatorLocator, 2000);
-		if (isMealIndicatorPresent) {
-			LoggerHelper.error("Product '" + productName + "' was added as a meal, but should be single item");
-		}
-
-		LoggerHelper.info("Validation passed: '" + productName + "' is added as single item");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderList.mealIndicator"))), "Meal Indicator is not  visible", false, 0);
+		LoggerHelper.info("✓ Validated '" + productName + "' is added as a single item without meal indicator");
 	}
 
 	/**
