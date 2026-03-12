@@ -1230,40 +1230,40 @@ public class DTFunctional {
         page.validateImagesDisplayedOnProductsGrid(true);
     }
 
-    @Test(groups = {"functional"})
-    public void CTR_T86755_GATRT_15612_POSDT_Validate_cancel_order_payment_through_Credit_Debit_card() {
-        LoggerHelper.setTestName("CTR-T86755-GATRT-15612-[SES-24243] - Next - POS DT - Validate cancel order payment through Credit/Debit card");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Coke");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.validateCardPaymentPopup();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T86755_GATRT_15612_POSDT_Validate_cancel_order_payment_through_Credit_Debit_card() {
+		LoggerHelper.setTestName("CTR-T86755-GATRT-15612-[SES-24243] - Next - POS DT - Validate cancel order payment through Credit/Debit card");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Coke");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.validateCardPaymentPopup();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
-    @Test(groups = {"functional"})
-    public void CTR_T86968_GATRT_15652_DT_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
-        LoggerHelper.setTestName(
-                "CTR_T86968 GATRT-15652 [SES-24566][AC#3][DT Order]-Validate that crew should be able to apply multiple Gift Certificates successfully");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.confirmAndSubmitOrder(false);
-        page.validateSubmitOrderStatusOnPopup();
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.applyGiftCertificate("$1");
-        page.applyGiftCertificate("$1");
-        page.payWithExactCash();
-        page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T86968_GATRT_15652_DT_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
+		LoggerHelper.setTestName(
+				"CTR_T86968 GATRT-15652 [SES-24566][AC#3][DT Order]-Validate that crew should be able to apply multiple Gift Certificates successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.validateSubmitOrderStatusOnPopup();
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.applyGiftCertificate("$1");
+		page.applyGiftCertificate("$1");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
+		page.navigateToOrderTakingDT();
+	}
 
     @Test(groups = {"functional"})
     public void CTR_T87049_GATRT_15688_validate_lane_selection_popup_should_be_displayed_before_accessing_mobile_recall_page() {
@@ -1410,6 +1410,22 @@ public class DTFunctional {
         page.addAmountOrPercentDiscount("Fixed_3");
         page.validateDiscountDisableButton("Fixed_5");
         page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86436_GATRT_15596_Validate_click_anywhere_on_item_row_navigates_to_edit_page() {
+        LoggerHelper.setTestName("CTR-T86436 GATRT-15596 [SES-24056]- Validate that pressing anywhere on an item row navigates to the edit page.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateItemRowClickNavigatesToEditPage("Big Mac");
+        page.selectProduct("Coke", "Drinks");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
