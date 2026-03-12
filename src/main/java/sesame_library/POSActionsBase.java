@@ -4613,11 +4613,44 @@ public class POSActionsBase {
 		}
 	}
 
-	public void incrementQuantityStepper() {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityStepper"))),
-				"Clicked on qunatity stepper button to increase quantity ", 3000);
+    public void clickOnQuantityStepper() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
+                "Clicked on quantity stepper button to update the quantity ", 0);
 
-	}
+    }
+
+    public void clickQuantityStepper(String product, String stepperType, String expectedNewQty) {
+        String stepperLocatorKey = stepperType.equalsIgnoreCase("increment") ? "sesameUX.increaseQtyBtn" : "sesameUX.decreaseQtyBtn";
+
+        String currentQuantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
+                "Current quantity for product: " + product).trim();
+        int currentQuantity = Integer.parseInt(currentQuantityLocator);
+        int expectedQuantity = Integer.parseInt(expectedNewQty);
+        int steps = Math.abs(expectedQuantity - currentQuantity);
+
+        if (steps == 0) return; // Already at expected quantity
+        for (int i = 0; i < steps; i++) {
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
+                    "Clicked on " + stepperType + " quantity stepper button for product: " + product, 0);
+        }
+    }
+
+    public void validateProductCountUpdated(String product, String expectedQuantity) {
+        //ToDo to remove this wait after the stability of quantity stepper is improved as this is added to avoid the flakiness of the test due to the delay in updating the quantity on UI after clicking the stepper button
+        commonUtils.waitForMilliseconds(2000);
+        //To validate on customize panel
+        String quantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
+                "Current quantity for product: " + product).trim();
+        int actualNewQty = Integer.parseInt(quantityLocator);
+        if (actualNewQty == Integer.parseInt(expectedQuantity)) {
+            LoggerHelper.info("✓ Quantity for product '" + product + "' is correct on Customize panel" + quantityLocator);
+        } else {
+            LoggerHelper.error("✗ Quantity for product '" + product + "' is incorrect on Customize panel. Expected: " + expectedQuantity + ", Actual: " + quantityLocator);
+        }
+        //To verify the updated quantity is reflecting on Sales panel
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.currentProductOnSalesPanel", expectedQuantity, product))),
+                "Updated quantity " + expectedQuantity + " for Product " + product + " on Sales panel", true, 0);
+    }
 
 	// This helper encapsulates the common "resolve amount → enter on numpad →
 	// confirm" flow.
@@ -5129,6 +5162,26 @@ public class POSActionsBase {
 			"Previous Order Section is visible", true, 2000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on previous order section");
 	}
+
+    public void validateMissingItemsAreUnique() {
+        Locator missingItems = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListSelected"))).getLocator();
+        Set<String> uniqueItems = new HashSet<>();
+        boolean hasDuplicate = false;
+        int count = missingItems.count();
+        for (int i = 0; i < count; i++) {
+            String text = missingItems.nth(i).innerText().trim();
+            if (text.toLowerCase().contains("select") || text.toLowerCase().contains("choose")) {
+                LoggerHelper.info("Missing item: " + text);
+                if (!uniqueItems.add(text)) {
+                    LoggerHelper.error("❌ Duplicate found: " + text);
+                    hasDuplicate = true;
+                }
+            }
+        }
+        if (!hasDuplicate) {
+            LoggerHelper.info("✓ All missing items are unique.");
+        }
+    }
 
 	public void additionalDiscountNotAppliedPopUP(String discountType) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))),

@@ -35,9 +35,13 @@ public class DTFunctional {
 
 	@AfterMethod(groups = { "functional" })
 	public void cleanTest() {
-		LoggerHelper.info("Cleaning up tests");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp("OT");
+		try {
+			LoggerHelper.info("Cleaning up tests");
+			POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+			page.cleanUp("OT");
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@AfterSuite(groups = { "functional" })
@@ -228,7 +232,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86831_GATRT_15623_Verify_NoGrillComponent() {
-		LoggerHelper.setTestName("CTR-T86831_GATRT-15623_[SES-25993][AC#10,AC#11] Grill Customization-DT Order: Validate the customization panel when NO option is elected from customization panel");
+		LoggerHelper.setTestName(
+				"CTR-T86831_GATRT-15623_[SES-25993][AC#10,AC#11] Grill Customization-DT Order: Validate the customization panel when NO option is elected from customization panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -244,7 +249,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86833_GATRT_15625_Verify_SubGrillComponent() {
-		LoggerHelper.setTestName("CTR-T86833_GATRT-15625_[SES-25993][AC#12,AC#13]Grill Customization-DT Order: Validate the customization panel when Sub option is elected from customization panel");
+		LoggerHelper.setTestName(
+				"CTR-T86833_GATRT-15625_[SES-25993][AC#12,AC#13]Grill Customization-DT Order: Validate the customization panel when Sub option is elected from customization panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -260,7 +266,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86835_GATRT_15627_Verify_ShowMore_Add_GrillComponent() {
-		LoggerHelper.setTestName("CTR-T86835_GATRT-15627_[SES-25993][AC#14][DT Order]Grill Customization-: Validate toggling between grilling instruction pages using Show More button");
+		LoggerHelper.setTestName(
+				"CTR-T86835_GATRT-15627_[SES-25993][AC#14][DT Order]Grill Customization-: Validate toggling between grilling instruction pages using Show More button");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -331,7 +338,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86847_GATRT_15629_Validate_Product_Choices_Quantity() {
-		LoggerHelper.setTestName("CTR-T86847-GATRT-15629 [SES-24526][AC#1,#2&#3] - Next - Validate quantity of the required selection choices is displayed on Customization and sales panel");
+		LoggerHelper.setTestName(
+				"CTR-T86847-GATRT-15629 [SES-24526][AC#1,#2&#3] - Next - Validate quantity of the required selection choices is displayed on Customization and sales panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -345,7 +353,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86978_GATRT_15658_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
-		LoggerHelper.setTestName("CTR-T86978-GATRT-15658-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items on order taking screen");
+		LoggerHelper.setTestName(
+				"CTR-T86978-GATRT-15658-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items on order taking screen");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -374,18 +383,18 @@ public class DTFunctional {
 		page.selectProduct("Apple Pie", "Sweets");
 		page.selectSweetSize("2 Pack");
 		page.confirmAndSubmitOrder(false);
-		page.kvsValidateGeneralInformation("OT","DTR", "Stored");
-		page.kvsValidateGeneralInformation("OT","DTP", "Stored");
+		page.kvsValidateGeneralInformation("OT", "DTR", "Stored");
+		page.kvsValidateGeneralInformation("OT", "DTP", "Stored");
 		page.launchURL("OT");
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 //		page.selectExactCash();
 		page.payWithExactCash();
-		page.kvsValidateGeneralInformation("OT","MFY1", "Paid");
+		page.kvsValidateGeneralInformation("OT", "MFY1", "Paid");
 		page.serveOrder("kvs");
-		page.kvsValidateGeneralInformation("OT","DTR", "Paid");
+		page.kvsValidateGeneralInformation("OT", "DTR", "Paid");
 		page.serveOrder("dtr");
-		page.kvsValidateGeneralInformation("OT","DTP", "Paid");
+		page.kvsValidateGeneralInformation("OT", "DTP", "Paid");
 		page.serveOrder("dtp");
 		page.launchURL("OT");
 		page.navigateToOrderTakingDT();
@@ -434,7 +443,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T87009_GATRT_15673_Verify_customization_For_Promotion() {
-		LoggerHelper.setTestName("CTR-T87009_GATRT-15673_[SES-22343][AC#5][McPick 2 for $5][DT Order]Validate promotion McPick 2 for $5 when item is customized");
+		LoggerHelper
+				.setTestName("CTR-T87009_GATRT-15673_[SES-22343][AC#5][McPick 2 for $5][DT Order]Validate promotion McPick 2 for $5 when item is customized");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -487,7 +497,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86442_GATRT_15602_validate_customization_panel_when_ordering_a_McCafé_Latte() {
-		LoggerHelper.setTestName("CTR-T86442 GATRT-15602 [SES-24128] Validate that size options are displayed on the customization panel when ordering a McCafé Latte.");
+		LoggerHelper.setTestName(
+				"CTR-T86442 GATRT-15602 [SES-24128] Validate that size options are displayed on the customization panel when ordering a McCafé Latte.");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -559,7 +570,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86455_GATRT_15606_Validate_Choice_Suggestion_Alert_for_McNuggets() {
-		LoggerHelper.setTestName("CTR-T86455 GATRT-15606 [SES-24503][AC#3]Validate that alert message should be displayed when choice is missing for McNuggets");
+		LoggerHelper
+				.setTestName("CTR-T86455 GATRT-15606 [SES-24503][AC#3]Validate that alert message should be displayed when choice is missing for McNuggets");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -585,9 +597,11 @@ public class DTFunctional {
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 	}
-    @Test(groups = { "functional" })
+
+	@Test(groups = { "functional" })
 	public void CTR_T86973_GATRT_15657_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
-		LoggerHelper.setTestName("CTR-T86973-GATRT-15657-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items when editing any order from recall page");
+		LoggerHelper.setTestName(
+				"CTR-T86973-GATRT-15657-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items when editing any order from recall page");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -598,7 +612,7 @@ public class DTFunctional {
 		page.selectModifyOrderDTOnOrderRecall();
 		page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
 		page.extractSalesPanelData();
-        page.continueToPayementAndConfirm(false);
+		page.continueToPayementAndConfirm(false);
 		page.navigateToOrderTakingDT();
 	}
 
@@ -646,7 +660,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86264_GATRT_15586_Validate_remove_Item_with_preselected_Quantity() {
-		LoggerHelper.setTestName("CTR-T86264_GATRT-15586_[SES-23510] [AC#6]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Remove Item button");
+		LoggerHelper.setTestName(
+				"CTR-T86264_GATRT-15586_[SES-23510] [AC#6]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Remove Item button");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -687,7 +702,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86438_GATRT_15598_Validate_That_Only_Customization_Is_Cleared_When_Crew_Member_Clicks_Clear() {
-		LoggerHelper.setTestName("GATRT-15598 - CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on Clear from meal customized panel");
+		LoggerHelper.setTestName(
+				"GATRT-15598 - CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on Clear from meal customized panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -754,24 +770,25 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-    @Test(groups = {"functional"})
-    public void CTR_T86774_GATRT_15617_DT_Validate_layout_for_Ontotal_promotion_in_Sale_Panel() {
-        LoggerHelper.setTestName("CTR-T86774 - GATRT-15617 - SES-25790 -POS DT-Validate layout for 'On Total' promotions");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.productQuantity("3");
-        page.selectProduct("Big Mac");
-        page.promotionPriceSalesPanel("2", "Big Mac");
-        page.promotionNotApplied("1","Big Mac");
-        page.confirmAndSubmitOrder(false);
-        page.submitOrderPopupMsg();
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
-	@Test(groups = {"functional"})
+	@Test(groups = { "functional" })
+	public void CTR_T86774_GATRT_15617_DT_Validate_layout_for_Ontotal_promotion_in_Sale_Panel() {
+		LoggerHelper.setTestName("CTR-T86774 - GATRT-15617 - SES-25790 -POS DT-Validate layout for 'On Total' promotions");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.productQuantity("3");
+		page.selectProduct("Big Mac");
+		page.promotionPriceSalesPanel("2", "Big Mac");
+		page.promotionNotApplied("1", "Big Mac");
+		page.confirmAndSubmitOrder(false);
+		page.submitOrderPopupMsg();
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "functional" })
 	public void CTR_T86267_POS_DT_Validate_UI_Preferences_HighContrast() {
 		LoggerHelper.setTestName("[SES-23900]_CTR-T86267_GATRT-15588_POS_DT_Validate_UI_Preferences_HighContrast");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -779,7 +796,8 @@ public class DTFunctional {
 		page.validateHighContrast();
 		page.defaultHighContrast();
 	}
-	@Test(groups = {"functional"})
+
+	@Test(groups = { "functional" })
 	public void CTR_T86266_POS_DT_Validate_UI_Preferences_LargeText() {
 		LoggerHelper.setTestName("[SES-23900]_CTR-T86267_GATRT-15587_POS_DT_Validate_UI_Preferences_LargeText");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -788,8 +806,8 @@ public class DTFunctional {
 		page.defaultLargeText();
 	}
 
-	@Test(groups = {"functional"})
-	public void CTR_T86752_GATRT_15610_DT_Validate_No_Tax(){
+	@Test(groups = { "functional" })
+	public void CTR_T86752_GATRT_15610_DT_Validate_No_Tax() {
 		LoggerHelper.setTestName("CTR_T86752_GATRT_15610_DT_Validate_No_Tax");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -805,8 +823,8 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = {"functional"})
-	public void CTR_T86145_GATRT_15574_DT_Removed_Customized_Item(){
+	@Test(groups = { "functional" })
+	public void CTR_T86145_GATRT_15574_DT_Removed_Customized_Item() {
 		LoggerHelper.setTestName("CTR_T86145_GATRT_15574_DT_Removed_Customized_Item");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
@@ -814,7 +832,7 @@ public class DTFunctional {
 		page.selectProduct("Big Mac");
 		page.selectProduct("Cheeseburger");
 		page.selectProduct("Quarter Pounder with Cheese");
-		page.selectCustomization("Item", "Add", "EXTRA", "American Cheese","Pickle");
+		page.selectCustomization("Item", "Add", "EXTRA", "American Cheese", "Pickle");
 		page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
 		page.selectProduct("Vanilla Shake");
 		page.selectCustomization("Item", "Add", "EXTRA", "Whipped Cream");
@@ -833,49 +851,51 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-    @Test(groups = {"functional"})
-    public void CTR_T86350_GATRT_15591_Validate_Previous_Order_Preview() {
-        LoggerHelper.setTestName("CTR_T86350_Validate Previous Order Preview");
-        LoggerHelper.info("CTR-T86350 GATRT-15591 [SES-23998] Validate Previous Order Preview");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "5");
-        page.selectProduct("Coke", "Drinks", "Lunch", "4");
-        page.confirmAndSubmitOrder(false);
-        page.validatePreviousOrderInfo();
-        page.selectMultiOrder();
-        page.selectProduct("Big Mac", "Sandwiches","Lunch","1");
-        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
-        page.selectProduct("McChicken", "Sandwiches","Lunch","1");
-        page.validateSubmitMultiOrderButtonOnSalesPanelFooter();
-        page.validateMultiOrderSubmissionAlert();
-        page.navigateToOrderRecall();
-        page.checkOrderIncludeSlashMultiOrder();
-        page.navigateToOrderTakingDT();
-    }
-    @Test(groups = {"functional"})
-    public void CTR_T95963_GATRT_15808_Order_InProgress_Message_Validation() {
-        LoggerHelper.setTestName("CTR-T95963-GATRT-15808 [SES-28055][ Validate error message ' There is an order InProgress. You must first store or tender the order' should be displayed When the crew tries to recall an order while another order is in progress");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.confirmAndSubmitOrder(false);
-        page.selectLane("Lane 1");
-        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectModifyOrderDTOnOrderRecall();
-        page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
-        page.continueToPayementAndConfirm(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T86350_GATRT_15591_Validate_Previous_Order_Preview() {
+		LoggerHelper.setTestName("CTR_T86350_Validate Previous Order Preview");
+		LoggerHelper.info("CTR-T86350 GATRT-15591 [SES-23998] Validate Previous Order Preview");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac Meal", "Meals", "Lunch", "5");
+		page.selectProduct("Coke", "Drinks", "Lunch", "4");
+		page.confirmAndSubmitOrder(false);
+		page.validatePreviousOrderInfo();
+		page.selectMultiOrder();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+		page.selectProduct("McChicken", "Sandwiches", "Lunch", "1");
+		page.validateSubmitMultiOrderButtonOnSalesPanelFooter();
+		page.validateMultiOrderSubmissionAlert();
+		page.navigateToOrderRecall();
+		page.checkOrderIncludeSlashMultiOrder();
+		page.navigateToOrderTakingDT();
+	}
 
-	@Test(groups = {"functional"})
+	@Test(groups = { "functional" })
+	public void CTR_T95963_GATRT_15808_Order_InProgress_Message_Validation() {
+		LoggerHelper.setTestName(
+				"CTR-T95963-GATRT-15808 [SES-28055][ Validate error message ' There is an order InProgress. You must first store or tender the order' should be displayed When the crew tries to recall an order while another order is in progress");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.selectLane("Lane 1");
+		page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectModifyOrderDTOnOrderRecall();
+		page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
+		page.continueToPayementAndConfirm(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "functional" })
 	public void CTR_T102537_Selecting_Add_During_Grilling_Should_Not_Shift_Cursor_Back_To_No() {
 		LoggerHelper.setTestName("CTR-T102537 ,GATRT 15821 [SES-30148] - Selecting Add during grilling should not shift the cursor back to No");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -901,7 +921,7 @@ public class DTFunctional {
 		page.selectLane("Lane 1");
 		page.selectProduct("Vanilla Shake", "Sweets");
 		page.productQuantity("7");
-		page.incrementQuantityStepper();
+		page.clickOnQuantityStepper();
 		page.selectProduct("Mocha", "McCafé");
 		page.selectTempType("Hot");
 		page.selectFlavor("Plain");
@@ -913,9 +933,10 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-@Test(groups = { "functional" })
+	@Test(groups = { "functional" })
 	public void CTR_T86760_GATRT_15615_validate_Redirect_to_Order_Taking_on_Edit_Order_from_Tender_Menu() {
-		LoggerHelper.setTestName("CTR_T86760 GATRT-15615 [SES-23996][AC#2][Edit Order]-Validate that system should redirect the cashier to the Order Taking screen for that order when selecting edit order from tender menu");
+		LoggerHelper.setTestName(
+				"CTR_T86760 GATRT-15615 [SES-23996][AC#2][Edit Order]-Validate that system should redirect the cashier to the Order Taking screen for that order when selecting edit order from tender menu");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -932,7 +953,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86456_GATRT_15607_Validate_smart_reminder_alert_missing_for_happy_meal() {
-		LoggerHelper.setTestName("CTR-T86456 GATRT-15607 [SES-24503][AC#4] Validate that smart reminder alert message should be displayed when a choice is missing for happy meal");
+		LoggerHelper.setTestName(
+				"CTR-T86456 GATRT-15607 [SES-24503][AC#4] Validate that smart reminder alert message should be displayed when a choice is missing for happy meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -961,24 +983,26 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
-    @Test(groups = { "functional" })
-    public void CTR_T86786_GATRT_15618_DT_Validate_HALO_Limit_Implementation() {
-        LoggerHelper.setTestName("CTR-T86786 GATRT-15618 [SES-23915]- Next - POS DT - Validate HALO Limit Implementation");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectDaypart("Lunch");
-        page.selectCategory("Sandwiches");
-        page.productQuantity("20");
-        page.selectBigMac();
-        page.callManagerAuthentication("authenticationHALOHILO");
-        page.callManagerAuthentication("authenticationHALOHILO");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithHiloHaloCashAmount("");
-        page.navigateToOrderTakingDT();
-    }
+
+	@Test(groups = { "functional" })
+	public void CTR_T86786_GATRT_15618_DT_Validate_HALO_Limit_Implementation() {
+		LoggerHelper.setTestName("CTR-T86786 GATRT-15618 [SES-23915]- Next - POS DT - Validate HALO Limit Implementation");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectDaypart("Lunch");
+		page.selectCategory("Sandwiches");
+		page.productQuantity("20");
+		page.selectBigMac();
+		page.callManagerAuthentication("authenticationHALOHILO");
+		page.callManagerAuthentication("authenticationHALOHILO");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithHiloHaloCashAmount("");
+		page.navigateToOrderTakingDT();
+	}
+
 	@Test(groups = { "functional" })
 	public void CTR_T86456_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order() {
 		LoggerHelper.setTestName("CTR_T86456_GATRT-15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order()");
@@ -990,7 +1014,8 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T87006_GATRT_15670_Validate_Promotion_should_be_removed_when_item_quantity_for_qualified_promotion_is_reduced() {
-		LoggerHelper.setTestName("CTR-T87006 GATRT-15670 [SES-22343] Validate Promotion should be removed when item quantity for qualified promotion is reduced");
+		LoggerHelper
+				.setTestName("CTR-T87006 GATRT-15670 [SES-22343] Validate Promotion should be removed when item quantity for qualified promotion is reduced");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -998,7 +1023,7 @@ public class DTFunctional {
 		page.selectProduct("Big Mac");
 		page.validateMcPickPromotionStructure("McPick 2 for $5");
 		page.validateReduceThePromoQuantity();
-		page.promotionNotApplied("1","Big Mac");
+		page.promotionNotApplied("1", "Big Mac");
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
@@ -1006,9 +1031,10 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-  @Test(groups = { "functional" })
+	@Test(groups = { "functional" })
 	public void CTR_T87279_GATRT_15774_Validate_Roundup_Amount_on_Order_Total() {
-		LoggerHelper.setTestName("CTR-T87279 - GATRT-15774 - [SES-28183] DT - Verify the preset button displays the correct rounded-up amount based on the order total.");
+		LoggerHelper.setTestName(
+				"CTR-T87279 - GATRT-15774 - [SES-28183] DT - Verify the preset button displays the correct rounded-up amount based on the order total.");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -1022,6 +1048,7 @@ public class DTFunctional {
 		page.payWithOrderTotalRoundUp();
 		page.navigateToOrderTakingDT();
 	}
+
 	@Test(groups = { "functional" })
 	public void CTR_T86966_GATRT_15650_DT_Validate_that_crew_is_able_to_apply_$1_Gift_Certificate_successfully() {
 		LoggerHelper.setTestName("CTR_T86966 GATRT-15650 [SES-24566][AC#1][DT Order]-Validate that crew is able to apply $1 Gift Certificate successfully");
@@ -1039,91 +1066,92 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
+	@Test(groups = { "functional" })
+	public void CTR_T102624_GATRT_16190_Validate_Two_Different_Snack_Wraps() {
+		LoggerHelper.setTestName(
+				"CTR-T102624 GATRT-16190 [SesameNext] - Two different Snack wraps should get added when user selects 2 Mix & Match Snack Wrap Meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectMealWithoutChoice("2 Mix & Match Snack Wrap Meal");
+		page.validateCustomizationPanel("No", false, true, true, true);
+		page.selectValidDrinkForMeal("Coke");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
-    @Test(groups = { "functional" })
-    public void CTR_T102624_GATRT_16190_Validate_Two_Different_Snack_Wraps() {
-        LoggerHelper.setTestName("CTR-T102624 GATRT-16190 [SesameNext] - Two different Snack wraps should get added when user selects 2 Mix & Match Snack Wrap Meal");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectMealWithoutChoice("2 Mix & Match Snack Wrap Meal");
-        page.validateCustomizationPanel("No",false, true, true, true);
-        page.selectValidDrinkForMeal("Coke");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T104587_GATRT_16222_Validate_Switch_Drinks_Size() {
+		LoggerHelper.setTestName("CTR-T104587 GATRT-16222 [SES-27425] - Validate that user should be able to switch drinks size");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectCategory("Drinks");
+		page.selectProduct("Coke");
+		page.selectDrinkSizeAndValidateOnSalesPanel("Small", "Small", "Coke");
+		page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
+		page.selectDrinkSizeAndValidateOnSalesPanel("Child", "Extra Small", "Coke");
+		page.selectDrinkSizeAndValidateOnSalesPanel("Senior", "Senior", "Coke");
+		page.selectCategory("McCafé");
+		page.selectProductWithoutSubProductORChoices("Latte");
+		page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Latte");
+		page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Latte");
+		page.selectTempType("Cold");
+		page.selectFlavor("French Vanilla Syrup");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
-    @Test(groups = { "functional" })
-    public void CTR_T104587_GATRT_16222_Validate_Switch_Drinks_Size() {
-        LoggerHelper.setTestName("CTR-T104587 GATRT-16222 [SES-27425] - Validate that user should be able to switch drinks size");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectCategory("Drinks");
-        page.selectProduct("Coke");
-        page.selectDrinkSizeAndValidateOnSalesPanel("Small", "Small", "Coke");
-        page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
-        page.selectDrinkSizeAndValidateOnSalesPanel("Child", "Extra Small", "Coke");
-        page.selectDrinkSizeAndValidateOnSalesPanel("Senior", "Senior", "Coke");
-        page.selectCategory("McCafé");
-        page.selectProductWithoutSubProductORChoices("Latte");
-        page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Latte");
-        page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Latte");
-        page.selectTempType("Cold");
-        page.selectFlavor("French Vanilla Syrup");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T86972_GATRT_15656_Validate_Gift_Certificate_Compatible_With_Other_Discount() {
+		LoggerHelper.setTestName("CTR-T86972 - GATRT-15656 : [SES-24566][DT Order] Validate that Gift Certificate is compatible with other discounts");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.applyGiftCertificate("$5");
+		page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
+		page.addAmountOrPercentDiscount("Percent_Custom", "5");
+		page.cashierButton();
+		page.validateOrderTotalValueUpdated();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
-    @Test(groups = {"functional"})
-    public void CTR_T86972_GATRT_15656_Validate_Gift_Certificate_Compatible_With_Other_Discount() {
-        LoggerHelper.setTestName("CTR-T86972 - GATRT-15656 : [SES-24566][DT Order] Validate that Gift Certificate is compatible with other discounts");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.applyGiftCertificate("$5");
-        page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
-        page.addAmountOrPercentDiscount("Percent_Custom", "5");
-        page.cashierButton();
-        page.validateOrderTotalValueUpdated();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
-
-    @Test(groups = {"functional"})
-    public void CTR_T86971_GATRT_15655_Validate_Gift_Certificate_Removed_Modifying_Order() {
-        LoggerHelper.setTestName("CTR-T86971 - GATRT-15655 : [SES-24566][DT Order]-Validate that Gift Certificate is removed after modifying order");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.applyGiftCertificate("$5");
-        page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
-        page.validateOrderTotalValueUpdated();
-        page.clickOrderHeaderMenuButton();
-        page.clickEditOrderButton();
-        page.validateGiftCertificateNotPresentOnSalesPanel("PD $5 Gift Book");
-        page.confirmOrder(false);
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T86971_GATRT_15655_Validate_Gift_Certificate_Removed_Modifying_Order() {
+		LoggerHelper.setTestName("CTR-T86971 - GATRT-15655 : [SES-24566][DT Order]-Validate that Gift Certificate is removed after modifying order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.applyGiftCertificate("$5");
+		page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
+		page.validateOrderTotalValueUpdated();
+		page.clickOrderHeaderMenuButton();
+		page.clickEditOrderButton();
+		page.validateGiftCertificateNotPresentOnSalesPanel("PD $5 Gift Book");
+		page.confirmOrder(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
 	@Test(groups = { "functional" })
 	public void CTR_T86141_Validate_smart_remainder_alert_floating_screen_display_submiting_Happy_meal_with_missing_items() {
-		LoggerHelper.setTestName("CTR-T86141_GATRT-15571_SES-22030_Validate that Smart reminder should display when crew member submitting a happy meal with missing items");
+		LoggerHelper.setTestName(
+				"CTR-T86141_GATRT-15571_SES-22030_Validate that Smart reminder should display when crew member submitting a happy meal with missing items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
@@ -1138,22 +1166,22 @@ public class DTFunctional {
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
-    }
+	}
 
-    @Test(groups = {"functional"})
-    public void CTR_T86349_GATRT_15590_Validate_MainMenu_Buttons_When_Order_Is_Active() {
-        LoggerHelper.setTestName("CTR-T86349 GATRT-15590 [SES-23016]- Next - POS DT - Validate Main Menu buttons when order is active");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.validateMainMenuButtonWithPromoOrderBtn();
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T86349_GATRT_15590_Validate_MainMenu_Buttons_When_Order_Is_Active() {
+		LoggerHelper.setTestName("CTR-T86349 GATRT-15590 [SES-23016]- Next - POS DT - Validate Main Menu buttons when order is active");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.validateMainMenuButtonWithPromoOrderBtn();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
 	@Test(groups = { "functional" })
 	public void CTR_T86967_GATRT_15651_DT_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
@@ -1172,7 +1200,7 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = {"functional"})
+	@Test(groups = { "functional" })
 	public void CTR_T85120_DT_Validate_UI_Preferences_Disable_Show_Images() {
 		LoggerHelper.setTestName("CTR-T85120,GATRT-15564 ,[SES-21287] - Next - POS DT - Validate UI Preferences: Disable Show Images");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1187,42 +1215,43 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86755_GATRT_15612_POSDT_Validate_cancel_order_payment_through_Credit_Debit_card() {
-        LoggerHelper.setTestName("CTR-T86755-GATRT-15612-[SES-24243] - Next - POS DT - Validate cancel order payment through Credit/Debit card");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Coke");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.validateCardPaymentPopup();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+		LoggerHelper.setTestName("CTR-T86755-GATRT-15612-[SES-24243] - Next - POS DT - Validate cancel order payment through Credit/Debit card");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Coke");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.validateCardPaymentPopup();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
+	@Test(groups = { "functional" })
+	public void CTR_T86968_GATRT_15652_DT_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
+		LoggerHelper.setTestName(
+				"CTR_T86968 GATRT-15652 [SES-24566][AC#3][DT Order]-Validate that crew should be able to apply multiple Gift Certificates successfully");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.confirmAndSubmitOrder(false);
+		page.validateSubmitOrderStatusOnPopup();
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.applyGiftCertificate("$1");
+		page.applyGiftCertificate("$1");
+		page.payWithExactCash();
+		page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
+		page.navigateToOrderTakingDT();
+	}
 
-    @Test(groups = {"functional"})
-    public void CTR_T86968_GATRT_15652_DT_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
-        LoggerHelper.setTestName("CTR_T86968 GATRT-15652 [SES-24566][AC#3][DT Order]-Validate that crew should be able to apply multiple Gift Certificates successfully");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.confirmAndSubmitOrder(false);
-        page.validateSubmitOrderStatusOnPopup();
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.applyGiftCertificate("$1");
-        page.applyGiftCertificate("$1");
-        page.payWithExactCash();
-        page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
-        page.navigateToOrderTakingDT();
-    }
-
-	@Test(groups = {"functional"})
+	@Test(groups = { "functional" })
 	public void CTR_T87049_GATRT_15688_validate_lane_selection_popup_should_be_displayed_before_accessing_mobile_recall_page() {
-		LoggerHelper.setTestName("CTR-T87049,GATRT-15688 [SES-26022][AC#2][Mobile Order]-Validate that lane selection popup should be displayed before accessing the mobile recall page");
+		LoggerHelper.setTestName(
+				"CTR-T87049,GATRT-15688 [SES-26022][AC#2][Mobile Order]-Validate that lane selection popup should be displayed before accessing the mobile recall page");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.clickEnterMobileOrLoyaltyCodeButton();
@@ -1237,36 +1266,37 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-    @Test(groups = { "functional" })
-    public void CTR_T86449_GATRT_15603_DT_validates_that_an_alert_is_displayed_with_suggestive_choice_for_dessert_item() {
-        LoggerHelper.setTestName("CTR-T86449 GATRT-15603 [SES-24503][AC#1]-Validates that an alert is displayed with a suggestive choice - smart reminder logic for missing dessert item.");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("1 Cookie");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T86449_GATRT_15603_DT_validates_that_an_alert_is_displayed_with_suggestive_choice_for_dessert_item() {
+		LoggerHelper.setTestName(
+				"CTR-T86449 GATRT-15603 [SES-24503][AC#1]-Validates that an alert is displayed with a suggestive choice - smart reminder logic for missing dessert item.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("1 Cookie");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
-    @Test(groups = {"functional"})
-    public void CTR_T87070_GATRT_15824_Validate_Lane_Requested_OnClick_MyM_Button() {
-        LoggerHelper.setTestName("CTR-T87070 GATRT-15824 [SES-26022][Mobile Order]-Validate the lane is requested when clicking on the ‘MyM’ button");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.navigateToOrderTakingDT();
-        page.clickMyMMenuButton();
-        page.validateMyMButtonMobileOrderFunctionality("Lane1");
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T87070_GATRT_15824_Validate_Lane_Requested_OnClick_MyM_Button() {
+		LoggerHelper.setTestName("CTR-T87070 GATRT-15824 [SES-26022][Mobile Order]-Validate the lane is requested when clicking on the ‘MyM’ button");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.navigateToOrderTakingDT();
+		page.clickMyMMenuButton();
+		page.validateMyMButtonMobileOrderFunctionality("Lane1");
+		page.navigateToOrderTakingDT();
+	}
 
-	@Test(groups = {"functional"})
+	@Test(groups = { "functional" })
 	public void CTR_T87172_GATRT_15740_DT_Mobile_Cancel_button_takes_to_Mobile_order_recall_screen() throws IOException, InterruptedException {
 		LoggerHelper.setTestName("CTR-T87172_GATRT-15740_[SES-25946]_Validate that selecting Cancel button or X takes back to mobile order recall screen");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.injectMobileOrder("storeOrder","ProdInfo.xml");
+		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.enterMobileCodeAndSubmitOrder();
@@ -1277,31 +1307,75 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-    @Test(groups = { "functional" })
-    public void CTR_T87145_GATRT_15726_Validate_Promo_Item_Functionality() {
-        LoggerHelper.setTestName("CTR-T87145 - GATRT-15726 : [SES-25806][DT Order] Validate promo item functionality");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
-        page.clickOrderHeaderMenuButton();
-        page.clickPromoItemsButton();
-        page.validatePromoItemModel(2);
-        page.selectFirstPromoItemList();
-        page.validatePromoPriceTag();
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "functional" })
+	public void CTR_T87145_GATRT_15726_Validate_Promo_Item_Functionality() {
+		LoggerHelper.setTestName("CTR-T87145 - GATRT-15726 : [SES-25806][DT Order] Validate promo item functionality");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+		page.clickOrderHeaderMenuButton();
+		page.clickPromoItemsButton();
+		page.validatePromoItemModel(2);
+		page.selectFirstPromoItemList();
+		page.validatePromoPriceTag();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
 	@Test(groups = { "functional" })
 	public void CTR_T86186_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_Preselected_Quantity_Input() {
-		LoggerHelper.setTestName("CTR-T86186_GATRT-15578_[SES-23510]_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_Preselected Quantity Input");
+		LoggerHelper.setTestName(
+				"CTR-T86186_GATRT-15578_[SES-23510]_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_Preselected Quantity Input");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
 		page.removalOfPresetQuantity();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T102620_GATRT_16189_DT_Should_store_order_and_go_back_on_back_click() {
+		LoggerHelper.setTestName("CTR-T102620 GATRT-16189 [SES-27134]- Next - POS DT - Should store order and go back on 'back click'");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectBigMac();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.orderRecallScreenUIValidation();
+		page.selectContinueToPaymentDT();
+		page.clickBackArrowButton();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
+		LoggerHelper.setTestName(
+				"CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Root Beer");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Diet Coke");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Fanta Orange");
+		page.clickQuantityStepper("Big Mac Meal", "increment", "2");
+		page.selectValidDrinkForMeal("Fanta Orange");
+		page.validateProductCountUpdated("Big Mac Meal", "2");
+		page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
+		page.validateProductCountUpdated("Big Mac Meal", "1");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
 	}
 }
