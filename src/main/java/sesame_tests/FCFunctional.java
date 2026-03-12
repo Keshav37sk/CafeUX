@@ -1413,16 +1413,13 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
-		page.clickQuantityStepper("Hamburger", "increment", "2");
-		page.validateProductCountUpdated("Hamburger", "2");
-		page.clickQuantityStepper("Hamburger", "increment", "3");
-		page.validateProductCountUpdated("Hamburger", "3");
-		page.clickQuantityStepper("Hamburger", "increment", "4");
-		page.validateProductCountUpdated("Hamburger", "4");
-		page.clickQuantityStepper("Hamburger", "increment", "5");
-		page.validateProductCountUpdated("Hamburger", "5");
-		page.clickQuantityStepper("Hamburger", "increment", "14");
-		page.validateProductCountUpdated("Hamburger", "14");
+    	// Expected quantities to verify the stepper increments correctly at each checkpoint
+		int[] expectedQuantities = {2, 3, 4, 5, 14};
+		for (int qty : expectedQuantities) {
+			String qtyString = String.valueOf(qty);
+			page.clickQuantityStepper("Hamburger", "increment", qtyString);
+			page.validateProductCountUpdated("Hamburger", qtyString);
+		}
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
