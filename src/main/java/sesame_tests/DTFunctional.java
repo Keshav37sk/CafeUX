@@ -353,8 +353,7 @@ public class DTFunctional {
 
 	@Test(groups = { "functional" })
 	public void CTR_T86978_GATRT_15658_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
-		LoggerHelper.setTestName(
-				"CTR-T86978-GATRT-15658-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items on order taking screen");
+		LoggerHelper.setTestName("CTR-T86978-GATRT-15658-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items on order taking screen");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
