@@ -5318,5 +5318,159 @@ public class POSActionsBase {
 			LoggerHelper.info("Validate item removed message is not displayed on the screen after trying to remove promo item from sales panel");
 		}
 	}
+
+	/**
+	 * Validates the Previous Order item count and ensures removed products do not appear.
+	 * <p>
+	 * This method checks that the Previous Order button displays the expected
+	 * item count (e.g., "1 Total Item" for a single item, "2 Total Items" for multiple)
+	 * not shown in the Previous Order list.</p>
+	 *
+	 * @param expectedCount the expected number of items shown in the Previous Order (e.g., "1")
+	 */
+	public void validatePreviousOrderCount(String expectedCount) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderButton"))), "Previous Order button is visible", true, 0);
+
+		// Get the Previous Order button text
+		String previousOrderText = page.getByLocator(prop.getProperty("dt.previousOrderButton")).innerText();
+
+		// Handle singular/plural: "1 Total Item" vs "N Total Items"
+		String expectedText = "1".equals(expectedCount)
+				? expectedCount + " Total Item"
+				: expectedCount + " Total Items";
+
+		// Validate the count
+		if (previousOrderText != null && previousOrderText.contains(expectedText)) {
+			LoggerHelper.info("Previous Order displays correct count: " + expectedText);
+		} else {
+			LoggerHelper.error("Previous Order count mismatch. Expected: " + expectedText + ", Actual: " + previousOrderText);
+		}
+	}
+
+	public void validatePreviousOrderProductNotDisplayed(String productName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderButton"))), "Clicked on previous order section");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderItems"))), "Previous Order list is Visible", true, 0);
+
+		String previousOrderItemsText = page.getByLocator(prop.getProperty("dt.previousOrderItems")).innerText();
+		if (!previousOrderItemsText.contains(productName)) {
+			LoggerHelper.info("✓ " + productName + " is not displayed in Previous Order as expected");
+		} else {
+			LoggerHelper.error("✗ " + productName + " is still displayed in Previous Order, validation failed");
+		}
+	}
+
+	/**
+	 * Validates that the Drink Selection panel is correctly displayed.
+	 * <p>
+	 * Checks:
+	 * 1) "Select Meal Drink" header is visible
+	 * 2) Missing‑drink icon is visible
+	 * 3) Drink options are listed and logged
+	 * 4) a Customization panel is NOT visible
+	 */
+	public void validateDrinkSelectionPanelDisplayed() {
+		// Validate 'Select Meal Drink' header is present
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectMealDrinkHeader"))), "'Select Meal Drink' header is displayed", true, 0);
+		// Validate missing drink icon is displayed
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.missingDrinkIcon"))), "Missing drink icon is displayed", true, 0);
+		// Validate drink option buttons are displayed
+		List<Locator> drinkOptions = ActionHelper.getAllElements(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkOptionButtons"))), "Available drink options");
+
+		if (drinkOptions != null && drinkOptions.size() > 0) {
+			LoggerHelper.info("✓ Confirmed " + drinkOptions.size() + " drink options are displayed");
+			for (int i = 0; i < drinkOptions.size(); i++) {
+				String drinkName = drinkOptions.get(i).textContent().trim();
+				LoggerHelper.info((i + 1) + ". " + drinkName);
+			}
+		} else {
+			LoggerHelper.error("No drink options found on selection panel");
+		}
+
+		// Validate customization panel is NOT displayed (should show drink selection instead)
+		boolean customizationNotVisible = !page.getByLocator(prop.getProperty("sesameUX.customizationPanel")).isVisible();
+		if (customizationNotVisible) {
+			LoggerHelper.info("✓ Confirmed customization panel is not displayed - showing drink selection panel instead");
+		} else {
+			LoggerHelper.error("FAIL: Customization panel is displayed instead of drink selection panel");
+		}
+	}
+
+	public void clickMakeAMeal() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 0);
+	}
+
+	public void selectDrinkOption() {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "Selected Drink ", 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.missingDrinkIcon"))), "Missing drink icon is displayed", true, 0);
+	}
+
+	public void selectDrinkToCustomize(String drinkName){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove meal button is displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectDrinkCustomize", drinkName))), "Selected drink to customize: " + drinkName);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))), "Customization panel is displayed", true, 0);
+	}
+
+	/**
+	 * Validates that the correct discount label (Manager Meal or Crew Meal)
+	 * appears inside the expanded Previous Order details panel.
+	 */
+	public void validatePreviousOrderDiscountInfo(String discountType) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.previousOrderCard"))), "Previous order card is visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.previousOrderCard"))), "Clicked on previous order card to expand details");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.previousOrderDetailsPanel"))), "Previous order details panel is visible", true, 0);
+
+		String discountLocator = "";
+		if (discountType.equals("Manager Meal")) {
+			discountLocator = prop.getProperty("fc.managerMealDiscountLabel");
+		} else if (discountType.equals("Employee Meal")) {
+			discountLocator = prop.getProperty("fc.crewMealDiscountLabel");
+		} else {
+			LoggerHelper.error("Unsupported discount type: " + discountType);
+		}
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(discountLocator)), discountType + " discount is displayed in previous order details", true, 0);
+
+		McdLocator discountElement = new McdLocator(page.getByLocator(discountLocator));
+		String discountText = ActionHelper.getText(discountElement, discountType + " discount label");
+		if (discountText != null && discountText.contains(discountType)) {
+			LoggerHelper.info("✓ " + discountType + " discount label is correctly displayed: '" + discountText + "'");
+			LoggerHelper.info(discountType + " discount successfully validated in previous order details");
+		} else {
+			String errorMessage = "✗ " + discountType + " discount label is missing or incorrect. Found: '" + discountText + "'";
+			LoggerHelper.error(errorMessage);
+		}
+	}
+
+	/**
+	 * Validate Item Isn't Added As Meal
+	 * Validates that a product is added as a single item, not as a meal
+	 * @param productName - Name of the product to validate
+	 */
+	public void validateItemNotAddedAsMeal(String productName) {
+		LoggerHelper.info("Validating that '" + productName + "' is added as single item, not as meal");
+		// Locator for the product in order list
+		String productLocatorKey = prop.getProperty("fc.orderList.product").replace("{productName}", productName);
+		McdLocator productLocator = new McdLocator(page.getByLocator(productLocatorKey));
+		// Wait for product to be visible in order list
+		ActionHelper.waitForSpecifiedVisibility(productLocator, "Waiting for product '" + productName + "' to be visible in order list", true, 0);
+		// Check that meal indicator is NOT present
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderList.mealIndicator"))), "Meal Indicator is not  visible", false, 0);
+		LoggerHelper.info("✓ Validated '" + productName + "' is added as a single item without meal indicator");
+	}
+
+	/**
+	 * Validates lane selection popup is NOT displayed on Front Counter
+	 * This method ensures FC terminal does not show DT-specific lane selection popup
+	 */
+	public void validateLaneSelectionPopupNotDisplayed() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.laneSelectionPopup"))), "✓ Validate lane selection popup is NOT displayed on Front Counter", false, 0);
+	}
+
+	public void validateOrderTakingScreenWithProduct(String productName) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(productName)), "Product " + productName + " is visible in sales panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm order button is visible indicating editable state", true, 0);
+		LoggerHelper.info("Successfully validated order taking screen with product: " + productName + " ready for editing");
+	}
 }
 

@@ -1333,4 +1333,77 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+	@Test(groups = {"functional"})
+	public void CTR_T100327_Validate_Lane_Selection_Popup_Not_Displayed_On_FC() {
+		LoggerHelper.setTestName("CTR-T100327 - GATRT-16177 [Front Counter]- Validate lane selection popup is not displayed on Front Counter");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.LoyaltyCode();
+		page.validateLaneSelectionPopupNotDisplayed();
+		page.selectProduct("Big Mac");
+		page.validateLaneSelectionPopupNotDisplayed();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T100126_SES_29850_Crew_Manager_Meal_Discount_Previous_Order_Details() {
+		LoggerHelper.setTestName("CTR-T100126 [SES-29850], GATRT 16173 - Crew meal and manager meal details should display under previous order details");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+		page.validatePreviousOrderDiscountInfo("Manager Meal");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnCrewMeal();
+		page.navigateToOrderTakingFC();
+		page.validatePreviousOrderDiscountInfo("Employee Meal");
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T100427_Validate_Single_Sandwich_Addition_From_Sandwiches_Group() {
+		LoggerHelper.setTestName("CTR-T100427 - [SES-30176],GATRT-16179 - Deluxe Crispy Sandwich and Double Bacon Quarter Pounder added as single sandwich");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProduct("Deluxe McCrispy", "Sandwiches");
+		page.selectProduct("Double Bacon Quarter Pounder with Cheese", "Sandwiches");
+		page.validateItemNotAddedAsMeal("Deluxe McCrispy");
+		page.validateItemNotAddedAsMeal("Double Bacon Quarter Pounder with Cheese");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T100434_GATRT_16180_Meal_Select_Drink_Options_Test() {
+		LoggerHelper.setTestName("CTR-T100434 ,GATRT-16180 - When select meal, after clicking 'Select Drink' should render all options available of drinks, not customization page");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProduct("Big Mac");
+		page.clickMakeAMeal();
+		page.selectDrinkOption();
+		page.validateDrinkSelectionPanelDisplayed();
+		page.selectSize("L");
+		page.selectCoke();
+		page.selectDrinkToCustomize("Large Coke");
+		page.validateCustomizationPanel("No", false, false, true, true);
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
