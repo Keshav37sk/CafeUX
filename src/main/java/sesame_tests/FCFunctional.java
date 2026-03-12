@@ -1274,4 +1274,39 @@ public class FCFunctional {
 		page.eatInOrder("1001");
 		page.payWithExactCash();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87272_GATRT_15767_Validate_Notification_Displayed_When_No_FulfillmentChannel_Selected() {
+		LoggerHelper.setTestName("CTR-T87272 - GATRT-15767 - [SES-23257][AC#1][FC Channel]-Validate notification message displayed when no fulfillment channel is selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Hamburger");
+		page.validateSelectChannelButton();
+		page.validateEatInAndTakeOutButtonDisplayed();
+		page.selectTakeout();
+        page.validateSelectChannelButtonNotVisible();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+    @Test(groups = { "functional" })
+    public void CTR_T104425_GATRT_16210_Validate_Promo_Item_Cannot_Be_Removed() {
+        LoggerHelper.setTestName("CTR-T104425 - GATRT-16210 : Validate Promo Item cannot be removed using remove item button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectFirstPromoItemList();
+        page.validatePromoPriceTag();
+        page.validatePromoItemNotRemoved();
+        page.validateItemRemovedMessageNotDisplayed();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }
