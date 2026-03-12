@@ -174,7 +174,7 @@ public class FCFunctional {
 		page.launchURL("FC");
 		page.selectBigMac();
 		page.eatInOrder("170");
-		page.payWithExactCash();
+        page.payWithExactCash();
 	}
 
 	@Test(groups = { "functional" })
@@ -1261,6 +1261,20 @@ public class FCFunctional {
 		page.validateSelectedPromoItemOnSalesPanel("1");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T100344_GATRT_16178_Validate_screen_when_customer_cancels_the_transaction_on_the_PED() {
+		LoggerHelper.setTestName("CTR-T100344 GATRT_16178 [SES-29287] Validate screen when customer cancels the transaction on the PED");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.validateSalesPanelOnceFulfilmentSelected();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectContinueToPaymentFC(false);
+		page.validateCardPaymentPopup();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
