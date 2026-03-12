@@ -1397,28 +1397,28 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-	@Test(groups = { "functional" })
-	public void CTR_T86909_GATRT_15644_Validate_Manager_Authentication_When_Reduction_Limit_Reached() {
-		LoggerHelper.setTestName("CTR-T86909-GATRT-15644 - [SES-26664][AC#1][DT Order]-A Manager Authentication popup appears with a message: \"Reduction limit reached. Manager authorization required.\" when remove item after reaching reduction limit");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectProduct("Big Mac");
-		page.selectProduct("Hamburger");
-		page.selectProduct("Cheeseburger");
-		page.selectProduct("Quarter Pounder with Cheese");
-		page.selectProductFromOrderItemList("Big Mac");
-		page.voidItem("Big Mac");
-		page.selectProductFromOrderItemList("Hamburger");
-		page.voidItem("Hamburger");
-		page.selectProductFromOrderItemList("Cheeseburger");
-		page.validateRemoveItemWithManagerAuth();
+    @Test(groups = {"functional"})
+    public void CTR_T86909_GATRT_15644_Validate_Manager_Authentication_When_Reduction_Limit_Reached() {
+        LoggerHelper.setTestName("CTR-T86909-GATRT-15644 - [SES-26664][AC#1][DT Order]-A Manager Authentication popup appears with a message: “Reduction limit reached. Manager authorization required. ”when remove item after reaching reduction limit");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Hamburger");
+        page.selectProduct("Cheeseburger");
+        page.selectProduct("Quarter Pounder with Cheese");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.voidItem("Big Mac");
+        page.selectProductFromOrderItemList("Hamburger");
+        page.voidItem("Hamburger");
+        page.selectProductFromOrderItemList("Cheeseburger");
+        page.validateRemoveItemWithManagerAuth();
         page.validateSalesPanelWithVoidItems();
-		page.confirmAndSubmitOrder(false);
-		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
-	}
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
 }
