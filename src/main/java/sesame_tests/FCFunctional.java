@@ -1188,7 +1188,7 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
-  
+
   @Test(groups = { "functional" })
 	public void CTR_T86388_GATRT_15593_Validate_Fulfillment_Channel_Options_In_SalesPanel_When_Starting_Order() {
 		LoggerHelper.setTestName(
@@ -1258,6 +1258,25 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
+
+	@Test(groups = {"functional"})
+	public void CTR_T87151_GATRT_15731_Validate_promo_item_functionality() {
+		LoggerHelper.setTestName("[SES-25806]_CTR_T87151-GATRT-15731_Validate promo item functionality");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+		page.clickOrderHeaderMenuButton();
+		page.clickPromoItemsButton();
+		page.validatePromoItemModel(3);
+		page.selectAndValidatePromoItem("Hamburger");
+		page.validateSelectedPromoItemOnSalesPanel("1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
     @Test(groups = {"functional"})
     public void CTR_T87154_GATRT_15734_Validate_Invalid_Message_Displayed_Trying_Promo_With_Single_Item() {
         LoggerHelper.setTestName("CTR-T87154 - GATRT-15734 : [SES-25806][FC Order]Validate invalid action message should be displayed when trying to promo order with single item");
