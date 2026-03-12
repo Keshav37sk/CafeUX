@@ -1412,4 +1412,44 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T100517_POS_DT_Validate_Count_Of_Removed_Products_Not_Reflected_In_Previous_Order() {
+        LoggerHelper.setTestName("CTR-T100517 [SES-25900] ,GATRT-16184  Next - POS DT - Validate count of removed products is not reflected in Previous Order preview");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.selectProduct("Vanilla Shake", "Sweets");
+        page.selectProductFromOrderItemList("Vanilla Shake");
+        page.voidItem("Vanilla Shake");
+        page.selectProductFromOrderItemList("Coke");
+        page.voidItem("Coke");
+        page.confirmAndSubmitOrder(false);
+        page.validatePreviousOrderCount("1");
+        page.validatePreviousOrderProductNotDisplayed("Coke");
+        page.validatePreviousOrderProductNotDisplayed("Vanilla Shake");
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T100312_Edit_Order_Button_On_DT_Cashier_Tender_Screen_Returns_To_Order_Taking() {
+        LoggerHelper.setTestName("CTR-T100312 [SES-29850] GATRT-16176 When edit order button is selected on DT cashier tender screen it should return to order taking screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickOrderHeaderMenuButton();
+        page.clickEditOrderButton();
+        page.validateOrderTakingScreenWithProduct("Big Mac");
+        page.continueToPayementAndConfirm(false);
+        page.navigateToOrderTakingDT();
+    }
 }
