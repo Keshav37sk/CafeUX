@@ -1337,45 +1337,61 @@ public class DTFunctional {
 		page.removalOfPresetQuantity();
 	}
 
-	@Test(groups = { "functional" })
-	public void CTR_T102620_GATRT_16189_DT_Should_store_order_and_go_back_on_back_click() {
-		LoggerHelper.setTestName("CTR-T102620 GATRT-16189 [SES-27134]- Next - POS DT - Should store order and go back on 'back click'");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.confirmAndSubmitOrder(false);
-		page.navigateToOrderRecall();
-		page.orderRecallScreenUIValidation();
-		page.selectContinueToPaymentDT();
-		page.clickBackArrowButton();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
-	}
+    @Test(groups = {"functional"})
+    public void CTR_T102620_GATRT_16189_DT_Should_store_order_and_go_back_on_back_click() {
+        LoggerHelper.setTestName("CTR-T102620 GATRT-16189 [SES-27134]- Next - POS DT - Should store order and go back on 'back click'");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectBigMac();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.clickBackArrowButton();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
-	@Test(groups = { "functional" })
-	public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
-		LoggerHelper.setTestName(
-				"CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectMealWithoutChoice("Big Mac Meal");
-		page.selectValidDrinkForMeal("Root Beer");
-		page.selectMealWithoutChoice("Big Mac Meal");
-		page.selectValidDrinkForMeal("Diet Coke");
-		page.selectMealWithoutChoice("Big Mac Meal");
-		page.selectValidDrinkForMeal("Fanta Orange");
-		page.clickQuantityStepper("Big Mac Meal", "increment", "2");
-		page.selectValidDrinkForMeal("Fanta Orange");
-		page.validateProductCountUpdated("Big Mac Meal", "2");
-		page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
-		page.validateProductCountUpdated("Big Mac Meal", "1");
-		page.confirmAndSubmitOrder(false);
-		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
-	}
+    @Test(groups = {"functional"})
+    public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
+        LoggerHelper.setTestName(
+                "CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Root Beer");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Diet Coke");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Fanta Orange");
+        page.clickQuantityStepper("Big Mac Meal", "increment", "2");
+        page.selectValidDrinkForMeal("Fanta Orange");
+        page.validateProductCountUpdated("Big Mac Meal", "2");
+        page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
+        page.validateProductCountUpdated("Big Mac Meal", "1");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T86436_GATRT_15596_Validate_click_anywhere_on_item_row_navigates_to_edit_page() {
+        LoggerHelper.setTestName("CTR-T86436 GATRT-15596 [SES-24056]- Validate that pressing anywhere on an item row navigates to the edit page.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateItemRowClickNavigatesToEditPage("Big Mac");
+        page.selectProduct("Coke", "Drinks");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
