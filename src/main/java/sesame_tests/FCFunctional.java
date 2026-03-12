@@ -1244,21 +1244,6 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-    @Test(groups = {"functional"})
-    public void CTR_T86621_GATRT_16144_Validate_Crew_Discount_Not_Applied_Entering_Wrong_Manager_IDPass() {
-        LoggerHelper.setTestName("CTR-T86621 - GATRT-16144 : [SES-24423]FC Order -Validate that Crew meal discount should not get applied when entering incorrect manager id/password");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("FC");
-        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
-        page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-        page.validateMealWithInvalidManagerCredentials("Crew Meal");
-        page.validateCrewMealDiscountNotApplied();
-        page.payWithExactCash();
-        page.navigateToOrderTakingFC();
-    }
-
-
 	@Test(groups = {"functional"})
 	public void CTR_T87151_GATRT_15731_Validate_promo_item_functionality() {
 		LoggerHelper.setTestName("[SES-25806]_CTR_T87151-GATRT-15731_Validate promo item functionality");
@@ -1277,6 +1262,21 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T86621_GATRT_16144_Validate_Crew_Discount_Not_Applied_Entering_Wrong_Manager_IDPass() {
+        LoggerHelper.setTestName("CTR-T86621 - GATRT-16144 : [SES-24423]FC Order -Validate that Crew meal discount should not get applied when entering incorrect manager id/password");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.validateMealWithInvalidManagerCredentials("Crew Meal");
+        page.validateCrewMealDiscountNotApplied();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
     @Test(groups = {"functional"})
     public void CTR_T87154_GATRT_15734_Validate_Invalid_Message_Displayed_Trying_Promo_With_Single_Item() {
         LoggerHelper.setTestName("CTR-T87154 - GATRT-15734 : [SES-25806][FC Order]Validate invalid action message should be displayed when trying to promo order with single item");
