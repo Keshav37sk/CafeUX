@@ -5232,4 +5232,14 @@ public class POSActionsBase {
 				"Clicked on OK button on Additional Discount Not Applied pop-up");
 	}
 
+
+	public void selectAndValidatePromoItem(String productName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectPromoItem", productName))), "Item selected from promo item list");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))),
+				"Selected " + productName + " From Promo Item List");
+	}
+
+	public void validateSelectedPromoItemOnSalesPanel(String Quantity) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedPromoItemOnSalesPanel", Quantity))), "Validate selected promo item is displayed on sales panel", true, 0);
+	}
 }
