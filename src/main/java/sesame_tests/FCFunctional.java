@@ -1408,7 +1408,7 @@ public class FCFunctional {
 	}
 
 	@Test(groups = {"functional"})
-	public void CTR_T100091_FC_Order_Validate_quantity_increase_on_the_stepper() {
+	public void CTR_T100091_GATRT_16172_FC_Order_Validate_Quantity_Increase_On_The_Stepper() {
 		LoggerHelper.setTestName("CTR-T100091 - GATRT-16172 [SES-30173] FC Order: Validate quantity increase on the stepper");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
