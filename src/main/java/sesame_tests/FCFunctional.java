@@ -1406,4 +1406,26 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T100091_FC_Order_Validate_quantity_increase_on_the_stepper() {
+		LoggerHelper.setTestName("CTR-T100091 - GATRT-16172 [SES-30173] FC Order: Validate quantity increase on the stepper");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+		page.clickQuantityStepper("Hamburger", "increment", "2");
+		page.validateProductCountUpdated("Hamburger", "2");
+		page.clickQuantityStepper("Hamburger", "increment", "3");
+		page.validateProductCountUpdated("Hamburger", "3");
+		page.clickQuantityStepper("Hamburger", "increment", "4");
+		page.validateProductCountUpdated("Hamburger", "4");
+		page.clickQuantityStepper("Hamburger", "increment", "5");
+		page.validateProductCountUpdated("Hamburger", "5");
+		page.clickQuantityStepper("Hamburger", "increment", "14");
+		page.validateProductCountUpdated("Hamburger", "14");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
