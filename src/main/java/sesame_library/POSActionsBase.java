@@ -5251,6 +5251,6 @@ public class POSActionsBase {
 
     public void validateInvalidActionPromoPopupAndClickOk() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpMessage"))), "Validate 'INVALID ACTION: It is not possible to promo all items in an order using the Promo Item key.  Please call the Manager and use the Promo Order button located in the Special Functions menu.  Press OK.' message displayed", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpOkBtn"))), "Clicked on OK button on promo order Information Pop up pop-up");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpOkBtn"))), "Clicked on OK button on promo order information pop-up");
     }
 }
