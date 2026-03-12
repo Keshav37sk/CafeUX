@@ -1378,4 +1378,58 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86144_GATRT_15573_Validate_That_User_Should_Be_Able_To_Clear_Selection_HappyMeal() {
+		LoggerHelper.setTestName("GATRT-15573 - CTR-T86144 [SES-22030][AC#1] Validate that user should be able to clear the selection choice from happy meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectHappyMeal();
+		page.selectHamburgerHappyMeal();
+		page.selectToyButton();
+		page.selectChocolateMilk();
+		page.confirmOrder(false);
+		page.selectModifyOrderDTOnOrderTaking();
+		page.clearHappyMealSelection();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87008_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached() {
+		LoggerHelper.setTestName("[SES-22343]_CTR_T87008_GATRT-15672_DT_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
+		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 2);
+		page.validateDisabledQuantityStepper();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87037_Verify_promotion_is_applied_when_the_qualifying_items_ordered_and_confirmed() {
+		LoggerHelper.setTestName("[SES-25790]_CTR-T87037_GATRT-15682_DT_Verify that the McPick 2 for $5 promotion is applied when the qualifying items are ordered and the order is confirmed.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Filet-O-Fish", "Chicken", "Lunch", "1");
+		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 1);
+		page.validateMcPickPromotion("McPick 2 for $5", "Filet-O-Fish", 1);
+		page.validateDisabledQuantityStepper();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 }
