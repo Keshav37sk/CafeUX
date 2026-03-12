@@ -1413,7 +1413,7 @@ public class FCFunctional {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
-    	// Expected quantities to verify the stepper increments correctly at each checkpoint
+		// Expected quantities to verify the stepper increments correctly at each checkpoint
 		int[] expectedQuantities = {2, 3, 4, 5, 14};
 		for (int qty : expectedQuantities) {
 			String qtyString = String.valueOf(qty);
