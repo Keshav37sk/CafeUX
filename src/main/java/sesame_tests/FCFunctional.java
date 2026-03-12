@@ -1217,4 +1217,5 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+
 }

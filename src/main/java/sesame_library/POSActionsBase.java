@@ -5191,4 +5191,5 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))),
 				"Clicked on OK button on Additional Discount Not Applied pop-up");
 	}
+
 }
