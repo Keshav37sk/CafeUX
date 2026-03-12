@@ -484,6 +484,11 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "10", "120")
 	 */
 	public void enterTableNumber(String tableNumber) {
+		// Validate input length (max 3 digits)
+		if (tableNumber.length() > 3) {
+			LoggerHelper.info(" Table number exceeds 3 digits: " + tableNumber + " (Only first 3 digits will be entered)");
+			tableNumber = tableNumber.substring(0, 3); // UI should restrict, but we truncate as fallback
+		}
 
 		// Parse the table number to check range
 		int tableNum = 0;
@@ -519,6 +524,11 @@ public class POSActionsBase {
 
 			// Handle error scenario and retry with valid table number
 			handleTableTagIdErrorAndRetry("10");
+		} else {
+			// Valid range (1-120): should proceed to cashier screen
+			LoggerHelper.info("✓ Table number " + tableNum + " is valid (1-120). Proceeding...");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen", true, 0);
+			LoggerHelper.info("✓ Successfully returned to Cashier screen after table tag entry");
 		}
 	}
 

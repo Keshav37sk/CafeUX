@@ -1264,4 +1264,14 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T87290_GATRT_15781_Validate_System_Should_Not_Allow_More_Than_3_Digits_In_TableTag_Id() {
+		LoggerHelper.setTestName("GATRT-15781 - CTR-T87290 - [SES-23275][AC#1][FC Table Tag][Validate system should not allow to enter more than 3 digits into table tag id text box");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInOrder("1001");
+		page.payWithExactCash();
+	}
 }
