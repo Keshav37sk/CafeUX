@@ -543,14 +543,14 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = { "functional" })
-	public void CTR_T87275_GATRT_15770_Validate_Add_Item_Disabled_On_Initial_Load() {
-		LoggerHelper.setTestName("CTR-T87275-GATRT-15770-[SES-23331][AC#1][FC Order] Validate that add item button disabled on initial load");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectTakeout();
-		page.validateAddItemButtonDisabled();
-	}
+    @Test(groups = {"functional"})
+    public void CTR_T87275_GATRT_15770_Validate_Add_Item_Disabled_On_Initial_Load() {
+        LoggerHelper.setTestName("CTR-T87275-GATRT-15770-[SES-23331][AC#1][FC Order] Validate that add item button disabled on initial load");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectTakeout();
+        page.validateAddItemButtonDisabled();
+    }
 
 	@Test(groups = { "functional" })
 	public void CTR_T87271_GATRT_15766_Validate_Header_Displayed_When_No_Item_Added() {
@@ -1163,6 +1163,33 @@ public class FCFunctional {
 	}
 
 	@Test(groups = { "functional" })
+	public void CTR_T86550_GATRT_16141_Promotion_Cannot_Be_Applied_With_Crew_Meal() {
+		LoggerHelper.setTestName("CTR-T86550 GATRT-16141 [SES-24423][AC#4] FC order -Validate that an error message is displayed when a Crew Meal is applied to an order that already has a promotion.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac","Sandwiches","Lunch","2");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.validatePromotionNotCombinedWithMeal("Crew Meal");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T86544_GATRT_16140_ManagerMeal_With_Invalid_Credentials() {
+		LoggerHelper.setTestName("CTR-T86544 GATRT-16140 [SES-24223][AC#9]- Next - Front Counter - Validate manager meal discount is not applied if invalid credentials are entered");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Cheeseburger");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.validateMealWithInvalidManagerCredentials("Manager Meal");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+  @Test(groups = { "functional" })
 	public void CTR_T86388_GATRT_15593_Validate_Fulfillment_Channel_Options_In_SalesPanel_When_Starting_Order() {
 		LoggerHelper.setTestName(
 				"CTR-T86388 - GATRT-15593: [SES-23160][AC#1] - Next - Front Counter - Validate fulfillment channel options in Sales Panel when starting an order");
@@ -1194,6 +1221,186 @@ public class FCFunctional {
 		page.validateMissingItemsAreUnique();
 		page.selectToyButton();
 		page.selectHappyMealDrink("DASANI Bottled Water");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+	@Test(groups = { "functional" })
+	public void CTR_T99864_GATRT_16168_After_trying_to_combine_manager_meal_discount_with_discounts_should_not_display_the_popup_discount_applied() {
+		LoggerHelper.setTestName("CTR-T99864 GATRT-16168 [SES-29838] After trying to combine manager meal discount with $ or % discounts, should not display the popup \"discount applied\"");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.validateSalesPanelOnceFulfilmentSelected();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.clickDiscountButton();
+		page.additionalDiscountNotAppliedPopUP("Fixed_1");
+		page.additionalDiscountNotAppliedPopUP("Fixed_5");
+		page.cashierButton();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87151_GATRT_15731_Validate_promo_item_functionality() {
+		LoggerHelper.setTestName("[SES-25806]_CTR_T87151-GATRT-15731_Validate promo item functionality");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+		page.clickOrderHeaderMenuButton();
+		page.clickPromoItemsButton();
+		page.validatePromoItemModel(3);
+		page.selectAndValidatePromoItem("Hamburger");
+		page.validateSelectedPromoItemOnSalesPanel("1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T87290_GATRT_15781_Validate_System_Should_Not_Allow_More_Than_3_Digits_In_TableTag_Id() {
+		LoggerHelper.setTestName("GATRT-15781 - CTR-T87290 - [SES-23275][AC#1][FC Table Tag][Validate system should not allow to enter more than 3 digits into table tag id text box");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInOrder("1001");
+		page.payWithExactCash();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87272_GATRT_15767_Validate_Notification_Displayed_When_No_FulfillmentChannel_Selected() {
+		LoggerHelper.setTestName("CTR-T87272 - GATRT-15767 - [SES-23257][AC#1][FC Channel]-Validate notification message displayed when no fulfillment channel is selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Hamburger");
+		page.validateSelectChannelButton();
+		page.validateEatInAndTakeOutButtonDisplayed();
+		page.selectTakeout();
+        page.validateSelectChannelButtonNotVisible();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T104425_GATRT_16210_Validate_Promo_Item_Cannot_Be_Removed() {
+        LoggerHelper.setTestName("CTR-T104425 - GATRT-16210 : Validate Promo Item cannot be removed using remove item button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectFirstPromoItemList();
+        page.validatePromoPriceTag();
+        page.validatePromoItemNotRemoved();
+        page.validateItemRemovedMessageNotDisplayed();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87153_GATRT_15733_Validate_Manager_Authorization_Popup_For_Promo_Limit() {
+        LoggerHelper.setTestName("[SES-25806]_CTR_T87153-GATRT-15733_Validate manager authorization popup should be triggered when promo limit is exceeded");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(3);
+        page.selectAndValidatePromoItem("Big Mac");
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectAndValidatePromoItem("Hamburger");
+        page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
+        page.callManagerAuthentication("authenticationPromoItem");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+	@Test(groups = {"functional"})
+	public void CTR_T100327_Validate_Lane_Selection_Popup_Not_Displayed_On_FC() {
+		LoggerHelper.setTestName("CTR-T100327 - GATRT-16177 [Front Counter]- Validate lane selection popup is not displayed on Front Counter");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.LoyaltyCode();
+		page.validateLaneSelectionPopupNotDisplayed();
+		page.selectProduct("Big Mac");
+		page.validateLaneSelectionPopupNotDisplayed();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T100126_SES_29850_Crew_Manager_Meal_Discount_Previous_Order_Details() {
+		LoggerHelper.setTestName("CTR-T100126 [SES-29850], GATRT 16173 - Crew meal and manager meal details should display under previous order details");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+		page.validatePreviousOrderDiscountInfo("Manager Meal");
+		page.selectDaypart("Lunch");
+		page.selectBigMac();
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnCrewMeal();
+		page.navigateToOrderTakingFC();
+		page.validatePreviousOrderDiscountInfo("Employee Meal");
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T100427_Validate_Single_Sandwich_Addition_From_Sandwiches_Group() {
+		LoggerHelper.setTestName("CTR-T100427 - [SES-30176],GATRT-16179 - Deluxe Crispy Sandwich and Double Bacon Quarter Pounder added as single sandwich");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProduct("Deluxe McCrispy", "Sandwiches");
+		page.selectProduct("Double Bacon Quarter Pounder with Cheese", "Sandwiches");
+		page.validateItemNotAddedAsMeal("Deluxe McCrispy");
+		page.validateItemNotAddedAsMeal("Double Bacon Quarter Pounder with Cheese");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T100434_GATRT_16180_Meal_Select_Drink_Options_Test() {
+		LoggerHelper.setTestName("CTR-T100434 ,GATRT-16180 - When select meal, after clicking 'Select Drink' should render all options available of drinks, not customization page");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProduct("Big Mac");
+		page.clickMakeAMeal();
+		page.selectDrinkOption();
+		page.validateDrinkSelectionPanelDisplayed();
+		page.selectSize("L");
+		page.selectCoke();
+		page.selectDrinkToCustomize("Large Coke");
+		page.validateCustomizationPanel("No", false, false, true, true);
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
