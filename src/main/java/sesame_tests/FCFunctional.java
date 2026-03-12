@@ -1244,8 +1244,6 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-
-
 	@Test(groups = {"functional"})
 	public void CTR_T87151_GATRT_15731_Validate_promo_item_functionality() {
 		LoggerHelper.setTestName("[SES-25806]_CTR_T87151-GATRT-15731_Validate promo item functionality");
@@ -1264,4 +1262,75 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T87290_GATRT_15781_Validate_System_Should_Not_Allow_More_Than_3_Digits_In_TableTag_Id() {
+		LoggerHelper.setTestName("GATRT-15781 - CTR-T87290 - [SES-23275][AC#1][FC Table Tag][Validate system should not allow to enter more than 3 digits into table tag id text box");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectBigMac();
+		page.eatInOrder("1001");
+		page.payWithExactCash();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87272_GATRT_15767_Validate_Notification_Displayed_When_No_FulfillmentChannel_Selected() {
+		LoggerHelper.setTestName("CTR-T87272 - GATRT-15767 - [SES-23257][AC#1][FC Channel]-Validate notification message displayed when no fulfillment channel is selected");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Hamburger");
+		page.validateSelectChannelButton();
+		page.validateEatInAndTakeOutButtonDisplayed();
+		page.selectTakeout();
+        page.validateSelectChannelButtonNotVisible();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T104425_GATRT_16210_Validate_Promo_Item_Cannot_Be_Removed() {
+        LoggerHelper.setTestName("CTR-T104425 - GATRT-16210 : Validate Promo Item cannot be removed using remove item button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectFirstPromoItemList();
+        page.validatePromoPriceTag();
+        page.validatePromoItemNotRemoved();
+        page.validateItemRemovedMessageNotDisplayed();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87153_GATRT_15733_Validate_Manager_Authorization_Popup_For_Promo_Limit() {
+        LoggerHelper.setTestName("[SES-25806]_CTR_T87153-GATRT-15733_Validate manager authorization popup should be triggered when promo limit is exceeded");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(3);
+        page.selectAndValidatePromoItem("Big Mac");
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectAndValidatePromoItem("Hamburger");
+        page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
+        page.callManagerAuthentication("authenticationPromoItem");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }

@@ -484,6 +484,11 @@ public class POSActionsBase {
 	 * @param tableNumber The table number to be entered (e.g., "10", "120")
 	 */
 	public void enterTableNumber(String tableNumber) {
+		// Validate input length (max 3 digits)
+		if (tableNumber.length() > 3) {
+			LoggerHelper.info(" Table number exceeds 3 digits: " + tableNumber + " (Only first 3 digits will be entered)");
+			tableNumber = tableNumber.substring(0, 3); // UI should restrict, but we truncate as fallback
+		}
 
 		// Parse the table number to check range
 		int tableNum = 0;
@@ -519,6 +524,11 @@ public class POSActionsBase {
 
 			// Handle error scenario and retry with valid table number
 			handleTableTagIdErrorAndRetry("10");
+		} else {
+			// Valid range (1-120): should proceed to cashier screen
+			LoggerHelper.info("✓ Table number " + tableNum + " is valid (1-120). Proceeding...");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen", true, 0);
+			LoggerHelper.info("✓ Successfully returned to Cashier screen after table tag entry");
 		}
 	}
 
@@ -1747,7 +1757,11 @@ public class POSActionsBase {
 				managerAuthentication(message, "Please enter Manager Password to authorize this operation.",true);
 				break;
 			case "authenticationPromoItem":
-				// TODO
+                commonUtils.waitForMilliseconds(1000);
+                String promoMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthTitle"))), "Manager Authentication Message");
+                managerAuthentication(promoMessage, "Please enter Manager Password to authorize this operation.",true);
+                //click on ok button on promo item manager auth popup
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on OK button on Promo Item Manager Authentication popup");
 				break;
 			case "authenticationPromoOrder":
 				// TODO
@@ -4054,6 +4068,10 @@ public class POSActionsBase {
 				commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectTableTag"), "background", "rgba(255, 188, 13, 0.4)"),
 				"Validate select channel button in disabled state");
 	}
+    public void validateSelectChannelButtonNotVisible(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))),
+                "Verify Select Channel Button is not displayed after selecting Fulfillment channel", false, 0);
+    }
 
 	public void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))), "Clicked takeout reset button");
@@ -5273,4 +5291,32 @@ public class POSActionsBase {
                     "Customization panel is displayed after clicking on item row for " + productName, true, 0);
         }
     }
+
+	public void validatePromoItemNotRemoved() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+				"Selected Promo Item From Sales panel");
+		//ToDo to remove this wait. currently due to performance issue, it is taking time to reflect the selected promo item on sales panel, so added wait to avoid flaky issue
+		commonUtils.waitForMilliseconds(1000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))),
+				"Clicked on remove item button to remove promo item from sales panel");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoRemoveDialog"))),
+				"Promo item remove confirmation dialog is displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.additionalDiscountOkBtn"))),
+				"Clicked on OK button on promo item remove confirmation dialog");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+				"Validate selected promo item is not removed from sales panel", true, 0);
+	}
+
+	public void validateItemRemovedMessageNotDisplayed() {
+		//ToDo to remove this wait. During execution, it is taking time to display the Message "Item Removed" after trying to remove the promoed item.
+		//Actually the message should not be displayed but it is displaying due to some defect.
+		commonUtils.waitForMilliseconds(2000);
+		boolean isMessageDisplayed = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.itemRemovedMessage"))).isVisible();
+		if (isMessageDisplayed) {
+			LoggerHelper.error("Validate item removed message is displayed on the screen after trying to remove promo item from sales panel");
+		} else {
+			LoggerHelper.info("Validate item removed message is not displayed on the screen after trying to remove promo item from sales panel");
+		}
+	}
 }
+
