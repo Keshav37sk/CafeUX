@@ -1148,25 +1148,25 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "functional" })
-	public void CTR_T86141_Validate_smart_remainder_alert_floating_screen_display_submiting_Happy_meal_with_missing_items() {
-		LoggerHelper.setTestName(
-				"CTR-T86141_GATRT-15571_SES-22030_Validate that Smart reminder should display when crew member submitting a happy meal with missing items");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectHappyMeal();
-		page.selectHamburgerHappyMeal();
-		page.validateSmartRemainderAlertFloatingScreen();
-		page.selectToyButton();
-		page.selectHappyMealDrink("DASANI Bottled Water");
-		page.confirmAndSubmitOrder(false);
-		page.submitOrderPopupMsg();
-		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
-	}
+		@Test(groups = { "functional" })
+		public void CTR_T86141_Validate_smart_remainder_alert_floating_screen_display_submiting_Happy_meal_with_missing_items() {
+			LoggerHelper.setTestName(
+					"CTR-T86141_GATRT-15571_SES-22030_Validate that Smart reminder should display when crew member submitting a happy meal with missing items");
+			POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+			page.launchURL("OT");
+			page.selectLane("Lane 1");
+			page.selectHappyMeal();
+			page.selectHamburgerHappyMeal();
+			page.validateSmartRemainderAlertFloatingScreen();
+			page.selectToyButton();
+			page.selectHappyMealDrink("DASANI Bottled Water");
+			page.confirmAndSubmitOrder(false);
+			page.submitOrderPopupMsg();
+			page.navigateToOrderRecall();
+			page.selectContinueToPaymentDT();
+			page.payWithExactCash();
+			page.navigateToOrderTakingDT();
+		}
 
 	@Test(groups = { "functional" })
 	public void CTR_T86349_GATRT_15590_Validate_MainMenu_Buttons_When_Order_Is_Active() {
@@ -1375,6 +1375,23 @@ public class DTFunctional {
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+	@Test(groups = { "functional" })
+	public void CTR_T86751_GATRT_15609_DT_Next_Verify_Two_Discounts_Are_Not_Applied_In_Same_Order() {
+		LoggerHelper.setTestName("CTR-T86751 GATRT-15609 [SES-24668]- Next - POS DT - Validate 2 discounts are not applied in the same order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.orderRecallScreenUIValidation();
+		page.selectContinueToPaymentDT();
+		page.addAmountOrPercentDiscount("Fixed_3");
+		page.validateDiscountDisableButton("Fixed_5");
+		page.cashierButton();
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
