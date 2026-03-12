@@ -5347,7 +5347,7 @@ public class POSActionsBase {
 		}
 	}
 
-	public void validatePreviousOrderProductNotDisplayed(String productName) {;
+	public void validatePreviousOrderProductNotDisplayed(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderButton"))), "Clicked on previous order section");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderItems"))), "Previous Order list is Visible", true, 0);
 
