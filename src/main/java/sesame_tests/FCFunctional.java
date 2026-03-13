@@ -1237,8 +1237,8 @@ public class FCFunctional {
 		page.selectContinueToPaymentFC(false);
 		page.clickOnManagerMeal();
 		page.clickDiscountButton();
-		page.additionalDiscountNotAppliedPopUP("Fixed_1");
-		page.additionalDiscountNotAppliedPopUP("Fixed_5");
+		page.handleDiscountOrManagerMealPopUP("Discounts", "Fixed_1");
+		page.handleDiscountOrManagerMealPopUP("Discounts", "Fixed_5");
 		page.cashierButton();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
@@ -1451,4 +1451,19 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+	@Test(groups = { "functional" })
+	public void CTR_T86532_GATRT_16128_Validate_manager_meal_discount_is_not_applied_when_order_contains_promotion() {
+		LoggerHelper.setTestName("CTR-T86532 GATRT-16128 [SES-24223] Validate manager meal discount is not applied when order contains promotion");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
+		page.validateMcPickPromotionStructure("McPick 2 for $5");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.handleDiscountOrManagerMealPopUP("managerMeal", "");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
