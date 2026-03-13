@@ -964,7 +964,8 @@ public class DTFunctional {
         page.selectHappyMealDrink("DASANI Bottled Water");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
-        page.continueToPayementAndConfirm(false);
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 

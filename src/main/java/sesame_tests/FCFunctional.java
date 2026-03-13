@@ -1485,4 +1485,19 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86481_GATRT_16123_Validate_manager_meal_discount() {
+		LoggerHelper.setTestName("CTR-T86481-GATRT-16123 [SES-24223][AC#1,#2,#3]- Next - Front Counter - Validate Manager Meal Discount");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Coke");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
