@@ -1486,7 +1486,7 @@ public class FCFunctional {
 
     @Test(groups = { "functional" })
     public void CTR_T99986_GATRT_16169_$1_$5_Gift_Certificate_Not_Appear_Inside_Discount_Menu() {
-        LoggerHelper.setTestName("CTR-T99986 - GATRT-16169 : [SES-30016] - $1 and $ 5 Gift certificates on tender screen should not appear inside discount menu category");
+        LoggerHelper.setTestName("CTR-T99986 - GATRT-16169 : [SES-30016] - $1 and $5 Gift certificates on tender screen should not appear inside discount menu category");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validateSalesPanelOnceFCLaunched();
