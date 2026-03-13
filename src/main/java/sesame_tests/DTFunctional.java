@@ -1452,6 +1452,22 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+	@Test(groups = { "functional" })
+	public void CTR_T87114_GATRT_15716_Validate_Refresh_button_functionality_on_mobile_order_recall_page() throws IOException, InterruptedException {
+		LoggerHelper.setTestName("CTR-T87114_GATRT-15716_[SES-25962]_Validate Refresh button functionality on mobile order recall page");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.validateRefreshIconOnMobileOrder();
+		page.enterMobileCodeAndSubmitOrder();
+		page.submitMobileOrderAndValidate();
+		page.navigateToOrderRecall();
+		page.validateCancelOrderOnRecallOrderPage();
+		page.finalizeMobileOrderPaymentDT();
+		page.navigateToOrderTakingDT();
+	}
+
     @Test(groups = {"functional"})
     public void CTR_T86909_GATRT_15644_Validate_Manager_Authentication_When_Reduction_Limit_Reached() {
         LoggerHelper.setTestName("CTR-T86909-GATRT-15644 - [SES-26664][AC#1][DT Order]-A Manager Authentication popup appears with a message: “Reduction limit reached. Manager authorization required. ”when remove item after reaching reduction limit");
