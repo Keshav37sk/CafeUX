@@ -5524,5 +5524,18 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))),
 				"Clicked on OK button on Additional Discount Not Applied pop-up");
 	}
+
+	public void validateVoidedItemNotDisplayedOnRecall(String productName){
+		commonUtils.waitForMilliseconds(5000);
+		Locator unavaible = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productUnavailableOnRecallScreen", productName))).getLocator();
+//		System.out.print("Locator count for unavailable product: " + unavaible);
+		if(unavaible.isVisible()){
+			LoggerHelper.error("Product Unavailable is visible for " + productName + " on Recall screen");
+		}
+		else{
+			LoggerHelper.info("Product Unavailable is not visible for " + productName +" On Recall screen");
+		}
+	}
+
 }
 

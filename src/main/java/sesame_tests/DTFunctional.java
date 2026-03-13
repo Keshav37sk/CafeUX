@@ -1564,4 +1564,27 @@ public class DTFunctional {
         page.validatePreviousOrderChange("$5.29");
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T85897_GATRT_15567_Validate_Void_Items_Section() {
+        LoggerHelper.setTestName("CTR-T85897-GATRT-15567 - [SES-23980] - Next - POS DT - Validate voided items section on Sesame Next UI");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Coke", "Drinks");
+        page.selectProduct("Vanilla Shake", "Sweets");
+        page.voidItem("Vanilla Shake");
+        page.selectProductFromOrderItemList("Coke");
+        page.voidItem("Coke");
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.validateVoidedItemNotDisplayedOnRecall("Vanilla Shake");
+        page.validateVoidedItemNotDisplayedOnRecall("Coke");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+
 }
