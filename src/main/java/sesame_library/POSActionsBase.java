@@ -5501,4 +5501,28 @@ public class POSActionsBase {
 				"First Toy from the list selected ", 0);
 	}
 
+
+    public void validateCrewMealDiscountNotApplied() {
+        String currentTotalValue = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
+        ActionHelper.booleanAssertEquals(totalValueOfOrder.equalsIgnoreCase(currentTotalValue), "Validate Crew meal discount should not get applied when entering incorrect manager id/password");
+    }
+
+    public void validateInvalidActionPromoPopupAndClickOk() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpMessage"))), "Validate 'INVALID ACTION: It is not possible to promo all items in an order using the Promo Item key.  Please call the Manager and use the Promo Order button located in the Special Functions menu.  Press OK.' message displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpOkBtn"))), "Clicked on OK button on promo order information pop-up");
+    }
+
+	public void handleDiscountOrManagerMealPopUP(String type, String discountType) {
+		if ("Discounts".equalsIgnoreCase(type)) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))),
+					"Select discount type " + discountType);
+		} else if ("managerMeal".equalsIgnoreCase(type)) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerMealBtn"))), "Clicked on Manager Meal Button");
+		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))), "on Additional Discount Not Applied pop-up is visible",
+				true, 2000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))),
+				"Clicked on OK button on Additional Discount Not Applied pop-up");
+	}
 }
+
