@@ -1563,5 +1563,22 @@ public class DTFunctional {
         page.clickOnPreviousOrder();
         page.validatePreviousOrderChange("$5.29");
     }
+    @Test(groups = { "functional" })
+    public void CTR_T86138_GATRT_16118_DT_Validate_Smart_Reminder_for_Missing_Item_Value_Meal() {
+        LoggerHelper.setTestName("CTR-T86138 GATRT-16118 [SES-22030][AC#1]-Validate that Smart reminder should display when crew member submitting a value meal with missing items");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.clickMakeAMeal();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
 }
