@@ -1466,4 +1466,40 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87150_GATRT_15730_Validate_Promo_Item_Mode_Disables_Main_Sales_Menu() {
+        LoggerHelper.setTestName("CTR-T87150 - GATRT-15730: [SES-25806][FC Order]Validate that clicking ‘Promo Item’ in the Order Menu during an active order switches the system to Promo Item mode and disables Main Sales Menu interactions");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(2);
+        page.selectFirstPromoItemList();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = { "functional" })
+    public void CTR_T99986_GATRT_16169_$1_$5_Gift_Certificate_Not_Appear_Inside_Discount_Menu() {
+        LoggerHelper.setTestName("CTR-T99986 - GATRT-16169 : [SES-30016] - $1 and $ 5 Gift certificates on tender screen should not appear inside discount menu category");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.validateSalesPanelOnceFulfilmentSelected();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.validateMakeMealButtonApplicable("Big Mac", true);
+        page.selectContinueToPaymentFC(false);
+        page.clickDiscountButton();
+        page.validateGiftCertificateBtnNotPresent("$1");
+        page.validateGiftCertificateBtnNotPresent("$5");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
 }

@@ -5524,5 +5524,13 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))),
 				"Clicked on OK button on Additional Discount Not Applied pop-up");
 	}
+
+    public void validateGiftCertificateBtnNotPresent(String giftCertificateValue) {
+        if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
+            ActionHelper.booleanAssertEquals(!page.getByLocator(prop.getProperty("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate")).isVisible(), "Validate " + giftCertificateValue + " button should not render.");
+        } else {
+            LoggerHelper.error("Unsupported Gift Certificate: " + giftCertificateValue);
+        }
+    }
 }
 
