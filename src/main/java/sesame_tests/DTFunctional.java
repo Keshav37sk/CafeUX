@@ -667,7 +667,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "7");
         page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
-        page.voidItem("Quarter Pounder with Cheese", "7");
+        page.voidItem("Quarter Pounder with Cheese", "1");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -1354,31 +1354,6 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
-        LoggerHelper.setTestName(
-                "CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Root Beer");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Diet Coke");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Fanta Orange");
-        page.clickQuantityStepper("Big Mac Meal", "increment", "2");
-        page.selectValidDrinkForMeal("Fanta Orange");
-        page.validateProductCountUpdated("Big Mac Meal", "2");
-        page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
-        page.validateProductCountUpdated("Big Mac Meal", "1");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
-
-    @Test(groups = {"functional"})
     public void CTR_T86751_GATRT_15609_DT_Next_Verify_Two_Discounts_Are_Not_Applied_In_Same_Order() {
         LoggerHelper.setTestName("CTR-T86751 GATRT-15609 [SES-24668]- Next - POS DT - Validate 2 discounts are not applied in the same order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1449,6 +1424,189 @@ public class DTFunctional {
         page.clickEditOrderButton();
         page.validateOrderTakingScreenWithProduct("Big Mac");
         page.continueToPayementAndConfirm(false);
+        page.navigateToOrderTakingDT();
+    }
+
+	@Test(groups = { "functional" })
+	public void CTR_T87114_GATRT_15716_Validate_Refresh_button_functionality_on_mobile_order_recall_page() throws IOException, InterruptedException {
+		LoggerHelper.setTestName("CTR-T87114_GATRT-15716_[SES-25962]_Validate Refresh button functionality on mobile order recall page");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.validateRefreshIconOnMobileOrder();
+		page.enterMobileCodeAndSubmitOrder();
+		page.submitMobileOrderAndValidate();
+		page.navigateToOrderRecall();
+		page.validateCancelOrderOnRecallOrderPage();
+		page.finalizeMobileOrderPaymentDT();
+		page.navigateToOrderTakingDT();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T86909_GATRT_15644_Validate_Manager_Authentication_When_Reduction_Limit_Reached() {
+        LoggerHelper.setTestName("CTR-T86909-GATRT-15644 - [SES-26664][AC#1][DT Order]-A Manager Authentication popup appears with a message: “Reduction limit reached. Manager authorization required. ”when remove item after reaching reduction limit");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Hamburger");
+        page.selectProduct("Cheeseburger");
+        page.selectProduct("Quarter Pounder with Cheese");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.voidItem("Big Mac");
+        page.selectProductFromOrderItemList("Hamburger");
+        page.voidItem("Hamburger");
+        page.selectProductFromOrderItemList("Cheeseburger");
+        page.validateRemoveItemWithManagerAuth();
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+	@Test(groups = { "functional" })
+	public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
+		LoggerHelper.setTestName(
+				"CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Root Beer");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Diet Coke");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Fanta Orange");
+		page.clickQuantityStepper("Big Mac Meal", "increment", "2");
+		page.selectValidDrinkForMeal("Fanta Orange");
+		page.validateProductCountUpdated("Big Mac Meal", "2");
+		page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
+		page.validateProductCountUpdated("Big Mac Meal", "1");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86144_GATRT_15573_Validate_That_User_Should_Be_Able_To_Clear_Selection_HappyMeal() {
+		LoggerHelper.setTestName("GATRT-15573 - CTR-T86144 [SES-22030][AC#1] Validate that user should be able to clear the selection choice from happy meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectHappyMeal();
+		page.selectHamburgerHappyMeal();
+		page.selectToyButton();
+		page.selectChocolateMilk();
+		page.confirmOrder(false);
+		page.selectModifyOrderDTOnOrderTaking();
+		page.clearHappyMealSelection();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87008_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached() {
+		LoggerHelper.setTestName("[SES-22343]_CTR_T87008_GATRT-15672_DT_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
+		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 2);
+		page.validateDisabledQuantityStepper();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87037_Verify_promotion_is_applied_when_the_qualifying_items_ordered_and_confirmed() {
+		LoggerHelper.setTestName("[SES-25790]_CTR-T87037_GATRT-15682_DT_Verify that the McPick 2 for $5 promotion is applied when the qualifying items are ordered and the order is confirmed.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Filet-O-Fish", "Chicken", "Lunch", "1");
+		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 1);
+		page.validateMcPickPromotion("McPick 2 for $5", "Filet-O-Fish", 1);
+		page.validateDisabledQuantityStepper();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+    @Test(groups = { "functional" })
+    public void CTR_T86969_GATRT_15653_DT_Verify_that_if_a_Gift_Certificate_exceeds_the_subtotal_or_due_amount_the_system_returns_the_correct_change() {
+        LoggerHelper.setTestName("CTR_T86969 GATRT-15653 [SES-24566][AC#4 ,AC#5][DT Order]-Validate that when the crew applies a Gift Certificate that exceeds the subtotal or due amount, the system correctly returns change based on the tender type and rounds the change to the nearest valid amount.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.validateSubmitOrderStatusOnPopup();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.applyGiftCertificate("$5");
+        page.applyGiftCertificate("$5");
+        page.validateAutoSubmittedOrderExceedingValue();
+        page.navigateToOrderTakingDT();
+        page.clickOnPreviousOrder();
+        page.validatePreviousOrderChange("$5.29");
+    }
+    @Test(groups = { "functional" })
+    public void CTR_T86138_GATRT_16118_DT_Validate_Smart_Reminder_for_Missing_Item_Value_Meal() {
+        LoggerHelper.setTestName("CTR-T86138 GATRT-16118 [SES-22030][AC#1]-Validate that Smart reminder should display when crew member submitting a value meal with missing items");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.clickMakeAMeal();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87147_GATRT_15728_Validate_Manager_Authorization_Popup_For_Promo_Limit() {
+        LoggerHelper.setTestName("CTR-T87147 GATRT-15728 [SES-25806][DT Order] Validate manager authorization popup should be triggered when promo limit is exceeded");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(3);
+        page.selectAndValidatePromoItem("Big Mac");
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectAndValidatePromoItem("Hamburger");
+        page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
+        page.callManagerAuthentication("authenticationPromoItem");
+        page.confirmAndSubmitOrder(false);
+        page.validateSubmitOrderStatusOnPopup();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 }

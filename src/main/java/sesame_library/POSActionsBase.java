@@ -4877,6 +4877,15 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))),
 				"Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
 	}
+	public void validateSmartReminderAlertForMissingChoice() {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectionRequiredButton"))),
+					"Button with Message 'Selection Required' is displayed on the screen and It is disabled", true, 0);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVGSalesPanel"))),
+					"Smart Remainder 'i' Icon is visible on SalesPanel", true, 0);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.AlertMessageForMissingDrinkOption"))),
+					"Smart Remainder Alert to select Drink is displayed on the screen with Message : 'Would you like a Coke with that?'", true, 0);
+	}
+
 
 	public void validateOrderTotalAmount(String expectedOrderTotal) {
 		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), expectedOrderTotal,
@@ -5250,47 +5259,46 @@ public class POSActionsBase {
 				"Clicked on OK button on Additional Discount Not Applied pop-up");
 	}
 
+	public void selectAndValidatePromoItem(String productName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectPromoItem", productName))), "Item selected from promo item list");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))),
+				"Selected " + productName + " From Promo Item List");
+	}
 
-    public void selectAndValidatePromoItem(String productName) {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectPromoItem", productName))), "Item selected from promo item list");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))),
-                "Selected " + productName + " From Promo Item List");
-    }
+	public void validateSelectedPromoItemOnSalesPanel(String Quantity) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedPromoItemOnSalesPanel", Quantity))), "Validate selected promo item is displayed on sales panel", true, 0);
+	}
 
-    public void validateSelectedPromoItemOnSalesPanel(String Quantity) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedPromoItemOnSalesPanel", Quantity))), "Validate selected promo item is displayed on sales panel", true, 0);
-    }
+	/* Validates that clicking on the item row for a specified product on the sales panel navigates to the customization/edit page for that product.
+	 * It first checks if the "Make A Meal" button is applicable for the product, clicks on it if it is, and then clicks on the item row.
+	 * Finally, it verifies that the customization panel screen is displayed, confirming successful navigation to the edit page.
+	 * @param productName The name of the product to validate the item row click functionality for.
+	 */
 
-    /* Validates that clicking on the item row for a specified product on the sales panel navigates to the customization/edit page for that product.
-     * It first checks if the "Make A Meal" button is applicable for the product, clicks on it if it is, and then clicks on the item row.
-     * Finally, it verifies that the customization panel screen is displayed, confirming successful navigation to the edit page.
-     * @param productName The name of the product to validate the item row click functionality for.
-     */
+	public void validateItemRowClickNavigatesToEditPage(String productName) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal button is visible on sales panel, confirming we are on sales panel", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
+		validateMakeMealButtonApplicable(productName, true);
+		String missingDrinkPopup = "Would you like a Coke with that?";
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(missingDrinkPopup)), "Confirm Missing drink popup is displayed after clicking Make A Meal button", true,
+				0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.itemRow", productName))),
+				"Clicked on item row for '" + productName + "' to validate navigation to edit page", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.itemRow", productName))),
+				"Clicked on item row for '" + productName + "'");
 
-    public void validateItemRowClickNavigatesToEditPage(String productName) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make A Meal button is visible on sales panel, confirming we are on sales panel", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        validateMakeMealButtonApplicable(productName, true);
-        String missingDrinkPopup = "Would you like a Coke with that?";
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(missingDrinkPopup)), "Confirm Missing drink popup is displayed after clicking Make A Meal button", true,
-                0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.itemRow", productName))),
-                "Clicked on item row for '" + productName + "' to validate navigation to edit page", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.itemRow", productName))),
-                "Clicked on item row for '" + productName + "'");
-
-        boolean customizationPanel = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))).isVisible();
-        if (!customizationPanel) {
-            LoggerHelper.info("Customization panel is not displayed after clicking on item row for " + productName);
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.itemRow", productName))),
-                    "Clicked on item row for '" + productName + "'");
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),
-                    "Customization panel is displayed after clicking on item row for " + productName, true, 0);
-        } else {
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),
-                    "Customization panel is displayed after clicking on item row for " + productName, true, 0);
-        }
-    }
+		boolean customizationPanel = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))).isVisible();
+		if (!customizationPanel) {
+			LoggerHelper.info("Customization panel is not displayed after clicking on item row for " + productName);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.itemRow", productName))),
+					"Clicked on item row for '" + productName + "'");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),
+					"Customization panel is displayed after clicking on item row for " + productName, true, 0);
+		} else {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),
+					"Customization panel is displayed after clicking on item row for " + productName, true, 0);
+		}
+	}
 
 	public void validatePromoItemNotRemoved() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
@@ -5471,6 +5479,59 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(productName)), "Product " + productName + " is visible in sales panel", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm order button is visible indicating editable state", true, 0);
 		LoggerHelper.info("Successfully validated order taking screen with product: " + productName + " ready for editing");
+	}
+
+	public void validateRefreshIconOnMobileOrder() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))), "Click on Enter Mobile/Loyalty code button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
+				"Confirm Mobile Code Input Field is present", true, 0);
+		shortCode = FOEMethodHelper.getLastShortCode();
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))),
+				"Refresh Icon is visible on the Mobile order screen", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Clicked on refresh icon on the Mobile order recall screen");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
+	}
+
+	public void clearHappyMealSelection() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeToy"))), "Clicked on edit toy button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeToy"))),
+				"Confirm edit toy selection choice is visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeToyConfirmation"))), "Toy is removed from the order");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.toyRemovedWithCriticalIcon"))),
+				"Confirm toy is removed from the order and Critical Icon is displayed", true, 2000);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("pos.ConfirmSubmitOrder"), "cursor", "auto"), "Confirm submit order button is in disabled state after toy is removed from the order");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Clicked on remove meal button to check popup is displayed");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorMessage"))),
+				"Confirm error message popup is Displayed with text The order must contain at least 1 item. Please add another item before removing this one.", true, 2000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+				"First Toy from the list selected ");
+	}
+
+
+    public void validateCrewMealDiscountNotApplied() {
+        String currentTotalValue = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
+        ActionHelper.booleanAssertEquals(totalValueOfOrder.equalsIgnoreCase(currentTotalValue), "Validate Crew meal discount should not get applied when entering incorrect manager id/password");
+    }
+
+    public void validateInvalidActionPromoPopupAndClickOk() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpMessage"))), "Validate 'INVALID ACTION: It is not possible to promo all items in an order using the Promo Item key.  Please call the Manager and use the Promo Order button located in the Special Functions menu.  Press OK.' message displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpOkBtn"))), "Clicked on OK button on promo order information pop-up");
+    }
+
+	public void handleDiscountOrManagerMealPopUP(String type, String discountType) {
+		if ("Discounts".equalsIgnoreCase(type)) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))),
+					"Select discount type " + discountType);
+		} else if ("managerMeal".equalsIgnoreCase(type)) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerMealBtn"))), "Clicked on Manager Meal Button");
+		}
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))), "on Additional Discount Not Applied pop-up is visible",
+				true, 2000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))),
+				"Clicked on OK button on Additional Discount Not Applied pop-up");
 	}
 }
 
