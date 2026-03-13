@@ -1511,4 +1511,20 @@ public class DTFunctional {
         page.validatePreviousOrderChange("$5.29");
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T86862_GATRT_15634_Verify_that_a_valid_drink_selected_with_a_Value_Meal_is_grouped_and_not_charged_separately() {
+        LoggerHelper.setTestName("CTR-T86862 GATRT-15634 [SES-22530] - Verify that a valid drink selected with a Value Meal is grouped and not charged separately.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Minute Maid Orange Juice", "Drinks");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
