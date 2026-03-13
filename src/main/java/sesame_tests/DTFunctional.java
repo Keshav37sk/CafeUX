@@ -968,7 +968,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {""})
+    @Test(groups = {"functional"})
     public void CTR_T86450_GATRT_15604_Validate_Size_Option_SalesPanel_CustomizationPanel() {
         LoggerHelper.setTestName("CTR-T86450 GATRT-15604 [SES-24128][AC#1]-Validate that size options should be display for customized items on sales panel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1354,31 +1354,6 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
-        LoggerHelper.setTestName(
-                "CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Root Beer");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Diet Coke");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Fanta Orange");
-        page.clickQuantityStepper("Big Mac Meal", "increment", "2");
-        page.selectValidDrinkForMeal("Fanta Orange");
-        page.validateProductCountUpdated("Big Mac Meal", "2");
-        page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
-        page.validateProductCountUpdated("Big Mac Meal", "1");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
-
-    @Test(groups = {"functional"})
     public void CTR_T86751_GATRT_15609_DT_Next_Verify_Two_Discounts_Are_Not_Applied_In_Same_Order() {
         LoggerHelper.setTestName("CTR-T86751 GATRT-15609 [SES-24668]- Next - POS DT - Validate 2 discounts are not applied in the same order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1492,6 +1467,84 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+	@Test(groups = { "functional" })
+	public void CTR_T102970_GATRT_16193_DT_Quantity_Reduced_Stepper_Same_Items() {
+		LoggerHelper.setTestName(
+				"CTR-T102970-GATRT-16193 - Validate quantity is reduced using quantity stepper when there are items added on sales panel with same name");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Root Beer");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Diet Coke");
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Fanta Orange");
+		page.clickQuantityStepper("Big Mac Meal", "increment", "2");
+		page.selectValidDrinkForMeal("Fanta Orange");
+		page.validateProductCountUpdated("Big Mac Meal", "2");
+		page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
+		page.validateProductCountUpdated("Big Mac Meal", "1");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86144_GATRT_15573_Validate_That_User_Should_Be_Able_To_Clear_Selection_HappyMeal() {
+		LoggerHelper.setTestName("GATRT-15573 - CTR-T86144 [SES-22030][AC#1] Validate that user should be able to clear the selection choice from happy meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectHappyMeal();
+		page.selectHamburgerHappyMeal();
+		page.selectToyButton();
+		page.selectChocolateMilk();
+		page.confirmOrder(false);
+		page.selectModifyOrderDTOnOrderTaking();
+		page.clearHappyMealSelection();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87008_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached() {
+		LoggerHelper.setTestName("[SES-22343]_CTR_T87008_GATRT-15672_DT_Validate_quantity_increase_stepper_is_disabled_when_promotion_limit_is_reached");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
+		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 2);
+		page.validateDisabledQuantityStepper();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T87037_Verify_promotion_is_applied_when_the_qualifying_items_ordered_and_confirmed() {
+		LoggerHelper.setTestName("[SES-25790]_CTR-T87037_GATRT-15682_DT_Verify that the McPick 2 for $5 promotion is applied when the qualifying items are ordered and the order is confirmed.");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectProduct("Filet-O-Fish", "Chicken", "Lunch", "1");
+		page.validateMcPickPromotion("McPick 2 for $5", "Big Mac", 1);
+		page.validateMcPickPromotion("McPick 2 for $5", "Filet-O-Fish", 1);
+		page.validateDisabledQuantityStepper();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
     @Test(groups = { "functional" })
     public void CTR_T86969_GATRT_15653_DT_Verify_that_if_a_Gift_Certificate_exceeds_the_subtotal_or_due_amount_the_system_returns_the_correct_change() {
         LoggerHelper.setTestName("CTR_T86969 GATRT-15653 [SES-24566][AC#4 ,AC#5][DT Order]-Validate that when the crew applies a Gift Certificate that exceeds the subtotal or due amount, the system correctly returns change based on the tender type and rounds the change to the nearest valid amount.");
