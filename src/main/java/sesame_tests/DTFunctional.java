@@ -667,7 +667,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "7");
         page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
-        page.voidItem("Quarter Pounder with Cheese", "7");
+        page.voidItem("Quarter Pounder with Cheese", "1");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
