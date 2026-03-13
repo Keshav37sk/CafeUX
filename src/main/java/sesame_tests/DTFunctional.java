@@ -1492,4 +1492,23 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "functional" })
+    public void CTR_T86969_GATRT_15653_DT_Verify_that_if_a_Gift_Certificate_exceeds_the_subtotal_or_due_amount_the_system_returns_the_correct_change() {
+        LoggerHelper.setTestName("CTR_T86969 GATRT-15653 [SES-24566][AC#4 ,AC#5][DT Order]-Validate that when the crew applies a Gift Certificate that exceeds the subtotal or due amount, the system correctly returns change based on the tender type and rounds the change to the nearest valid amount.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.validateSubmitOrderStatusOnPopup();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.applyGiftCertificate("$5");
+        page.applyGiftCertificate("$5");
+        page.validateAutoSubmittedOrderExceedingValue();
+        page.navigateToOrderTakingDT();
+        page.clickOnPreviousOrder();
+        page.validatePreviousOrderChange("$5.29");
+    }
+
 }
