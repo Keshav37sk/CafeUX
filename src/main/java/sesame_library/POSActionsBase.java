@@ -2751,6 +2751,7 @@ public class POSActionsBase {
 	}
 
 	public void injectMobileOrder(String orderType, String fileName) throws IOException, InterruptedException {
+		//TODO remove the throws and use try/catch
 		if (orderType.toLowerCase().contains("store")) {
 			FOEMethodHelper foeHelper = new FOEMethodHelper();
 			foeHelper.storeOrderFromStaging(fileName);
