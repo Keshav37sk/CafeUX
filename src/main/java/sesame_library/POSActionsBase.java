@@ -5592,5 +5592,33 @@ public class POSActionsBase {
                     + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
         }
     }
+
+	public void validateVoidedItemNotDisplayedOnRecall(String productName) {
+		Locator productUnavailable = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productUnavailableOnRecallScreen", productName))).getLocator();
+		if (productUnavailable.isVisible()) {
+			LoggerHelper.error("Product Unavailable is visible for " + productName + " on Recall screen");
+		} else {
+			LoggerHelper.info("Product Unavailable is not visible for " + productName + " On Recall screen");
+		}
+	}
+
+	public void expandBagOnOrderRecall() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bagDetails"))), "Click to Expand Bag Details");
+	}
+
+	public void validateItemsOnBagOnOrderRecall(String items) {
+		String[] itemsArr = items.split(",");
+		for (String item : itemsArr) {
+			String trimmedItem = item.trim();
+			Locator bagItemLocator = page.getByLocator(commonUtils.replaceParamValues("sesameUX.bagItems", trimmedItem));
+			int bagItemCount = bagItemLocator.count();
+
+			if (bagItemCount > 0) {
+				LoggerHelper.info("Item '" + trimmedItem + "' is present in bag details on Order Recall screen.");
+			} else {
+				LoggerHelper.error("Item '" + trimmedItem + "' is NOT present in bag details on Order Recall screen");
+			}
+		}
+	}
 }
 
