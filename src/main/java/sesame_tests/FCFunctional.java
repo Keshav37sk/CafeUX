@@ -1538,8 +1538,8 @@ public class FCFunctional {
 
 
 	@Test(groups = { "functional" })
-	public void   CTR_T99127_GATRT_16157_Validate_After_adding_customizations_and_try_to_make_it_plain_existing_customizations_are_not_getting_removed() {
-		LoggerHelper.setTestName("  CTR-T99127 GATRT-16157 [SES-30062] Validate After adding customizations and try to make it plain existing customizations are not getting removed");
+	public void CTR_T99127_GATRT_16157_Validate_After_adding_customizations_and_try_to_make_it_plain_existing_customizations_are_not_getting_removed() {
+		LoggerHelper.setTestName("CTR-T99127 GATRT-16157 [SES-30062] Validate After adding customizations and try to make it plain existing customizations are not getting removed");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.validateSalesPanelOnceFCLaunched();
