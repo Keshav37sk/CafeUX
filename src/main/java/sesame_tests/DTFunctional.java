@@ -1010,6 +1010,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.quantitySelector();
+        page.validatePreselectedQuantityCleared(false);
     }
 
     @Test(groups = {"functional"})
@@ -1335,6 +1336,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.removalOfPresetQuantity();
+        page.validatePreselectedQuantityCleared(false);
     }
 
     @Test(groups = {"functional"})
@@ -1581,6 +1583,15 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+    @Test(groups = {"functional"})
+    public void CTR_T86193_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_main_menu_button() {
+        LoggerHelper.setTestName("CTR_T86193_GATRT-15580_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_main_menu_button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.mainMenuBackButtonFunctionality();
+        page.validatePreselectedQuantityCleared(false);
+    }
 
     @Test(groups = {"functional"})
     public void CTR_T87147_GATRT_15728_Validate_Manager_Authorization_Popup_For_Promo_Limit() {
@@ -1610,6 +1621,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
     @Test(groups = { "functional" })
     public void CTR_T99152_GATRT_16159_DT_Breakfast_screen_should_stay_after_or_before_selecting_the_lane() {
         LoggerHelper.setTestName("CTR_T99152 GATRT-16159 [SES-28551]POS DT - Breakfast screen should stay after or before selecting the lane");
