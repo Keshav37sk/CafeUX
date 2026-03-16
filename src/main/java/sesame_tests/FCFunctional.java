@@ -1573,4 +1573,42 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+	@Test(groups = {"functional"})
+	public void CTRT99051_GATRT_16156_TestTableTagDisplayAfterTenderReturn() {
+		LoggerHelper.setTestName("CTR-T99051 [SES-30065] GATRT-16156 Next - After back from tender, Select Tag Id button should not be displayed");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectDaypart("Lunch");
+		page.selectProduct("Big Mac");
+		page.selectProduct("Quarter Pounder with Cheese");
+		page.selectProduct("Bacon Quarter Pounder with Cheese", "Sandwiches");
+		page.selectProduct("Quarter Pounder with Cheese Deluxe", "Sandwiches");
+		page.eatInOrder("3");
+		page.navigateBackToOrderEditing();
+		page.validateContinueToPaymentButtonDisplayedAndTableTagNotVisible();
+		page.selectProduct("Double Quarter Pounder with Cheese", "Sandwiches");
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T99042_GATRT_16154_Validate_Meal_Drinks_Size_Options() {
+		LoggerHelper.setTestName("[SES-29818]- GATRT 16154 Next - Validate if meal's drinks is showing all size options available in the meal");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectTakeout();
+		page.selectDaypart("Breakfast");
+		page.selectProductWithoutSubProductORChoices("Egg McMuffin Meal");
+		page.selectDrinkOption();
+		page.selectDrinkCategory("Café");
+		page.selectDrinkForMeal("Americano");
+		page.validateDefaultSizeSelected();
+		page.selectCafeDrinkSize("Small");
+		page.validateDrinkSizeChanged("Small Americano");
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
