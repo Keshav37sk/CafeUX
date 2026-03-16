@@ -425,7 +425,7 @@ public class POSActionsBase {
 		presetAmounts.forEach(amount ->
 				ActionHelper.waitForSpecifiedVisibility(
 						new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.presetTendercashButton", amount))),
-						"Preset Amount $" + amount + " is Visible",
+						"Preset "+(amount.matches("\\d+") ? "$" + amount : amount + " Button")+ " is Visible",
 						true,
 						0
 				)
