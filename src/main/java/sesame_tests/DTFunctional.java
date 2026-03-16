@@ -1673,7 +1673,7 @@ public class DTFunctional {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T104390_GATRT_16207_Validate_Void_Items_Section() {
+    public void CTR_T104390_GATRT_16207_Validate_Bag_Details_On_Recall_Screen() {
         LoggerHelper.setTestName("CTR-T104390-GATRT-16207 - [SES-21287] - Next - POS DT - Validates Large size, item Customization having additional price, make and break the meal, and Surcharge fees on recall screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");

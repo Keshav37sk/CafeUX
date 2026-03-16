@@ -5570,44 +5570,33 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderProgressPopUpMSG"))), "There is an order in progress. You must first store or tender the order.");
 	}
 
-	public void validateVoidedItemNotDisplayedOnRecall(String productName){
-		commonUtils.waitForMilliseconds(5000);
-		Locator unavaible = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productUnavailableOnRecallScreen", productName))).getLocator();
-//		System.out.print("Locator count for unavailable product: " + unavaible);
-		if(unavaible.isVisible()){
+	public void validateVoidedItemNotDisplayedOnRecall(String productName) {
+//		commonUtils.waitForMilliseconds(5000);
+		Locator productUnavaible = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productUnavailableOnRecallScreen", productName))).getLocator();
+		if (productUnavaible.isVisible()) {
 			LoggerHelper.error("Product Unavailable is visible for " + productName + " on Recall screen");
-		}
-		else{
-			LoggerHelper.info("Product Unavailable is not visible for " + productName +" On Recall screen");
+		} else {
+			LoggerHelper.info("Product Unavailable is not visible for " + productName + " On Recall screen");
 		}
 	}
 
-	public void expandBagOnOrderRecall(){
+	public void expandBagOnOrderRecall() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bagDetails"))), "Click to Expand Bag Details");
 	}
 
-	public void validateItemsOnBagOnOrderRecall(String items){
+	public void validateItemsOnBagOnOrderRecall(String items) {
+		String[] itemsArr = items.split(",");
+		for (String item : itemsArr) {
+			String trimmedItem = item.trim();
+			Locator bagItemLocator = page.getByLocator(commonUtils.replaceParamValues("sesameUX.bagItems", trimmedItem));
+			int bagItemCount = bagItemLocator.count();
 
-       // commonUtils.waitForMilliseconds(3000);
-			String[] itemsArr = items.split(",");
-
-			for (String item : itemsArr) {
-                String trimmedItem = item.trim();
-//				String itemLocator = commonUtils.replaceParamValues("sesameUX.bagItems", trimmedItem);
-//				McdLocator locator = new McdLocator(page.getByLocator(itemLocator));
-//				System.out.print("Locator is " + locator);
-//				commonUtils.waitForMilliseconds(3000);
-//				boolean isVisible = locator.isVisible();
-//				if (isVisible) {
-//					LoggerHelper.info("Item '" + trimmedItem + "' is present in bag details on Order Recall screen.");
-//				} else {
-//					LoggerHelper.error("Item '" + trimmedItem + "' is NOT present in bag details on Order Recall screen.");
-//				}
-//				ActionHelper.booleanAssertEquals(isVisible, "Validate item '" + trimmedItem + "' is present in bag details");
-//		}
-                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.bagItems", trimmedItem))), "Bag items", true, 1000);
-            }
-
+			if (bagItemCount > 0) {
+				LoggerHelper.info("Item '" + trimmedItem + "' is present in bag details on Order Recall screen.");
+			} else {
+				LoggerHelper.error("Item '" + trimmedItem + "' is NOT present in bag details on Order Recall screen");
+			}
+		}
 	}
 }
 
