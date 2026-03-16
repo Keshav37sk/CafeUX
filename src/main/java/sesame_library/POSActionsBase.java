@@ -5569,5 +5569,16 @@ public class POSActionsBase {
 				true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderProgressPopUpMSG"))), "There is an order in progress. You must first store or tender the order.");
 	}
+
+	public void tenderScreenDiscountUI(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.couponTitle"))),
+				"Confirm coupon Title is present", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.DiscountTitle"))),
+				"Confirm Discount Title is present", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.LoyaltyMobileTitle"))),
+				"Confirm Discount Title is present", true, 0);
+
+	}
+
 }
 
