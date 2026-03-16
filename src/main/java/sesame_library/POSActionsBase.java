@@ -5591,7 +5591,6 @@ public class POSActionsBase {
             LoggerHelper.error("Validation failed for unmarking promo item on sales panel. Promo tag visible: "
                     + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
         }
-        extractSalesPanelData();
     }
 }
 
