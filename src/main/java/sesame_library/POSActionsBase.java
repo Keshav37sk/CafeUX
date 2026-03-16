@@ -4877,6 +4877,15 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))),
 				"Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
 	}
+	public void validateSmartReminderAlertForMissingChoice() {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectionRequiredButton"))),
+					"Button with Message 'Selection Required' is displayed on the screen and It is disabled", true, 0);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVGSalesPanel"))),
+					"Smart Remainder 'i' Icon is visible on SalesPanel", true, 0);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.AlertMessageForMissingDrinkOption"))),
+					"Smart Remainder Alert to select Drink is displayed on the screen with Message : 'Would you like a Coke with that?'", true, 0);
+	}
+
 
 	public void validateOrderTotalAmount(String expectedOrderTotal) {
 		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), expectedOrderTotal,
@@ -5523,6 +5532,42 @@ public class POSActionsBase {
 				true, 2000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))),
 				"Clicked on OK button on Additional Discount Not Applied pop-up");
+	}
+	public void mainMenuBackButtonFunctionality() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))),
+				"Quantity selector is visible", true, 1000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))), "Clicked on quantity selector");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on Main menu button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Side Navigation panel visible after clicking main menu button", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on Order Taking button on side navigation panel");
+	}
+
+	public void validatePreselectedQuantityCleared(boolean shouldBeVisible) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.productInputQty"))), "Validate Preselected quantity visibility in POS", shouldBeVisible, 0);
+	}
+
+	public void validateBreakfastScreenOnselectingLane(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu"))), "Breakfast Menu clicked");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakFastItem"))), "Breakfast Item is displayed", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Lane 1 is displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Lane 1 is selected");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakFastItem"))), "Breakfast Item is displayed", true, 0);
+	}
+
+    public void validateGiftCertificateBtnNotPresent(String giftCertificateValue) {
+        if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
+            ActionHelper.booleanAssertEquals(!page.getByLocator(prop.getProperty("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate")).isVisible(), "Validate " + giftCertificateValue + " button should not render.");
+        } else {
+            LoggerHelper.error("Unsupported Gift Certificate: " + giftCertificateValue);
+        }
+    }
+
+	public void orderProgressPopUpMSG() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderProgressPopUpMSG"))), "order submitted popupMsg",
+				true, 1000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderProgressPopUpMSG"))), "There is an order in progress. You must first store or tender the order.");
 	}
 
 	public void validateVoidedItemNotDisplayedOnRecall(String productName){
