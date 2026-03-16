@@ -1934,8 +1934,8 @@ public class POSActionsBase {
 
 	/**
 	 * Processes an eat-in order without table service. This method performs the
-	 * following steps: Clicks the eat-in button Verifies the eat-in status isF
-	 * displayed Confirms the order submission Selects the "No Table Service" option
+     * following steps: Clicks the eat-in button, verifies the eat-in status is
+     * displayed, confirms the order submission, and selects the "No Table Service" option.
 	 */
 	public void eatInWithoutTableService() {
 		selectEatIn();
@@ -5572,12 +5572,13 @@ public class POSActionsBase {
 
     //Validate clicking a promo-marked item again removes its promo status, restores original price, and updates order total.
     public void validatePromoItemUnmarkingUpdatesPrice(String number, String productName) {
-        //unselect promoitem by clicking on it again on promo model and confirm the selection
+        //unselect promo item by clicking on it again on promo model and confirm the selection
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promoItemsOnPromoModel", number))), "Clicked on selected promo item again to unmark it");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))), "Clicked on Confirm Selection button after unmarking promo item");
         //Validate the item is unmarked as promo on sales panel by checking the absence of promo tag and aria-selected is false
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderListItemName"))), "Validate the item is still visible on sales panel after unmarking it as promo", true, 2000);
-        Locator selectedPromoItemOnSalesPanel = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderListItemName"))).getLocator();
+        Locator salesPanelItems = page.getByLocator(prop.getProperty("sesameUX.orderListItemName"));
+        Locator selectedPromoItemOnSalesPanel = salesPanelItems.filter(new Locator.FilterOptions().setHasText(productName));
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(selectedPromoItemOnSalesPanel), "Validate the item is still visible on sales panel after unmarking it as promo", true, 2000);
         // validate visible selectedPromoItemOnSalesPanel with productName and aria-selected false and promo tag is not visible
         boolean isPromoTagVisible = new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))).isVisible();
         boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
@@ -5587,7 +5588,8 @@ public class POSActionsBase {
             LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected true");
             promotionNotApplied(number, productName);
         } else {
-            LoggerHelper.error("✗ Validation failed for unmarking promo item on sales panel. Promo tag visible: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+            LoggerHelper.error("Validation failed for unmarking promo item on sales panel. Promo tag visible: "
+                    + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
         }
         extractSalesPanelData();
     }
