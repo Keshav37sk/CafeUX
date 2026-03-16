@@ -861,7 +861,6 @@ public class DTFunctional {
         page.selectProduct("Coke", "Drinks", "Lunch", "4");
         page.confirmAndSubmitOrder(false);
         page.validatePreviousOrderInfo();
-        page.selectMultiOrder();
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
         page.selectProduct("McChicken", "Sandwiches", "Lunch", "1");
