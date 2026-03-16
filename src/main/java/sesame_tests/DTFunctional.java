@@ -777,7 +777,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.productQuantity("3");
         page.selectProduct("Big Mac");
-        page.promotionPriceSalesPanel("2", "Big Mac");
+        page.promotionOnSalesPanel("2");
         page.promotionNotApplied("1", "Big Mac");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
@@ -1647,6 +1647,23 @@ public class DTFunctional {
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T87091_GATRT_15704_DT_invalid_loyalty_code_on_mobile_order_recall_search_text_box() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR_T87091_GATRT_15704_[SES-26652]_Validate Message: ‘Invalid code. Please try again.’ should be displayed when entering invalid loyalty code on mobile order recall search text box");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.clickEnterMobileLoyaltyCodeButton();
+        page.enterInvalidLoyaltyCode("1234");
+        page.validateInvalidLoyaltyCodeErrorMessage();
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
 
