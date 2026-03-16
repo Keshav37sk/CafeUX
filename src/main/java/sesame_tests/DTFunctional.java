@@ -667,7 +667,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "7");
         page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
-        page.voidItem("Quarter Pounder with Cheese", "7");
+        page.voidItem("Quarter Pounder with Cheese", "1");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -964,7 +964,8 @@ public class DTFunctional {
         page.selectHappyMealDrink("DASANI Bottled Water");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
-        page.continueToPayementAndConfirm(false);
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 
@@ -1563,5 +1564,63 @@ public class DTFunctional {
         page.clickOnPreviousOrder();
         page.validatePreviousOrderChange("$5.29");
     }
+    @Test(groups = { "functional" })
+    public void CTR_T86138_GATRT_16118_DT_Validate_Smart_Reminder_for_Missing_Item_Value_Meal() {
+        LoggerHelper.setTestName("CTR-T86138 GATRT-16118 [SES-22030][AC#1]-Validate that Smart reminder should display when crew member submitting a value meal with missing items");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.clickMakeAMeal();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
+    @Test(groups = {"functional"})
+    public void CTR_T87147_GATRT_15728_Validate_Manager_Authorization_Popup_For_Promo_Limit() {
+        LoggerHelper.setTestName("CTR-T87147 GATRT-15728 [SES-25806][DT Order] Validate manager authorization popup should be triggered when promo limit is exceeded");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(3);
+        page.selectAndValidatePromoItem("Big Mac");
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectAndValidatePromoItem("Hamburger");
+        page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
+        page.callManagerAuthentication("authenticationPromoItem");
+        page.confirmAndSubmitOrder(false);
+        page.validateSubmitOrderStatusOnPopup();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = { "functional" })
+    public void CTR_T99152_GATRT_16159_DT_Breakfast_screen_should_stay_after_or_before_selecting_the_lane() {
+        LoggerHelper.setTestName("CTR_T99152 GATRT-16159 [SES-28551]POS DT - Breakfast screen should stay after or before selecting the lane");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.validateBreakfastScreenOnselectingLane();
+        page.selectProduct("Egg McMuffin", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
