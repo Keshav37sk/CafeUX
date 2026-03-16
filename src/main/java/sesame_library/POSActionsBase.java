@@ -5553,5 +5553,13 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Lane 1 is selected");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakFastItem"))), "Breakfast Item is displayed", true, 0);
 	}
+
+    public void validateGiftCertificateBtnNotPresent(String giftCertificateValue) {
+        if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
+            ActionHelper.booleanAssertEquals(!page.getByLocator(prop.getProperty("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate")).isVisible(), "Validate " + giftCertificateValue + " button should not render.");
+        } else {
+            LoggerHelper.error("Unsupported Gift Certificate: " + giftCertificateValue);
+        }
+    }
 }
 
