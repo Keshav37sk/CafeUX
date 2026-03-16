@@ -5569,5 +5569,19 @@ public class POSActionsBase {
 				true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderProgressPopUpMSG"))), "There is an order in progress. You must first store or tender the order.");
 	}
+	public void validateEditOrderOptionOnTenderMenu() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.editOrderButton"))), "Clicked on Edit Order option on tender menu");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))), "Validate navigated back to sales panel after clicking edit order on tender menu", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on continue to payment on tender menu");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
+	}
+	public void validateEditOrderUI(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.editOrderButton"))), "Clicked on Edit Order option on tender menu");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Validate Edit Order header is visible on sales panel after clicking edit order on tender menu", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.previousOrderDetailsPanel"))), "Validate existing order contents is visible on sales panel after clicking edit order on tender menu", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Validate Customization Panel displays on tender menu", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on continue to payment on tender menu");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
+	}
 }
 
