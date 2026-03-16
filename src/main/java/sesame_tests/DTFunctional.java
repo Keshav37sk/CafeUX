@@ -1586,5 +1586,25 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T104390_GATRT_16207_Validate_Void_Items_Section() {
+        LoggerHelper.setTestName("CTR-T104390-GATRT-16207 - [SES-21287] - Next - POS DT - Validates Large size, item Customization having additional price, make and break the meal, and Surcharge fees on recall screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectProductFromCustomizationPanel("Big Mac");
+        page.selectCustomization("Meal", "Add", "EXTRA", "American Cheese");
+        page.selectCustomization("Meal", "Add", "EXTRA", "Shredded Lettuce");
+        page.selectCustomization("Meal", "Add", "ADD", "3 Half Strips Bacon");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.expandBagOnOrderRecall();
+        page.validateItemsOnBagOnOrderRecall("Big Mac Meal, Big Mac, M Coke, American Cheese, Shredded Lettuce, 3 Half Strips Bacon");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
 }

@@ -5537,5 +5537,32 @@ public class POSActionsBase {
 		}
 	}
 
+	public void expandBagOnOrderRecall(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bagDetails"))), "Click to Expand Bag Details");
+	}
+
+	public void validateItemsOnBagOnOrderRecall(String items){
+
+       // commonUtils.waitForMilliseconds(3000);
+			String[] itemsArr = items.split(",");
+
+			for (String item : itemsArr) {
+                String trimmedItem = item.trim();
+//				String itemLocator = commonUtils.replaceParamValues("sesameUX.bagItems", trimmedItem);
+//				McdLocator locator = new McdLocator(page.getByLocator(itemLocator));
+//				System.out.print("Locator is " + locator);
+//				commonUtils.waitForMilliseconds(3000);
+//				boolean isVisible = locator.isVisible();
+//				if (isVisible) {
+//					LoggerHelper.info("Item '" + trimmedItem + "' is present in bag details on Order Recall screen.");
+//				} else {
+//					LoggerHelper.error("Item '" + trimmedItem + "' is NOT present in bag details on Order Recall screen.");
+//				}
+//				ActionHelper.booleanAssertEquals(isVisible, "Validate item '" + trimmedItem + "' is present in bag details");
+//		}
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.bagItems", trimmedItem))), "Bag items", true, 1000);
+            }
+
+	}
 }
 
