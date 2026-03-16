@@ -1595,7 +1595,7 @@ public class FCFunctional {
 
 	@Test(groups = {"functional"})
 	public void CTR_T99042_GATRT_16154_Validate_Meal_Drinks_Size_Options() {
-		LoggerHelper.setTestName("[SES-29818]- GATRT 16154 Next - Validate if meal's drinks is showing all size options available in the meal");
+		LoggerHelper.setTestName("[SES-29818]- GATRT-16154 Next - Validate if meal's drinks is showing all size options available in the meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectTakeout();
