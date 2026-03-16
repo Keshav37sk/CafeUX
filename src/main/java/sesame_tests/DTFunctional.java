@@ -852,7 +852,7 @@ public class DTFunctional {
 
     @Test(groups = {"functional"})
     public void CTR_T86350_GATRT_15591_Validate_Previous_Order_Preview() {
-        LoggerHelper.setTestName("CTR_T86350_Validate Previous Order Preview");
+        LoggerHelper.setTestName("CTR_T86350 GATRT-15591_Validate Previous Order Preview");
         LoggerHelper.info("CTR-T86350 GATRT-15591 [SES-23998] Validate Previous Order Preview");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
