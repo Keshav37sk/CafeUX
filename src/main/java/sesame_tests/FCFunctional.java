@@ -1407,6 +1407,25 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T100091_GATRT_16172_FC_Order_Validate_Quantity_Increase_On_The_Stepper() {
+		LoggerHelper.setTestName("CTR-T100091 - GATRT-16172 [SES-30173] FC Order: Validate quantity increase on the stepper");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+		// Expected quantities to verify the stepper increments correctly at each checkpoint
+		int[] expectedQuantities = {2, 3, 4, 5, 14};
+		for (int qty : expectedQuantities) {
+			String qtyString = String.valueOf(qty);
+			page.clickQuantityStepper("Hamburger", "increment", qtyString);
+			page.validateProductCountUpdated("Hamburger", qtyString);
+		}
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
 	@Test(groups = { "functional" })
 	public void CTR_T100344_GATRT_16178_Validate_screen_when_customer_cancels_the_transaction_on_the_PED() {
 		LoggerHelper.setTestName("CTR-T100344 GATRT_16178 [SES-29287] Validate screen when customer cancels the transaction on the PED");
@@ -1466,6 +1485,57 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86481_GATRT_16123_Validate_manager_meal_discount() {
+		LoggerHelper.setTestName("CTR-T86481-GATRT-16123 [SES-24223][AC#1,#2,#3]- Next - Front Counter - Validate Manager Meal Discount");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Coke");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+    @Test(groups = {"functional"})
+    public void CTR_T87150_GATRT_15730_Validate_Promo_Item_Mode_Disables_Main_Sales_Menu() {
+        LoggerHelper.setTestName("CTR-T87150 - GATRT-15730: [SES-25806][FC Order]Validate that clicking ‘Promo Item’ in the Order Menu during an active order switches the system to Promo Item mode and disables Main Sales Menu interactions");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(2);
+        page.selectFirstPromoItemList();
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = { "functional" })
+    public void CTR_T99986_GATRT_16169_$1_$5_Gift_Certificate_Not_Appear_Inside_Discount_Menu() {
+        LoggerHelper.setTestName("CTR-T99986 - GATRT-16169 : [SES-30016] - $1 and $5 Gift certificates on tender screen should not appear inside discount menu category");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.validateSalesPanelOnceFulfilmentSelected();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.validateMakeMealButtonApplicable("Big Mac", true);
+        page.selectContinueToPaymentFC(false);
+        page.clickDiscountButton();
+        page.validateGiftCertificateBtnNotPresent("$1");
+        page.validateGiftCertificateBtnNotPresent("$5");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
 
 	@Test(groups = { "functional" })
 	public void   CTR_T99127_GATRT_16157_Validate_After_adding_customizations_and_try_to_make_it_plain_existing_customizations_are_not_getting_removed() {
