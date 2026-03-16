@@ -1407,6 +1407,25 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
+	@Test(groups = {"functional"})
+	public void CTR_T100091_GATRT_16172_FC_Order_Validate_Quantity_Increase_On_The_Stepper() {
+		LoggerHelper.setTestName("CTR-T100091 - GATRT-16172 [SES-30173] FC Order: Validate quantity increase on the stepper");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+		// Expected quantities to verify the stepper increments correctly at each checkpoint
+		int[] expectedQuantities = {2, 3, 4, 5, 14};
+		for (int qty : expectedQuantities) {
+			String qtyString = String.valueOf(qty);
+			page.clickQuantityStepper("Hamburger", "increment", qtyString);
+			page.validateProductCountUpdated("Hamburger", qtyString);
+		}
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
 	@Test(groups = { "functional" })
 	public void CTR_T100344_GATRT_16178_Validate_screen_when_customer_cancels_the_transaction_on_the_PED() {
 		LoggerHelper.setTestName("CTR-T100344 GATRT_16178 [SES-29287] Validate screen when customer cancels the transaction on the PED");
@@ -1463,6 +1482,21 @@ public class FCFunctional {
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.handleDiscountOrManagerMealPopUP("managerMeal", "");
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86481_GATRT_16123_Validate_manager_meal_discount() {
+		LoggerHelper.setTestName("CTR-T86481-GATRT-16123 [SES-24223][AC#1,#2,#3]- Next - Front Counter - Validate Manager Meal Discount");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectMealWithoutChoice("Big Mac Meal");
+		page.selectValidDrinkForMeal("Coke");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.clickOnManagerMeal();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
