@@ -5635,5 +5635,33 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on continue to payment on tender menu");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
 	}
+
+	public void validateContinueToPaymentButtonDisplayedAndTableTagNotVisible() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Continue to Payment button should be visible", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterTableTag"))), "Select Table Tag button should not be visible after table tag has been confirmed", false, 0);
+	}
+
+	public void selectDrinkCategory(String categoryName) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.drinkCategoryTabs"))), "Drink category tabs are visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.drinkCategory", categoryName))), "Selected drink category: " + categoryName);
+	}
+
+	public void selectDrinkForMeal(String drinkName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.mealDrinkOption", drinkName))), "Selected drink for meal:: " + drinkName);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.defaultDrinkSize"))), "Medium Drink size option selected by default", true, 0);
+	}
+
+	public void validateDefaultSizeSelected() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.defaultDrinkSize"))), "Medium Drink size option selected by default", true, 0);
+	}
+
+	public void selectCafeDrinkSize(String size) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.cafeDrinkSizeOption", size))), "Selected size for cafe drink: " + size);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.removeMealButton"))), "Remove Meal button is visible", true, 0);
+	}
+
+	public void validateDrinkSizeChanged(String expectedDrinkWithSize) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.orderItemsList", expectedDrinkWithSize))), "Drink size is updated with  " + expectedDrinkWithSize, true, 0);
+	}
 }
 
