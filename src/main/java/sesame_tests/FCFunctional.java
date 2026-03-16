@@ -1536,18 +1536,41 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-
 	@Test(groups = { "functional" })
-	public void CTR_T99127_GATRT_16157_Validate_After_adding_customizations_and_try_to_make_it_plain_existing_customizations_are_not_getting_removed() {
-		LoggerHelper.setTestName("CTR-T99127 GATRT-16157 [SES-30062] Validate After adding customizations and try to make it plain existing customizations are not getting removed");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.validateSalesPanelOnceFCLaunched();
-		page.validateSalesPanelOnceFulfilmentSelected();
-		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
-		page.orderProgressPopUpMSG();
-		page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
-	}
+    public void CTR_T99127_GATRT_16157_Validate_After_adding_customizations_and_try_to_make_it_plain_existing_customizations_are_not_getting_removed() {
+        LoggerHelper.setTestName("CTR-T99127 GATRT-16157 [SES-30062] Validate After adding customizations and try to make it plain existing customizations are not getting removed");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateSalesPanelOnceFCLaunched();
+        page.validateSalesPanelOnceFulfilmentSelected();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.orderProgressPopUpMSG();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T87152_GATRT_15732_Validate_clicking_promo_marked_item_again_removes_its_promo_status() {
+        LoggerHelper.setTestName("CTR-T87152 GATRT-15732 [SES-25806][AC#3][FC Order] Validate clicking a promo-marked item again removes its promo status, restores original price, and updates order total.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(3);
+        page.selectAndValidatePromoItem("Big Mac");
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemUnmarkingUpdatesPrice("1", "Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }

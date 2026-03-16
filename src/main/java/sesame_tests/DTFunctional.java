@@ -351,23 +351,23 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-	@Test(groups = { "functional" })
-	public void CTR_T86978_GATRT_15658_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
-		LoggerHelper.setTestName("CTR-T86978-GATRT-15658-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items on order taking screen");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectProduct("Big Mac", "Sandwiches");
-		page.validateCustomizationPanel("Add", true, true, true, true);
-		page.confirmOrder(false);
-		page.selectModifyOrderDTOnOrderTaking();
-		page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
-		page.confirmAndSubmitOrder(false);
-		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
-	}
+    @Test(groups = { "functional" })
+    public void CTR_T86978_GATRT_15658_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
+        LoggerHelper.setTestName("CTR-T86978-GATRT-15658-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items on order taking screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateCustomizationPanel("Add", true, true, true, true);
+        page.confirmOrder(false);
+        page.selectModifyOrderDTOnOrderTaking();
+        page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
     @Test(groups = {"functional"})
     public void CTR_T100253_GATRT_15476_DTR_DTP_Validation_DT() {
@@ -852,7 +852,7 @@ public class DTFunctional {
 
     @Test(groups = {"functional"})
     public void CTR_T86350_GATRT_15591_Validate_Previous_Order_Preview() {
-        LoggerHelper.setTestName("CTR_T86350_Validate Previous Order Preview");
+        LoggerHelper.setTestName("CTR_T86350 GATRT-15591_Validate Previous Order Preview");
         LoggerHelper.info("CTR-T86350 GATRT-15591 [SES-23998] Validate Previous Order Preview");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
@@ -1650,4 +1650,31 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+
+    @Test(groups = {"functional"})
+    public void CTR_T87146_GATRT_15727_Validate_clicking_promo_marked_item_again_removes_its_promo_status() {
+        LoggerHelper.setTestName("CTR-T87146 GATRT-15727 [SES-25806][DT Order] Validate clicking a promo-marked item again removes its promo status, restores original price, and updates order total.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(3);
+        page.selectAndValidatePromoItem("Big Mac");
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemUnmarkingUpdatesPrice("1", "Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.validateSubmitOrderStatusOnPopup();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
