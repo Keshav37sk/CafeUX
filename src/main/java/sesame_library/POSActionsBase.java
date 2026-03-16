@@ -420,6 +420,17 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 	}
 
+	public void validatePresetCashAmountButtons(){
+		List<String> presetAmounts = Arrays.asList("5", "10", "20", "50","Exact","Round_Up");
+		presetAmounts.forEach(amount ->
+				ActionHelper.waitForSpecifiedVisibility(
+						new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.presetTendercashButton", amount))),
+						"Preset Amount $" + amount + " is Visible",
+						true,
+						0
+				)
+		);
+	}
 	public void payWithOrderTotalRoundUp() {
 		String orderTotal = String.valueOf(panelInfo.getTotal());
 		String orderTotalRoundedUp = "$" + (int) Math.ceil(Double.parseDouble(orderTotal));
@@ -5543,7 +5554,7 @@ public class POSActionsBase {
 	}
 
 	public void validatePreselectedQuantityCleared(boolean shouldBeVisible) {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.productInputQty"))), "Validate Preselected quantity visibility in POS", shouldBeVisible, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.productInputQty"))), "Preselected quantity " + (shouldBeVisible ? "is" : "is not") + " visible in POS"+shouldBeVisible, shouldBeVisible, 0);
 	}
 
 	public void validateBreakfastScreenOnselectingLane(){
