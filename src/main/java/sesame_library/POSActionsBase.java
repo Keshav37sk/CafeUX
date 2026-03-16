@@ -4877,6 +4877,15 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))),
 				"Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
 	}
+	public void validateSmartReminderAlertForMissingChoice() {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectionRequiredButton"))),
+					"Button with Message 'Selection Required' is displayed on the screen and It is disabled", true, 0);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVGSalesPanel"))),
+					"Smart Remainder 'i' Icon is visible on SalesPanel", true, 0);
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.AlertMessageForMissingDrinkOption"))),
+					"Smart Remainder Alert to select Drink is displayed on the screen with Message : 'Would you like a Coke with that?'", true, 0);
+	}
+
 
 	public void validateOrderTotalAmount(String expectedOrderTotal) {
 		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), expectedOrderTotal,
