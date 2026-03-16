@@ -1634,7 +1634,39 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-    @Test(groups = {"functional"})
+    @Test(groups = { "functional" })
+    public void CTR_T86759_GATRT_15614_Validate_edit_order_option_should_be_available_on_tender_menu_for_unpaid_order() {
+        LoggerHelper.setTestName("CTR-T86759_GATRT-15614_[SES-23996]_Validate_edit_order_option_should_be_available_on_tender_menu_for_unpaid_order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Hamburger", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickOrderHeaderMenuButton();
+        page.validateEditOrderOptionOnTenderMenu();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = { "functional" })
+    public void CTR_T86761_GATRT_15616_Validate_edit_order_UI_Screen() {
+        LoggerHelper.setTestName("CTR-T86761_GATRT-15616_[SES-23996]_Validate_edit_order_UI_Screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Hamburger", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickOrderHeaderMenuButton();
+        page.validateEditOrderUI();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = { "functional"})
     public void CTR_T86862_GATRT_15634_Verify_that_a_valid_drink_selected_with_a_Value_Meal_is_grouped_and_not_charged_separately() {
         LoggerHelper.setTestName("CTR-T86862 GATRT-15634 [SES-22530] - Verify that a valid drink selected with a Value Meal is grouped and not charged separately.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
