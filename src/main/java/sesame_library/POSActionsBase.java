@@ -5620,5 +5620,11 @@ public class POSActionsBase {
 			}
 		}
 	}
+
+	public void validateCurrentItemOnCustomizationPanel(String productName){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))), "Validate current item " + productName + " is displayed on customization panel header", true, 0);
+
+	}
+
 }
 

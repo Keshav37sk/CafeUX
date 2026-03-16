@@ -1573,4 +1573,28 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+	@Test(groups = {"functional"})
+	public void CTR_T100494_GATRT_16183_Validate_Edit_Order_Select_Any_Ordered_Item(){
+		LoggerHelper.setTestName("CTR-T100494 GATRT-16183 [SES-30162]- Next - When clicking the Edit Order button and navigating back to the Edit Order state, it should be possible to select any ordered item");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.selectTakeout();
+		page.selectProduct("Big Mac");
+		page.selectProduct("McDouble");
+		page.selectContinueToPaymentFC(false);
+		page.clickOrderHeaderMenuButton();
+		page.clickEditOrderButton();
+		page.validateCurrentItemOnCustomizationPanel("McDouble");
+		String[] mcDoubleCustzOptions ={ "Mustard", "Ketchup", "Diced Onions", "American Cheese", "Pickle"};
+		page.validateDefaultCustomizations(mcDoubleCustzOptions);
+		page.selectProductFromOrderItemList("Big Mac");
+		page.validateCurrentItemOnCustomizationPanel("Big Mac");
+		String[] bigMacCustzOptions = { "Mac Sauce", "Diced Onions", "Shredded Lettuce", "Pickle" };
+		page.validateDefaultCustomizations(bigMacCustzOptions);
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
