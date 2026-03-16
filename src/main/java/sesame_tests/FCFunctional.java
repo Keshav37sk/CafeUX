@@ -1575,7 +1575,7 @@ public class FCFunctional {
     }
 
 	@Test(groups = {"functional"})
-	public void CTRT99051_GATRT_16156_TestTableTagDisplayAfterTenderReturn() {
+	public void CTR_T99051_GATRT_16156_TestTableTagDisplayAfterTenderReturn() {
 		LoggerHelper.setTestName("CTR-T99051 [SES-30065] GATRT-16156 Next - After back from tender, Select Tag Id button should not be displayed");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
