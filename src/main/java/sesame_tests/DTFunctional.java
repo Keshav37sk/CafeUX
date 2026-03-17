@@ -1769,7 +1769,7 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-    @Test(groups = { "functional" })
+    @Test(groups = { "Screen" })
     public void  CTR_T86800_GATRT_16147_Validate_Preset_Amount_on_Order_Total() {
         LoggerHelper.setTestName("CTR-T86800- GATRT-16147 - [SES-24051][PresetAmount]Validate that preset amount for $5, $10,$20, $50, or$ Next dollar amount cash amount buttons on cashier panel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1784,7 +1784,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = { "functional" })
+    @Test(groups = { "Screen" })
     public void  CTR_T86262_GATRT_15585_Validate_Clearing_Preset_Quantity_on_Order_Menu() {
         LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23510] [AC#5]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Order Menu button");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
