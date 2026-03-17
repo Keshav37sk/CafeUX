@@ -421,15 +421,18 @@ public class POSActionsBase {
 	}
 
 	public void validatePresetCashAmountButtons(){
-		List<String> presetAmounts = Arrays.asList("5", "10", "20", "50","Exact","Round_Up");
-		presetAmounts.forEach(amount ->
-				ActionHelper.waitForSpecifiedVisibility(
-						new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.presetTendercashButton", amount))),
-						"Preset "+(amount.matches("\\d+") ? "$" + amount : amount + " Button")+ " is Visible",
-						true,
-						0
-				)
-		);
+		// Read preset buttons from properties file - allows configuration per region/setup
+		String presetButtonsConfig = prop.getProperty("sesameUX.presetCashButtons");
+		List<String> presetAmounts = Arrays.asList(presetButtonsConfig.split(","));
+		presetAmounts.forEach(amount -> {
+			String trimmedAmount = amount.trim();
+			ActionHelper.waitForSpecifiedVisibility(
+					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.presetTendercashButton", trimmedAmount))),
+					"Preset "+(trimmedAmount.matches("\\d+") ? "$" + trimmedAmount : trimmedAmount + " Button")+ " is Visible",
+					true,
+					0
+			);
+		});
 	}
 	public void payWithOrderTotalRoundUp() {
 		String orderTotal = String.valueOf(panelInfo.getTotal());
