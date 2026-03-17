@@ -49,6 +49,15 @@ public class DTFunctional {
         LoggerHelper.generateReport();
     }
 
+    @Test(groups = {"Screen"})
+    public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.validatePreviousOrderComponentNotDisplayed();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = {"Halohilo"})
     public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
         LoggerHelper.setTestName("CTR_T84435 GATRT-15550 Sesame Next UI validate POS DT");
@@ -1830,6 +1839,42 @@ public class DTFunctional {
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Payment" })
+    public void CTR_T86866_GATRT_16148_POS_DT_Validate_when_apply_Custom_Amount_Discount() {
+        LoggerHelper.setTestName("CTR-T86866 GATRT-16148 [SES-24667] POS DT - Validate when apply Custom Amount Discount");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.clickDiscountButton();
+        page.tenderScreenDiscountUI();
+        page.addAmountOrPercentDiscount("Percent_Custom", "7");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T102538_GATRT_16187_POS_DT_Validate_if_alignment_of_product_item_customization_list_and_total_is_proper_on_order_recall_screen() {
+        LoggerHelper.setTestName("CTR-T102538 GATRT-16187 [SES-30144] - POS DT - Validate if alignment of product item, customization list and total is proper on order recall screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.validatedRemoveItemButtonIsEnabled();
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 

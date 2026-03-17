@@ -5744,21 +5744,39 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))), "Click on Enter Mobile/Loyalty code button");
 	}
 
-	public void enterInvalidLoyaltyCode(String shortCode) {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
-				"Confirm Mobile Code Input Field is present", true, 0);
-		enterNumberOnNumPad(shortCode);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
-				"Enter button is visible on Loyalty code popup", true, 0);
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Click on Enter Mobile/Loyalty code button",
-				6000); //Invalid code message taking time to appear, so increased wait time for click action to avoid flaky issue
-	}
+    public void enterInvalidLoyaltyCode(String shortCode) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
+                "Confirm Mobile Code Input Field is present", true, 0);
+        enterNumberOnNumPad(shortCode);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
+                "Enter button is visible on Loyalty code popup", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Click on Enter Mobile/Loyalty code button",
+                6000); //Invalid code message taking time to appear, so increased wait time for click action to avoid flaky issue
+    }
 
 	public void validateInvalidLoyaltyCodeErrorMessage(){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyInvalidCodeMessage"))),
 				"Invalid code message is displayed", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
 	}
+
+	public void validatedRemoveItemButtonIsEnabled(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))),
+				"Validate Remove item Button is Enabled on sales panel", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("dt.removeItemButton"), "cursor", "pointer"),
+				"Validate Remove Item button is enabled on sales panel");
+	}
+
+    public void validatePreviousOrderComponentNotDisplayed() {
+        boolean isPreviousOrderInfoVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderInfo"))), 1000);
+        if (!isPreviousOrderInfoVisible) {
+            LoggerHelper.info(" Previous Order component is not displayed as expected since no order has been placed yet for business day , validation passed");
+        } else {
+            LoggerHelper.error(" Previous Order component is displayed when no order should have been placed for the business day, validation failed");
+            assertEquals(isPreviousOrderInfoVisible, false,
+                    "Previous Order component should not be displayed when no order has been placed yet for the business day.");
+        }
+    }
 
 	public void validateCurrentItemOnCustomizationPanel(String productName){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))), "Validate current item " + productName + " is displayed on customization panel header", true, 0);
