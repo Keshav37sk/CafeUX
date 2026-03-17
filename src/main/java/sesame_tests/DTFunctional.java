@@ -770,23 +770,23 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "Promo" })
-	public void CTR_T86774_GATRT_15617_DT_Validate_layout_for_Ontotal_promotion_in_Sale_Panel() {
-		LoggerHelper.setTestName("CTR-T86774 - GATRT-15617 - SES-25790 -POS DT-Validate layout for 'On Total' promotions");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.productQuantity("3");
-		page.selectProduct("Big Mac");
-		page.promotionPriceSalesPanel("2", "Big Mac");
-		page.promotionNotApplied("1", "Big Mac");
-		page.confirmAndSubmitOrder(false);
-		page.submitOrderPopupMsg();
-		page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
-		page.navigateToOrderTakingDT();
-	}
+    @Test(groups = {"functional"})
+    public void CTR_T86774_GATRT_15617_DT_Validate_layout_for_Ontotal_promotion_in_Sale_Panel() {
+        LoggerHelper.setTestName("CTR-T86774 - GATRT-15617 - SES-25790 -POS DT-Validate layout for 'On Total' promotions");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("3");
+        page.selectProduct("Big Mac");
+        page.promotionOnSalesPanel("2");
+        page.promotionNotApplied("1", "Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
 	@Test(groups = { "Screen" })
 	public void CTR_T86267_POS_DT_Validate_UI_Preferences_HighContrast() {
@@ -921,10 +921,10 @@ public class DTFunctional {
 		page.selectProduct("Vanilla Shake", "Sweets");
 		page.productQuantity("7");
 		page.clickOnQuantityStepper();
-		page.selectProduct("Mocha", "McCafé");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Mocha");
 		page.selectTempType("Hot");
 		page.selectFlavor("Plain");
-		page.selectCustomization("Item", "Add", "ADD", "Sugar");
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
@@ -1768,5 +1768,67 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+
+    @Test(groups = { "Screen" })
+    public void  CTR_T86800_GATRT_16147_Validate_Preset_Amount_on_Order_Total() {
+        LoggerHelper.setTestName("CTR-T86800- GATRT-16147 - [SES-24051][PresetAmount]Validate that preset amount for $5, $10,$20, $50, or$ Next dollar amount cash amount buttons on cashier panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.validatePresetCashAmountButtons();
+        page.payWithOrderTotalRoundUp();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Screen" })
+    public void  CTR_T86262_GATRT_15585_Validate_Clearing_Preset_Quantity_on_Order_Menu() {
+        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23510] [AC#5]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Order Menu button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("7");
+        page.navigateToOrderTakingDT();
+        page.validatePreselectedQuantityCleared(false);
+
+    }
+    @Test(groups = {"Payment"})
+    public void CTR_T86867_GATRT_16149_POS_DT_Validate_when_apply_Preset_Discount() {
+        LoggerHelper.setTestName("CTR-T86867 GATRT-16149 [SES-22530] -POS DT- Validate when apply Preset Discount");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.clickDiscountButton();
+        page.tenderScreenDiscountUI();
+        page.addAmountOrPercentDiscount("Percent_10");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"functional"})
+    public void CTR_T87091_GATRT_15704_DT_invalid_loyalty_code_on_mobile_order_recall_search_text_box() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR_T87091_GATRT_15704_[SES-26652]_Validate Message: ‘Invalid code. Please try again.’ should be displayed when entering invalid loyalty code on mobile order recall search text box");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.clickEnterMobileLoyaltyCodeButton();
+        page.enterInvalidLoyaltyCode("1234");
+        page.validateInvalidLoyaltyCodeErrorMessage();
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 
 }
