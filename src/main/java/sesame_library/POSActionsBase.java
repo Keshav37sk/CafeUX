@@ -4372,19 +4372,26 @@ public class POSActionsBase {
 	 * Validates that all customization options are visible on the customization
 	 * panel.
 	 *
-	 * @param customizationOptions Array of customization option names to validate
+	 * @param productName
 	 */
-	public void validateDefaultCustomizations(String[] customizationOptions) {
+	public void validateDefaultCustomizations(String productName) {
 		// First validate that the customization panel screen is visible
+
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),
 				"Customization Panel Screen is visible", true, 0);
+		// if there are any spaces in product name, remove the spaces and convert to lower case to match the locator format in property file.
+		String product = productName.contains(" ") ? productName.replace(" ", "").toLowerCase(): productName.toLowerCase();
+		String locator = product+"CustzOptions";
 
-		// Validate each customization option from the array
-		for (String option : customizationOptions) {
+		String custzOptionsConfig = prop.getProperty("sesameUX."+locator);
+		List<String> customizationOptions = Arrays.asList(custzOptionsConfig.split(","));
+		// Validate each customization option from the list
+		customizationOptions.forEach(option -> {
+
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))),
 					"Customization option '" + option + "' is visible on panel", true, 0);
 			LoggerHelper.info("Validated customization option: " + option);
-		}
+		});
 	}
 
 	public void selectPlainCustomization() {
@@ -5770,5 +5777,11 @@ public class POSActionsBase {
                     "Previous Order component should not be displayed when no order has been placed yet for the business day.");
         }
     }
+
+	public void validateCurrentItemOnCustomizationPanel(String productName){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))), "Validate current item " + productName + " is displayed on customization panel header", true, 0);
+
+	}
+
 }
 
