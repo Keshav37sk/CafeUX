@@ -5747,11 +5747,18 @@ public class POSActionsBase {
                 6000); //Invalid code message taking time to appear, so increased wait time for click action to avoid flaky issue
     }
 
-    public void validateInvalidLoyaltyCodeErrorMessage() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyInvalidCodeMessage"))),
-                "Invalid code message is displayed", true, 1000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
-    }
+	public void validateInvalidLoyaltyCodeErrorMessage(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyInvalidCodeMessage"))),
+				"Invalid code message is displayed", true, 1000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
+	}
+
+	public void validatedRemoveItemButtonIsEnabled(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))),
+				"Validate Remove item Button is Enabled on sales panel", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("dt.removeItemButton"), "cursor", "pointer"),
+				"Validate Remove Item button is enabled on sales panel");
+	}
 
     public void validatePreviousOrderComponentNotDisplayed() {
         boolean isPreviousOrderInfoVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderInfo"))), 1000);
