@@ -5754,11 +5754,13 @@ public class POSActionsBase {
     }
 
     public void validatePreviousOrderComponentNotDisplayed() {
-        boolean previousOrderInfoLocator = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderInfo"))), 1000);
-        if (!previousOrderInfoLocator) {
+        boolean isPreviousOrderInfoVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderInfo"))), 1000);
+        if (!isPreviousOrderInfoVisible) {
             LoggerHelper.info(" Previous Order component is not displayed as expected since no order has been placed yet for business day , validation passed");
         } else {
-            LoggerHelper.info(" Previous Order component is displayed order has been placed for business day, validation failed");
+            LoggerHelper.error(" Previous Order component is displayed when no order should have been placed for the business day, validation failed");
+            assertEquals(isPreviousOrderInfoVisible, false,
+                    "Previous Order component should not be displayed when no order has been placed yet for the business day.");
         }
     }
 }
