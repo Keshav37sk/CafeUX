@@ -921,10 +921,10 @@ public class DTFunctional {
 		page.selectProduct("Vanilla Shake", "Sweets");
 		page.productQuantity("7");
 		page.clickOnQuantityStepper();
-		page.selectProduct("Mocha", "McCafé");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Mocha");
 		page.selectTempType("Hot");
 		page.selectFlavor("Plain");
-		page.selectCustomization("Item", "Add", "ADD", "Sugar");
 		page.confirmAndSubmitOrder(false);
 		page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
@@ -1769,7 +1769,6 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-
     @Test(groups = { "functional" })
     public void  CTR_T86800_GATRT_16147_Validate_Preset_Amount_on_Order_Total() {
         LoggerHelper.setTestName("CTR-T86800- GATRT-16147 - [SES-24051][PresetAmount]Validate that preset amount for $5, $10,$20, $50, or$ Next dollar amount cash amount buttons on cashier panel");
@@ -1796,4 +1795,23 @@ public class DTFunctional {
         page.validatePreselectedQuantityCleared(false);
 
     }
+    @Test(groups = {"Payment"})
+    public void CTR_T86867_GATRT_16149_POS_DT_Validate_when_apply_Preset_Discount() {
+        LoggerHelper.setTestName("CTR-T86867 GATRT-16149 [SES-22530] -POS DT- Validate when apply Preset Discount");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.clickDiscountButton();
+        page.tenderScreenDiscountUI();
+        page.addAmountOrPercentDiscount("Percent_10");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }

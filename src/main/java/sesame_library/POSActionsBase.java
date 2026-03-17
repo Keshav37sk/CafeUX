@@ -5722,5 +5722,16 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))),
 				"Returned to Sales panel, RMHC donation remains after clicking Cancel", true, 0);
 	}
+
+	public void tenderScreenDiscountUI(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.couponTitle"))),
+				"Confirm coupon Title is present", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.DiscountTitle"))),
+				"Confirm Discount Title is present", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.LoyaltyMobileTitle"))),
+				"Confirm Loyalty & Mobile Title is present", true, 0);
+
+	}
+
 }
 
