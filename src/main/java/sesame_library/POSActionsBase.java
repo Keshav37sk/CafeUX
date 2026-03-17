@@ -5663,5 +5663,50 @@ public class POSActionsBase {
 	public void validateDrinkSizeChanged(String expectedDrinkWithSize) {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.orderItemsList", expectedDrinkWithSize))), "Drink size is updated with  " + expectedDrinkWithSize, true, 0);
 	}
+
+
+	/**
+	 * This method for applying discount when RMHC donation exists.
+	 */
+
+	public void applyDiscountWhenRMHCDonationExist(String discountAmountOrPercent, String... customAmountOrPercent) {
+		// Click on Discount Button
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountButton"))), "Click on discount button",
+				5000);
+		// Select the discount type (e.g., "Fixed_5", "Percent_10", "Cash_Custom",
+		// "Percent_Custom")
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountAmountOrPercent))),
+				"Select Discount Type: " + discountAmountOrPercent, 5000);
+		// If it's a custom discount, enter the custom amount or percent using the
+		// numpad
+		if ("Cash_Custom".equals(discountAmountOrPercent) || "Percent_Custom".equals(discountAmountOrPercent)) {
+			enterNumberOnNumPad(customAmountOrPercent[0]);
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confrimDiscount"))), "Enter confirmDiscount Button");
+		}
+		// Perform manager authentication after selecting discount type and entering
+		// custom amount if applicable
+		callManagerAuthentication("basicAuthentication");
+	}
+
+	public void discountPopupMsg(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountPopupMsg"))),
+				"Discount popup message is displayed on the screen", true, 0);
+	}
+
+	public void discountPopupOkButton(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.additionalDiscountOkBtn"))),
+				"Clicked on Ok button on discount popup");
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))),
+				"Order has proceeded after clicking OK", true, 0);
+	}
+
+	public void discountPopupCancelButton(){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountCancelButton"))), "Clicked on Cancel button on discount popup");
+
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))),
+				"Returned to Sales panel, RMHC donation remains after clicking Cancel", true, 0);
+	}
 }
 
