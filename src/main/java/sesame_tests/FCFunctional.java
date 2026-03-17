@@ -1666,7 +1666,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = { "Popup" })
+    @Test(groups = {"Popup"})
     public void CTR_T87281_GATRT_15776_Verify_confirmation_message_after_order_submission() {
         LoggerHelper.setTestName("CTR_T87281 GATRT-15776 [SES-23289] Verify that a confirmation message appears in the dynamic feedback bar after an order is successfully submitted.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
