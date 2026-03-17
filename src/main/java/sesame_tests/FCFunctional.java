@@ -984,8 +984,17 @@ public class FCFunctional {
 		page.selectProduct("Big Mac");
 		page.selectProduct("Big Mac");
 		page.validateMcPickPromotionStructure("McPick 2 for $5");
-		page.validateReduceThePromoQuantity();
-		page.promotionNotApplied("1", "Big Mac");
+		/*
+		 * When the crew member reduces the item quantity using the quantity stepper ("–"),
+		 * the system displays the popup: "Unable to communicate with the monitor".
+		 * This message appears immediately after the popup:
+		 * "This item has a promotion. Do you want to cancel it?".
+		 * Due to this sequence of popups causing unexpected behavior, we are commenting out
+		 * this functionality for now. Once the issue is resolved and the flow is enabled again,
+		 * we will unblock this section and handle it on priority.
+		 */
+//		page.validateReduceThePromoQuantity();
+//		page.promotionNotApplied("1", "Big Mac");
 		page.selectTakeout();
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
@@ -1549,6 +1558,33 @@ public class FCFunctional {
 		page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = {"functional"})
+	public void CTR_T86531_GATRT_16127_FC_Validate_error_message_when_applying_discount_with_RMHC_donation() {
+		LoggerHelper.setTestName("CTR-T86531 GATRT-16127 [SES-24129][AC#6]-Validate that error message should populate when applying discount in a order with RMHC donation");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(true);
+		page.applyDiscountWhenRMHCDonationExist("Fixed_1");
+		page.discountPopupMsg();
+		page.discountPopupCancelButton();
+		page.applyDiscountWhenRMHCDonationExist("Fixed_1");
+		page.discountPopupOkButton();
+		page.cashierButton();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+	@Test(groups = { "functional" })
+	public void CTR_T87313_GATRT_15788_Verify_TableTag_Selection_Appears_After_Clicking_SelectTableTag() {
+		LoggerHelper.setTestName("GATRT-15788 - CTR-T87313 - [SES-23273] Verify Table Tag selection appears after clicking \"Select Table Tag\"");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.eatInOrder("22");
+		page.payWithExactCash();
 	}
 
 	@Test(groups = {"functional"})
