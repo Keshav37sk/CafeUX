@@ -1611,4 +1611,13 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+	@Test(groups = { "functional" })
+	public void CTR_T87313_GATRT_15788_Verify_TableTag_Selection_Appears_After_Clicking_SelectTableTag() {
+		LoggerHelper.setTestName("GATRT-15788 - CTR-T87313 - [SES-23273] Verify Table Tag selection appears after clicking \"Select Table Tag\"");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac");
+		page.eatInOrder("22");
+		page.payWithExactCash();
+	}
 }
