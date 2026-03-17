@@ -5752,5 +5752,12 @@ public class POSActionsBase {
 				"Invalid code message is displayed", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
 	}
+
+	public void validatedRemoveItemButtonIsEnabled(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))),
+				"Validate Remove item Button is Enabled on sales panel", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("dt.removeItemButton"), "cursor", "pointer"),
+				"Validate Remove Item button is enabled on sales panel");
+	}
 }
 
