@@ -1878,4 +1878,26 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "Customization" })
+    public void CTR_T99293_GATRT_16165_DT_Validate_Product_Name_Displayed_After_Removing_Customizations() {
+        LoggerHelper.setTestName("CTR-T99293 - [SES-24640] - GATRT-16165 Next - Validate Product name should be displayed instead of qty stepper when removing all customizations.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProductWithoutSubProductORChoices("10 pc. Chicken McNuggets");
+        page.sauceHoneyMustardPacket();
+        page.validateMinusButtonDisabledWhenQuantityZero();
+        page.selectProduct("Ketchup Packet", "Other", "Lunch", "2");
+        page.selectCategory("McCafé");
+        page.selectPremiumRoastCoffee();
+        page.selectCustomization("Item", "Add", "ADD", "Cream");
+        page.removeCustomizationAndValidateStepperRemoved("Cream");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.expandBagOnOrderRecall();
+        page.validateItemsOnBagOnOrderRecall("10 McNuggets, 2 Ketchup Packet, S Premium Roast");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
