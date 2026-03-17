@@ -1588,18 +1588,19 @@ public class FCFunctional {
         page.eatInOrder("22");
         page.payWithExactCash();
     }
-	@Test(groups = {"Screen"})
-	public void CTR_T87065_GATRT_15700_Verify_submitting_an_invalid_loyalty_code() {
-		LoggerHelper.setTestName("CTR-T87065-GATRT-15700 [SES-25964] Verify submitting an invalid loyalty code");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.clickEnterMobileLoyaltyCodeButton();
-		page.enterInvalidLoyaltyCode("1234");
-		page.validateInvalidLoyaltyCodeErrorMessage();
-		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
-		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
-	}
+
+    @Test(groups = {"Screen"})
+    public void CTR_T87065_GATRT_15700_Verify_submitting_an_invalid_loyalty_code() {
+        LoggerHelper.setTestName("CTR-T87065-GATRT-15700 [SES-25964] Verify submitting an invalid loyalty code");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.clickEnterMobileLoyaltyCodeButton();
+        page.enterInvalidLoyaltyCode("1234");
+        page.validateInvalidLoyaltyCodeErrorMessage();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }
