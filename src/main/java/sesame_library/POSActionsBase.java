@@ -5670,7 +5670,7 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.DiscountTitle"))),
 				"Confirm Discount Title is present", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.LoyaltyMobileTitle"))),
-				"Confirm Discount Title is present", true, 0);
+				"Confirm Loyalty & Mobile Title is present", true, 0);
 
 	}
 
