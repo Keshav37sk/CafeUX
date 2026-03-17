@@ -1651,18 +1651,32 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
-    public void CTR_T87065_GATRT_15700_Verify_submitting_an_invalid_loyalty_code() {
-        LoggerHelper.setTestName("CTR-T87065-GATRT-15700 [SES-25964] Verify submitting an invalid loyalty code");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("FC");
-        page.clickEnterMobileLoyaltyCodeButton();
-        page.enterInvalidLoyaltyCode("1234");
-        page.validateInvalidLoyaltyCodeErrorMessage();
-        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
-        page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-        page.payWithExactCash();
-        page.navigateToOrderTakingFC();
-    }
+	@Test(groups = {"Screen"})
+	public void CTR_T87065_GATRT_15700_Verify_submitting_an_invalid_loyalty_code() {
+		LoggerHelper.setTestName("CTR-T87065-GATRT-15700 [SES-25964] Verify submitting an invalid loyalty code");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.clickEnterMobileLoyaltyCodeButton();
+		page.enterInvalidLoyaltyCode("1234");
+		page.validateInvalidLoyaltyCodeErrorMessage();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
+
+	@Test(groups = { "PlacingOrder" })
+	public void CTR_T87276_GATRT_15771_Validate_Tender_Screen_For_Take_Out_Order() {
+		LoggerHelper.setTestName("CTR-T87276 GATRT-15771 [SES-23288][AC#1][FC Take Out] Validate tender screen for take out order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.validateSalesPanelOnceFulfilmentSelected();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectContinueToPaymentFC(false);
+		page.validateTenderScreenDisplayed();
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
