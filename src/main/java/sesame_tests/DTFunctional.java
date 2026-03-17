@@ -1833,4 +1833,39 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"Screen"})
+    public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
+        LoggerHelper.setTestName("CTR-T86473_GATRT-15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectProduct("Big Mac","Sandwiches");
+        page.clickMakeAMeal();
+        page.selectDrink();
+        page.validateBundleReviewPageOfMealHeader();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Payment"})
+    public void CTR_T86756_GATRT_15613_POS_DT_Validate_unsuccessful_order_payment_through_debi_or_credit_card() {
+        LoggerHelper.setTestName("CTR-T86756_GATRT-15613_POS_DT_Validate_unsuccessful_order_payment_through_debit_or_credit_card");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Lunch");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Coke");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.validateCardPaymentPopup();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }

@@ -5752,5 +5752,11 @@ public class POSActionsBase {
 				"Invalid code message is displayed", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
 	}
+	public void validateBundleReviewPageOfMealHeader(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bundleReviewPageHeader"))),
+				"Bundle review page header is displayed with correct text", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bundleReviewPageHeader"))), "Clicked on Bundle review page header to check meal components is displayed");
+
+	}
 }
 
