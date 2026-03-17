@@ -5733,5 +5733,24 @@ public class POSActionsBase {
 
 	}
 
+	public void clickEnterMobileLoyaltyCodeButton() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))), "Click on Enter Mobile/Loyalty code button");
+	}
+
+	public void enterInvalidLoyaltyCode(String shortCode) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
+				"Confirm Mobile Code Input Field is present", true, 0);
+		enterNumberOnNumPad(shortCode);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
+				"Enter button is visible on Loyalty code popup", true, 0);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Click on Enter Mobile/Loyalty code button",
+				6000); //Invalid code message taking time to appear, so increased wait time for click action to avoid flaky issue
+	}
+
+	public void validateInvalidLoyaltyCodeErrorMessage(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyInvalidCodeMessage"))),
+				"Invalid code message is displayed", true, 1000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
+	}
 }
 
