@@ -1769,6 +1769,32 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
+    @Test(groups = { "Screen" })
+    public void  CTR_T86800_GATRT_16147_Validate_Preset_Amount_on_Order_Total() {
+        LoggerHelper.setTestName("CTR-T86800- GATRT-16147 - [SES-24051][PresetAmount]Validate that preset amount for $5, $10,$20, $50, or$ Next dollar amount cash amount buttons on cashier panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.validatePresetCashAmountButtons();
+        page.payWithOrderTotalRoundUp();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Screen" })
+    public void  CTR_T86262_GATRT_15585_Validate_Clearing_Preset_Quantity_on_Order_Menu() {
+        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23510] [AC#5]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Order Menu button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("7");
+        page.navigateToOrderTakingDT();
+        page.validatePreselectedQuantityCleared(false);
+
+    }
     @Test(groups = {"Payment"})
     public void CTR_T86867_GATRT_16149_POS_DT_Validate_when_apply_Preset_Discount() {
         LoggerHelper.setTestName("CTR-T86867 GATRT-16149 [SES-22530] -POS DT- Validate when apply Preset Discount");

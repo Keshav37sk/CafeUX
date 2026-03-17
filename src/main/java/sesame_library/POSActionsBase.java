@@ -420,6 +420,20 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 	}
 
+	public void validatePresetCashAmountButtons(){
+		// Read preset buttons from properties file - allows configuration per region/setup
+		String presetButtonsConfig = prop.getProperty("sesameUX.presetCashButtons");
+		List<String> presetAmounts = Arrays.asList(presetButtonsConfig.split(","));
+		presetAmounts.forEach(amount -> {
+			String trimmedAmount = amount.trim();
+			ActionHelper.waitForSpecifiedVisibility(
+					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.presetTendercashButton", trimmedAmount))),
+					"Preset "+(trimmedAmount.matches("\\d+") ? "$" + trimmedAmount : trimmedAmount + " Button")+ " is Visible",
+					true,
+					0
+			);
+		});
+	}
 	public void payWithOrderTotalRoundUp() {
 		String orderTotal = String.valueOf(panelInfo.getTotal());
 		String orderTotalRoundedUp = "$" + (int) Math.ceil(Double.parseDouble(orderTotal));
@@ -5543,9 +5557,9 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on Order Taking button on side navigation panel");
 	}
 
-    public void validatePreselectedQuantityCleared(boolean shouldBeVisible) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.productInputQty"))), "Validate Preselected quantity visibility in POS", shouldBeVisible, 0);
-    }
+	public void validatePreselectedQuantityCleared(boolean shouldBeVisible) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.productInputQty"))), "Preselected quantity " + (shouldBeVisible ? "is" : "is not") + " visible in POS"+shouldBeVisible, shouldBeVisible, 0);
+	}
 
     public void validateBreakfastScreenOnselectingLane() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu"))), "Breakfast Menu clicked");
