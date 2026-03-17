@@ -49,7 +49,7 @@ public class DTFunctional {
 		LoggerHelper.generateReport();
 	}
 
-	@Test(groups = { "Halohilo1" })
+	@Test(groups = { "Halohilo" })
 	public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
 		LoggerHelper.setTestName("CTR_T84435 GATRT-15550 Sesame Next UI validate POS DT");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -93,7 +93,7 @@ public class DTFunctional {
 		page.payWithExactCash();
 	}
 
-	@Test(groups = { "Halohilo1" })
+	@Test(groups = { "Halohilo" })
 	public void CTR_T85115_GATRT_15559_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
 		LoggerHelper.setTestName("CTR-T85115 GATRT-15559 [SES-21287] Validate Hilo/Halo With Invalid & Valid Manager Authentication");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -533,7 +533,7 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "Mobile" })
+	@Test(groups = { "Screen" })
 	public void CTR_T87050_validates_that_mobilerecall_displayed_once_selected_LaneFirst_POS_DT() {
 		LoggerHelper.setTestName(
 				"CTR-T87050,GATRT-15689, SES-26022 Validate that mobile recall screen displayed once you selected Lane first then clicks on Mobile recall orders");
@@ -1293,7 +1293,7 @@ public class DTFunctional {
 		page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "Mobile" })
+	@Test(groups = { "Screen" })
 	public void CTR_T87172_GATRT_15740_DT_Mobile_Cancel_button_takes_to_Mobile_order_recall_screen() throws IOException, InterruptedException {
 		LoggerHelper.setTestName("CTR-T87172_GATRT-15740_[SES-25946]_Validate that selecting Cancel button or X takes back to mobile order recall screen");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
