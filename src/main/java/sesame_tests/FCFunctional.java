@@ -1601,4 +1601,17 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+	@Test(groups = { "functional" })
+	public void CTR_T87276_GATRT_15771_Validate_Tender_Screen_For_Take_Out_Order() {
+		LoggerHelper.setTestName("CTR-T87276 GATRT-15771 [SES-23288][AC#1][FC Take Out] Validate tender screen for take out order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.validateSalesPanelOnceFCLaunched();
+		page.validateSalesPanelOnceFulfilmentSelected();
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+	}
 }
