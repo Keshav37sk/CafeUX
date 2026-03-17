@@ -1561,6 +1561,68 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
+    @Test(groups = {"Promo"})
+    public void CTR_T87152_GATRT_15732_Validate_clicking_promo_marked_item_again_removes_its_promo_status() {
+        LoggerHelper.setTestName("CTR-T87152 GATRT-15732 [SES-25806][AC#3][FC Order] Validate clicking a promo-marked item again removes its promo status, restores original price, and updates order total.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(3);
+        page.selectAndValidatePromoItem("Big Mac");
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemUnmarkingUpdatesPrice("1", "Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T99051_GATRT_16156_TestTableTagDisplayAfterTenderReturn() {
+        LoggerHelper.setTestName("CTR-T99051 [SES-30065] GATRT-16156 Next - After back from tender, Select Tag Id button should not be displayed");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectDaypart("Lunch");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Quarter Pounder with Cheese");
+        page.selectProduct("Bacon Quarter Pounder with Cheese", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese Deluxe", "Sandwiches");
+        page.eatInOrder("3");
+        page.navigateBackToOrderEditing();
+        page.validateContinueToPaymentButtonDisplayedAndTableTagNotVisible();
+        page.selectProduct("Double Quarter Pounder with Cheese", "Sandwiches");
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T99042_GATRT_16154_Validate_Meal_Drinks_Size_Options() {
+        LoggerHelper.setTestName("[SES-29818]- GATRT-16154 Next - Validate if meal's drinks is showing all size options available in the meal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectTakeout();
+        page.selectDaypart("Breakfast");
+        page.selectProductWithoutSubProductORChoices("Egg McMuffin Meal");
+        page.selectDrinkOption();
+        page.selectDrinkCategory("Café");
+        page.selectDrinkForMeal("Americano");
+        page.validateDefaultSizeSelected();
+        page.selectCafeDrinkSize("Small");
+        page.validateDrinkSizeChanged("Small Americano");
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+
     @Test(groups = {"Payment"})
     public void CTR_T86531_GATRT_16127_FC_Validate_error_message_when_applying_discount_with_RMHC_donation() {
         LoggerHelper.setTestName("CTR-T86531 GATRT-16127 [SES-24129][AC#6]-Validate that error message should populate when applying discount in a order with RMHC donation");
