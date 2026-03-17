@@ -1833,7 +1833,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-	@Test(groups = {"Screen"})
+	@Test(groups = {"Mobile"})
 	public void  CTR_T87063_GATRT_15698_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again() throws IOException, InterruptedException {
 		LoggerHelper.setTestName("CTR_T87063_GATRT_15698_[SES-25964]_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
