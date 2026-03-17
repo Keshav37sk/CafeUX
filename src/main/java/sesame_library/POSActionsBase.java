@@ -5752,5 +5752,11 @@ public class POSActionsBase {
 				"Invalid code message is displayed", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
 	}
+
+    public void validateRecalledMobileOrder(){
+        shortCode = FOEMethodHelper.getLastShortCode();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noMobileOrdersFound"))),
+                "No Mobile orders found on the screen", true, 5000);
+    }
 }
 
