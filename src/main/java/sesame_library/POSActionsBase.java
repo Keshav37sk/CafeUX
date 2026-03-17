@@ -5770,5 +5770,10 @@ public class POSActionsBase {
                     "Previous Order component should not be displayed when no order has been placed yet for the business day.");
         }
     }
+
+	public void removeCustomizationAndValidateStepperRemoved(String itemName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.decreaseQtyBtnForItem", itemName))), "Clicked on - button on stepper to decrease quantity for " + itemName);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.decreaseQtyBtnForItem", itemName))), "✓ Confirm Quantity stepper is not displayed for " + itemName, false, 2000);//Will remove the postwait once performance improves
+	}
 }
 
