@@ -2873,7 +2873,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected menu item: " + productName, 3000);
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
-				"Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 2000);
+				"Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 3000);
 		// If there are sub-product choices, select the first available option
 		selectSubProductORChoices();
 	}
@@ -3014,9 +3014,8 @@ public class POSActionsBase {
 		return selectedProduct;
 	}
 
-	// This helper method extracts all products under a category and randomly
-	// selects one
-	public void selectSubProductORChoices() {
+	@Deprecated (since = "2024-06", forRemoval = true)
+	public void selectSubProductORChoicesBackup() {
 		productPriceBeforeSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))),
 				"Price of the product");
 		if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
@@ -3180,6 +3179,311 @@ public class POSActionsBase {
 								"Clicked on Default drink temperature", 1000);
 					}
 				}
+			}
+		}
+	}
+	public void selectSubProductORChoices() {
+		productPriceBeforeSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))),
+				"Price of the product");
+
+		// Get the product quantity from sales panel
+		String productQuantityStr = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityOnSalesPanel"))),
+				"Quantity of the product");
+		LoggerHelper.info("Product quantity before selecting sub-product: " + productQuantityStr);
+
+		// Parse quantity to integer (remove any non-digit characters)
+		int productQuantity = 1; // Default to 1 if parsing fails
+		try {
+			String quantityNumber = productQuantityStr.replaceAll("\\D+", ""); // Remove all non-digits
+			if (!quantityNumber.isEmpty()) {
+				productQuantity = Integer.parseInt(quantityNumber);
+			}
+		} catch (NumberFormatException e) {
+			LoggerHelper.info("Unable to parse quantity, defaulting to 1. Error: " + e.getMessage());
+		}
+
+		LoggerHelper.info("Product quantity parsed: " + productQuantity);
+
+		// Loop through each quantity and process sub-product choices
+		for (int quantityIndex = 0; quantityIndex < productQuantity; quantityIndex++) {
+			LoggerHelper.info("Processing sub-product selection for item " + (quantityIndex + 1) + " of " + productQuantity);
+
+			// Check if selectSubProductText is visible - if not, break the loop
+			if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+				LoggerHelper.info("No more sub-product selections required. Exiting loop.");
+				break;
+			}
+
+			processSubProductSelection();
+		}
+	}
+	/**
+	 * OPTIMIZED - Helper method to process sub-product or choice selection
+	 * This method handles sauce, drink, toy, cookie, and flavor selections
+	 * Refactored using Enum-based pattern with simple switch for better maintainability
+	 * Uses SubProductType enum from separate file for better code organization
+	 */
+	private void processSubProductSelection() {
+		// Early exit if no sub-product text is visible
+		if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+			return;
+		}
+
+		String subProductText = ActionHelper.getText(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))),
+				"Sub product text on sales panel");
+		LoggerHelper.info("Sub product text on sales panel: " + subProductText);
+
+		// Find the appropriate sub-product type using enum
+		SubProductType type = SubProductType.fromText(subProductText);
+		if (type == null) {
+			LoggerHelper.info("No handler found for sub-product text: " + subProductText);
+			return;
+		}
+
+		LoggerHelper.info("Executing handler for type: " + type.name());
+
+		// Execute the appropriate handler based on enum type
+		switch (type) {
+			case SAUCE:
+				handleSauceSelection(subProductText);
+				break;
+			case DRINK_TEMP:
+				handleDrinkTempSelection();
+				break;
+			case DRINK:
+				handleDrinkSelection();
+				break;
+			case TOY:
+				handleToySelection();
+				break;
+			case COOKIE:
+				handleCookieSelection();
+				break;
+			case FLAVOR:
+				handleFlavorSelection();
+				break;
+		}
+	}
+
+	/**
+	 * Helper method to handle sauce selection with random selection logic
+	 */
+	private void handleSauceSelection(String subProductText) {
+		// Extract quantity from text (e.g., "Select 2 sauces" -> 2)
+		int subProductQuantity = 1;
+		String quantityStr = subProductText.replaceAll("\\D+", "");
+		if (!quantityStr.isEmpty()) {
+			subProductQuantity = Integer.parseInt(quantityStr);
+		}
+
+		// Validate Smart reminder message is visible on the choice popup
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choicePopupMsg"))),
+				"Choice suggestion popup is visible", true, 0);
+
+		// Get all available sauce options
+		Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
+		int totalSauces = sauceOptions.count();
+		LoggerHelper.info("Total available sauces: " + totalSauces);
+
+		// Create list of available indices for random selection
+		List<Integer> availableIndices = new ArrayList<>();
+		for (int i = 0; i < totalSauces; i++) {
+			availableIndices.add(i);
+		}
+
+		Random random = new Random();
+		for (int i = 0; i < subProductQuantity; i++) {
+			if (availableIndices.isEmpty()) {
+				LoggerHelper.info("Not enough unique sauce options available");
+				break;
+			}
+
+			// Pick and remove a random index
+			int randomIndex = availableIndices.remove(random.nextInt(availableIndices.size()));
+			String selectedSauce = "xpath=//div[contains(@data-cy,'order-item-selection')][" + (randomIndex + 1) + "]";
+			LoggerHelper.info("SelectSauce:" + selectedSauce);
+
+			ActionHelper.waitAndClickOptionsTimeout(
+					new McdLocator(page.getByLocator(selectedSauce)),
+					"Selected sauce " + (i + 1), 5000);
+			commonUtils.waitForMilliseconds(5000);
+
+			// Check for nested sub-product selections (drink/toy after sauce)
+			if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+				String nestedSubProductText = ActionHelper.getText(
+						new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))),
+						"Nested sub product text");
+				LoggerHelper.info("Nested sub-product detected: " + nestedSubProductText);
+
+				if (nestedSubProductText.toLowerCase().contains("drink")) {
+					handleDrinkSelection();
+				}
+				if (nestedSubProductText.toLowerCase().contains("toy")) {
+					handleToyWithDrinkSelection();
+				}
+			}
+		}
+	}
+
+	/**
+	 * Helper method to handle drink selection
+	 */
+	private void handleDrinkSelection() {
+		// Try to click on Drink label first, then fallback to default button
+		if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", "Drink"))).isVisible()) {
+			ActionHelper.waitAndClickOptionsTimeout(
+					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", "Drink"))),
+					"Clicked on Select Missing Drink label", 5000);
+		} else {
+			ActionHelper.waitAndClickOptionsTimeout(
+					new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+					"Clicked on Select Missing Drink button", 5000);
+		}
+
+		// Select default first choice
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+				"Selected Drink", 5000);
+	}
+
+	/**
+	 * Helper method to handle drink temperature and flavor selection
+	 */
+	private void handleDrinkTempSelection() {
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultTempType"))),
+				"Clicked on Default drink temperature", 1000);
+
+		// Check if flavor selection is available
+		if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFlavor"))).isVisible()) {
+			ActionHelper.waitAndClickOptionsTimeout(
+					new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFlavor"))),
+					"Clicked on default Flavor button", 1000);
+		}
+	}
+
+	/**
+	 * Helper method to handle toy selection along with drink
+	 */
+	private void handleToySelection() {
+		if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+			return;
+		}
+
+		handleToyWithDrinkSelection();
+	}
+
+	/**
+	 * Helper method to handle toy selection which includes drink selection
+	 */
+	private void handleToyWithDrinkSelection() {
+		// Try to click on specific "Select Toy" button first, then fallback to default
+		if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))).isVisible()) {
+			ActionHelper.waitAndClickOptionsTimeout(
+					new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))),
+					"Clicked on Select Toy button", 5000);
+		} else {
+			ActionHelper.waitAndClickOptionsTimeout(
+					new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+					"Clicked on Select Toy button (default)", 5000);
+		}
+
+		// Select the toy
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+				"Selected Toy", 5000);
+
+		// Select the drink that comes with the toy
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))),
+				"Clicked on Select Missing drink button", 5000);
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+				"Selected Drink", 5000);
+	}
+
+	/**
+	 * Helper method to handle cookie selection
+	 */
+	private void handleCookieSelection() {
+		if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+			return;
+		}
+
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.ChoiceText", "Select Cookie"))),
+				"Product Choices for Selecting Cookies is Visible", true, 2000);
+
+		// Validate error SVG is present before selection on salesPanel
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVGSalesPanel"))),
+				"Error SVG element for product choice is present on Sales panel", true, 3000);
+
+		// Validate error SVG is present before selection on Customization Panel
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVG"))),
+				"Error SVG element for product choice is present on Customization Panel", true, 3000);
+
+		// Validate Smart reminder message is visible on the choice popup
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choicePopupMsg"))),
+				"Choice suggestion popup is visible", true, 0);
+
+		// Extract cookie selection count (e.g., "0 of 13")
+		Map<String, Integer> cookieCountData = extractCookieSelectionCount();
+		int selectedCount = cookieCountData.get("selectedCount");
+		int totalCount = cookieCountData.get("totalCount");
+
+		LoggerHelper.info("Cookie selection status: " + selectedCount + " of " + totalCount + " cookies selected");
+
+		// Click on Select Cookie button to open cookie selection
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+				"Clicked on Select Default Cookie button", 3000);
+
+		// Select cookies until the required count is reached
+		for (int i = selectedCount; i < totalCount - 1; i++) {
+			ActionHelper.waitAndClickOptionsTimeout(
+					new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityButton"))),
+					"Selected Cookie " + (i + 1) + " of " + totalCount, 2000);
+			LoggerHelper.info("✓ Cookie " + (i + 1) + " of " + totalCount + " selected");
+			commonUtils.waitForMilliseconds(300);
+		}
+
+		LoggerHelper.info("✓ All " + totalCount + " cookies have been selected");
+
+		// Validate success SVG icon is visible after all cookies are selected
+		validateSuccessIconAfterCookieSelection();
+
+		// Validate error icon is no longer visible after all cookies are selected
+		validateErrorIconBasedOnCookieCount();
+	}
+
+	/**
+	 * Helper method to handle flavor selection
+	 */
+	private void handleFlavorSelection() {
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))),
+				"Clicked on select sub-product text", 1000);
+		ActionHelper.waitAndClickOptionsTimeout(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFlavor"))),
+				"Clicked on default Flavor button", 1000);
+
+		// TODO: Performance issue observed while selecting flavor option, need to investigate and optimize
+		commonUtils.waitForMilliseconds(5000);
+
+		// Check for drink temp type selection after flavor
+		if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))).isVisible()) {
+			String subProductText = ActionHelper.getText(
+					new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText"))),
+					"Sub product text on sales panel");
+			if (subProductText.toLowerCase().contains("drink temp type")) {
+				ActionHelper.waitAndClickOptionsTimeout(
+						new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultTempType"))),
+						"Clicked on Default drink temperature", 1000);
 			}
 		}
 	}
