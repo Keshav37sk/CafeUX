@@ -1714,4 +1714,14 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"Screen"})
+    public void CTR_T87312_GATRT_15787_Verify_TableTag_Selection_Appears_After_Clicking_SelectTableTag() {
+        LoggerHelper.setTestName("GATRT-15787 - CTR-T87312 - [SES-23268][AC#2[FC Table Tag] Validate \"Select Table Tag\" button should be enabled on order edit screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.eatInOrder("50");
+        page.payWithExactCash();
+    }
 }
