@@ -1938,4 +1938,42 @@ public class DTFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingDT();
 	}
+    @Test(groups = { "Screen" })
+    public void CTR_T87105_GATRT_15713_Validate_System_Show_Invalid_Loyalty() {
+        LoggerHelper.setTestName("CTR-T87105 - GATRT-15713 : [SES-24059] Validate that system shows error for invalid loyalty code and does not proceed");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickMyMMenuButton();
+        page.validateLoyaltyMobileOrderModel(false);
+        page.enterLoyaltyCodeFromTenderScreen("1234");
+        page.validateLoyaltyMobileOrderModel(true);
+        page.closeLoyaltyCodePopupFromTenderScreen();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Popup" })
+    public void CTR_T87148_GATRT_15729_Validate_Invalid_Message_Displayed_Trying_Promo_With_Single_Item() {
+        LoggerHelper.setTestName("CTR-T87148 - GATRT-15729 : [SES-25806][DT Order]Validate invalid action message should be displayed when trying to promo order with single item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(1);
+        page.selectFirstPromoItemList();
+        page.validateInvalidActionPromoPopupAndClickOk();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
