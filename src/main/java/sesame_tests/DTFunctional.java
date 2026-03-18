@@ -2011,4 +2011,23 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86902_GATRT_15643_DT_Verify_No_Reminder_Alert_When_Valid_Drink_Selected_For_Value_Meal() {
+        LoggerHelper.setTestName("CTR-T86902 GATRT-15643 [SES-22530][AC#2] - Next - POS DT - Verify that no reminder alert is displayed when a valid drink is selected for a Value Meal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Minute Maid Orange Juice", "Drinks");
+        page.selectProduct("DASANI Bottled Water", "Drinks");
+        page.selectProduct("Premium Roast Coffee", "McCafé");
+        page.selectProduct("Hot Fudge Sundae", "Sweets");
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
