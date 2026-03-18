@@ -2011,4 +2011,22 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"Customization"})
+    public void  CTR_T86196_GATRT_15583_Validate_that_correct_bottle_deposit_amount_should_be_display_on_sales_panel_for_items_which_are_eligible_for_deposit_fee() {
+        LoggerHelper.setTestName("CTR_T86196_GATRT_15583_Validate that correct bottle deposit amount should be display on sales panel for items which are eligible for deposit fee");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectCategory("Drinks");
+        page.selectProduct("DASANI Bottled Water");
+        page.getProductPriceAfterDrinkSelectionAndValidate();
+        page.validatecustomizationNotDisplayed();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
