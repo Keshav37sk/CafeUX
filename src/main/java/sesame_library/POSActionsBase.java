@@ -6065,6 +6065,30 @@ public class POSActionsBase {
 				"Invalid code message is displayed", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
 	}
+
+	public void validateSelectionsRequired() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))),
+				"Selections Required button is displayed", true, 0);
+	}
+
+	public void selectFriesSize(String size) {
+		LoggerHelper.info("Selecting fries size: " + size);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.friesSizeButton", size))),
+				"Clicked on " + size + " size button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.friesSizeConfirmation", size))),
+				size + " size confirmed in sales panel", true, 0);
+	}
+
+	public void validateOrderLineItems(List<String> itemNames) {
+		// Validate input list
+		if (itemNames == null || itemNames.isEmpty()) {
+			LoggerHelper.error("Product names list cannot be null or empty.");
+		}
+		for (String itemName : itemNames) {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mealProductName", itemName))),itemName + " Product confirmed in sales panel", true, 0);
+		}
+	}
+
 	public void validateBundleReviewPageOfMealHeader(String ProductName){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.bundleReviewPageHeader", ProductName))),
 				"Bundle review page header is displayed with correct text" + ProductName, true, 0);
