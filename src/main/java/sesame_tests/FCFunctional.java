@@ -1725,4 +1725,17 @@ public class FCFunctional {
         page.eatInOrder("50");
         page.payWithExactCash();
     }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86538_GATRT_16134_Validate_that_no_donation_amount_should_be_added_to_the_order_when_selecting_No_Thanks_from_RMHC_options() {
+        LoggerHelper.setTestName("CTR_T86538 GATRT_16134 Validate that no donation amount should be added to the order when selecting No Thanks from RMHC options");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.validateDonationNotAddedToOrder();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }

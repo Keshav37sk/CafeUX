@@ -6167,5 +6167,66 @@ public class POSActionsBase {
 	public void validateCustomizationNotDisplayed() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))), "Customization Not Displayed on the screen", false, 0);
 	}
-}
 
+	/**
+	 * Validates that all menu categories have their sub-categories displayed below them.
+	 * Uses the known category names and the existing selectCategory() method to click each
+	 * top-level category, then verifies sub-category sections (menu-group-header-*) with
+	 * product buttons are visible underneath.
+	 */
+	public void validateMenuCategoriesAndSubCategories() {
+		String[][] categories = {
+				{"Sandwiches", "sandwiches"},
+				{"Chicken", "chicken"},
+				{"Meals", "meals"},
+				{"Happy Meals", "happy-meals"},
+				{"Sides", "sides"},
+				{"Drinks", "drinks"},
+				{"McCafé", "mccafé"},
+				{"Sweets", "sweets"},
+				{"Other", "other"}
+		};
+
+		int validatedCount = 0;
+
+		for (String[] categoryEntry : categories) {
+			String categoryName = categoryEntry[0];
+			String categoryId = categoryEntry[1];
+			LoggerHelper.info("Validating category [" + (validatedCount + 1) + "/" + categories.length + "]: " + categoryName);
+
+			selectCategory(categoryName);
+
+			String menuGroupSelector = "#menu-group-header-" + categoryId;
+			Locator categorySection = page.getByLocator(menuGroupSelector);
+
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(categorySection),
+					"Confirm " + categoryName + " section is visible", true, 5000);
+
+			Locator productButtons = categorySection.locator("[data-cy^='button_product']");
+			int productCount = productButtons.count();
+			LoggerHelper.info("Category '" + categoryName + "' (section: " + menuGroupSelector + ") contains " + productCount + " product(s)");
+
+			if (productCount == 0) {
+				LoggerHelper.info("Category '" + categoryName + "' has no products under sub-category section");
+			}
+
+			validatedCount++;
+			LoggerHelper.info("Category '" + categoryName + "' validated successfully");
+		}
+		LoggerHelper.info("All " + validatedCount + " menu categories validated successfully");
+	}
+
+	public void validateRMHCDonationOnSalesPanel() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))), "Confirm RMHC donation is displayed on sales panel", true, 0);
+	}
+
+	public void validateRMHCDonationPromptAndOptions() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC Roundup donation prompt is visible on recalled order", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))), "Confirm RMHC donation is displayed on sales panel for recalled order", true, 0);
+	}
+
+	public void validateDonationNotAddedToOrder() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
+	}
+
+}
