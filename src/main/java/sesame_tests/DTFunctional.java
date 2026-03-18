@@ -12,6 +12,7 @@ import sesame_library.POSActionsFactory;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Properties;
 
 public class DTFunctional {
@@ -1841,6 +1842,48 @@ public class DTFunctional {
         page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
+
+	@Test(groups = {"Screen"})
+	public void Validate_that_Selection_Required_button_should_navigate_to_the_required_selection_of_the_selected_item_or_bundle_or_the_item_nearest_to_the_top_of_the_sales_panel() {
+		LoggerHelper.setTestName("CTR-T86146 GATRT-15575 [SES-22030][AC#1] Validate that Selection Required button should navigate to the required selection of the selected item/bundle or the item nearest to the top of the sales panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectHappyMeal();
+		page.selectHamburgerHappyMeal();
+		page.validateSelectionsRequired();
+		page.selectToyButton();
+		page.selectHappyMealDrink("DASANI Bottled Water");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "Customization" })
+	public void CTR_T86440_GATRT_15600_Validate_that_selecting_a_size_on_the_bundle_review_page_updates_only_the_size_of_the_associated_items_without_changing_the_overall_meal_size() {
+		LoggerHelper.setTestName("CTR-T86440 - GATRT-15600 - [SES-24056][AC#1&2]-Validate that selecting a size on the bundle review page updates only the size of the associated items, without changing the overall meal size");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.makeMeal();
+		page.clearSelectedChoice();
+		page.selectProduct("Coke");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
+
+        page.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
+        page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
+//		page.selectDrinkSize("Large");
+		page.selectFriesSize("Large");
+        page.validateOrderLineItems(Arrays.asList("Big Mac", "Large Coke", "Large French Fries"));
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
     @Test(groups = {"Screen"})
     public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
