@@ -2145,6 +2145,7 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountSectionSalesPanel",mealType.equalsIgnoreCase("Crew Meal")?"Employee Meal":mealType))),"Confirmed - Meal Type -"+ mealType +" is not visible on Sales panel", false, 0);
 	}
 	public void validateMealWithInvalidManagerCredentials(String mealType) {
+		totalValueOfOrder = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
 		// mealType should be passed as "Crew Meal", "Manager Meal"  (case-insensitive)
 		String mealButtonProperty = getMealButtonProperty(mealType);
 		//click on the specified meal button
