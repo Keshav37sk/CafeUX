@@ -5616,6 +5616,7 @@ public class POSActionsBase {
     }
 
 	public void validateVoidedItemNotDisplayedOnRecall(String productName) {
+		commonUtils.waitForMilliseconds(3000);
 		Locator productUnavailable = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productUnavailableOnRecallScreen", productName))).getLocator();
 		if (productUnavailable.isVisible()) {
 			LoggerHelper.error("Product Unavailable is visible for " + productName + " on Recall screen");
