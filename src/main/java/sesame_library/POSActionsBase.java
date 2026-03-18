@@ -5831,5 +5831,16 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),  "Enter button is visible on Loyalty code popup", true, 0);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Click on Enter Mobile/Loyalty code button", 0);
     }
+
+	/**
+	 * Validates that no reminder alert is displayed after a valid drink is selected for a Value Meal.
+	 * After selecting a valid drink, the system should not show any drink reminder/smart remainder alert.
+	 * This is the inverse validation of validateSmartReminderAlertForMissingChoice().
+	 */
+	public void validateNoReminderAlertDisplayed() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.AlertMessageForMissingDrinkOption"))),
+				"Smart Remainder Alert 'Would you like a Coke with that?' should NOT be displayed",
+				false, 0);
+	}
 }
 

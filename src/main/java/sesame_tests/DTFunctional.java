@@ -2022,6 +2022,7 @@ public class DTFunctional {
         page.selectProduct("DASANI Bottled Water", "Drinks");
         page.selectProduct("Premium Roast Coffee", "McCafé");
         page.selectProduct("Hot Fudge Sundae", "Sweets");
+        page.validateNoReminderAlertDisplayed();
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.navigateToOrderRecall();
