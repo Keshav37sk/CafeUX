@@ -5832,7 +5832,7 @@ public class POSActionsBase {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Click on Enter Mobile/Loyalty code button", 0);
     }
 
-	public void validatecustomizationNotDisplayed() {
+	public void validateCustomizationNotDisplayed() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))), "Customization Not Displayed on the screen", false, 0);
 	}
 }
