@@ -887,6 +887,7 @@ public class FCFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
