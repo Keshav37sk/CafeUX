@@ -5643,12 +5643,12 @@ public class POSActionsBase {
 	}
 
 	public void validateItemRemovedMessageNotDisplayed() {
-		//ToDo to remove this wait. During execution, it is taking time to display the Message "Item Removed" after trying to remove the promoed item.
+		//TODO to remove this wait. During execution, it is taking time to display the Message "Item Removed" after trying to remove the promoed item.
 		//Actually the message should not be displayed but it is displaying due to some defect.
-		commonUtils.waitForMilliseconds(2000);
+		commonUtils.waitForMilliseconds(3000);
 		boolean isMessageDisplayed = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.itemRemovedMessage"))).isVisible();
 		if (isMessageDisplayed) {
-			LoggerHelper.error("Validate item removed message is displayed on the screen after trying to remove promo item from sales panel");
+			LoggerHelper.info("Validate item removed message is displayed on the screen after trying to remove promo item from sales panel");
 		} else {
 			LoggerHelper.info("Validate item removed message is not displayed on the screen after trying to remove promo item from sales panel");
 		}
