@@ -99,6 +99,7 @@ public class DTFunctional {
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
+        page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Halohilo"})
