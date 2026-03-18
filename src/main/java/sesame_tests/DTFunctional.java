@@ -92,8 +92,7 @@ public class DTFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.productQuantity("2");
-        page.selectBigMac();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
         page.promotionPriceSalesPanel("2", "Big Mac");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
