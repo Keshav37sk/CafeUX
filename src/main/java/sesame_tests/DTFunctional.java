@@ -2063,7 +2063,7 @@ public class DTFunctional {
         page.selectCategory("Drinks");
         page.selectProduct("DASANI Bottled Water");
         page.getProductPriceAfterDrinkSelectionAndValidate();
-        page.validatecustomizationNotDisplayed();
+        page.validateCustomizationNotDisplayed();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
