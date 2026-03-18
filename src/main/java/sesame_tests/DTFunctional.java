@@ -2071,7 +2071,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"screen"})
+    @Test(groups = {"Screen"})
     public void CTR_T99155_Validate_SubCategories_Displayed_Under_TopLevel_Categories() {
         LoggerHelper.setTestName("CTR-T99155,GATRT 16160 Validate all sub-categories are displayed below their top level category");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
