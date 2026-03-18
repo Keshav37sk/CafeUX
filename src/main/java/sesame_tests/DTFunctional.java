@@ -49,6 +49,15 @@ public class DTFunctional {
         LoggerHelper.generateReport();
     }
 
+    @Test(groups = {"Screen"})
+    public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.validatePreviousOrderComponentNotDisplayed();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = {"Halohilo"})
     public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
         LoggerHelper.setTestName("CTR_T84435 GATRT-15550 Sesame Next UI validate POS DT");
@@ -1833,6 +1842,102 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "Payment" })
+    public void CTR_T86866_GATRT_16148_POS_DT_Validate_when_apply_Custom_Amount_Discount() {
+        LoggerHelper.setTestName("CTR-T86866 GATRT-16148 [SES-24667] POS DT - Validate when apply Custom Amount Discount");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.clickDiscountButton();
+        page.tenderScreenDiscountUI();
+        page.addAmountOrPercentDiscount("Percent_Custom", "7");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T102538_GATRT_16187_POS_DT_Validate_if_alignment_of_product_item_customization_list_and_total_is_proper_on_order_recall_screen() {
+        LoggerHelper.setTestName("CTR-T102538 GATRT-16187 [SES-30144] - POS DT - Validate if alignment of product item, customization list and total is proper on order recall screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.validatedRemoveItemButtonIsEnabled();
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Customization" })
+    public void CTR_T99293_GATRT_16165_DT_Validate_Product_Name_Displayed_After_Removing_Customizations() {
+        LoggerHelper.setTestName("CTR-T99293 - [SES-24640] - GATRT-16165 Next - Validate Product name should be displayed instead of qty stepper when removing all customizations.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProductWithoutSubProductORChoices("10 pc. Chicken McNuggets");
+        page.sauceHoneyMustardPacket();
+        page.validateMinusButtonDisabledWhenQuantityZero();
+        page.selectProduct("Ketchup Packet", "Other", "Lunch", "2");
+        page.selectCategory("McCafé");
+        page.selectPremiumRoastCoffee();
+        page.selectCustomization("Item", "Add", "ADD", "Cream");
+        page.removeCustomizationAndValidateStepperRemoved("Cream");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.expandBagOnOrderRecall();
+        page.validateItemsOnBagOnOrderRecall("10 McNuggets, 2 Ketchup Packet, S Premium Roast");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+	@Test(groups = {"Mobile"})
+	public void  CTR_T87063_GATRT_15698_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again() throws IOException, InterruptedException {
+		LoggerHelper.setTestName("CTR_T87063_GATRT_15698_[SES-25964]_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.enterMobileCodeAndSubmitOrder();
+		page.submitMobileOrderAndValidate();
+		page.navigateToOrderRecall();
+		page.validateCancelOrderOnRecallOrderPage();
+		page.finalizeMobileOrderPaymentDT();
+		page.navigateToOrderTakingDT();
+		page.selectLane("Lane 1");
+		page.clickEnterMobileLoyaltyCodeButton();
+		page.validateRecalledMobileOrder();
+		page.closeLoyaltyCodePopup();
+	}
+
+	@Test(groups = {"PlacingOrder"})
+	public void  CTR_T86197_GATRT_15584_Validate_that_bottle_deposit_amount_should_increase_if_increasing_the_quantity_of_eligible_items() {
+		LoggerHelper.setTestName("CTR_T86197_GATRT_15584_[SES-22049]_Validate that bottle deposit amount should increase if increasing the quantity of eligible items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.selectCategory("Drinks");
+		page.selectProduct("DASANI Bottled Water");
+		page.getProductPriceAfterDrinkSelectionAndValidate();
+		page.productQuantity("2");
+		page.clickOnQuantityStepper();
+		page.getProductPriceAfterDrinkSelectionAndValidate();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
     @Test(groups = { "Screen" })
     public void CTR_T87105_GATRT_15713_Validate_System_Show_Invalid_Loyalty() {
         LoggerHelper.setTestName("CTR-T87105 - GATRT-15713 : [SES-24059] Validate that system shows error for invalid loyalty code and does not proceed");
