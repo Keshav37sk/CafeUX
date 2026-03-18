@@ -1872,7 +1872,6 @@ public class DTFunctional {
 		page.clearSelectedChoice();
 		page.selectProduct("Coke");
         page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
-
         page.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
         page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
 //		page.selectDrinkSize("Large");
