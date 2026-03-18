@@ -6227,17 +6227,4 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
 	}
 
-
-
-
-
-
-
-
-
-
-
-
-
 }
-
