@@ -5687,7 +5687,7 @@ public class POSActionsBase {
 
 
 	/**
-	 * This method for applying discount when RMHC donation exists.
+	 * This method for applying discount when RMHC donationdiscountAmountOrPercent exists.
 	 */
 
 	public void applyDiscountWhenRMHCDonationExist(String discountAmountOrPercent, String... customAmountOrPercent) {
@@ -5759,11 +5759,10 @@ public class POSActionsBase {
 				"Invalid code message is displayed", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
 	}
-	public void validateBundleReviewPageOfMealHeader(){
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bundleReviewPageHeader"))),
-				"Bundle review page header is displayed with correct text", true, 0);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bundleReviewPageHeader"))), "Clicked on Bundle review page header to check meal components is displayed");
-
+	public void validateBundleReviewPageOfMealHeader(String ProductName){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.bundleReviewPageHeader", ProductName))),
+				"Bundle review page header is displayed with correct text" + ProductName, true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.bundleReviewPageHeader", ProductName))), "Clicked on Bundle review page header to check meal components is displayed");
 	}
 
 	public void validatedRemoveItemButtonIsEnabled(){

@@ -1852,7 +1852,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.clickMakeAMeal();
         page.selectDrink();
-        page.validateBundleReviewPageOfMealHeader();
+        page.validateBundleReviewPageOfMealHeader("Big Mac Meal");
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
