@@ -1900,4 +1900,42 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+	@Test(groups = {"Mobile"})
+	public void  CTR_T87063_GATRT_15698_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again() throws IOException, InterruptedException {
+		LoggerHelper.setTestName("CTR_T87063_GATRT_15698_[SES-25964]_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.enterMobileCodeAndSubmitOrder();
+		page.submitMobileOrderAndValidate();
+		page.navigateToOrderRecall();
+		page.validateCancelOrderOnRecallOrderPage();
+		page.finalizeMobileOrderPaymentDT();
+		page.navigateToOrderTakingDT();
+		page.selectLane("Lane 1");
+		page.clickEnterMobileLoyaltyCodeButton();
+		page.validateRecalledMobileOrder();
+		page.closeLoyaltyCodePopup();
+	}
+
+	@Test(groups = {"PlacingOrder"})
+	public void  CTR_T86197_GATRT_15584_Validate_that_bottle_deposit_amount_should_increase_if_increasing_the_quantity_of_eligible_items() {
+		LoggerHelper.setTestName("CTR_T86197_GATRT_15584_[SES-22049]_Validate that bottle deposit amount should increase if increasing the quantity of eligible items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.selectCategory("Drinks");
+		page.selectProduct("DASANI Bottled Water");
+		page.getProductPriceAfterDrinkSelectionAndValidate();
+		page.productQuantity("2");
+		page.clickOnQuantityStepper();
+		page.getProductPriceAfterDrinkSelectionAndValidate();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 }

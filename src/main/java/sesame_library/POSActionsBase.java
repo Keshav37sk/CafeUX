@@ -5782,10 +5782,16 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.decreaseQtyBtnForItem", itemName))), "Clicked on - button on stepper to decrease quantity for " + itemName);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.decreaseQtyBtnForItem", itemName))), "✓ Confirm Quantity stepper is not displayed for " + itemName, false, 2000);//Will remove the postwait once performance improves
 	}
-  
+
 	public void validateCurrentItemOnCustomizationPanel(String productName){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))), "Validate current item " + productName + " is displayed on customization panel header", true, 0);
 	}
 
+
+    public void validateRecalledMobileOrder(){
+        shortCode = FOEMethodHelper.getLastShortCode();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noMobileOrdersFound"))),
+                "No Mobile orders found on the screen", true, 0);
+    }
 }
 
