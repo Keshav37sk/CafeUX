@@ -1849,7 +1849,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectDaypart("Lunch");
-        page.selectProduct("Big Mac","Sandwiches");
+        page.selectProduct("Big Mac", "Sandwiches");
         page.clickMakeAMeal();
         page.selectDrink();
         page.validateBundleReviewPageOfMealHeader();
