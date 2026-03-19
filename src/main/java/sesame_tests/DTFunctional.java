@@ -50,14 +50,15 @@ public class DTFunctional {
         LoggerHelper.generateReport();
     }
 
-    @Test(groups = {"Screen"})
-    public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
-        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.validatePreviousOrderComponentNotDisplayed();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "Screen" }, priority = -1)
+	public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+		LoggerHelper.setTestName(
+				"CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.validatePreviousOrderComponentNotDisplayed();
+		page.navigateToOrderTakingDT();
+	}
 
     @Test(groups = {"Halohilo"})
     public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
