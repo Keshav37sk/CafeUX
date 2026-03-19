@@ -1326,7 +1326,7 @@ public class POSActionsBase {
 	 * BBI Select Lane in DT
 	 */
 	public void selectLane(String laneInfo) {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Confirm Select Lane is visible", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm Select Lane is ready", true, 0);
 		if (laneInfo.equalsIgnoreCase("Lane 1")) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Clicked on lane 1");
 		} else {
