@@ -54,6 +54,8 @@ public class POSActionsBase {
 	String shortCode;
 	String productPriceBeforeSelectingChoice;
 	String totalValueOfOrder;
+	// Track selected products per category to ensure unique selection
+	private Map<String, Set<String>> selectedProductsByCategory = new HashMap<>();
 
 	public POSActionsBase(Properties inProp, String inMarket) {
 		prop = inProp;
@@ -1326,7 +1328,7 @@ public class POSActionsBase {
 	 * BBI Select Lane in DT
 	 */
 	public void selectLane(String laneInfo) {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm Select Lane is ready", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm Select Lane is ready", true, 2000);
 		if (laneInfo.equalsIgnoreCase("Lane 1")) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Clicked on lane 1");
 		} else {
@@ -3289,6 +3291,7 @@ public class POSActionsBase {
 		Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
 		int totalSauces = sauceOptions.count();
 		LoggerHelper.info("Total available sauces: " + totalSauces);
+		LoggerHelper.info("Number of sauces to select: " + subProductQuantity);
 
 		// Create list of available indices for random selection
 		List<Integer> availableIndices = new ArrayList<>();
@@ -3297,16 +3300,14 @@ public class POSActionsBase {
 		}
 
 		Random random = new Random();
-		for (int i = 0; i < subProductQuantity; i++) {
-			if (availableIndices.isEmpty()) {
-				LoggerHelper.info("Not enough unique sauce options available");
-				break;
-			}
-
+		int selectedCount = 0;
+		for (int i = 0; i < subProductQuantity && !availableIndices.isEmpty(); i++) {
 			// Pick and remove a random index
 			int randomIndex = availableIndices.remove(random.nextInt(availableIndices.size()));
-			String selectedSauce = "xpath=//div[contains(@data-cy,'order-item-selection')][" + (randomIndex + 1) + "]";
+			// Use 1-based indexing for XPath with proper nth-element selector using parentheses
+			String selectedSauce = "xpath=(//div[contains(@data-cy,'order-item-selection')])[" + (randomIndex + 1) + "]";
 			LoggerHelper.info("SelectSauce:" + selectedSauce);
+			selectedCount++;
 
 			ActionHelper.waitAndClickOptionsTimeout(
 					new McdLocator(page.getByLocator(selectedSauce)),
@@ -3328,6 +3329,7 @@ public class POSActionsBase {
 				}
 			}
 		}
+		LoggerHelper.info("Total sauces selected: " + selectedCount + " out of " + subProductQuantity + " required");
 	}
 
 	/**
@@ -3550,12 +3552,35 @@ public class POSActionsBase {
 				}
 			}
 		}
-		// If we found items, select a random one
-		if (!availableItems.isEmpty()) {
+		
+		// Get or create the set of selected products for this category
+		Set<String> selectedInCategory = selectedProductsByCategory.computeIfAbsent(category, k -> new HashSet<>());
+		
+		// Filter out already selected items
+		List<String> uniqueItems = new ArrayList<>();
+		for (String item : availableItems) {
+			if (!selectedInCategory.contains(item)) {
+				uniqueItems.add(item);
+			}
+		}
+		
+		// Log the selection status
+		if (!uniqueItems.isEmpty()) {
+			LoggerHelper.info("Available unique items: " + uniqueItems.size() + " (already selected: " + selectedInCategory.size() + ")");
+		} else if (!availableItems.isEmpty()) {
+			LoggerHelper.info("⚠ All items already selected (" + selectedInCategory.size() + " items). Resetting tracking to allow reselection.");
+			selectedInCategory.clear();
+			uniqueItems = new ArrayList<>(availableItems);
+		}
+		
+		// If we found unique items, select a random one
+		if (!uniqueItems.isEmpty()) {
 			Random random = new Random();
-			String selectedItem = availableItems.get(random.nextInt(availableItems.size()));
+			String selectedItem = uniqueItems.get(random.nextInt(uniqueItems.size()));
+			// Add to the set of selected products for this category
+			selectedInCategory.add(selectedItem);
 			LoggerHelper.info("SUCCESS: Fetched " + availableItems.size() + " items from " + category + " (limited to first 5)");
-			LoggerHelper.info("Randomly selected: " + selectedItem);
+			LoggerHelper.info("Randomly selected: " + selectedItem + " [Unique selection #" + selectedInCategory.size() + "]");
 			return selectedItem;
 		} else {
 			LoggerHelper.info(" No valid items extracted from category '" + category + "'. Using fallback.");
@@ -5910,17 +5935,18 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(selectedPromoItemOnSalesPanel), "Validate the item is still visible on sales panel after unmarking it as promo", true, 2000);
         // validate visible selectedPromoItemOnSalesPanel with productName and aria-selected false and promo tag is not visible
         boolean isPromoTagVisible = new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))).isVisible();
-        boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
-        LoggerHelper.info("Current aria-selected state for the item on sales panel: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
-        // Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
-        if (!isPromoTagVisible && isAriaSelected) {
-            LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected true");
-            promotionNotApplied(number, productName);
-        } else {
-            LoggerHelper.error("Validation failed for unmarking promo item on sales panel. Promo tag visible: "
-                    + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
-        }
-    }
+		boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
+		LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+		// Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
+		if (!isPromoTagVisible && !isAriaSelected) {
+			LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected false");
+			promotionNotApplied(number, productName);
+		} else {
+			LoggerHelper.error("Validation failed for unmarking promo item on sales panel. Promo tag visible: "
+					+ isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+		}
+
+	}
 
 	public void validateVoidedItemNotDisplayedOnRecall(String productName) {
 		commonUtils.waitForMilliseconds(3000);
