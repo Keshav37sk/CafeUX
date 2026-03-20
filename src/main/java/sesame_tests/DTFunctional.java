@@ -2115,4 +2115,57 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T85899_GATRT_16105_Validate_reset_button_clears_selected_grill_items_and_restores_default_item() {
+        LoggerHelper.setTestName("CTR-T85899_GATRT-16105_[SES-23105][AC#2 and AC#1]- Validate Reset button should clear all the selected grill items and restore the item with default");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectCustomization("Item", "Add", "ADD", "3 Half Strips Bacon");
+        page.selectCustomization("Item", "Add", "EXTRA",  "Pickle");
+        page.clickResetButton();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86902_GATRT_15643_DT_Verify_No_Reminder_Alert_When_Valid_Drink_Selected_For_Value_Meal() {
+        LoggerHelper.setTestName("CTR-T86902 GATRT-15643 [SES-22530][AC#2] - Next - POS DT - Verify that no reminder alert is displayed when a valid drink is selected for a Value Meal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Minute Maid Orange Juice", "Drinks");
+        page.selectProduct("DASANI Bottled Water", "Drinks");
+        page.selectProduct("Premium Roast Coffee", "McCafé");
+        page.selectProduct("Hot Fudge Sundae", "Sweets");
+        page.validateNoReminderAlertDisplayed();
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T86121_GATRT_16114_Validate_Customization_Section_Hidden_When_No_Grill_Options() {
+        LoggerHelper.setTestName("CTR-T86121 ,GATRT-16114 [SES-21506][AC#1]-Validate that customization section should be hidden when no grill options are available");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("DASANI Bottled Water", "Drinks");
+        page.selectProduct("Tangy BBQ Dipping Sauce", "Other", "Lunch", "1");
+        page.validateCustomizationNotDisplayed();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
