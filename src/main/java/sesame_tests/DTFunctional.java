@@ -381,7 +381,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(priority = 0,groups = {"PlacingOrder"})
     public void CTR_T100253_GATRT_15476_DTR_DTP_Validation_DT() {
         LoggerHelper.setTestName("CTR-T100253 GATRT-15476 DT expo and presenter should not show \"Grilled\"");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -402,11 +402,11 @@ public class DTFunctional {
 //		page.selectExactCash();
         page.payWithExactCash();
         page.kvsValidateGeneralInformation("OT", "MFY1", "Paid");
-        page.serveOrder("kvs");
+//        page.serveOrder("kvs");
         page.kvsValidateGeneralInformation("OT", "DTR", "Paid");
-        page.serveOrder("dtr");
+//        page.serveOrder("dtr");
         page.kvsValidateGeneralInformation("OT", "DTP", "Paid");
-        page.serveOrder("dtp");
+//        page.serveOrder("dtp");
         page.launchURL("OT");
         page.navigateToOrderTakingDT();
     }

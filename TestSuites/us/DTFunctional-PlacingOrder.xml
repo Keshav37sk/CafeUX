@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="DT Order Functional">
+<suite name="DT Order Functional" preserve-order="true">
 	<listeners>
 		<listener class-name="testNG.RetryListener"></listener>
 	</listeners>
-	<test name="DT Placing Order">
+	<test name="DT Placing Order" preserve-order="true">
 		<groups>
 			<run>
 				<include name="PlacingOrder" />
