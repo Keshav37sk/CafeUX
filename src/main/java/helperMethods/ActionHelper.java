@@ -421,4 +421,38 @@ public class ActionHelper {
             return null;
         }
     }
+
+    /**
+     * Validates if the element is present (visible) within the specified duration, retrying rigorously.
+     * @param locator McdLocator to check
+     * @param description Description for logging
+     * @param timeoutMs Maximum time to wait in milliseconds
+     * @return true if element is found visible within timeout, false otherwise
+     */
+    public static boolean validateContinuouslyIfElementPresent(McdLocator locator, String description, int timeoutMs) {
+        checkLocatorNotNull(locator);
+        int startTime = 0;
+        LoggerHelper.info(description);
+
+        while(startTime < timeoutMs) {
+            try {
+                if (locator.isVisible()) {
+                    LoggerHelper.info("Element found: " + description);
+                    return true;
+                }
+            } catch (Exception e) {
+                LoggerHelper.error( "Failed to validate: " + description + " exception occurred:" + e.getMessage());
+            }
+            try {
+                int sleepDuration = 20;
+                Thread.sleep(sleepDuration); // Short interval to allow UI/browser update and avoid high CPU
+                startTime =+ sleepDuration;
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+        LoggerHelper.error("Failed to validate: " + description);
+        return false;
+    }
 }
