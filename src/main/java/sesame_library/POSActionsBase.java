@@ -6089,7 +6089,7 @@ public class POSActionsBase {
     }
 
     public void validateInvalidLoyaltyCodeErrorMessage(){
-        // TODO: Once pop up timing issue get resolved need to change impletation back to waitForSpecifiedVisibility
+        // TODO: Once pop up timing issue get resolved need to change implementation back to waitForSpecifiedVisibility
         ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyInvalidCodeMessage"))), "Invalid code message is displayed", 15000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
     }
