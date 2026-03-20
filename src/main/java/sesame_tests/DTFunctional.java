@@ -12,6 +12,7 @@ import sesame_library.POSActionsFactory;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Properties;
 
 public class DTFunctional {
@@ -49,14 +50,15 @@ public class DTFunctional {
         LoggerHelper.generateReport();
     }
 
-    @Test(groups = {"Screen"})
-    public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
-        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.validatePreviousOrderComponentNotDisplayed();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "Screen" }, priority = -1)
+	public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+		LoggerHelper.setTestName(
+				"CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.validatePreviousOrderComponentNotDisplayed();
+		page.navigateToOrderTakingDT();
+	}
 
     @Test(groups = {"Halohilo"})
     public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
@@ -92,14 +94,14 @@ public class DTFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.productQuantity("2");
-        page.selectBigMac();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
         page.promotionPriceSalesPanel("2", "Big Mac");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
+        page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Halohilo"})
@@ -1842,6 +1844,47 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+	@Test(groups = {"Screen"})
+	public void CTR_T86146_GATRT_15575_Validate_that_Selection_Required_button_should_navigate_to_the_required_selection_of_the_selected_item_or_bundle_or_the_item_nearest_to_the_top_of_the_sales_panel() {
+		LoggerHelper.setTestName("CTR-T86146 GATRT-15575 [SES-22030][AC#1] Validate that Selection Required button should navigate to the required selection of the selected item/bundle or the item nearest to the top of the sales panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectHappyMeal();
+		page.selectHamburgerHappyMeal();
+		page.validateSelectionsRequired();
+		page.selectToyButton();
+		page.selectHappyMealDrink("DASANI Bottled Water");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
+	@Test(groups = { "Customization" })
+	public void CTR_T86440_GATRT_15600_Validate_that_selecting_a_size_on_the_bundle_review_page_updates_only_the_size_of_the_associated_items_without_changing_the_overall_meal_size() {
+		LoggerHelper.setTestName("CTR-T86440 - GATRT-15600 - [SES-24056][AC#1&2]-Validate that selecting a size on the bundle review page updates only the size of the associated items, without changing the overall meal size");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.makeMeal();
+		page.clearSelectedChoice();
+		page.selectProduct("Coke");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
+        page.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
+        page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
+//		page.selectDrinkSize("Large");
+		page.selectFriesSize("Large");
+        page.validateOrderLineItems(Arrays.asList("Big Mac", "Large Coke", "Large French Fries"));
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+
     @Test(groups = {"Screen"})
     public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
         LoggerHelper.setTestName("CTR-T86473_GATRT-15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
@@ -2011,6 +2054,67 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"Customization"})
+    public void  CTR_T86196_GATRT_15583_Validate_that_correct_bottle_deposit_amount_should_be_display_on_sales_panel_for_items_which_are_eligible_for_deposit_fee() {
+        LoggerHelper.setTestName("CTR_T86196_GATRT_15583_Validate that correct bottle deposit amount should be display on sales panel for items which are eligible for deposit fee");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectCategory("Drinks");
+        page.selectProduct("DASANI Bottled Water");
+        page.getProductPriceAfterDrinkSelectionAndValidate();
+        page.validateCustomizationNotDisplayed();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T99155_Validate_SubCategories_Displayed_Under_TopLevel_Categories() {
+        LoggerHelper.setTestName("CTR-T99155,GATRT 16160 Validate all sub-categories are displayed below their top level category");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.validateMenuCategoriesAndSubCategories();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86534_Validate_RMHC_Donation_Prompt_On_Order_Recall() {
+        LoggerHelper.setTestName("CTR-T86534 ,GATRT 16130 Validate RMHC donation prompt reappears with additional donation options on order recall from DT");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(true);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.validateRMHCDonationPromptAndOptions();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86533_GATRT_16129_Validate_Void_RMHC_Donation_Line() {
+        LoggerHelper.setTestName("CTR-T86533 ,GATRT 16129 Validate donation line item can be voided after adding RMHC donation to order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.confirmOrder(true);
+        page.validateRMHCDonationOnSalesPanel();
+        page.selectModifyOrderDTOnOrderTaking();
+        page.selectProductFromOrderItemList("Donation");
+        page.voidItem("Donation");
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
     @Test(groups = {"Customization"})
     public void CTR_T85899_GATRT_16105_Validate_reset_button_clears_selected_grill_items_and_restores_default_item() {
