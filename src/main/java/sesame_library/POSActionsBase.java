@@ -1326,7 +1326,7 @@ public class POSActionsBase {
 	 * BBI Select Lane in DT
 	 */
 	public void selectLane(String laneInfo) {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm Select Lane is ready", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm Select Lane is ready", true, 3000);
 		if (laneInfo.equalsIgnoreCase("Lane 1")) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Clicked on lane 1");
 		} else {
@@ -5529,7 +5529,7 @@ public class POSActionsBase {
 			CommonUtils.strAssertEquals(message, expectedMessage, "Validated reduction limit reached alert message");
 		}
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.reductionLimitReachedAlert"))),
-				"Item is voided after entering ManagerAuth ", true, 0);
+				"Item is voided after entering ManagerAuth ", true, 1000);
 		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
 	}
 
