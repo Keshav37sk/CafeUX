@@ -402,6 +402,7 @@ public class DTFunctional {
 //		page.selectExactCash();
         page.payWithExactCash();
         page.kvsValidateGeneralInformation("OT", "MFY1", "Paid");
+        //TODO: Re-enable the server order configuration after the connectivity issue is fixed.
 //        page.serveOrder("kvs");
         page.kvsValidateGeneralInformation("OT", "DTR", "Paid");
 //        page.serveOrder("dtr");
