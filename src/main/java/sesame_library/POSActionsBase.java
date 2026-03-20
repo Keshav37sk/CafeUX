@@ -5603,17 +5603,18 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(selectedPromoItemOnSalesPanel), "Validate the item is still visible on sales panel after unmarking it as promo", true, 2000);
         // validate visible selectedPromoItemOnSalesPanel with productName and aria-selected false and promo tag is not visible
         boolean isPromoTagVisible = new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))).isVisible();
-        boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
-        LoggerHelper.info("Current aria-selected state for the item on sales panel: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
-        // Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
-        if (!isPromoTagVisible && isAriaSelected) {
-            LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected true");
-            promotionNotApplied(number, productName);
-        } else {
-            LoggerHelper.error("Validation failed for unmarking promo item on sales panel. Promo tag visible: "
-                    + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
-        }
-    }
+		boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
+		LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+		// Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
+		if (!isPromoTagVisible && !isAriaSelected) {
+			LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected false");
+			promotionNotApplied(number, productName);
+		} else {
+			LoggerHelper.error("Validation failed for unmarking promo item on sales panel. Promo tag visible: "
+					+ isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+		}
+
+	}
 
 	public void validateVoidedItemNotDisplayedOnRecall(String productName) {
 		Locator productUnavailable = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productUnavailableOnRecallScreen", productName))).getLocator();
