@@ -2161,7 +2161,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("DASANI Bottled Water", "Drinks");
         page.selectProduct("Tangy BBQ Dipping Sauce", "Other", "Lunch", "1");
-        page.validateCustomizationHiddenForNoGrillItem();
+        page.validateCustomizationNotDisplayed();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();

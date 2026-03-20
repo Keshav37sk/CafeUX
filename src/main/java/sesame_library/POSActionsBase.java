@@ -6240,9 +6240,4 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
 	}
 
-	public void validateCustomizationHiddenForNoGrillItem(){
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Customization panel must remain hidden when no grill options are selected", false, 0);
-	}
-
-
 }
