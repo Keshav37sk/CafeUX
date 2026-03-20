@@ -2115,4 +2115,22 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T85899_GATRT_16105_Validate_reset_button_clears_selected_grill_items_and_restores_default_item() {
+        LoggerHelper.setTestName("CTR-T85899_GATRT-16105_[SES-23105][AC#2 and AC#1]- Validate Reset button should clear all the selected grill items and restore the item with default");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectCustomization("Item", "Add", "ADD", "3 Half Strips Bacon");
+        page.selectCustomization("Item", "Add", "EXTRA",  "Pickle");
+        page.clickResetButton();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
 }
