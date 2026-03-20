@@ -887,6 +887,7 @@ public class FCFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "", "1");
+        page.resetFulfilmentChannelIfSelectedAny();
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
@@ -1714,4 +1715,27 @@ public class FCFunctional {
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
+
+    @Test(groups = {"Screen"})
+    public void CTR_T87312_GATRT_15787_Verify_TableTag_Selection_Appears_After_Clicking_SelectTableTag() {
+        LoggerHelper.setTestName("GATRT-15787 - CTR-T87312 - [SES-23268][AC#2[FC Table Tag] Validate \"Select Table Tag\" button should be enabled on order edit screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.eatInOrder("50");
+        page.payWithExactCash();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86538_GATRT_16134_Validate_that_no_donation_amount_should_be_added_to_the_order_when_selecting_No_Thanks_from_RMHC_options() {
+        LoggerHelper.setTestName("CTR_T86538 GATRT_16134 Validate that no donation amount should be added to the order when selecting No Thanks from RMHC options");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.validateDonationNotAddedToOrder();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }
