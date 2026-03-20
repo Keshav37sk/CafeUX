@@ -5529,7 +5529,7 @@ public class POSActionsBase {
 			CommonUtils.strAssertEquals(message, expectedMessage, "Validated reduction limit reached alert message");
 		}
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.reductionLimitReachedAlert"))),
-				"Item is voided after entering ManagerAuth ", true, 1000);
+				"Item is voided after entering ManagerAuth ", true, 0);
 		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
 	}
 
