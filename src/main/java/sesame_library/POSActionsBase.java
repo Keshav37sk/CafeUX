@@ -6225,6 +6225,17 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))), "Confirm RMHC donation is displayed on sales panel for recalled order", true, 0);
 	}
 
+	/**
+	 * Validates that no reminder alert is displayed after a valid drink is selected for a Value Meal.
+	 * After selecting a valid drink, the system should not show any drink reminder/smart remainder alert.
+	 * This is the inverse validation of validateSmartReminderAlertForMissingChoice().
+	 */
+	public void validateNoReminderAlertDisplayed() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.AlertMessageForMissingDrinkOption"))),
+				"Smart Remainder Alert 'Would you like a Coke with that?' should NOT be displayed",
+				false, 0);
+	}
+
 	public void validateDonationNotAddedToOrder() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
 	}
