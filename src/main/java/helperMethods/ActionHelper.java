@@ -446,7 +446,7 @@ public class ActionHelper {
             try {
                 int sleepDuration = 20;
                 Thread.sleep(sleepDuration); // Short interval to allow UI/browser update and avoid high CPU
-                startTime =+ sleepDuration;
+                startTime += sleepDuration;
             } catch (InterruptedException ie) {
                 Thread.currentThread().interrupt();
                 break;
