@@ -2155,7 +2155,7 @@ public class DTFunctional {
 
     @Test(groups = {"Customization"})
     public void CTR_T86121_GATRT_16114_Validate_Customization_Section_Hidden_When_No_Grill_Options() {
-        LoggerHelper.setTestName("CTR-T86121 ,GATRT-16114 [SES-21506][AC#1]-Validate that customization section should be hide when no grill options are available");
+        LoggerHelper.setTestName("CTR-T86121 ,GATRT-16114 [SES-21506][AC#1]-Validate that customization section should be hidden when no grill options are available");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
