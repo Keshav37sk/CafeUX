@@ -6084,15 +6084,15 @@ public class POSActionsBase {
         enterNumberOnNumPad(shortCode);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
                 "Enter button is visible on Loyalty code popup", true, 0);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Click on Enter Mobile/Loyalty code button",
-                6000); //Invalid code message taking time to appear, so increased wait time for click action to avoid flaky issue
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
+                "Click on Enter Mobile/Loyalty code button");
     }
 
-	public void validateInvalidLoyaltyCodeErrorMessage(){
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyInvalidCodeMessage"))),
-				"Invalid code message is displayed", true, 1000);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
-	}
+    public void validateInvalidLoyaltyCodeErrorMessage(){
+        // TODO: Once pop up timing issue get resolved need to change implementation back to waitForSpecifiedVisibility
+        ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyInvalidCodeMessage"))), "Invalid code message is displayed", 15000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
+    }
 
 	public void validateSelectionsRequired() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))),
