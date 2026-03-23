@@ -2172,7 +2172,7 @@ public class DTFunctional {
 
     @Test(groups = {"Mobile"})
     public void  CTR_T87061_GATRT_15696_Verify_That_Clicking_Confirm_Order_Displays_The_Order_Summary() throws IOException, InterruptedException {
-        LoggerHelper.setTestName("CTR_T87061_GATRT_15696_[SES-25964] Verify that clicking Confirm Order displays the order summary.");
+        LoggerHelper.setTestName("CTR-T87061 GATRT_15696 [SES-25964] Verify that clicking Confirm Order displays the order summary.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
