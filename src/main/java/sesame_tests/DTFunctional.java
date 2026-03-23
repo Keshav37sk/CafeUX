@@ -2169,4 +2169,22 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T99290_GATRT_16164_POS_DT_Validate_When_multi_order_is_selected_on_DTOT_it_is_asking_for_lane_to_be_selected_again() {
+        LoggerHelper.setTestName("CTR-T99290 GATRT-16164 [SES-29816] -POS DT - When multi-order is selected on DTOT it is asking for lane to be selected again.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.validateMultiOrderStateOff();
+        page.selectMultiOrder();
+        page.validateMultiOrderStateOn();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
