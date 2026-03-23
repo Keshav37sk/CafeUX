@@ -1738,4 +1738,19 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+    @Test(groups = "{Payment}")
+    public void CTR_T86537_GATRT_16133_Validate_Coupon_With_RMHC_Donation(){
+        LoggerHelper.setTestName("CTR-T86537 - GATRT-16133 - [SES-24129][AC#10]Validate that coupon should apply to the order total excluding the donation amount when crew applies a coupon with RMHC donation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(true);
+        page.addCoupon("Coupon B");
+        page.validateCouponAppliedExcludingDonationAmount("1.00");
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+
+    }
 }
