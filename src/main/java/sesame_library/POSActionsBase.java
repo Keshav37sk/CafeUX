@@ -4,6 +4,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.*;
 
 import FOEHelperMethods.FOEMethodHelper;
@@ -6267,6 +6268,68 @@ public class POSActionsBase {
     public void validateDonationNotAddedToOrder() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
     }
+
+	/**
+	 * Validates that coupon discount is applied only to product price (not RMHC donation),
+	 * then verifies subtotal, tax, and total on the sales panel.
+	 * Uses {@code sesameUX.bigMacPrice} and {@code sesameUX.taxRatePercent} for expected values.
+	 *
+	 * @param couponAmount coupon value from the test
+	 */
+	public void validateCouponAppliedExcludingDonationAmount(String couponAmount) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubTotalAmount"))),
+				"Confirm discounted subtotal is visible on sales panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTaxAmount"))),
+				"Confirm tax amount is visible on sales panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))),
+				"Confirm total amount is visible on sales panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))),
+				"Confirm RMHC donation line item is visible on sales panel", true, 0);
+
+		String subtotalText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubTotalAmount"))),
+				"Read discounted subtotal amount");
+		String taxText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTaxAmount"))),
+				"Read tax amount");
+		String totalText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))),
+				"Read total amount");
+		String donationText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationAmount"))),
+				"Read RMHC donation amount");
+
+		BigDecimal displayedSubtotal = commonUtils.calculatePrice(commonUtils.extractDecimalValue(subtotalText));
+		BigDecimal actualTax = commonUtils.calculatePrice(commonUtils.extractDecimalValue(taxText));
+		BigDecimal actualTotal = commonUtils.calculatePrice(commonUtils.extractDecimalValue(totalText));
+		BigDecimal donationAmount = commonUtils.calculatePrice(commonUtils.extractDecimalValue(donationText));
+		BigDecimal couponValue = commonUtils.calculatePrice(commonUtils.extractDecimalValue(couponAmount).abs());
+
+		//ToDo to fetch the values of product price and tax from RFM instead of properties file.
+		BigDecimal productPrice = commonUtils.calculatePrice(new BigDecimal(prop.getProperty("sesameUX.bigMacPrice").trim()));
+		BigDecimal taxRatePercent = new BigDecimal(prop.getProperty("sesameUX.taxRatePercent").trim());
+
+		BigDecimal discountedPrice = commonUtils.calculatePrice(productPrice.subtract(couponValue));
+		if (discountedPrice.compareTo(BigDecimal.ZERO) < 0) {
+			discountedPrice = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+		}
+		BigDecimal expectedTaxOnOriginal = commonUtils.calculateTax(productPrice, taxRatePercent);
+		BigDecimal expectedTaxAfterCoupon = commonUtils.calculateTax(discountedPrice, taxRatePercent);
+		BigDecimal expectedSubtotalAfterCouponAndDonation = commonUtils.calculatePrice(discountedPrice.add(donationAmount));
+		BigDecimal expectedTotal = commonUtils.calculatePrice(discountedPrice.add(donationAmount).add(expectedTaxAfterCoupon));
+
+		ActionHelper.booleanAssertEquals(displayedSubtotal.compareTo(expectedSubtotalAfterCouponAndDonation) == 0,
+				"Validate subtotal after coupon + RMHC donation. Expected subtotal=" + expectedSubtotalAfterCouponAndDonation + " Actual subtotal=" + displayedSubtotal);
+
+		ActionHelper.booleanAssertEquals(actualTax.compareTo(expectedTaxAfterCoupon) == 0,
+				"Validate coupon is applied before tax calculation. Expected tax=" + expectedTaxAfterCoupon + " Actual tax=" + actualTax);
+		ActionHelper.booleanAssertEquals(actualTotal.compareTo(expectedTotal) == 0,
+				"Validate subtotal after coupon + RMHC + tax. Expected total=" + expectedTotal + " Actual total=" + actualTotal);
+
+		LoggerHelper.info("Coupon validation details -> Product price: $" + productPrice + ", coupon: $" + couponValue
+				+ ", discounted subtotal: $" + discountedPrice + ", donation: $" + donationAmount
+				+ ", expected subtotal after coupon+donation: $" + expectedSubtotalAfterCouponAndDonation
+				+ ", displayed subtotal: $" + displayedSubtotal
+				+ ", tax before coupon: $" + expectedTaxOnOriginal + ", expected tax after coupon: $" + expectedTaxAfterCoupon
+				+ ", actual tax: $" + actualTax + ", expected total: $" + expectedTotal
+				+ ", actual total: $" + actualTotal);
+	}
 
     /* Validates that when a promo is applied to an item that makes its price $0, a pop-up message is displayed informing the user that the item is now free, and requires confirmation by clicking OK.
      * After clicking OK, the pop-up should close and the order can proceed. This method should be called after applying a promo that results in an item being free to validate the expected behavior.
