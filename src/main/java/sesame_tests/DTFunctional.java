@@ -2169,4 +2169,34 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87061_GATRT_15696_Verify_That_Clicking_Confirm_Order_Displays_The_Order_Summary() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87061 GATRT_15696 [SES-25964] Verify that clicking Confirm Order displays the order summary.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Popup"})
+    public void CTR_T86139_GATRT_16119_Validate_Error_Message_When_Removing_Only_Item_From_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T86139 ,GATRT-16119 [SES-23795] [AC#1]- Next - POS DT - Validate error message when crew member tries to remove only item from sales panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickRemoveItemAndValidateMessage();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
