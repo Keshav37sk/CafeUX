@@ -6266,4 +6266,8 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
 	}
 
+    public void clickOnLoyaltyMobileOrderOverlay() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyMobileOrderOverlay"))), "Clicked on Loyalty Mobile Order Overlay");
+    }
+
 }
