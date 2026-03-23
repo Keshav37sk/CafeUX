@@ -381,7 +381,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(priority = -1,groups = {"PlacingOrder"})
     public void CTR_T100253_GATRT_15476_DTR_DTP_Validation_DT() {
         LoggerHelper.setTestName("CTR-T100253 GATRT-15476 DT expo and presenter should not show \"Grilled\"");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -402,11 +402,12 @@ public class DTFunctional {
 //		page.selectExactCash();
         page.payWithExactCash();
         page.kvsValidateGeneralInformation("OT", "MFY1", "Paid");
-        page.serveOrder("kvs");
+        //TODO: Re-enable the server order configuration after the connectivity issue is fixed.
+//        page.serveOrder("kvs");
         page.kvsValidateGeneralInformation("OT", "DTR", "Paid");
-        page.serveOrder("dtr");
+//        page.serveOrder("dtr");
         page.kvsValidateGeneralInformation("OT", "DTP", "Paid");
-        page.serveOrder("dtp");
+//        page.serveOrder("dtp");
         page.launchURL("OT");
         page.navigateToOrderTakingDT();
     }
@@ -2162,6 +2163,36 @@ public class DTFunctional {
         page.selectProduct("DASANI Bottled Water", "Drinks");
         page.selectProduct("Tangy BBQ Dipping Sauce", "Other", "Lunch", "1");
         page.validateCustomizationNotDisplayed();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87061_GATRT_15696_Verify_That_Clicking_Confirm_Order_Displays_The_Order_Summary() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87061 GATRT_15696 [SES-25964] Verify that clicking Confirm Order displays the order summary.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Popup"})
+    public void CTR_T86139_GATRT_16119_Validate_Error_Message_When_Removing_Only_Item_From_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T86139 ,GATRT-16119 [SES-23795] [AC#1]- Next - POS DT - Validate error message when crew member tries to remove only item from sales panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickRemoveItemAndValidateMessage();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
