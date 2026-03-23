@@ -347,25 +347,24 @@ public class FCSmoke {
 		page.extractSalesPanelData();
 	}
 
-    @Test(groups = { "smoke" })
-    public void CTR_T100235_GATRT_15474_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
-        LoggerHelper.setTestName("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("FC");
-        page.selectProduct("Big Mac","Sandwiches","Lunch","1");
-        page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-        page.payWithExactCash();
-        page.navigateToOrderTakingFC();
-        page.kvsValidateGeneralInformation("FC","MFY1","Paid");
-        page.serveOrder("kvs");
-        page.kvsValidateGeneralInformation("FC","FCX","Paid");
-        page.serveOrder("fcx");
-        page.validateMainORB("ORB","nowserving");
-        page.launchURL("FC");
-        page.navigateToOrderTakingFC();
-    }
-
+	@Test(groups = { "smoke" }, priority = -1)
+	public void CTR_T100235_GATRT_15474_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("FC");
+		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		page.selectTakeout();
+		page.selectContinueToPaymentFC(false);
+		page.payWithExactCash();
+		page.navigateToOrderTakingFC();
+		page.kvsValidateGeneralInformation("FC", "MFY1", "Paid");
+		page.serveOrder("kvs");
+		page.kvsValidateGeneralInformation("FC", "FCX", "Paid");
+		page.serveOrder("fcx");
+		page.validateMainORB("ORB", "nowserving");
+		page.launchURL("FC");
+		page.navigateToOrderTakingFC();
+	}
 
     //Product Outage Test Case ,Product Code 383 , McCrispy Meal
 	@Test(groups = { "smoke" })
