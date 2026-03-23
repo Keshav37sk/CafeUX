@@ -1749,6 +1749,7 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(true);
         page.addCoupon("Coupon B");
         page.validateCouponAppliedExcludingDonationAmount("1.00");
+        page.cashierButton();
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
 

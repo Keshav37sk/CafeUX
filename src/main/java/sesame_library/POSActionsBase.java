@@ -6266,6 +6266,14 @@ public class POSActionsBase {
 	public void validateDonationNotAddedToOrder() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
 	}
+
+	/**
+	 * Validates that coupon discount is applied only to product price (not RMHC donation),
+	 * then verifies subtotal, tax, and total on the sales panel.
+	 * Uses {@code sesameUX.bigMacPrice} and {@code sesameUX.taxRatePercent} for expected values.
+	 *
+	 * @param couponAmount coupon value from the test
+	 */
 	public void validateCouponAppliedExcludingDonationAmount(String couponAmount) {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubTotalAmount"))),
 				"Confirm discounted subtotal is visible on sales panel", true, 0);
@@ -6285,36 +6293,39 @@ public class POSActionsBase {
 		String donationText = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationAmount"))),
 				"Read RMHC donation amount");
 
-		BigDecimal discountedSubtotal = money(commonUtils.extractDecimalValue(subtotalText));
-		BigDecimal actualTax = money(commonUtils.extractDecimalValue(taxText));
-		BigDecimal actualTotal = money(commonUtils.extractDecimalValue(totalText));
-		BigDecimal donationAmount = money(commonUtils.extractDecimalValue(donationText));
-		BigDecimal couponValue = money(commonUtils.extractDecimalValue(couponAmount).abs());
+		BigDecimal displayedSubtotal = commonUtils.calculatePrice(commonUtils.extractDecimalValue(subtotalText));
+		BigDecimal actualTax = commonUtils.calculatePrice(commonUtils.extractDecimalValue(taxText));
+		BigDecimal actualTotal = commonUtils.calculatePrice(commonUtils.extractDecimalValue(totalText));
+		BigDecimal donationAmount = commonUtils.calculatePrice(commonUtils.extractDecimalValue(donationText));
+		BigDecimal couponValue = commonUtils.calculatePrice(commonUtils.extractDecimalValue(couponAmount).abs());
 
+		//ToDo to fetch the values of product price and tax from RFM instead of properties file.
+		BigDecimal productPrice = commonUtils.calculatePrice(new BigDecimal(prop.getProperty("sesameUX.bigMacPrice").trim()));
 		BigDecimal taxRatePercent = new BigDecimal(prop.getProperty("sesameUX.taxRatePercent").trim());
-		BigDecimal originalSubtotal = discountedSubtotal.add(couponValue);
-		BigDecimal expectedTaxOnOriginal = calculateTax(originalSubtotal, taxRatePercent);
-		BigDecimal expectedTaxAfterCoupon = calculateTax(discountedSubtotal, taxRatePercent);
-		BigDecimal expectedTotal = money(discountedSubtotal.add(donationAmount).add(expectedTaxAfterCoupon));
+
+		BigDecimal discountedPrice = commonUtils.calculatePrice(productPrice.subtract(couponValue));
+		if (discountedPrice.compareTo(BigDecimal.ZERO) < 0) {
+			discountedPrice = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+		}
+		BigDecimal expectedTaxOnOriginal = commonUtils.calculateTax(productPrice, taxRatePercent);
+		BigDecimal expectedTaxAfterCoupon = commonUtils.calculateTax(discountedPrice, taxRatePercent);
+		BigDecimal expectedSubtotalAfterCouponAndDonation = commonUtils.calculatePrice(discountedPrice.add(donationAmount));
+		BigDecimal expectedTotal = commonUtils.calculatePrice(discountedPrice.add(donationAmount).add(expectedTaxAfterCoupon));
+
+		ActionHelper.booleanAssertEquals(displayedSubtotal.compareTo(expectedSubtotalAfterCouponAndDonation) == 0,
+				"Validate subtotal after coupon + RMHC donation. Expected subtotal=" + expectedSubtotalAfterCouponAndDonation + " Actual subtotal=" + displayedSubtotal);
 
 		ActionHelper.booleanAssertEquals(actualTax.compareTo(expectedTaxAfterCoupon) == 0,
 				"Validate coupon is applied before tax calculation. Expected tax=" + expectedTaxAfterCoupon + " Actual tax=" + actualTax);
 		ActionHelper.booleanAssertEquals(actualTotal.compareTo(expectedTotal) == 0,
-				"Validate coupon is not applied to RMHC donation. Expected total=" + expectedTotal + " Actual total=" + actualTotal);
+				"Validate subtotal after coupon + RMHC + tax. Expected total=" + expectedTotal + " Actual total=" + actualTotal);
 
-		LoggerHelper.info("Coupon validation details -> Original subtotal: $" + originalSubtotal + ", coupon: $" + couponValue
-				+ ", tax before coupon: $" + expectedTaxOnOriginal + ", discounted subtotal: $" + discountedSubtotal
-				+ ", donation: $" + donationAmount + ", tax after coupon: $" + expectedTaxAfterCoupon
-				+ ", expected total: $" + expectedTotal + ", actual total: $" + actualTotal);
+		LoggerHelper.info("Coupon validation details -> Product price: $" + productPrice + ", coupon: $" + couponValue
+				+ ", discounted subtotal: $" + discountedPrice + ", donation: $" + donationAmount
+				+ ", expected subtotal after coupon+donation: $" + expectedSubtotalAfterCouponAndDonation
+				+ ", displayed subtotal: $" + displayedSubtotal
+				+ ", tax before coupon: $" + expectedTaxOnOriginal + ", expected tax after coupon: $" + expectedTaxAfterCoupon
+				+ ", actual tax: $" + actualTax + ", expected total: $" + expectedTotal
+				+ ", actual total: $" + actualTotal);
 	}
-
-	private BigDecimal calculateTax(BigDecimal amount, BigDecimal taxRatePercent) {
-		return money(amount.multiply(taxRatePercent)
-				.divide(new BigDecimal("100"), 4, RoundingMode.HALF_UP));
-	}
-
-	private BigDecimal money(BigDecimal value) {
-		return value.setScale(2, RoundingMode.HALF_UP);
-	}
-
 }
