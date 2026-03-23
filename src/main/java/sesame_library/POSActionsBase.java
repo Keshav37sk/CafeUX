@@ -6264,18 +6264,24 @@ public class POSActionsBase {
 				false, 0);
 	}
 
-	public void validateDonationNotAddedToOrder() {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
-	}
+    public void validateDonationNotAddedToOrder() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
+    }
 
     /* Validates that when a promo is applied to an item that makes its price $0, a pop-up message is displayed informing the user that the item is now free, and requires confirmation by clicking OK.
      * After clicking OK, the pop-up should close and the order can proceed. This method should be called after applying a promo that results in an item being free to validate the expected behavior.
      */
     public void validatePromoItemWithZeroPricePopup() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
-        String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.zeroItemPopUpMsg"))), "Fetch the $0 item pop-up message after applying promo  on product ");
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.zeroItemPopUpMsg"))),
+                "Validate $0 item popup is displayed after applying promo that makes item price $0",
+                true,
+                0);
+        String message = ActionHelper.getText(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.zeroItemPopUpMsg"))),
+                "Fetch the $0 item pop-up message after applying promo on product");
         LoggerHelper.info("✓ $0 item popup Message is: " + message);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.zeroItemPopUpMsg"))), "Validate $0 item popup is displayed after applying promo that makes item price $0", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))), "Clicked on OK button on $0 item popup to confirm");
     }
 }
