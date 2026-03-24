@@ -840,7 +840,6 @@ public class FCFunctional {
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
         page.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
-        page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
