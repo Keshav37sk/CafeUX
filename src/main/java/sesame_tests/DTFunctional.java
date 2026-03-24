@@ -2182,7 +2182,6 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.validateOrderDetailsOnRecallScreen("Big Mac, Hamburger");
-        page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
