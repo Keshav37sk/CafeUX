@@ -2291,4 +2291,19 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87062_GATRT_15696_Verify_That_Clicking_Submit_Order_Recalls_The_Mobile_Order_And_Displays_Success_Messages() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87062 GATRT_15697 [SES-25964] Verify that clicking Submit Order recalls the mobile order and displays success messages.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 }
