@@ -6390,4 +6390,8 @@ public class POSActionsBase {
         LoggerHelper.info("✓ $0 item popup Message is: " + message);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))), "Clicked on OK button on $0 item popup to confirm");
     }
+    public void clickOnLoyaltyMobileOrderOverlay() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyMobileOrderOverlay"))), "Clicked on Loyalty Mobile Order Overlay");
+    }
+
 }

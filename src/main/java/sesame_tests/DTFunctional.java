@@ -2270,4 +2270,25 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    // TODO SES-28859: Test will fail due to this bug
+    // https://mcd-tools.atlassian.net/browse/SES-28859
+    @Test(groups = { "Screen" })
+    public void CTR_T87101_GATRT_15710_Verify_Clicking_Loyalty_Icon_Open_And_Close_Correctly() {
+        LoggerHelper.setTestName("CTR-T87101 - GATRT-15710 : [SES-24059] Verify that clicking the Loyalty icon opens the modal and it closes correctly");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickMyMMenuButton();
+        page.validateLoyaltyMobileOrderModel(false);
+        page.clickOnLoyaltyMobileOrderOverlay();
+        page.validateLoyaltyMobileOrderModel(false);
+        page.closeLoyaltyCodePopupFromTenderScreen();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
