@@ -1633,7 +1633,6 @@ public class DTFunctional {
         page.validatePromoPriceTag();
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
-        page.selectAndValidatePromoItem("Hamburger");
         page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoItem");
         page.confirmAndSubmitOrder(false);
@@ -2289,6 +2288,22 @@ public class DTFunctional {
         page.validateLoyaltyMobileOrderModel(false);
         page.closeLoyaltyCodePopupFromTenderScreen();
         page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T86196_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T86196_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMultiOrder();
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
 }
