@@ -6373,7 +6373,6 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Multi-Order tag is NOT visible in order-status header", false, 0);
 	}
 
-
     /* Validates that when a promo is applied to an item that makes its price $0, a pop-up message is displayed informing the user that the item is now free, and requires confirmation by clicking OK.
      * After clicking OK, the pop-up should close and the order can proceed. This method should be called after applying a promo that results in an item being free to validate the expected behavior.
      */
@@ -6390,8 +6389,12 @@ public class POSActionsBase {
         LoggerHelper.info("✓ $0 item popup Message is: " + message);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))), "Clicked on OK button on $0 item popup to confirm");
     }
+
     public void clickOnLoyaltyMobileOrderOverlay() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyMobileOrderOverlay"))), "Clicked on Loyalty Mobile Order Overlay");
     }
 
+    public void validateBagDetailsMoreItemsISDisplayed() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bagDetailsMoreItems"))), "Validate that the ‘More items’ indicator is displayed in Bag Details when expanding a large recalled order.", true, 0);
+    }
 }
