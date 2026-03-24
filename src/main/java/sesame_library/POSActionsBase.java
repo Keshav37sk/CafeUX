@@ -6269,6 +6269,14 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
     }
 
+	public void validateOrderDetailsOnRecallScreen(String expectedItems) {
+		String[] itemsArr = expectedItems.split(",");
+		for (String item : itemsArr) {
+			String trimmedItem = item.trim();
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDetailsOnRecallScreen", trimmedItem))), trimmedItem + " is displayed", true, 0);
+		}
+	}
+
 	/**
 	 * Validates that coupon discount is applied only to product price (not RMHC donation),
 	 * then verifies subtotal, tax, and total on the sales panel.

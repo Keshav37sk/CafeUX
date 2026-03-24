@@ -2170,6 +2170,24 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86798_GATRT_15619_Validate_the_order_displayed_on_the_Order_Recall_screen_after_being_stored() {
+        LoggerHelper.setTestName(
+                "CTR-T86798-GATRT-15619_[SES-26012][AC#1]_[Order Recall]Next_Validate quantity of the required selection choices is displayed on Customization and sales panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Hamburger");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.validateOrderDetailsOnRecallScreen("Big Mac, Hamburger");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+
     @Test(groups = {"Mobile"})
     public void  CTR_T87061_GATRT_15696_Verify_That_Clicking_Confirm_Order_Displays_The_Order_Summary() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR-T87061 GATRT_15696 [SES-25964] Verify that clicking Confirm Order displays the order summary.");
