@@ -6394,4 +6394,14 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyMobileOrderOverlay"))), "Clicked on Loyalty Mobile Order Overlay");
     }
 
+	public void validateMobileOrderSubmittedMsg() {
+		commonUtils.waitForMilliseconds(3000); // wait for order submitted message to appear
+		if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
+					+ " is correctly displayed as the submitted order status on the screen after submitting the order");
+		} else {
+			LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+		}
+	}
+
 }

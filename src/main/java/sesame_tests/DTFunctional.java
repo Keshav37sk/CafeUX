@@ -2301,6 +2301,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.enterMobileCodeAndSubmitOrder();
         page.submitMobileOrderAndValidate();
+        page.validateMobileOrderSubmittedMsg();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
