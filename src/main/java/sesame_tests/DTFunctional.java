@@ -2170,6 +2170,89 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87061_GATRT_15696_Verify_That_Clicking_Confirm_Order_Displays_The_Order_Summary() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87061 GATRT_15696 [SES-25964] Verify that clicking Confirm Order displays the order summary.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Popup"})
+    public void CTR_T86139_GATRT_16119_Validate_Error_Message_When_Removing_Only_Item_From_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T86139 ,GATRT-16119 [SES-23795] [AC#1]- Next - POS DT - Validate error message when crew member tries to remove only item from sales panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickRemoveItemAndValidateMessage();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T99290_GATRT_16164_POS_DT_Validate_When_multi_order_is_selected_on_DTOT_it_is_asking_for_lane_to_be_selected_again() {
+        LoggerHelper.setTestName("CTR-T99290 GATRT-16164 [SES-29816] -POS DT - When multi-order is selected on DTOT it is asking for lane to be selected again.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.validateMultiOrderStateOff();
+        page.selectMultiOrder();
+        page.validateMultiOrderStateOn();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Promo"})
+    public void CTR_T104520_GATRT_16219_Validate_Promo_Item_Functionality_With_$0_Item() {
+        LoggerHelper.setTestName("CTR-T104520_GATRT_16219_Validate promo item functionality with $0 item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "", "1");
+        page.selectProduct("Bacon Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Coffee Stirrer", "Other", "", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectAndValidatePromoItem("Big Mac");
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectAndValidatePromoItem("Hamburger");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectAndValidatePromoItem("Bacon Quarter Pounder with Cheese");
+        page.callManagerAuthentication("authenticationPromoOrder");
+        page.validatePromoItemWithZeroPricePopup();
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.selectAndValidatePromoItem("Hamburger");
+        page.confirmAndSubmitOrder(false);
+        page.validateSubmitOrderStatusOnPopup();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
     // TODO SES-28859: Test will fail due to this bug
     // https://mcd-tools.atlassian.net/browse/SES-28859
     @Test(groups = { "Screen" })

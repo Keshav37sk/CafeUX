@@ -3,6 +3,7 @@ package helperMethods;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Properties;
@@ -537,4 +538,13 @@ public class CommonUtils {
         String numeric = value.replaceAll("[^0-9.\\-+]", "");
         return new BigDecimal(numeric);
     }
+
+	public BigDecimal calculateTax(BigDecimal amount, BigDecimal taxRatePercent) {
+		return calculatePrice(amount.multiply(taxRatePercent)
+				.divide(new BigDecimal("100"), 4, RoundingMode.HALF_UP));
+	}
+
+	public BigDecimal calculatePrice(BigDecimal value) {
+		return value.setScale(2, RoundingMode.HALF_UP);
+	}
 }
