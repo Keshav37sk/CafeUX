@@ -840,6 +840,7 @@ public class FCFunctional {
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
         page.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
+        page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
@@ -1767,5 +1768,15 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T87314_GATRT_15789_Verify_Table_Tag_Button_Is_Visible_Only_After_Selecting_EatIn_Channel() {
+        LoggerHelper.setTestName("GATRT-15789 - CTR-T87314 - [SES-23273] Verify Table Tag button is visible only after selecting Eat-In channel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.eatInOrder("22");
+        page.payWithExactCash();
     }
 }
