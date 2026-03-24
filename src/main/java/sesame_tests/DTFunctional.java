@@ -2173,7 +2173,7 @@ public class DTFunctional {
     @Test(groups = {"PlacingOrder"})
     public void CTR_T86798_GATRT_15619_Validate_the_order_displayed_on_the_Order_Recall_screen_after_being_stored() {
         LoggerHelper.setTestName(
-                "CTR-T86798-GATRT-15619_[SES-26012][AC#1}_[Order Recall]Next_Validate quantity of the required selection choices is displayed on Customization and sales panel");
+                "CTR-T86798-GATRT-15619_[SES-26012][AC#1]_[Order Recall]Next_Validate quantity of the required selection choices is displayed on Customization and sales panel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
