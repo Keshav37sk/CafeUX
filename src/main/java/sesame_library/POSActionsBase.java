@@ -6330,6 +6330,41 @@ public class POSActionsBase {
 				+ ", actual tax: $" + actualTax + ", expected total: $" + expectedTotal
 				+ ", actual total: $" + actualTotal);
 	}
+	/**
+	 * [SES-29816] Validates the sales panel state when Multi-Order is turned ON.
+	 * Verifies:
+	 *  - "Lane 1" tag is visible in the order-status header
+	 *  - "Multi-Order" tag is visible in the order-status header
+	 *  - "Start an Order" heading is visible inside the orders panel
+	 *  - "Add Items" heading is visible inside the orders panel
+	 *  - "Select Lane", "Lane 1" and "Lane 2" lane-selection elements are NOT rendered
+	 */
+	public void validateMultiOrderStateOn() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Multi-Order tag is visible in order-status header", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelStartOrderHeading"))), "'Start an Order' heading is visible inside orders panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemHeading"))), "'Add Items' heading is visible inside orders panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is NOT rendered when Multi-Order is ON", false, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Lane 1 selection button is NOT rendered when Multi-Order is ON", false, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))), "Lane 2 selection button is NOT rendered when Multi-Order is ON", false, 0);
+	}
+
+	/**
+	 * [SES-29816] Validates the sales panel state when Multi-Order is turned OFF.
+	 * Verifies:
+	 *  - "Start an Order" text is visible inside the sales panel
+	 *  - "Select Lane" text is visible inside the sales panel
+	 *  - "Lane 1" selection button is visible inside the sales panel
+	 *  - "Lane 2" selection button is visible inside the sales panel
+	 *  - "Multi-Order" tag is NOT visible in the order-status header
+	 */
+	public void validateMultiOrderStateOff() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelStartOrderHeading"))), "'Start an Order' text is visible in sales panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is visible in sales panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Lane 1 selection button is visible in sales panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))), "Lane 2 selection button is visible in sales panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Multi-Order tag is NOT visible in order-status header", false, 0);
+	}
+
 
     /* Validates that when a promo is applied to an item that makes its price $0, a pop-up message is displayed informing the user that the item is now free, and requires confirmation by clicking OK.
      * After clicking OK, the pop-up should close and the order can proceed. This method should be called after applying a promo that results in an item being free to validate the expected behavior.
