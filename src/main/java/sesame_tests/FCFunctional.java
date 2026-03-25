@@ -1788,7 +1788,7 @@ public class FCFunctional {
         page.selectCategory("McCafé");
         page.selectProduct("Mango Pineapple Smoothie");
         page.selectFirstItemFromOrderList();
-        page.clickProductInOrderItemList("Medium Coke");
+        page.selectProductFromOrderItemList("Medium Coke");
         page.clickRemoveDrinkButton();
         page.selectCategory("McCafé");
         page.selectProduct("Strawberry Banana Smoothie");
