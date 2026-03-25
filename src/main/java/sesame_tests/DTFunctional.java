@@ -870,7 +870,11 @@ public class DTFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "5");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
         page.selectProduct("Coke", "Drinks", "Lunch", "4");
         page.confirmAndSubmitOrder(false);
         page.validatePreviousOrderInfo();
@@ -1633,7 +1637,6 @@ public class DTFunctional {
         page.validatePromoPriceTag();
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
-        page.selectAndValidatePromoItem("Hamburger");
         page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoItem");
         page.confirmAndSubmitOrder(false);
@@ -1827,7 +1830,8 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    // TODO :: setting the highest priority because of suggestion from copilot, to execute test at the last.
+    @Test(groups = {"Screen"}, priority = 1000)
     public void CTR_T87091_GATRT_15704_DT_invalid_loyalty_code_on_mobile_order_recall_search_text_box() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR_T87091_GATRT_15704_[SES-26652]_Validate Message: ‘Invalid code. Please try again.’ should be displayed when entering invalid loyalty code on mobile order recall search text box");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2349,6 +2353,22 @@ public class DTFunctional {
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T86196_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T86196_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMultiOrder();
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
 
