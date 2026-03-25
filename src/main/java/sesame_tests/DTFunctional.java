@@ -870,7 +870,11 @@ public class DTFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "5");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
         page.selectProduct("Coke", "Drinks", "Lunch", "4");
         page.confirmAndSubmitOrder(false);
         page.validatePreviousOrderInfo();
