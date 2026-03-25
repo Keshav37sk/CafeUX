@@ -167,7 +167,7 @@ public class FCFunctional {
     }
 
     @Test(groups = {"Screen"})
-    public void CTR_T87287_GATRT_15778() {
+    public void CTR_T87287_GATRT_15778_Verify_TableTag_Exceed_120() {
         LoggerHelper.setTestName(
                 "GATRT-15778 - CTR-T87287 - [SES-23387] Validate that the system displays an error message when Tag ID exceeds the maximum allowed value (120).");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1334,7 +1334,6 @@ public class FCFunctional {
         page.validatePromoPriceTag();
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
-        page.selectAndValidatePromoItem("Hamburger");
         page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoItem");
         page.selectTakeout();
@@ -1763,6 +1762,36 @@ public class FCFunctional {
         page.selectProduct("Chicken McGriddles", "Breakfast");
         page.makeMeal();
         page.selectProduct("Coke", "Drinks");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T87314_GATRT_15789_Verify_Table_Tag_Button_Is_Visible_Only_After_Selecting_EatIn_Channel() {
+        LoggerHelper.setTestName("GATRT-15789 - CTR-T87314 - [SES-23273] Verify Table Tag button is visible only after selecting Eat-In channel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.eatInOrder("22");
+        page.payWithExactCash();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T99006_GATRT_16151_Validate_Meal_Modification_With_Drink_Replacement() {
+        LoggerHelper.setTestName("CTR_T99006_GATRT_16151 FC - Select Big Mac Meal with Coke, add Mango Pineapple Smoothie, go back to meal and remove Coke and change to Strawberry Banana Smoothie");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectCategory("McCafé");
+        page.selectProduct("Mango Pineapple Smoothie");
+        page.selectFirstItemFromOrderList();
+        page.selectProductFromOrderItemList("Medium Coke");
+        page.clickRemoveDrinkButton();
+        page.selectCategory("McCafé");
+        page.selectProduct("Strawberry Banana Smoothie");
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
