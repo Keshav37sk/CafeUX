@@ -1826,7 +1826,8 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    // TODO :: setting the highest priority because of suggestion from copilot, to execute test at the last.
+    @Test(groups = {"Screen"}, priority = 1000)
     public void CTR_T87091_GATRT_15704_DT_invalid_loyalty_code_on_mobile_order_recall_search_text_box() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR_T87091_GATRT_15704_[SES-26652]_Validate Message: ‘Invalid code. Please try again.’ should be displayed when entering invalid loyalty code on mobile order recall search text box");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2270,6 +2271,44 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T99346_GATRT_16166_POS_DT_Validate_DisplayOfSubsetItemsWithMoreItemsIndicatorWhenExpandingLargeRecalledOrder() {
+        LoggerHelper.setTestName("CTR-T99346 GATRT-16166 [SES-29846] - Next - Display subset of items and More items indicator when expanding a large recalled order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Bacon Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Bacon Cheeseburger", "Sandwiches", "Lunch", "1");
+        page.selectProduct("McDouble", "Sandwiches", "Lunch", "1");
+        page.selectProduct("McChicken", "Sandwiches", "Lunch", "1");
+        page.selectProduct("McCrispy", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Coke", "Drinks", "Lunch", "1");
+        page.selectProduct("Diet Coke", "Drinks", "Lunch", "1");
+        page.selectProduct("Sprite", "Drinks", "Lunch", "1");
+        page.selectProduct("Root Beer", "Drinks", "Lunch", "1");
+        page.selectProduct("Fanta Orange", "Drinks", "Lunch", "1");
+        page.selectProduct("Lemonade", "Drinks", "Lunch", "1");
+        page.selectProduct("Water", "Drinks", "Lunch", "1");
+        page.selectProduct("Hot Tea", "Drinks", "Lunch", "1");
+        page.selectProduct("Lemon", "Other", "Lunch", "1");
+        page.selectProduct("Ketchup Packet", "Other", "Lunch", "1");
+        page.selectProduct("Coffee Stirrer", "Other", "Lunch", "1");
+        page.selectProduct("Sugar Packet", "Other", "Lunch", "1");
+        page.selectProduct("Spicy Buffalo", "Other", "Lunch", "1");
+        page.selectProduct("Grape Jam", "Other", "Lunch", "1");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.expandBagOnOrderRecall();
+        page.validateBagDetailsMoreItemsISDisplayed();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
     // TODO SES-28859: Test will fail due to this bug
     // https://mcd-tools.atlassian.net/browse/SES-28859
     @Test(groups = { "Screen" })
@@ -2287,6 +2326,28 @@ public class DTFunctional {
         page.clickOnLoyaltyMobileOrderOverlay();
         page.validateLoyaltyMobileOrderModel(false);
         page.closeLoyaltyCodePopupFromTenderScreen();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Promo"})
+    public void CTR_T87141_GATRT_15725_DT_Validate_Promo_Item_Mode_Blocks_Sales_Menu_And_Disables_Apply_Promo() {
+        LoggerHelper.setTestName("CTR-T87141 GATRT-15725 [SES-25806] DT - Validate that clicking 'Promo Item' in the Order Menu switches the system to Promo Item mode and disables Main Sales Menu interactions");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        page.clickOrderHeaderMenuButton();
+        page.clickPromoItemsButton();
+        page.validatePromoItemModel(2);
+        page.selectFirstPromoItemList();
+        page.validateSelectedPromoItemOnSalesPanel("1");
+        page.promotionItemOnSalesPanel("1", "Big Mac");
+        page.validatePromoPriceTag();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
