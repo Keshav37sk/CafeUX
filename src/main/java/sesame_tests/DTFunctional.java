@@ -1827,7 +1827,8 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    // TODO :: setting the highest priority because of suggestion from copilot, to execute test at the last.
+    @Test(groups = {"Screen"}, priority = 1000)
     public void CTR_T87091_GATRT_15704_DT_invalid_loyalty_code_on_mobile_order_recall_search_text_box() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR_T87091_GATRT_15704_[SES-26652]_Validate Message: ‘Invalid code. Please try again.’ should be displayed when entering invalid loyalty code on mobile order recall search text box");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
