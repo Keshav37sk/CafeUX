@@ -6398,6 +6398,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bagDetailsMoreItems"))), "Validate that the ‘More items’ indicator is displayed in Bag Details when expanding a large recalled order.", true, 0);
     }
 	public void validateMobileOrderSubmittedMsg() {
+		// TODO: Remove this wait. The "Order Submitted" message takes time to appear after submitting the order.
 		commonUtils.waitForMilliseconds(3000); // wait for order submitted message to appear
 		if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
 			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
