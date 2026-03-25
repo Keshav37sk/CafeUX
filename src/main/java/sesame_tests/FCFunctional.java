@@ -840,7 +840,6 @@ public class FCFunctional {
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
         page.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
-        page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
@@ -1753,6 +1752,21 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
 
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T99007_GATRT_16152_Validate_Make_meal_option_for_breakfast_sandwiches() {
+        LoggerHelper.setTestName("CTR-T99007 GATRT-16152 [SES-29814] Validate Make meal option for breakfast sandwiches");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectDaypart("Breakfast");
+        page.selectProduct("Chicken McGriddles", "Breakfast");
+        page.makeMeal();
+        page.selectProduct("Coke", "Drinks");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
     }
 
     @Test(groups = {"Screen"})
