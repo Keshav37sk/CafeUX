@@ -2387,4 +2387,26 @@ public class DTFunctional {
         page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Grill"})
+    public void CTR_T99992_GATRT_16171_Validate_BigMac_And_Breakfast_Customization_With_Two_Different_Grill_Groups() {
+        LoggerHelper.setTestName("CTR-T99992 [SES-23591]  GATRT 16171 Next - POS DT - Validate the user is able to customize a Big Mac and Breakfast Sandwich  with two different grill groups");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateCustomizationPanel("No", false, true, true, true);
+        page.selectCustomization("Item", "No", "NO", "Pickle");
+        page.selectCustomization("Item", "Add", "EXTRA", "American Cheese");
+        page.selectDaypart("Breakfast");
+        page.selectProduct("Egg McMuffin", "Sandwiches");
+        page.validateCustomizationPanel("No", false, false, true, true);
+        page.selectCustomization("Item", "No", "NO", "Butter");
+        page.selectCustomization("Item", "Add", "EXTRA", "Round Egg");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }

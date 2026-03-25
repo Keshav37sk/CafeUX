@@ -1777,4 +1777,24 @@ public class FCFunctional {
         page.eatInOrder("22");
         page.payWithExactCash();
     }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T99006_GATRT_16151_Validate_Meal_Modification_With_Drink_Replacement() {
+        LoggerHelper.setTestName("CTR_T99006_GATRT_16151 FC - Select Big Mac Meal with Coke, add Mango Pineapple Smoothie, go back to meal and remove Coke and change to Strawberry Banana Smoothie");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectCategory("McCafé");
+        page.selectProduct("Mango Pineapple Smoothie");
+        page.selectFirstItemFromOrderList();
+        page.selectProductFromOrderItemList("Medium Coke");
+        page.clickRemoveDrinkButton();
+        page.selectCategory("McCafé");
+        page.selectProduct("Strawberry Banana Smoothie");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }
