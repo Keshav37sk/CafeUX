@@ -1780,7 +1780,7 @@ public class POSActionsBase {
                 String promoMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthTitle"))), "Manager Authentication Message");
                 managerAuthentication(promoMessage, "Please enter Manager Password to authorize this operation.",true);
                 //click on ok button on promo item manager auth popup
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on OK button on Promo Item Manager Authentication popup");
+                //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on OK button on Promo Item Manager Authentication popup");
 				break;
 			case "authenticationPromoOrder":
                 commonUtils.waitForMilliseconds(1000);

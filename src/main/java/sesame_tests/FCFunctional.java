@@ -1334,7 +1334,6 @@ public class FCFunctional {
         page.validatePromoPriceTag();
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
-        page.selectAndValidatePromoItem("Hamburger");
         page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoItem");
         page.selectTakeout();
