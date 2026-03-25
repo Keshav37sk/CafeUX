@@ -167,7 +167,7 @@ public class FCFunctional {
     }
 
     @Test(groups = {"Screen"})
-    public void CTR_T87287_GATRT_15778() {
+    public void CTR_T87287_GATRT_15778_Verify_TableTag_Exceed_120() {
         LoggerHelper.setTestName(
                 "GATRT-15778 - CTR-T87287 - [SES-23387] Validate that the system displays an error message when Tag ID exceeds the maximum allowed value (120).");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);

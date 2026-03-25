@@ -1839,18 +1839,27 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.sausageMcMuffinWithEgg"))), "Sausage McMuffin with egg selected");
 	}
 
+	/**
+	 * Select Eat-in when it's on the main screen and during order selection
+	 * screen
+	 */
 	public void selectEatIn() {
 		commonUtils.waitForMilliseconds(3000);
-//		if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButton")).isVisible()) {
-//			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButton"))), "Clicked on TakeOut Button");
-//			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
-//			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 5000);
-//		} else
-		if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()) {
-			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab", 3000);
-			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 2000);
+		// handles while in the order selection/sales panel view
+		if (!page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemHeading")).isVisible()) {
+			if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButton")).isVisible()) {
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButton"))), "Clicked on TakeOut Button");
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
+				ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))),
+						"Confirm Eat-In is selected", true, 5000);
+			} else if (page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) { // handles if no channel selected
+				ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Button", 3000);
+			}
+		} else if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()
+				|| page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) { // handles main OT view
+			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Button", 3000);
 		} else {
-			LoggerHelper.info("EatIn Button is already selected as default");
+			LoggerHelper.info("Eat-In Button is already selected as default");
 		}
 	}
 
