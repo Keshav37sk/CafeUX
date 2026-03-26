@@ -2411,3 +2411,4 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 }
+

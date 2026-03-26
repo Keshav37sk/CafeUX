@@ -1780,7 +1780,7 @@ public class POSActionsBase {
                 String promoMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthTitle"))), "Manager Authentication Message");
                 managerAuthentication(promoMessage, "Please enter Manager Password to authorize this operation.",true);
                 //click on ok button on promo item manager auth popup
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on OK button on Promo Item Manager Authentication popup");
+                //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on OK button on Promo Item Manager Authentication popup");
 				break;
 			case "authenticationPromoOrder":
                 commonUtils.waitForMilliseconds(1000);
@@ -1839,18 +1839,27 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.sausageMcMuffinWithEgg"))), "Sausage McMuffin with egg selected");
 	}
 
+	/**
+	 * Select Eat-in when it's on the main screen and during order selection
+	 * screen
+	 */
 	public void selectEatIn() {
 		commonUtils.waitForMilliseconds(3000);
-//		if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButton")).isVisible()) {
-//			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButton"))), "Clicked on TakeOut Button");
-//			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
-//			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 5000);
-//		} else
-		if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()) {
-			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab", 3000);
-			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))), "Eat-In", true, 2000);
+		// handles while in the order selection/sales panel view
+		if (!page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemHeading")).isVisible()) {
+			if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButton")).isVisible()) {
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButton"))), "Clicked on TakeOut Button");
+				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Tab");
+				ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInStatus"))),
+						"Confirm Eat-In is selected", true, 5000);
+			} else if (page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) { // handles if no channel selected
+				ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Button", 3000);
+			}
+		} else if (page.getByLocator(prop.getProperty("sesameUX.EatIn")).isVisible()
+				|| page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) { // handles main OT view
+			ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))), "Clicked on EatIn Button", 3000);
 		} else {
-			LoggerHelper.info("EatIn Button is already selected as default");
+			LoggerHelper.info("Eat-In Button is already selected as default");
 		}
 	}
 
@@ -6397,4 +6406,19 @@ public class POSActionsBase {
     public void validateBagDetailsMoreItemsISDisplayed() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bagDetailsMoreItems"))), "Validate that the ‘More items’ indicator is displayed in Bag Details when expanding a large recalled order.", true, 0);
     }
+	public void validateMobileOrderSubmittedMsg() {
+		// TODO: Remove this wait. The "Order Submitted" message takes time to appear after submitting the order.
+		commonUtils.waitForMilliseconds(3000); // wait for order submitted message to appear
+		if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
+					+ " is correctly displayed as the submitted order status on the screen after submitting the order");
+		} else {
+			LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+		}
+	}
+
+	public void clickRemoveDrinkButton() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeDrinkButton"))), "Clicked on remove drink button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectYourDrinkMsg"))), "Select Drink Message is present", true, 0);
+	}
 }
