@@ -6432,4 +6432,13 @@ public class POSActionsBase {
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
 				"Confirm DT mobile order is not showing on FC", false, 0);
 	}
+
+    public void validateGrayedOutProduct(String productName) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName))),
+                "Grayed out product is displayed on sales panel" + productName, true, 0);
+        ActionHelper.booleanAssertEquals(
+                commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName), "cursor", "not-allowed"),
+                "Product is grayed out and not clickable on sales panel");
+    }
 }
