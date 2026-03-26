@@ -2410,5 +2410,22 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86439_GATRT_15599_Customize_Meal() {
+        LoggerHelper.setTestName("CTR-T86439 GATRT-15599 [SES-24056][AC#2]Validate that the user is able to customize a meal and successfully submit the order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.clickMakeAMeal();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
