@@ -437,7 +437,7 @@ public class DTSmoke {
 		page.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+		page.enterMobileCodeAndSubmitOrder("M Coke");
 		page.submitMobileOrderAndValidate();
 		page.navigateToOrderRecall();
 		page.finalizeMobileOrderPaymentDT();
