@@ -2427,5 +2427,21 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Promo"})
+    public void CTR_T87005_GATRT_15669_On_the_fly_promotion_McPick_2_for_$5_should_be_applied_When_item_Quantity_Matches_Condition() {
+        LoggerHelper.setTestName("CTR-T87005 GATRT-15669 [SES-22343] On the fly promotion McPick 2 for $5 should be applied When item Quantity Matches Condition");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Big Mac");
+        page.validateMcPickPromotionStructure("McPick 2 for $5");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
