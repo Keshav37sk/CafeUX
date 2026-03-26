@@ -1,45 +1,76 @@
 <ProdInfo>
-  <Header Command="0" Version="2" />
-  <Order localOrderKey="64781" longCode="6476" major="-1" minor="-1" status="128" trackStatus="39" saleDate="{currentDate}" saleTime="190000" businessDate="{currentDate}" pod="1" remPod="1" storeId="5153" tableId="" operatorId="3" operatorName="Carl Sagan" podName="FOE0016" transactionKind="0" forceKVSDisplay="false" type="1" taxMode="0" shortCode="{shortCode}" customerFirstName="lWXtYpNpwBBXoLmcuktDqg==" customerLastName="b9uqj+F4pGBHtJ+HdT1wZTq4Ug4aTVtnN5ps1wXuyZo=" CustomerNameCryptoId="6" customerNickname="FCM" orderSrc="1" totalAmount="5.58" totalTax="0.47" paymentType="0" multipleMenuType="true" cancellationReason="Teste">
-    <Item index="1" currentSelected="true">
-      <product code="46" qty="1" unitPrice="3.99" />
-    </Item>
-<Item index="2" currentSelected="false">
-      <product code="521" qty="1" unitPrice="1.59" />
-    </Item>
-    <Times orderTime="0" totalTime="1675344" storeTime="0" />
-    <Tender code="10" qty="1" value="6.05">
-      <cashless cardProv="XXXX" cardNum="***********4701" expire="10/10" auth="594991" printFlag="false" seqNo="5007" account="0" GCBalance="6.05" />
-    </Tender>
-  </Order>
-  <CategoryHours>
-    <CategoryHour categoryId="1">
-      <WeekDay name="Sunday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Monday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Tuesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Wednesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Thursday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Friday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Saturday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-    </CategoryHour>
-    <CategoryHour categoryId="2">
-      <WeekDay name="Sunday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Monday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Tuesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Wednesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Thursday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Friday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Saturday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-    </CategoryHour>
-    <CategoryHour categoryId="3">
-      <WeekDay name="Sunday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Monday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Tuesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Wednesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Thursday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Friday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-      <WeekDay name="Saturday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999" />
-    </CategoryHour>
-  </CategoryHours>
+    <Header
+            Command="0" Version="2"/>
+  <Order
+            localOrderKey="64781"
+            longCode="6476"
+            major="-1"
+            minor="-1"
+            status="128"
+            trackStatus="39"
+            saleDate="{currentDate}"
+            saleTime="190000"
+            businessDate="{currentDate}"
+            pod="1"
+            remPod="1"
+            storeId="5153"
+            tableId=""
+            operatorId="3"
+            operatorName="Carl Sagan"
+            podName="FOE0016"
+            transactionKind="0"
+            forceKVSDisplay="false"
+            type="1"
+            taxMode="0"
+            shortCode="{shortCode}"
+            customerFirstName="lWXtYpNpwBBXoLmcuktDqg=="
+            customerLastName="b9uqj+F4pGBHtJ+HdT1wZTq4Ug4aTVtnN5ps1wXuyZo="
+            CustomerNameCryptoId="6"
+            customerNickname="FCM"
+            orderSrc="1"
+            totalAmount="5.58"
+            totalTax="0.47"
+            paymentType="0"
+            multipleMenuType="true"
+            cancellationReason="Teste">
+        <Item index="1" currentSelected="true">
+            <product  code="46" qty="1" unitPrice="3.99"/>
+        </Item>
+        <Item index="2" currentSelected="false">
+            <product code="521" qty="1" unitPrice="1.59"/>
+        </Item>
+        <Times orderTime="0" totalTime="1675344" storeTime="0"/>
+        <Tender code="10" qty="1" value="6.05">
+            <cashless cardProv="XXXX" cardNum="***********4701" expire="10/10" auth="594991" printFlag="false" seqNo="5007" account="0" GCBalance="6.05"/>
+        </Tender>
+    </Order>
+    <CategoryHours>
+        <CategoryHour categoryId="1">
+            <WeekDay name="Sunday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Monday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Tuesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Wednesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Thursday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Friday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Saturday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+        </CategoryHour>
+        <CategoryHour categoryId="2">
+            <WeekDay name="Sunday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Monday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Tuesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Wednesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Thursday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Friday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Saturday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+        </CategoryHour>
+        <CategoryHour categoryId="3">
+            <WeekDay name="Sunday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Monday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Tuesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Wednesday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Thursday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Friday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+            <WeekDay name="Saturday" enabled="true" startTime="00:01:00" endTime="23:59:59.9999999"/>
+        </CategoryHour>
+    </CategoryHours>
 </ProdInfo>
- 
