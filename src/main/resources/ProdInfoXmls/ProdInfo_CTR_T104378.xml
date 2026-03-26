@@ -1,0 +1,150 @@
+<ProdInfo>
+    <Header
+            Command="0"
+            Version="2"/>
+    <Channel
+            name="GMA_PICKUP"
+            pointOfDistribution="PICKUP"
+            priceCode="TAKEOUT"
+            restaurantFulfillmentFlow="DRIVETHRU"
+            associatedCustomerID="22840000000768082"/>
+    <Order
+            channelOrigin="McDonaldsMobile"
+            orderSrc="1"
+            podName="FOE0019"
+            localOrderKey="ac2e2086-509b-44e4-a863-6f29cc78886d"
+            shortCode="{shortCode}"
+            longCode="EY58PY"
+            customerType="1"
+            dcsId="22840000000768082"
+            customerId="80773604"
+            customerNickname="Test"
+            customerFirstName="Test"
+            customerLastName="Test"
+            TINNumber="Test"
+            TINName="Test"
+            TINAddress="Test"
+            TINPostalCode="Test"
+            TINEmail="Test"
+            isLoyaltyParticipant="true"
+            dyOptin="false"
+            orderType="Pickup"
+            paymentType="1"
+            vendor=""
+            vendorOrderID=""
+            tableServiceId=""
+            tableServiceZoneId=""
+            tableId=""
+            discountType="1"
+            discountId="0"
+            status="128"
+            type="1"
+            taxMode="0"
+            transactionKind="0"
+            totalAmount="0"
+            totalTax="0.00"
+            storeId="5153"
+            businessDate="{currentDate}"
+            saleDate="{currentDate}"
+            saleTime="145038"
+            pod="1"
+            remPod="1"
+            major="-1"
+            minor="-1"
+            trackStatus="0"
+            greeting=""
+            crossedBoundary="False"
+            multipleMenuType="true"
+            checkInData="0000099059010001"
+            hashDcsId="e3e2887f063ffa889c2221474290daa5b816bfa4837988239a8d4399952c4b39"
+            profanityDetectedOrCustomerOptedOut="N"
+            customerNameCryptoId="6">
+        <Item
+                index="1"
+                qtyPromo="1">
+            <product
+                    unitPrice="0.00"
+                    upCharge="0.00"
+                    basePrice="1.19"
+                    code="451"
+                    qty="1"/>
+            <PromotionApplied
+                    promotionId="15074409"
+                    discountAmount="1.19"
+                    offerId="1518331742"
+                    promotionCounter="1"
+                    eligible="true"
+                    originalPrice="1.19"
+                    discountType="PROMO">
+                <Actions>
+                    <Action
+                            name="SetItemPromo"
+                            newValue="1"
+                            oldValue="0"/>
+                </Actions>
+            </PromotionApplied>
+        </Item>
+        <Promotions>
+            <Promotion
+                    id="15074409"
+                    promotionCounter="1"
+                    discountType=""
+                    discountAmount="0.0"
+                    offerId="1518331742"
+                    exclusive="0"
+                    promotionXml="PFByb21vdGlvbiBpZD0iMTUwNzQ0MDkiIGV4Y2x1c2l2ZT0iZmFsc2UiIHByaW9yaXR5PSIwIiBhZHZlcnRpc2FibGU9ImZhbHNlIiBhbGxvd2VkUXR5PSIxIiByZWRlbXB0aW9uTW9kZT0iTWFudWFsIiBzaG93SW5kaXZpZHVhbFByaWNlcz0idHJ1ZSIgdXNlRGlzY291bnRlZFByaWNlRm9yU2FsZURpc2NvdW50PSJmYWxzZSIgaWdub3JlRVZNT25UT0xEPSJmYWxzZSIgaWdub3JlRGlzY291bnRlZEl0ZW1zPSJmYWxzZSIgRU9MVkVuaGFuY2VkTG9naWM9ImZhbHNlIj48Q29uZGl0aW9ucz48UHJvZHVjdFNldCBjb2Rlcz0iNTB8MjE4fDQyMHw0NTF8NDkxfDUyMHw1NjF8NjIwfDY1MXw3MjB8MTI1NnwxMjYxfDEzNTV8MTQyMHwxNTIwfDE2NTF8MTcyMHwyMTgzfDIxOTV8Mjc2MHwzMDE0fDMwMzF8MzM3NnwzNDEyfDM5MTN8NDAxNHw0OTEzfDU3MDh8NjgyMHw3NDE5fDc4NTJ8Nzg4N3w4NTM1fDk1Mzl8OTk2MnwxNDYxNHwxNDY1N3wxNDg3M3wxNDg3NnwxNDg3OXwyMDh8MjIwfDQyMnw0NTN8NDkzfDUyMnw1NjN8NjUzfDcyMnwxMjYzfDE4NjF8MjE4NXwyNjQzfDI2ODJ8Mjc2OXwzMDE2fDMzNzh8MzQxNHwzNDMwfDM3MDV8MzczMnwzOTE1fDQ0NjJ8NTEwNHw2NjcwfDY4NTd8Njg3MXw2ODc3fDcxOTR8ODUzMHw5MjAwfDk5NjR8MTQ4NzF8MTQ4NzR8MTQ4Nzd8ODB8MjE5fDQyMXw0NTJ8NDkyfDUyMXw1NjJ8NjIxfDY1Mnw3MjF8Nzc4fDEyNjJ8MTM1NHwyMTg0fDMwMTV8MzM3N3wzNDEzfDM0Mjl8MzU4MnwzNzMxfDM4NjJ8MzkxNHw0NDYxfDY4MjF8Nzg4OHw5NTQwfDk5NjN8MTQ2MTN8MTQ2NTZ8MTQ4NzJ8MTQ4NzV8MTQ4NzgiIHF0eT0iMSIgbWluUXR5PSIxIiBlbGlnaWJsZT0idHJ1ZSIgYWxpYXM9Ikl0ZW0gdG8gZGlzY291bnQiIHNhbWVDb2RlPSJmYWxzZSIgYW55UHJvZHVjdD0iZmFsc2UiIG1pblVuaXRQcmljZT0iMCIgbWF4VW5pdFByaWNlPSIwIiBpbmNsdWRlTWF0Y2hlcz0iZmFsc2UiIHNvcnQ9Ik1vc3RFeHBlbnNpdmVGaXJzdCIgLz48RnVsZmlsbG1lbnRUeXBlIHR5cGU9IlBpY2t1cHxEZWxpdmVyeSIgLz48b3I+PGFuZD48RGF5T2ZXZWVrIGRheXM9Ik1vbmRheSIgLz48SG91ck9mRGF5IGZyb209IjAwOjAwIiB0bz0iMjM6NTkiIC8+PC9hbmQ+PGFuZD48RGF5T2ZXZWVrIGRheXM9IlR1ZXNkYXkiIC8+PEhvdXJPZkRheSBmcm9tPSIwMDowMCIgdG89IjIzOjU5IiAvPjwvYW5kPjxhbmQ+PERheU9mV2VlayBkYXlzPSJXZWRuZXNkYXkiIC8+PEhvdXJPZkRheSBmcm9tPSIwMDowMCIgdG89IjIzOjU5IiAvPjwvYW5kPjxhbmQ+PERheU9mV2VlayBkYXlzPSJUaHVyc2RheSIgLz48SG91ck9mRGF5IGZyb209IjAwOjAwIiB0bz0iMjM6NTkiIC8+PC9hbmQ+PGFuZD48RGF5T2ZXZWVrIGRheXM9IkZyaWRheSIgLz48SG91ck9mRGF5IGZyb209IjAwOjAwIiB0bz0iMjM6NTkiIC8+PC9hbmQ+PGFuZD48RGF5T2ZXZWVrIGRheXM9IlNhdHVyZGF5IiAvPjxIb3VyT2ZEYXkgZnJvbT0iMDA6MDAiIHRvPSIyMzo1OSIgLz48L2FuZD48YW5kPjxEYXlPZldlZWsgZGF5cz0iU3VuZGF5IiAvPjxIb3VyT2ZEYXkgZnJvbT0iMDA6MDAiIHRvPSIyMzo1OSIgLz48L2FuZD48L29yPjxEYXRlIGZyb209IjIwMjYtMDItMjciIHRvPSIyMDI2LTA1LTMxIiAvPjwvQ29uZGl0aW9ucz48UHVuY2hDYXJkQ29uZGl0aW9ucyAvPjxBY3Rpb25zPjxTZXRJdGVtUHJpY2UgaXRlbT0iSXRlbSB0byBkaXNjb3VudCIgcHJpY2U9IjAuMDAiIGRpc2NvdW50TGltaXQ9IjAiIC8+PC9BY3Rpb25zPjxMYW5ndWFnZXM+PExhbmd1YWdlIGNvZGU9ImVuLVVTIiBuYW1lPSJFbmdsaXNoIChVbml0ZWQgU3RhdGVzKSI+PE5hbWU+TWNQbGF5IEZSRUUgYW55IHNpemUgU29mdCBEcmluaywgbm8gcHVyY2hhc2UgbmVjZXNzYXJ5Ck9mZmVyIERlc2NyaXB0aW9uOiBWYWxpZCAxeC9kYXk8L05hbWU+PFNob3J0RGVzY3JpcHRpb24+fjwvU2hvcnREZXNjcmlwdGlvbj48TG9uZ0Rlc2NyaXB0aW9uPlZhbGlkIDF4LiBWYWxpZCBvbmx5IGF0IHBhcnRpY2lwYXRpbmcgVS5TLiBNY0RvbmFsZCdzLiBFeGNsdWRlcyAkMSAkMiAkMyBEb2xsYXIgTWVudSBpdGVtcy4gUHJpY2VzIG1heSB2YXJ5LiBOb3QgdmFsaWQgd2l0aCBhbnkgb3RoZXIgb2ZmZXIsIGRpc2NvdW50LCBjb3Vwb24gb3IgY29tYm8gbWVhbC4gTGltaXQgb25lIG9mZmVyIHBlciBwZXJzb24gcGVyIHZpc2l0LiBUYXggbWF5IGFwcGx5LiBWYWxpZCB3aGVuIHByb2R1Y3Qgc2VydmVkLiBNYXkgbm90IGJlIHZhbGlkIGZvciBjdXN0b20gb3JkZXJzLiBNY0RvbmFsZCdzIHJlc2VydmVzIHRoZSByaWdodCB0byBkaXNjb250aW51ZSB0aGlzIGRlYWwgYXQgYW55IHRpbWUuIMKpIDIwMjMgTWNEb25hbGQnczwvTG9uZ0Rlc2NyaXB0aW9uPjxJbWFnZU5hbWU+VkNFLVBEQW55U2l6ZSQxLTE2ODY3NTY3MzEyNzkuanBnPC9JbWFnZU5hbWU+PC9MYW5ndWFnZT48TGFuZ3VhZ2UgY29kZT0iZXMtVVMiIG5hbWU9IlNwYW5pc2ggKFVuaXRlZCBTdGF0ZXMpIj48TmFtZT5NY1BsYXkgRlJFRSBhbnkgc2l6ZSBTb2Z0IERyaW5rLCBubyBwdXJjaGFzZSBuZWNlc3NhcnkKVmFsaWQgMXgvZGF5PC9OYW1lPjxTaG9ydERlc2NyaXB0aW9uPsKhTGzDqXZhdGUgaGFzdGEgMiBSZWZyZXNjbywgU3dlZXQgVGVhLCBvIFVuc3dlZXRlbmVkIFRlYSBwb3IgJDEgY2FkYSB1bm8hPC9TaG9ydERlc2NyaXB0aW9uPjxMb25nRGVzY3JpcHRpb24+VsOhbGlkbyAxeC4gT2ZlcnRhIHbDoWxpZGEgc29sbyBlbiBNY0RvbmFsZCdzIHBhcnRpY2lwYW50ZXMgZGUgRXN0YWRvcyBVbmlkb3MuIEV4Y2x1eWUgbG9zIHByb2R1Y3RvcyBkZWwgJDEgJDIgJDMgRG9sbGFyIE1lbnUuIExvcyBwcmVjaW9zIHB1ZWRlbiB2YXJpYXIuIE5vIHbDoWxpZGEgY29uIG5pbmd1bmEgb3RyYSBvZmVydGEsIGRlc2N1ZW50bywgY3Vww7NuIG8gY29tYm8gbWVhbC4gTMOtbWl0ZSBkZSB1bmEgb2ZlcnRhIHBvciBwZXJzb25hIHkgdmlzaXRhLiBQdWVkZSBhcGxpY2Fyc2UgaW1wdWVzdG8uIFbDoWxpZGEgY3VhbmRvIHNlIHNpcnZlIGVsIHByb2R1Y3RvLiBQdWVkZSBubyBzZXIgdsOhbGlkYSBlbiDDs3JkZW5lcyBwZXJzb25hbGl6YWRhcy4gTWNEb25hbGQncyBzZSByZXNlcnZhIGVsIGRlcmVjaG8gZGUgZGVzY29udGludWFyIGVzdGEgb2ZlcnRhIGVuIGN1YWxxdWllciBtb21lbnRvLiDCqSAyMDIzIE1jRG9uYWxkJ3M8L0xvbmdEZXNjcmlwdGlvbj48SW1hZ2VOYW1lPlZDRS1QREFueVNpemUkMS0xNjg2NzU2NzMxMjc5LmpwZzwvSW1hZ2VOYW1lPjwvTGFuZ3VhZ2U+PC9MYW5ndWFnZXM+PC9Qcm9tb3Rpb24+"/>
+        </Promotions>
+        <Offers
+                offerId="1518331742"
+                override="false"
+                applied="true"
+                clearAfterOverride="false"
+                promotionId="15074409"
+                promotionCounter="1"
+                tagId=""
+                customerId="80773604"
+                customerType="1"
+                offerType="OFFER"
+                sequence="0"
+                dcsId="22840000000768082"
+                dynamicWorkflow="false"/>
+    </Order>
+    <CategoryHours>
+        <CategoryHour categoryId="1">
+            <Weekday name="Sunday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Monday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Tuesday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Wednesday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Thursday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Friday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Saturday" enabled="true" startTime="04:00" endTime="10:29"/>
+        </CategoryHour>
+        <CategoryHour categoryId="2">
+            <Weekday name="Sunday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Monday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Tuesday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Wednesday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Thursday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Friday" enabled="true" startTime="00:01" endTime="23:59"/>
+            <Weekday name="Saturday" enabled="true" startTime="00:01" endTime="23:59"/>
+        </CategoryHour>
+        <CategoryHour categoryId="3">
+            <Weekday name="Sunday" enabled="true" startTime="17:00" endTime="23:58"/>
+            <Weekday name="Monday" enabled="true" startTime="17:00" endTime="23:58"/>
+            <Weekday name="Tuesday" enabled="true" startTime="17:00" endTime="23:58"/>
+            <Weekday name="Wednesday" enabled="true" startTime="17:00" endTime="23:58"/>
+            <Weekday name="Thursday" enabled="true" startTime="17:00" endTime="23:58"/>
+            <Weekday name="Friday" enabled="true" startTime="17:00" endTime="23:58"/>
+            <Weekday name="Saturday" enabled="true" startTime="17:00" endTime="23:58"/>
+        </CategoryHour>
+        <CategoryHour categoryId="4">
+            <Weekday name="Sunday" enabled="true" startTime="23:59" endTime="03:59"/>
+            <Weekday name="Monday" enabled="true" startTime="23:59" endTime="03:59"/>
+            <Weekday name="Tuesday" enabled="true" startTime="23:59" endTime="03:59"/>
+            <Weekday name="Wednesday" enabled="true" startTime="23:59" endTime="03:59"/>
+            <Weekday name="Thursday" enabled="true" startTime="23:59" endTime="03:59"/>
+            <Weekday name="Friday" enabled="true" startTime="23:59" endTime="03:59"/>
+            <Weekday name="Saturday" enabled="true" startTime="23:59" endTime="03:59"/>
+        </CategoryHour>
+    </CategoryHours>
+</ProdInfo>

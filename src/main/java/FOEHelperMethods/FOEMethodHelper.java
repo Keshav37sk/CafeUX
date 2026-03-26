@@ -43,9 +43,8 @@ public class FOEMethodHelper {
      * @throws InterruptedException If the thread is interrupted while sending the request.
      */
     public void storeOrderFromStaging(String fileName) throws IOException, InterruptedException {
-        String xmlFileName= "ProdInfo.xml";
-        updateProdInfoXML(xmlFileName);
-        processFoeMethod("DoFoeStoreStaging", xmlFileName);
+        updateProdInfoXML(fileName);
+        processFoeMethod("DoFoeStoreStaging", fileName);
     }
 
     /**
