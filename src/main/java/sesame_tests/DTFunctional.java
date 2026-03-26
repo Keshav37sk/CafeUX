@@ -1316,7 +1316,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1456,7 +1456,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.validateRefreshIconOnMobileOrder();
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1841,7 +1841,7 @@ public class DTFunctional {
         page.clickEnterMobileLoyaltyCodeButton();
         page.enterInvalidLoyaltyCode("1234");
         page.validateInvalidLoyaltyCodeErrorMessage();
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1990,7 +1990,7 @@ public class DTFunctional {
 		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.enterMobileCodeAndSubmitOrder();
+		page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
 		page.submitMobileOrderAndValidate();
 		page.navigateToOrderRecall();
 		page.validateCancelOrderOnRecallOrderPage();
@@ -2199,7 +2199,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -2264,6 +2264,7 @@ public class DTFunctional {
         page.selectAndValidatePromoItem("Bacon Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoOrder");
         page.validatePromoItemWithZeroPricePopup();
+        page.launchURL("OT");
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
         page.selectAndValidatePromoItem("Hamburger");
@@ -2364,7 +2365,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectMultiOrder();
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -2379,7 +2380,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.validateMobileOrderSubmittedMsg();
         page.navigateToOrderRecall();
@@ -2409,4 +2410,70 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86439_GATRT_15599_Customize_Meal() {
+        LoggerHelper.setTestName("CTR-T86439 GATRT-15599 [SES-24056][AC#2]Validate that the user is able to customize a meal and successfully submit the order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.clickMakeAMeal();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Mobile" })
+    public void CTR_T104378_GATRT_16202_DT_Mobile_Order_Not_Showing_On_FC() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T104378 GATRT-16202 [SES-28550]Validate that DT paid mobile order should not show on staging area on FC register");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
+        page.launchURL("FC");
+        page.validateDTOrderNotRoutedToFC();
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("S Root Beer");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+
+    @Test(groups = { "Screen" })
+    public void CTR_T102969_GATRT_16192_Validate_putting_one_product_of_specific_size_into_outage_does_not_affect_the_products_other_dimensions() {
+        LoggerHelper.setTestName("CTR-T102969 - GATRT-16192 : Validate putting one product of specific size into outage does not affect the product's other dimensions");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.validateGrayedOutProduct("McCrispy Meal");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Promo"})
+    public void CTR_T87005_GATRT_15669_On_the_fly_promotion_McPick_2_for_$5_should_be_applied_When_item_Quantity_Matches_Condition() {
+        LoggerHelper.setTestName("CTR-T87005 GATRT-15669 [SES-22343] On the fly promotion McPick 2 for $5 should be applied When item Quantity Matches Condition");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Big Mac");
+        page.validateMcPickPromotionStructure("McPick 2 for $5");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
+
