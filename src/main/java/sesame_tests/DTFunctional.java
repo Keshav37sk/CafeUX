@@ -1637,7 +1637,6 @@ public class DTFunctional {
         page.validatePromoPriceTag();
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
-        page.selectAndValidatePromoItem("Hamburger");
         page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoItem");
         page.confirmAndSubmitOrder(false);
@@ -2265,6 +2264,7 @@ public class DTFunctional {
         page.selectAndValidatePromoItem("Bacon Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoOrder");
         page.validatePromoItemWithZeroPricePopup();
+        page.launchURL("OT");
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
         page.selectAndValidatePromoItem("Hamburger");
@@ -2357,9 +2357,63 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"Screen"})
+    public void CTR_T86196_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T86196_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMultiOrder();
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87062_GATRT_15697_Verify_That_Clicking_Submit_Order_Recalls_The_Mobile_Order_And_Displays_Success_Messages() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87062 GATRT_15697 [SES-25964] Verify that clicking Submit Order recalls the mobile order and displays success messages.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder();
+        page.submitMobileOrderAndValidate();
+        page.validateMobileOrderSubmittedMsg();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Grill"})
+    public void CTR_T99992_GATRT_16171_Validate_BigMac_And_Breakfast_Customization_With_Two_Different_Grill_Groups() {
+        LoggerHelper.setTestName("CTR-T99992 [SES-23591]  GATRT 16171 Next - POS DT - Validate the user is able to customize a Big Mac and Breakfast Sandwich  with two different grill groups");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateCustomizationPanel("No", false, true, true, true);
+        page.selectCustomization("Item", "No", "NO", "Pickle");
+        page.selectCustomization("Item", "Add", "EXTRA", "American Cheese");
+        page.selectDaypart("Breakfast");
+        page.selectProduct("Egg McMuffin", "Sandwiches");
+        page.validateCustomizationPanel("No", false, false, true, true);
+        page.selectCustomization("Item", "No", "NO", "Butter");
+        page.selectCustomization("Item", "Add", "EXTRA", "Round Egg");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = {"PlacingOrder"})
     public void CTR_T86439_GATRT_15599_Customize_Meal() {
-        LoggerHelper.setTestName("CTR-T86439 GATRT-15599 [SES-24056][AC#2] Validate that the user is able to customize a meal and successfully submit the order");
+        LoggerHelper.setTestName("CTR-T86439 GATRT-15599 [SES-24056][AC#2]Validate that the user is able to customize a meal and successfully submit the order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
@@ -2374,3 +2428,4 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 }
+
