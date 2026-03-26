@@ -388,7 +388,7 @@ public class DTSmoke {
 		page.injectMobileOrder("storeOrder","ProdInfo.xml");
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.enterMobileCodeAndSubmitOrder();
+		page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
 		page.submitMobileOrderAndValidate();
 		page.navigateToOrderRecall();
 		page.finalizeMobileOrderPaymentDT();
@@ -437,7 +437,7 @@ public class DTSmoke {
 		page.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.enterMobileCodeAndSubmitOrder();
+		page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
 		page.submitMobileOrderAndValidate();
 		page.navigateToOrderRecall();
 		page.finalizeMobileOrderPaymentDT();

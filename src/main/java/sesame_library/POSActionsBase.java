@@ -2794,7 +2794,7 @@ public class POSActionsBase {
 		}
 	}
 
-	public void enterMobileCodeAndSubmitOrder() {
+	public void enterMobileCodeAndSubmitOrder(String productName) {
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))), "Click on Enter Mobile/Loyalty code button");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
@@ -2811,8 +2811,7 @@ public class POSActionsBase {
 				"Confirm Mobile Order Customer Name is displayed", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", shortCode))),
 				"Confirm 4 Digit Mobile Order Number is displayed", true, 0);
-		String product = "Qtr Cheese";
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", product))),
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", productName))),
 				"Confirm Product Name is displayed", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
 				"Confirm Mobile Order Button is visible", true, 0);
@@ -6420,5 +6419,17 @@ public class POSActionsBase {
 	public void clickRemoveDrinkButton() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeDrinkButton"))), "Clicked on remove drink button");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectYourDrinkMsg"))), "Select Drink Message is present", true, 0);
+	}
+
+	public void validateDTOrderNotRoutedToFC(){
+
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))), "Click on Enter Mobile/Loyalty code button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
+				"Confirm Mobile Code Input Field is present", true, 0);
+
+		shortCode = FOEMethodHelper.getLastShortCode();
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Confirm DT mobile order is not showing on FC", false, 0);
 	}
 }
