@@ -2264,6 +2264,7 @@ public class DTFunctional {
         page.selectAndValidatePromoItem("Bacon Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoOrder");
         page.validatePromoItemWithZeroPricePopup();
+        page.launchURL("OT");
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
         page.selectAndValidatePromoItem("Hamburger");
@@ -2410,3 +2411,4 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 }
+
