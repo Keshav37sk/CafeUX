@@ -3473,7 +3473,7 @@ public class POSActionsBase {
 		// Click on Select Cookie button to open cookie selection
 		ActionHelper.waitAndClickOptionsTimeout(
 				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
-				"Clicked on Select Default Cookie button"+cookieName, 3000);
+				"Clicked on Select Default Cookie button: " + cookieName, 3000);
 
 		// Select cookies until the required count is reached
 		for (int i = selectedCount; i < totalCount - 1; i++) {
