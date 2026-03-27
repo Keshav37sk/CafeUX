@@ -2475,5 +2475,20 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "Mobile" })
+    public void CTR_T87245_GATRT_15758_Validate_Finalized_Order_Popup_Is_Closed_When_Choosing_Close_Option_From_Modal_Screen() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87245 GATRT-15758 [SES-26825][AC#1] Validate finalized order popup is closed when choosing close option from modal screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 2");
+        page.enterMobileCodeAndSubmitOrder("M Coke");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 }
 
