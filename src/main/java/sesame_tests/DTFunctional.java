@@ -2476,7 +2476,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"placingOrder"})
+    @Test(groups = {"PlacingOrder"})
     public void CTR_T86195_GATRT_15582_Replace_Choices_For_Meal() {
         LoggerHelper.setTestName("CTR-T86195 GATRT-15582 [SES-23252][AC#2]-Validate that crew member should be able to update /change side items for value meal using replace button(Side choice button in current POS)");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
