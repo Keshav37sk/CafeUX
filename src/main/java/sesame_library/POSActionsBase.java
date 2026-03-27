@@ -3031,7 +3031,7 @@ public class POSActionsBase {
 	}
 
 	public void clickOnReplaceButtonForSides(){
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.replaceSidesButton"))), "Clicked on Replace/cancel button for sides item", 5000);
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.replaceSidesButton"))), "Clicked on Replace/cancel button for sides item", 2000);
 		selectDrinkRemainderAlert();
 	}
 
