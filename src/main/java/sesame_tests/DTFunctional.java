@@ -2290,7 +2290,7 @@ public class DTFunctional {
         page.selectProduct("Bacon Cheeseburger", "Sandwiches", "Lunch", "1");
         page.selectProduct("McDouble", "Sandwiches", "Lunch", "1");
         page.selectProduct("McChicken", "Sandwiches", "Lunch", "1");
-        page.selectProduct("McCrispy", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Daily Double", "Sandwiches", "Lunch", "1");
         page.selectProduct("Coke", "Drinks", "Lunch", "1");
         page.selectProduct("Diet Coke", "Drinks", "Lunch", "1");
         page.selectProduct("Sprite", "Drinks", "Lunch", "1");
