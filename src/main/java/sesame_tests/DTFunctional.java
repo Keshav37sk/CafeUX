@@ -2524,5 +2524,24 @@ public class DTFunctional {
         page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "Payment" })
+    public void CTR_T86127_GATRT_16116_POS_DT_Validate_when_apply_Custom_Discount() {
+        LoggerHelper.setTestName("CTR-T86127 GATRT-16116 [SES-24640]  POS DT - Validate when apply Custom % Discount");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.clickDiscountButton();
+        page.tenderScreenDiscountUI();
+        page.addAmountOrPercentDiscount("Percent_10");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
