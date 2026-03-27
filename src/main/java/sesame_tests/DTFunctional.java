@@ -2475,5 +2475,54 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+    @Test(groups = {"Screen"})
+    public void CTR_T99178_GATRT_16162_Sesame_Not_Allow_To_Recall_Order_In_Progress() {
+        LoggerHelper.setTestName("CTR-T99178 - GATRT-16162 : [SES-29816] - Next - Sesame should not allow to recall the mobile order when order is in progress");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.clickOnMyMButtonAndRefreshButton();
+        page.validateErrorMessageOrderInProgressAndClickOk();
+        page.clickMyMMenuButton();
+        page.clickOnMobileCodeOnLoyaltyModel();
+        page.validateErrorMessageOrderInProgressAndClickOk();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T87115_GATRT_15717_Validate_Mobile_Recall_Code_Screen_Open_Correctly() {
+        LoggerHelper.setTestName("CTR-T87115 - GATRT-15717 : [ses-26014][DT] Validate Mobile Order Recall & Code Entry screen should open correctly after lane selection and button click");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.clickMyMMenuButton();
+        page.validateLaneSelectionPopUp();
+        page.clickCloseLaneSelectionPopUpButton();
+        page.clickEnterMobileOrLoyaltyCodeButton();
+        page.clickCloseLaneSelectionPopUpButton();
+        page.selectLane("Lane 1");
+        page.clickMyMMenuButton();
+        page.closeLoyaltyCodePopup();
+        page.selectLane("Lane 2");
+        page.clickMyMMenuButton();
+        page.closeLoyaltyCodePopup();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 }
 
