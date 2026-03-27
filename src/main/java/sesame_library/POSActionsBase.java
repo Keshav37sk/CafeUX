@@ -2781,17 +2781,20 @@ public class POSActionsBase {
 				"Confirm Order total reflects the discounted amount is displayed on SalesPannel", true, 1000);
 	}
 
-	public void injectMobileOrder(String orderType, String fileName) throws IOException, InterruptedException {
-		//TODO remove the throws and use try/catch
-		if (orderType.toLowerCase().contains("store")) {
-			FOEMethodHelper foeHelper = new FOEMethodHelper();
-			foeHelper.storeOrderFromStaging(fileName);
-		} else if (orderType.toLowerCase().contains("transfer")) {
-			FOEMethodHelper foeHelper = new FOEMethodHelper();
-			foeHelper.transferOrderFromStaging();
-		} else {
-			LoggerHelper.error("Invalid order type for injection: " + orderType);
-		}
+	public void injectMobileOrder(String orderType, String fileName) {
+		try {
+            if (orderType.toLowerCase().contains("store")) {
+                FOEMethodHelper foeHelper = new FOEMethodHelper();
+                foeHelper.storeOrderFromStaging(fileName);
+            } else if (orderType.toLowerCase().contains("transfer")) {
+                FOEMethodHelper foeHelper = new FOEMethodHelper();
+                foeHelper.transferOrderFromStaging();
+            } else {
+                LoggerHelper.error("Invalid order type for injection: " + orderType);
+            }
+        } catch (Exception e) {
+            LoggerHelper.error("Exception while executing injectMobileOrder : " + e.getMessage());
+        }
 	}
 
 	public void enterMobileCodeAndSubmitOrder(String productName) {
@@ -6440,5 +6443,33 @@ public class POSActionsBase {
         ActionHelper.booleanAssertEquals(
                 commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName), "cursor", "not-allowed"),
                 "Product is grayed out and not clickable on sales panel");
+    }
+
+    public void clickOnMobileCodeOnLoyaltyModel() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))), "Confirm Mobile Code Input Field is present", true, 0);
+        shortCode = FOEMethodHelper.getLastShortCode();
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                "Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                "Clicked on mobile order code " + shortCode);
+    }
+
+    public void clickOnMyMButtonAndRefreshButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMButton"))), "Validate myM button displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMButton"))), "Clicked on myM button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Validate Refresh Button on McDonald's Rewards model", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Clicked Refresh Button on McDonald's Rewards model");
+    }
+
+    public void validateErrorMessageOrderInProgressAndClickOk() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderInProgressTenderOrderMsg"))), "Validate error message displayed : There is an order in progress. You must first store or tender the order", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpOkBtn"))), "Clicked Refresh button on McDonald's Rewards model");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
+    }
+
+    public void clickCloseLaneSelectionPopUpButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Validate lane selection popup close button Displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Clicked on close lane selection popup");
     }
 }
