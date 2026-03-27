@@ -3033,6 +3033,11 @@ public class POSActionsBase {
 		return selectedProduct;
 	}
 
+	public void clickOnReplaceButtonForSides(){
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.replaceSidesButton"))), "Clicked on Replace/cancel button for sides item", 2000);
+		selectDrinkRemainderAlert();
+	}
+
 	@Deprecated (since = "2024-06", forRemoval = true)
 	public void selectSubProductORChoicesBackup() {
 		productPriceBeforeSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))),
@@ -3322,10 +3327,11 @@ public class POSActionsBase {
 			String selectedSauce = "xpath=(//div[contains(@data-cy,'order-item-selection')])[" + (randomIndex + 1) + "]";
 			LoggerHelper.info("SelectSauce:" + selectedSauce);
 			selectedCount++;
-
+			String SauceName =ActionHelper.getText(new McdLocator(page.getByLocator(selectedSauce)),
+					"Selected Sauce name");
 			ActionHelper.waitAndClickOptionsTimeout(
 					new McdLocator(page.getByLocator(selectedSauce)),
-					"Selected sauce " + (i + 1), 5000);
+					"Selected sauce " + (i + 1) + " : " + SauceName, 5000);
 			commonUtils.waitForMilliseconds(5000);
 
 			// Check for nested sub-product selections (drink/toy after sauce)
@@ -3360,26 +3366,31 @@ public class POSActionsBase {
 					new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
 					"Clicked on Select Missing Drink button", 5000);
 		}
-
+        String DrinkName =ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+				"Selected Drink name");
 		// Select default first choice
 		ActionHelper.waitAndClickOptionsTimeout(
 				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
-				"Selected Drink", 5000);
+				"Selected Drink is : "+DrinkName, 5000);
 	}
 
 	/**
 	 * Helper method to handle drink temperature and flavor selection
 	 */
 	private void handleDrinkTempSelection() {
+		String DrinkTemp =ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultTempType"))),
+				"Selected Drink Temperature");
 		ActionHelper.waitAndClickOptionsTimeout(
 				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultTempType"))),
-				"Clicked on Default drink temperature", 1000);
+				"Clicked on Default drink temperature"+ DrinkTemp, 1000);
 
 		// Check if flavor selection is available
 		if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFlavor"))).isVisible()) {
+			String DrinkFlavour =ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFlavor"))),
+					"Selected Drink flavour");
 			ActionHelper.waitAndClickOptionsTimeout(
 					new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFlavor"))),
-					"Clicked on default Flavor button", 1000);
+					"Clicked on default Flavor button"+DrinkFlavour, 1000);
 		}
 	}
 
@@ -3456,11 +3467,13 @@ public class POSActionsBase {
 		int totalCount = cookieCountData.get("totalCount");
 
 		LoggerHelper.info("Cookie selection status: " + selectedCount + " of " + totalCount + " cookies selected");
-
+		String cookieName = ActionHelper.getText(
+				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
+				"Cookie name label");
 		// Click on Select Cookie button to open cookie selection
 		ActionHelper.waitAndClickOptionsTimeout(
 				new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
-				"Clicked on Select Default Cookie button", 3000);
+				"Clicked on Select Default Cookie button: " + cookieName, 3000);
 
 		// Select cookies until the required count is reached
 		for (int i = selectedCount; i < totalCount - 1; i++) {
