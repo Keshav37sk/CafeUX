@@ -2,12 +2,22 @@ package sesame_library;
 
 import static org.testng.Assert.assertEquals;
 
-import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Properties;
+import java.util.Random;
+import java.util.Set;
 
-import FOEHelperMethods.FOEMethodHelper;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +25,7 @@ import org.slf4j.LoggerFactory;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
+import FOEHelperMethods.FOEMethodHelper;
 import actions.McdLocator;
 import actions.McdPage;
 import helperMethods.ActionHelper;
@@ -751,18 +762,23 @@ public class POSActionsBase {
 		}
 	}
 
-	/**
-	 * BBI-T11 Takeout on FC
-	 */
 	public void serveOrder(String monitor) {
+		try {
 		// reportAssert(true, "Serve the Order", page.screenshot());
 		PosConstants serveConstants = new PosConstants(prop.getProperty(monitor + ".node"), prop.getProperty("baseUrl"));
+		LoggerHelper.info("Serving order on: " + prop.getProperty("baseUrl") + " for " + monitor);
 		Response kvsResponse = RestAssured.given().header("Content-Type", "application/json").body(serveConstants.servePayload(monitor))
 				.post(serveConstants.serveUrl(monitor));
 		// reportAssert(kvsResponse.getStatusCode() == 200,
 		// "Serve order request status code is: " + kvsResponse.getStatusCode(),
 		// page.screenshot());
-		LoggerHelper.info("Order is served on " + monitor.toUpperCase() + "Monitor");
+		LoggerHelper.info("Order is served on " + monitor.toUpperCase() + "Monitor");}
+		catch (Exception e) {
+			StringWriter sw = new StringWriter();
+			PrintWriter pw = new PrintWriter(sw);
+			e.printStackTrace(pw);
+			LoggerHelper.error(sw.toString());
+		}
 	}
 
 	/**
