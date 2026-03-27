@@ -6436,6 +6436,15 @@ public class POSActionsBase {
 				"Confirm DT mobile order is not showing on FC", false, 0);
 	}
 
+    public void validateGrayedOutProduct(String productName) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName))),
+                "Grayed out product is displayed on sales panel" + productName, true, 0);
+        ActionHelper.booleanAssertEquals(
+                commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName), "cursor", "not-allowed"),
+                "Product is grayed out and not clickable on sales panel");
+    }
+
     public void clickOnMobileCodeOnLoyaltyModel() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))), "Confirm Mobile Code Input Field is present", true, 0);
         shortCode = FOEMethodHelper.getLastShortCode();
