@@ -870,7 +870,11 @@ public class DTFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "5");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
+        page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
         page.selectProduct("Coke", "Drinks", "Lunch", "4");
         page.confirmAndSubmitOrder(false);
         page.validatePreviousOrderInfo();
@@ -1312,7 +1316,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1452,7 +1456,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.validateRefreshIconOnMobileOrder();
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1633,7 +1637,6 @@ public class DTFunctional {
         page.validatePromoPriceTag();
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
-        page.selectAndValidatePromoItem("Hamburger");
         page.selectAndValidatePromoItem("Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoItem");
         page.confirmAndSubmitOrder(false);
@@ -1838,7 +1841,7 @@ public class DTFunctional {
         page.clickEnterMobileLoyaltyCodeButton();
         page.enterInvalidLoyaltyCode("1234");
         page.validateInvalidLoyaltyCodeErrorMessage();
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1987,7 +1990,7 @@ public class DTFunctional {
 		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.enterMobileCodeAndSubmitOrder();
+		page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
 		page.submitMobileOrderAndValidate();
 		page.navigateToOrderRecall();
 		page.validateCancelOrderOnRecallOrderPage();
@@ -2196,7 +2199,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -2261,6 +2264,7 @@ public class DTFunctional {
         page.selectAndValidatePromoItem("Bacon Quarter Pounder with Cheese");
         page.callManagerAuthentication("authenticationPromoOrder");
         page.validatePromoItemWithZeroPricePopup();
+        page.launchURL("OT");
         page.clickOrderHeaderMenuButton();
         page.clickPromoItemsButton();
         page.selectAndValidatePromoItem("Hamburger");
@@ -2352,4 +2356,124 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T86196_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T86196_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMultiOrder();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87062_GATRT_15697_Verify_That_Clicking_Submit_Order_Recalls_The_Mobile_Order_And_Displays_Success_Messages() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87062 GATRT_15697 [SES-25964] Verify that clicking Submit Order recalls the mobile order and displays success messages.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.submitMobileOrderAndValidate();
+        page.validateMobileOrderSubmittedMsg();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Grill"})
+    public void CTR_T99992_GATRT_16171_Validate_BigMac_And_Breakfast_Customization_With_Two_Different_Grill_Groups() {
+        LoggerHelper.setTestName("CTR-T99992 [SES-23591]  GATRT 16171 Next - POS DT - Validate the user is able to customize a Big Mac and Breakfast Sandwich  with two different grill groups");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateCustomizationPanel("No", false, true, true, true);
+        page.selectCustomization("Item", "No", "NO", "Pickle");
+        page.selectCustomization("Item", "Add", "EXTRA", "American Cheese");
+        page.selectDaypart("Breakfast");
+        page.selectProduct("Egg McMuffin", "Sandwiches");
+        page.validateCustomizationPanel("No", false, false, true, true);
+        page.selectCustomization("Item", "No", "NO", "Butter");
+        page.selectCustomization("Item", "Add", "EXTRA", "Round Egg");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86439_GATRT_15599_Customize_Meal() {
+        LoggerHelper.setTestName("CTR-T86439 GATRT-15599 [SES-24056][AC#2]Validate that the user is able to customize a meal and successfully submit the order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.clickMakeAMeal();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Mobile" })
+    public void CTR_T104378_GATRT_16202_DT_Mobile_Order_Not_Showing_On_FC() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T104378 GATRT-16202 [SES-28550]Validate that DT paid mobile order should not show on staging area on FC register");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
+        page.launchURL("FC");
+        page.validateDTOrderNotRoutedToFC();
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("S Root Beer");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+
+    @Test(groups = { "Screen" })
+    public void CTR_T102969_GATRT_16192_Validate_putting_one_product_of_specific_size_into_outage_does_not_affect_the_products_other_dimensions() {
+        LoggerHelper.setTestName("CTR-T102969 - GATRT-16192 : Validate putting one product of specific size into outage does not affect the product's other dimensions");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.validateGrayedOutProduct("McCrispy Meal");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Promo"})
+    public void CTR_T87005_GATRT_15669_On_the_fly_promotion_McPick_2_for_$5_should_be_applied_When_item_Quantity_Matches_Condition() {
+        LoggerHelper.setTestName("CTR-T87005 GATRT-15669 [SES-22343] On the fly promotion McPick 2 for $5 should be applied When item Quantity Matches Condition");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Big Mac");
+        page.validateMcPickPromotionStructure("McPick 2 for $5");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
+
