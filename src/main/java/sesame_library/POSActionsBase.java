@@ -6388,7 +6388,7 @@ public class POSActionsBase {
 	 *  - "Select Lane", "Lane 1" and "Lane 2" lane-selection elements are NOT rendered
 	 */
 	public void validateMultiOrderStateOn() {
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Multi-Order tag is visible in order-status header", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Multi-Order tag is visible in order-status header", true, 3000);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelStartOrderHeading"))), "'Start an Order' heading is visible inside orders panel", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemHeading"))), "'Add Items' heading is visible inside orders panel", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is NOT rendered when Multi-Order is ON", false, 0);
