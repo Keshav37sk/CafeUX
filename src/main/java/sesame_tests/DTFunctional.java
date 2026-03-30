@@ -2574,5 +2574,24 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Mobile"})
+    public void CTR_T104347_GATRT_16201_Validate_that_Delivery_order_are_not_routing_to_FCorDT_MyM_order_recall_screen() {
+        LoggerHelper.setTestName("CTR-T104347_GATRT-16201_Validate that Delivery order are not routing to FC/DT MyM order recall screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfoDeliveryOrder.xml");
+        page.launchURL("OT");
+        page.clickEnterMobileOrLoyaltyCodeButton();
+        page.validateLaneSelectionPopUp();
+        page.selectLaneFromPopUpWindow("Lane1");
+        page.validateRecalledMobileOrder();
+        page.closeLoyaltyCodePopupFromTenderScreen();
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
