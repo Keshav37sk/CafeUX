@@ -2576,7 +2576,7 @@ public class DTFunctional {
     }
 
     @Test(groups = {"Mobile"})
-    public void  CTR_T87270_GATRT_15765_Validate_finalized_order_popup_is_closed_when_clicking_on_X_on_the_Finalize_Order_modal() throws IOException, InterruptedException {
+    public void CTR_T87270_GATRT_15765_Validate_Finalized_Order_Popup_Is_Closed_When_Clicking_On_X_On_The_Finalize_Order_Modal() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR-T87270 GATRT_15765 [SES-26825][AC#2] Validate finalized order popup is closed when clicking on ‘X’ on the Finalize Order modal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
