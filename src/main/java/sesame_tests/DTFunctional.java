@@ -2525,6 +2525,22 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86195_GATRT_15582_Replace_Choices_For_Meal() {
+        LoggerHelper.setTestName("CTR-T86195 GATRT-15582 [SES-23252][AC#2]-Validate that crew member should be able to update /change side items for value meal using replace button(Side choice button in current POS)");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal");
+        page.clickOnReplaceButtonForSides();
+        page.selectSubProductORChoices();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = { "Payment" })
     public void CTR_T86127_GATRT_16116_POS_DT_Validate_when_apply_Custom_Discount() {
         LoggerHelper.setTestName("CTR-T86127 GATRT-16116 [SES-24640]  POS DT - Validate when apply Custom % Discount");
