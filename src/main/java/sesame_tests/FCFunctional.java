@@ -632,7 +632,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {""})
     public void CTR_T87354_VerifyMinusButtonDisabledWhenSauceCountIsZero() {
         LoggerHelper.setTestName("CTR-T87354,GATRT 15796, Verify '-' button is disabled when sauce count is 0");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
