@@ -1,0 +1,54 @@
+<ProdInfo>
+    <Header Command="0" Version="2"/>
+    <Channel name="GMA_DELIVERY" pointOfDistribution="DELIVERY" priceCode="OTHER" restaurantFulfillmentFlow="DELIVERY" associatedCustomerID="22840000000329092"/>
+    <Order channelOrigin="McDonaldsMobile" orderSrc="1" podName="FOE9901" localOrderKey="1ab3b278-b406-426c-bea6-2f1a8a489318" shortCode="{shortCode}" longCode="RJ60" customerType="1" dcsId="22840000000329092" customerId="80334614" customerNickname="DOORDASH-1AD" customerFirstName="n50jsB19CcrnvemL+cmH/A==" customerLastName="p15qjku8Sa+/l6y28QMMqA==" TINNumber="" TINName="" TINAddress="" TINPostalCode="" TINEmail="" isLoyaltyParticipant="true" dyOptin="false" orderType="Delivery" paymentType="1" deliveryBillableSale="true" vendor="doordash" vendorOrderID="1ab3b278-b406-426c-bea6-2f1a8a489318" tableServiceId="" tableServiceZoneId="" tableId="" discountType="1" discountId="0" status="128" type="2" taxMode="0" transactionKind="0" totalAmount="16.65" totalTax="0.54" storeId="5153" businessDate="{currentDate}" saleDate="{currentDate}" saleTime="111052" pod="1" remPod="1" major="-1" minor="-1" trackStatus="0" greeting="" crossedBoundary="False" multipleMenuType="true" checkInData="0000099059000002" hashDcsId="683f40391c8916ecf3f2b53b7ccda07f4870525cc99eddf4c8a70b91367aae6a" profanityDetectedOrCustomerOptedOut="N" customerNameCryptoId="6">
+        <Item index="1">
+            <product unitPrice="6.39" upCharge="0.00" basePrice="6.39" code="7" qty="1"/>
+        </Item>
+        <Item index="2">
+            <product unitPrice="3.50" upCharge="0" basePrice="3.50" code="10399" qty="1"/>
+        </Item>
+        <Item index="3">
+            <product unitPrice="2.99" upCharge="0" basePrice="2.99" code="10401" qty="1"/>
+        </Item>
+        <Item index="4">
+            <product unitPrice="0.77" upCharge="0" basePrice="0.77" code="10400" qty="1" isVariablePrice="1"/>
+        </Item>
+        <Item index="5">
+            <product unitPrice="3.00" upCharge="0" basePrice="3.00" code="10398" qty="1" isVariablePrice="1"/>
+        </Item>
+        <Tender code="10" qty="1" value="17.19" isDonation="false">
+            <cashless cardProv="Visa" cardNum="0000" expire="3/2030" auth="PRZN89WNGNDXML65" printFlag="" seqNo="PRZN89WNGNDXML65" account="MCD_US_99059" GCBalance="" TerminalId="" ReferenceNumber="" ResponseCode=""/>
+        </Tender>
+        <Promotions/>
+    </Order>
+    <CategoryHours>
+        <CategoryHour categoryId="1">
+            <Weekday name="Sunday" enabled="true" startTime="04:00" endTime="10:59"/>
+            <Weekday name="Monday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Tuesday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Wednesday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Thursday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Friday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Saturday" enabled="true" startTime="04:00" endTime="10:59"/>
+        </CategoryHour>
+        <CategoryHour categoryId="2">
+            <Weekday name="Sunday" enabled="true" startTime="11:00" endTime="16:59"/>
+            <Weekday name="Monday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Tuesday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Wednesday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Thursday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Friday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Saturday" enabled="true" startTime="11:00" endTime="16:59"/>
+        </CategoryHour>
+        <CategoryHour categoryId="3">
+            <Weekday name="Sunday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Monday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Tuesday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Wednesday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Thursday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Friday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Saturday" enabled="true" startTime="17:00" endTime="21:00"/>
+        </CategoryHour>
+    </CategoryHours>
+</ProdInfo>
