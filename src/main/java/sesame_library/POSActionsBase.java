@@ -2834,8 +2834,7 @@ public class POSActionsBase {
 		if (validateOfferDetails) {
 			if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", "Offer Applied"))).isVisible()) {
 				LoggerHelper.info("Offer Applied Message is displayed");
-				String offerDetails = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderOfferDetails"))),
-						"Offer Details");
+				String offerDetails = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderOfferDetails"))), "Offer Details");
 				LoggerHelper.info("Offer Details displayed " + offerDetails);
 			} else {
 				LoggerHelper.error("Offer Applied Message is not displayed");
