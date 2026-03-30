@@ -2290,7 +2290,7 @@ public class DTFunctional {
         page.selectProduct("Bacon Cheeseburger", "Sandwiches", "Lunch", "1");
         page.selectProduct("McDouble", "Sandwiches", "Lunch", "1");
         page.selectProduct("McChicken", "Sandwiches", "Lunch", "1");
-        page.selectProduct("McCrispy", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Daily Double", "Sandwiches", "Lunch", "1");
         page.selectProduct("Coke", "Drinks", "Lunch", "1");
         page.selectProduct("Diet Coke", "Drinks", "Lunch", "1");
         page.selectProduct("Sprite", "Drinks", "Lunch", "1");
@@ -2537,6 +2537,40 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Mobile" })
+    public void CTR_T87245_GATRT_15758_Validate_Finalized_Order_Popup_Is_Closed_When_Choosing_Close_Option_From_Modal_Screen() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87245 GATRT-15758 [SES-26825][AC#1] Validate finalized order popup is closed when choosing close option from modal screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 2");
+        page.enterMobileCodeAndSubmitOrder("M Coke");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateCancelOrderOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Payment" })
+    public void CTR_T86127_GATRT_16116_POS_DT_Validate_when_apply_Custom_Discount() {
+        LoggerHelper.setTestName("CTR-T86127 GATRT-16116 [SES-24640]  POS DT - Validate when apply Custom % Discount");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.orderRecallScreenUIValidation();
+        page.selectContinueToPaymentDT();
+        page.clickDiscountButton();
+        page.tenderScreenDiscountUI();
+        page.addAmountOrPercentDiscount("Percent_10");
+        page.cashierButton();
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
