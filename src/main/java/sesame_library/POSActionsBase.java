@@ -6511,4 +6511,14 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))),
 				"Order Recall screen is displayed", true, 0);
 	}
+	public void validateAndConfirmCashCustomDiscount(String CustomDiscountAmount) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountCashCustom"))), "Clicked on Cash Custom discount option");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountsEnterDiscountAmountLabel"))),
+				"'Enter Custom Amount' label is displayed", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.ConfirmDiscountButton"), "cursor", "auto"),
+				"Validate 'Confirm Discount' button is disabled");
+		enterNumberOnNumPad(CustomDiscountAmount);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmDiscountButton"))), "Clicked on Confirm Discount button");
+		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
+	}
 }
