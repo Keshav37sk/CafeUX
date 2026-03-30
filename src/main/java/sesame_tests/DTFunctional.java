@@ -2444,5 +2444,23 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "Mobile" })
+    public void CTR_T99348_GATRT_16167_DT_Mobile_Order_Code_Displays_Order_Summary() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T99348 GATRT-16167 [SES-29445] - Next - POS DT - Validate mobile order code displays order summary");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo.xml");
+        page.launchURL("FC");
+        page.validateDTOrderNotRoutedToFC();
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+
+
 }
 
