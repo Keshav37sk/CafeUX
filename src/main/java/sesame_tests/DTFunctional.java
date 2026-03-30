@@ -2475,5 +2475,29 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "Customization" })
+    public void CTR_T86476_GATRT_16122_Validate_Edit_recalled_order_through_Tender_screen() {
+        LoggerHelper.setTestName("CTR-T86476 - GATRT-16122 - [SES-24045]-Validate Edit recalled order through Tender screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.makeMeal();
+        page.clearSelectedChoice();
+        page.selectProduct("Coke");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
+        page.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickOrderHeaderMenuButton();
+        page.clickEditOrderButton();
+        page.removeItemFromChoice("Medium Coke");
+        page.selectProduct("Sprite");
+        page.continueToPayementAndConfirm(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
