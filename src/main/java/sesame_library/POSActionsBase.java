@@ -6509,4 +6509,10 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Validate lane selection popup close button Displayed", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Clicked on close lane selection popup");
     }
+
+	public void validateDaypartDisplayed(String daypart){
+
+		String actualDaypart = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesmaeUX.daypart"))), "Daypart selected");
+		commonUtils.strAssertEquals(actualDaypart, daypart, "Daypart is selected "+ actualDaypart);
+	}
 }

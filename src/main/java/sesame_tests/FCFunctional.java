@@ -1814,4 +1814,15 @@ public class FCFunctional {
         page.clickOnCrewMeal();
         page.navigateToOrderTakingFC();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T85913_GATRT_16109_Validate_Daypart_Sections_Displays_Lunch_And_BReakfast_Menu() {
+        LoggerHelper.setTestName("CTR_T85913_GATRT_16109 [SES-23291][AC#1]-Validate that day part section should displayed two categories Breakfast and lunch .");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateDaypartDisplayed("Lunch");
+        page.selectDaypart("Breakfast");
+        page.validateDaypartDisplayed("Breakfast");
+    }
+
 }

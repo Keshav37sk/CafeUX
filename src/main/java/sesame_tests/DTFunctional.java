@@ -2622,8 +2622,5 @@ public class DTFunctional {
         page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
-
-
-
 }
 
