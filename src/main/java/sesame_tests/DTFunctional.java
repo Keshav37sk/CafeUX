@@ -2528,7 +2528,7 @@ public class DTFunctional {
     }
 
     @Test(groups = {"Mobile"})
-    public void CTR_T104347_GATRT_16201_Validate_that_Delivery_order_are_not_routing_to_FCorDT_MyM_order_recall_screen() throws IOException, InterruptedException {
+    public void CTR_T104347_GATRT_16201_Validate_that_Delivery_order_are_not_routing_to_FCorDT_MyM_order_recall_screen() {
         LoggerHelper.setTestName("CTR-T104347_GATRT-16201_Validate that Delivery order are not routing to FC/DT MyM order recall screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder", "ProdInfoDeliveryOrder.xml");
