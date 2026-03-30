@@ -1800,6 +1800,21 @@ public class FCFunctional {
     }
 
     @Test(groups = {"Payment"})
+    public void CTR_T86921_GATRT_15646_Verify_that_selecting_the_Custom_$_button_enables_the_keypad_and_shows_error_state_until_an_amount_is_entered() {
+        LoggerHelper.setTestName("CTR-T86921 - GATRT-15646 : [SES-24667]- Next - Verify that selecting the Custom $ button enables the keypad and shows error state until an amount is entered");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(true);
+        page.clickDiscountButton();
+        page.validateAndConfirmCashCustomDiscount("3");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Payment"})
     public void CTR_T86554_GATRT_16142_Validate_Crew_Discount_Applied_With_GiftCard() {
         LoggerHelper.setTestName("CTR-T86554 GATRT-16142 : [SES-24423][AC#6]FC Order:- Validate crew meal applied with gift card certificate");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
