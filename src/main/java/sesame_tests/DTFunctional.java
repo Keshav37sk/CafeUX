@@ -50,15 +50,15 @@ public class DTFunctional {
         LoggerHelper.generateReport();
     }
 
-    @Test(groups = {"Screen"}, priority = -1)
-    public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
-        LoggerHelper.setTestName(
-                "CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.validatePreviousOrderComponentNotDisplayed();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = { "Screen" }, priority = -1)
+	public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+		LoggerHelper.setTestName(
+				"CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.validatePreviousOrderComponentNotDisplayed();
+		page.navigateToOrderTakingDT();
+	}
 
     @Test(groups = {"Halohilo"})
     public void CTR_T84435_Sesame_Next_UI_validate_POS_DT() {
@@ -381,7 +381,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(priority = -1, groups = {"PlacingOrder"})
+    @Test(priority = -1,groups = {"PlacingOrder"})
     public void CTR_T100253_GATRT_15476_DTR_DTP_Validation_DT() {
         LoggerHelper.setTestName("CTR-T100253 GATRT-15476 DT expo and presenter should not show \"Grilled\"");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1849,46 +1849,46 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
-    public void CTR_T86146_GATRT_15575_Validate_that_Selection_Required_button_should_navigate_to_the_required_selection_of_the_selected_item_or_bundle_or_the_item_nearest_to_the_top_of_the_sales_panel() {
-        LoggerHelper.setTestName("CTR-T86146 GATRT-15575 [SES-22030][AC#1] Validate that Selection Required button should navigate to the required selection of the selected item/bundle or the item nearest to the top of the sales panel");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectHappyMeal();
-        page.selectHamburgerHappyMeal();
-        page.validateSelectionsRequired();
-        page.selectToyButton();
-        page.selectHappyMealDrink("DASANI Bottled Water");
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+	@Test(groups = {"Screen"})
+	public void CTR_T86146_GATRT_15575_Validate_that_Selection_Required_button_should_navigate_to_the_required_selection_of_the_selected_item_or_bundle_or_the_item_nearest_to_the_top_of_the_sales_panel() {
+		LoggerHelper.setTestName("CTR-T86146 GATRT-15575 [SES-22030][AC#1] Validate that Selection Required button should navigate to the required selection of the selected item/bundle or the item nearest to the top of the sales panel");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectHappyMeal();
+		page.selectHamburgerHappyMeal();
+		page.validateSelectionsRequired();
+		page.selectToyButton();
+		page.selectHappyMealDrink("DASANI Bottled Water");
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
-    @Test(groups = {"Customization"})
-    public void CTR_T86440_GATRT_15600_Validate_that_selecting_a_size_on_the_bundle_review_page_updates_only_the_size_of_the_associated_items_without_changing_the_overall_meal_size() {
-        LoggerHelper.setTestName("CTR-T86440 - GATRT-15600 - [SES-24056][AC#1&2]-Validate that selecting a size on the bundle review page updates only the size of the associated items, without changing the overall meal size");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.makeMeal();
-        page.clearSelectedChoice();
-        page.selectProduct("Coke");
+	@Test(groups = { "Customization" })
+	public void CTR_T86440_GATRT_15600_Validate_that_selecting_a_size_on_the_bundle_review_page_updates_only_the_size_of_the_associated_items_without_changing_the_overall_meal_size() {
+		LoggerHelper.setTestName("CTR-T86440 - GATRT-15600 - [SES-24056][AC#1&2]-Validate that selecting a size on the bundle review page updates only the size of the associated items, without changing the overall meal size");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.makeMeal();
+		page.clearSelectedChoice();
+		page.selectProduct("Coke");
         page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
         page.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
         page.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
 //		page.selectDrinkSize("Large");
-        page.selectFriesSize("Large");
+		page.selectFriesSize("Large");
         page.validateOrderLineItems(Arrays.asList("Big Mac", "Large Coke", "Large French Fries"));
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
 
     @Test(groups = {"Screen"})
     public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
@@ -1925,7 +1925,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = { "Payment" })
     public void CTR_T86866_GATRT_16148_POS_DT_Validate_when_apply_Custom_Amount_Discount() {
         LoggerHelper.setTestName("CTR-T86866 GATRT-16148 [SES-24667] POS DT - Validate when apply Custom Amount Discount");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1961,7 +1961,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = { "Customization" })
     public void CTR_T99293_GATRT_16165_DT_Validate_Product_Name_Displayed_After_Removing_Customizations() {
         LoggerHelper.setTestName("CTR-T99293 - [SES-24640] - GATRT-16165 Next - Validate Product name should be displayed instead of qty stepper when removing all customizations.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1983,47 +1983,45 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+	@Test(groups = {"Mobile"})
+	public void  CTR_T87063_GATRT_15698_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again() throws IOException, InterruptedException {
+		LoggerHelper.setTestName("CTR_T87063_GATRT_15698_[SES-25964]_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+		page.submitMobileOrderAndValidate();
+		page.navigateToOrderRecall();
+		page.validateCancelOrderOnRecallOrderPage();
+		page.finalizeMobileOrderPaymentDT();
+		page.navigateToOrderTakingDT();
+		page.selectLane("Lane 1");
+		page.clickEnterMobileLoyaltyCodeButton();
+		page.validateRecalledMobileOrder();
+		page.closeLoyaltyCodePopup();
+	}
 
-    @Test(groups = {"Mobile"})
-    public void CTR_T87063_GATRT_15698_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again() throws IOException, InterruptedException {
-        LoggerHelper.setTestName("CTR_T87063_GATRT_15698_[SES-25964]_Verify_that_order_which_is_recalled_and_completed_cannot_be_recalled_again");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
-        page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
-        page.validateCancelOrderOnRecallOrderPage();
-        page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
-        page.selectLane("Lane 1");
-        page.clickEnterMobileLoyaltyCodeButton();
-        page.validateRecalledMobileOrder();
-        page.closeLoyaltyCodePopup();
-    }
-
-    @Test(groups = {"PlacingOrder"})
-    public void CTR_T86197_GATRT_15584_Validate_that_bottle_deposit_amount_should_increase_if_increasing_the_quantity_of_eligible_items() {
-        LoggerHelper.setTestName("CTR_T86197_GATRT_15584_[SES-22049]_Validate that bottle deposit amount should increase if increasing the quantity of eligible items");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.selectCategory("Drinks");
-        page.selectProduct("DASANI Bottled Water");
-        page.getProductPriceAfterDrinkSelectionAndValidate();
-        page.productQuantity("2");
-        page.clickOnQuantityStepper();
-        page.getProductPriceAfterDrinkSelectionAndValidate();
-        page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
-        page.payWithExactCash();
-        page.navigateToOrderTakingDT();
-    }
-
-    @Test(groups = {"Screen"})
+	@Test(groups = {"PlacingOrder"})
+	public void  CTR_T86197_GATRT_15584_Validate_that_bottle_deposit_amount_should_increase_if_increasing_the_quantity_of_eligible_items() {
+		LoggerHelper.setTestName("CTR_T86197_GATRT_15584_[SES-22049]_Validate that bottle deposit amount should increase if increasing the quantity of eligible items");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		page.launchURL("OT");
+		page.selectLane("Lane 1");
+		page.selectProduct("Big Mac", "Sandwiches");
+		page.selectCategory("Drinks");
+		page.selectProduct("DASANI Bottled Water");
+		page.getProductPriceAfterDrinkSelectionAndValidate();
+		page.productQuantity("2");
+		page.clickOnQuantityStepper();
+		page.getProductPriceAfterDrinkSelectionAndValidate();
+		page.confirmAndSubmitOrder(false);
+		page.navigateToOrderRecall();
+		page.selectContinueToPaymentDT();
+		page.payWithExactCash();
+		page.navigateToOrderTakingDT();
+	}
+    @Test(groups = { "Screen" })
     public void CTR_T87105_GATRT_15713_Validate_System_Show_Invalid_Loyalty() {
         LoggerHelper.setTestName("CTR-T87105 - GATRT-15713 : [SES-24059] Validate that system shows error for invalid loyalty code and does not proceed");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2042,7 +2040,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Popup"})
+    @Test(groups = { "Popup" })
     public void CTR_T87148_GATRT_15729_Validate_Invalid_Message_Displayed_Trying_Promo_With_Single_Item() {
         LoggerHelper.setTestName("CTR-T87148 - GATRT-15729 : [SES-25806][DT Order]Validate invalid action message should be displayed when trying to promo order with single item");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2062,7 +2060,7 @@ public class DTFunctional {
     }
 
     @Test(groups = {"Customization"})
-    public void CTR_T86196_GATRT_15583_Validate_that_correct_bottle_deposit_amount_should_be_display_on_sales_panel_for_items_which_are_eligible_for_deposit_fee() {
+    public void  CTR_T86196_GATRT_15583_Validate_that_correct_bottle_deposit_amount_should_be_display_on_sales_panel_for_items_which_are_eligible_for_deposit_fee() {
         LoggerHelper.setTestName("CTR_T86196_GATRT_15583_Validate that correct bottle deposit amount should be display on sales panel for items which are eligible for deposit fee");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
@@ -2131,7 +2129,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac", "Sandwiches");
         page.selectCustomization("Item", "Add", "ADD", "3 Half Strips Bacon");
-        page.selectCustomization("Item", "Add", "EXTRA", "Pickle");
+        page.selectCustomization("Item", "Add", "EXTRA",  "Pickle");
         page.clickResetButton();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
@@ -2140,7 +2138,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = { "PlacingOrder" })
     public void CTR_T86902_GATRT_15643_DT_Verify_No_Reminder_Alert_When_Valid_Drink_Selected_For_Value_Meal() {
         LoggerHelper.setTestName("CTR-T86902 GATRT-15643 [SES-22530][AC#2] - Next - POS DT - Verify that no reminder alert is displayed when a valid drink is selected for a Value Meal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2195,7 +2193,7 @@ public class DTFunctional {
 
 
     @Test(groups = {"Mobile"})
-    public void CTR_T87061_GATRT_15696_Verify_That_Clicking_Confirm_Order_Displays_The_Order_Summary() throws IOException, InterruptedException {
+    public void  CTR_T87061_GATRT_15696_Verify_That_Clicking_Confirm_Order_Displays_The_Order_Summary() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR-T87061 GATRT_15696 [SES-25964] Verify that clicking Confirm Order displays the order summary.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
@@ -2318,7 +2316,7 @@ public class DTFunctional {
 
     // TODO SES-28859: Test will fail due to this bug
     // https://mcd-tools.atlassian.net/browse/SES-28859
-    @Test(groups = {"Screen"})
+    @Test(groups = { "Screen" })
     public void CTR_T87101_GATRT_15710_Verify_Clicking_Loyalty_Icon_Open_And_Close_Correctly() {
         LoggerHelper.setTestName("CTR-T87101 - GATRT-15710 : [SES-24059] Verify that clicking the Loyalty icon opens the modal and it closes correctly");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2376,7 +2374,7 @@ public class DTFunctional {
     }
 
     @Test(groups = {"Mobile"})
-    public void CTR_T87062_GATRT_15697_Verify_That_Clicking_Submit_Order_Recalls_The_Mobile_Order_And_Displays_Success_Messages() throws IOException, InterruptedException {
+    public void  CTR_T87062_GATRT_15697_Verify_That_Clicking_Submit_Order_Recalls_The_Mobile_Order_And_Displays_Success_Messages() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR-T87062 GATRT_15697 [SES-25964] Verify that clicking Submit Order recalls the mobile order and displays success messages.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
@@ -2430,11 +2428,11 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Mobile"})
+    @Test(groups = { "Mobile" })
     public void CTR_T104378_GATRT_16202_DT_Mobile_Order_Not_Showing_On_FC() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR-T104378 GATRT-16202 [SES-28550]Validate that DT paid mobile order should not show on staging area on FC register");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.injectMobileOrder("storeOrder", "ProdInfo_CTR_T104378.xml");
+        page.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
         page.launchURL("FC");
         page.validateDTOrderNotRoutedToFC();
         page.launchURL("OT");
@@ -2447,7 +2445,7 @@ public class DTFunctional {
     }
 
 
-    @Test(groups = {"Screen"})
+    @Test(groups = { "Screen" })
     public void CTR_T102969_GATRT_16192_Validate_putting_one_product_of_specific_size_into_outage_does_not_affect_the_products_other_dimensions() {
         LoggerHelper.setTestName("CTR-T102969 - GATRT-16192 : Validate putting one product of specific size into outage does not affect the product's other dimensions");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2524,6 +2522,22 @@ public class DTFunctional {
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86195_GATRT_15582_Replace_Choices_For_Meal() {
+        LoggerHelper.setTestName("CTR-T86195 GATRT-15582 [SES-23252][AC#2]-Validate that crew member should be able to update /change side items for value meal using replace button(Side choice button in current POS)");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac Meal");
+        page.clickOnReplaceButtonForSides();
+        page.selectSubProductORChoices();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 
