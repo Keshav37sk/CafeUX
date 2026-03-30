@@ -1821,7 +1821,19 @@ public class FCFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.validateDaypartDisplayed("Lunch");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validateDaypartDisplayed("Lunch");
         page.selectDaypart("Breakfast");
+        page.validateDaypartDisplayed("Breakfast");
+        page.selectProduct("Egg McMuffin");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
         page.validateDaypartDisplayed("Breakfast");
     }
 

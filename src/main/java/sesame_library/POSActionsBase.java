@@ -6512,7 +6512,7 @@ public class POSActionsBase {
 
 	public void validateDaypartDisplayed(String daypart){
 
-		String actualDaypart = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesmaeUX.daypart"))), "Daypart selected");
-		commonUtils.strAssertEquals(actualDaypart, daypart, "Daypart is selected "+ actualDaypart);
+		String actualDaypart = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.daypart"))), "Daypart selected");
+		commonUtils.strAssertEquals(actualDaypart, daypart, "Daypart selected is "+ actualDaypart);
 	}
 }
