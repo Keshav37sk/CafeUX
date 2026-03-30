@@ -2575,7 +2575,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
     @Test(groups = { "Mobile" })
-    public void CTR_T99348_GATRT_16167_DT_Mobile_Order_Code_Displays_Order_Summary() throws IOException, InterruptedException {
+    public void CTR_T99348_GATRT_16167_DT_Mobile_Order_Code_Displays_Order_Summary() {
         LoggerHelper.setTestName("CTR-T99348 GATRT-16167 [SES-29445] - Next - POS DT - Validate mobile order code displays order summary");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder","ProdInfo.xml");
@@ -2591,7 +2591,7 @@ public class DTFunctional {
     }
 
     @Test(groups = { "Mobile" })
-    public void CTR_T100309_GATRT_16174_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer() throws IOException, InterruptedException {
+    public void CTR_T100309_GATRT_16174_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
         LoggerHelper.setTestName("CTR-T100309 GATRT-16174 [SES-29376] - Offer details and available items should be displayed on OT staging area when order has offer and all available items");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
