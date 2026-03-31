@@ -3603,10 +3603,10 @@ public class POSActionsBase {
 				}
 			}
 		}
-		
+
 		// Get or create the set of selected products for this category
 		Set<String> selectedInCategory = selectedProductsByCategory.computeIfAbsent(category, k -> new HashSet<>());
-		
+
 		// Filter out already selected items
 		List<String> uniqueItems = new ArrayList<>();
 		for (String item : availableItems) {
@@ -3614,7 +3614,7 @@ public class POSActionsBase {
 				uniqueItems.add(item);
 			}
 		}
-		
+
 		// Log the selection status
 		if (!uniqueItems.isEmpty()) {
 			LoggerHelper.info("Available unique items: " + uniqueItems.size() + " (already selected: " + selectedInCategory.size() + ")");
@@ -3623,7 +3623,7 @@ public class POSActionsBase {
 			selectedInCategory.clear();
 			uniqueItems = new ArrayList<>(availableItems);
 		}
-		
+
 		// If we found unique items, select a random one
 		if (!uniqueItems.isEmpty()) {
 			Random random = new Random();
@@ -6549,5 +6549,26 @@ public class POSActionsBase {
 	public void validateResetButtonDisabled() {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Reset button is visible on customization panel", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButtonDisabled"))), "Validate Reset button is in disabled state as customization is not completed", true, 0);
+	}
+	public void validateByClickingOnXButtonOnRecallOrderPage(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
+				"Confirm Finalize Order Button is present", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Click on Finalize Order");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderPopup"))),
+				"Finalize order popup is displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderClose"))), "Click on 'X' Button on finalize order popup");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))),
+				"Order Recall screen is displayed", true, 0);
+	}
+	public void validateAndConfirmCashCustomDiscount(String CustomDiscountAmount) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountCashCustom"))), "Clicked on Cash Custom discount option");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.discountsEnterDiscountAmountLabel"))),
+				"'Enter Custom Amount' label is displayed", true, 0);
+		ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.ConfirmDiscountButton"), "cursor", "auto"),
+				"Validate 'Confirm Discount' button is disabled");
+		enterNumberOnNumPad(CustomDiscountAmount);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmDiscountButton"))), "Clicked on Confirm Discount button");
+		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
+
 	}
 }
