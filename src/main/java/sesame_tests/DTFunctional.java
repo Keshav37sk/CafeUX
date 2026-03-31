@@ -2582,7 +2582,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateByClickingOnXButtonOnRecallOrderPage();
