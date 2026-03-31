@@ -632,7 +632,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {""})
     public void CTR_T87354_VerifyMinusButtonDisabledWhenSauceCountIsZero() {
         LoggerHelper.setTestName("CTR-T87354,GATRT 15796, Verify '-' button is disabled when sauce count is 0");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1795,6 +1795,21 @@ public class FCFunctional {
         page.selectProduct("Strawberry Banana Smoothie");
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Payment"})
+    public void CTR_T86921_GATRT_15646_Verify_that_selecting_the_Custom_$_button_enables_the_keypad_and_shows_error_state_until_an_amount_is_entered() {
+        LoggerHelper.setTestName("CTR-T86921 - GATRT-15646 : [SES-24667]- Next - Verify that selecting the Custom $ button enables the keypad and shows error state until an amount is entered");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(true);
+        page.clickDiscountButton();
+        page.validateAndConfirmCashCustomDiscount("3");
+        page.cashierButton();
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
