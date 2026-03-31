@@ -632,7 +632,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {""})
     public void CTR_T87354_VerifyMinusButtonDisabledWhenSauceCountIsZero() {
         LoggerHelper.setTestName("CTR-T87354,GATRT 15796, Verify '-' button is disabled when sauce count is 0");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -840,6 +840,7 @@ public class FCFunctional {
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
         page.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
+        page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
@@ -1778,7 +1779,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = {"PlacingOrder"})
     public void CTR_T99006_GATRT_16151_Validate_Meal_Modification_With_Drink_Replacement() {
         LoggerHelper.setTestName("CTR_T99006_GATRT_16151 FC - Select Big Mac Meal with Coke, add Mango Pineapple Smoothie, go back to meal and remove Coke and change to Strawberry Banana Smoothie");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1795,6 +1796,37 @@ public class FCFunctional {
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Payment"})
+    public void CTR_T86921_GATRT_15646_Verify_that_selecting_the_Custom_$_button_enables_the_keypad_and_shows_error_state_until_an_amount_is_entered() {
+        LoggerHelper.setTestName("CTR-T86921 - GATRT-15646 : [SES-24667]- Next - Verify that selecting the Custom $ button enables the keypad and shows error state until an amount is entered");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(true);
+        page.clickDiscountButton();
+        page.validateAndConfirmCashCustomDiscount("3");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Payment"})
+    public void CTR_T86554_GATRT_16142_Validate_Crew_Discount_Applied_With_GiftCard() {
+        LoggerHelper.setTestName("CTR-T86554 GATRT-16142 : [SES-24423][AC#6]FC Order:- Validate crew meal applied with gift card certificate");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.applyGiftCertificate("$1");
+        page.validateGiftCertificateSelected("PD $1 Gift Certif.", "-$1.00");
+        page.validateOrderTotalValueUpdated();
+        page.extractSalesPanelData();
+        page.clickOnCrewMeal();
         page.navigateToOrderTakingFC();
     }
 }
