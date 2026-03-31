@@ -6509,6 +6509,47 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Validate lane selection popup close button Displayed", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Clicked on close lane selection popup");
     }
+
+	public void clickContinueToPaymentButtonFC() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click Continue to Payment");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))), "Confirm Cashier button is present after clicking Continue to Payment", true, 0);
+	}
+
+	public void validateRMHCDonationPromptNotDisplayed() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationPromptMessage"))), "'Would you like to donate to RMHC?' message should not be displayed as donation was already provided", false, 0);
+	}
+
+	public void selectRMHCRoundUp() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Click RMHC Round Up");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))), "Confirm RMHC Round Up donation line item is added to order", true, 0);
+	}
+
+	public void selectRMHCFixedDonation(String amount) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.rmhcDonateButton", amount))), "Click RMHC $" + amount + " Donate");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))), "Confirm RMHC $" + amount + " donation line item is added to order", true, 0);
+	}
+
+	public void validateRMHCDonationAmountOnSalesPanel(String expectedAmount) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.rmhcDonationExpectedAmount", expectedAmount))), "Confirm RMHC donation amount $" + expectedAmount + " is displayed on sales panel", true, 0);
+	}
+
+	public void validateRMHCRoundUpDonationOnSalesPanel() {
+		panelInfo = extractSalesPanelData();
+		double total = panelInfo.getTotal();
+		String expectedTotal = String.format("%.2f", Math.ceil(total));
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.expectedOrderTotalAmount", expectedTotal))), "Confirm order total $" + expectedTotal + " is rounded up to whole dollar after RMHC Round Up", true, 0);
+	}
+
+	public void waitForRMHCDonationPromptTimeout(int timeoutSeconds) {
+		LoggerHelper.info("Waiting " + timeoutSeconds + " seconds for RMHC donation prompt to timeout and disappear");
+		commonUtils.waitForMilliseconds(timeoutSeconds * 1000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationPromptMessage"))), "RMHC donation prompt should disappear after " + timeoutSeconds + " second timeout", false, 0);
+	}
+
+	public void validateResetButtonDisabled() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Reset button is visible on customization panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButtonDisabled"))), "Validate Reset button is in disabled state as customization is not completed", true, 0);
+	}
 	public void validateByClickingOnXButtonOnRecallOrderPage(){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
 				"Confirm Finalize Order Button is present", true, 0);
@@ -6528,5 +6569,6 @@ public class POSActionsBase {
 		enterNumberOnNumPad(CustomDiscountAmount);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmDiscountButton"))), "Clicked on Confirm Discount button");
 		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
+
 	}
 }
