@@ -2640,7 +2640,7 @@ public class DTFunctional {
 
     @Test(groups = {"PlacingOrder"})
     public void CTR_T85911_GATRT_16108_Validate_Selected_Item_should_retain_after_lane_confirmation() {
-        LoggerHelper.setTestName("CTR-T85911 GATRT- 16108 [SES-23916] - Next - POS DT - Validate selected item is retained after lane confirmation ");
+        LoggerHelper.setTestName("CTR-T85911 GATRT-16108 [SES-23916] - Next - POS DT - Validate selected item is retained after lane confirmation");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectBigMac();
