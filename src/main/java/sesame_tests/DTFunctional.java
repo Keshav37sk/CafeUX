@@ -2576,6 +2576,21 @@ public class DTFunctional {
     }
 
     @Test(groups = {"Mobile"})
+    public void CTR_T87270_GATRT_15765_Validate_Finalized_Order_Popup_Is_Closed_When_Clicking_On_X_On_The_Finalize_Order_Modal() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87270 GATRT_15765 [SES-26825][AC#2] Validate finalized order popup is closed when clicking on ‘X’ on the Finalize Order modal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateByClickingOnXButtonOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
     public void CTR_T104347_GATRT_16201_Validate_that_Delivery_order_are_not_routing_to_FCorDT_MyM_order_recall_screen() {
         LoggerHelper.setTestName("CTR-T104347_GATRT-16201_Validate that Delivery order are not routing to FC/DT MyM order recall screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
