@@ -1829,4 +1829,17 @@ public class FCFunctional {
         page.clickOnCrewMeal();
         page.navigateToOrderTakingFC();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T87282_GATRT_15777_Verify_that_the_confirmation_message_includes_the_correct_order_ID() {
+        LoggerHelper.setTestName("CTR-T87282 GATRT-15777 [SES-23289] Verify that the confirmation message includes the correct order ID");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.verifyOrderIDAgainstPrevious();
+        page.navigateToOrderTakingFC();
+    }
 }
