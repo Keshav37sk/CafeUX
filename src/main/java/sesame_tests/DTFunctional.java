@@ -2648,7 +2648,7 @@ public class DTFunctional {
         page.validateRefreshIconOnMobileOrder();
         page.enterMobileCodeAndSubmitOrder("1 S Root Beer",true);
         page.submitMobileOrderAndValidate();
-        page.validateZeroPriceOfferApplied();
+        page.validateZeroPriceOfferApplied("McPlay FREE any size Soft Drink, no purchase necessary Offer Description: Valid 1x/day");
         page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();

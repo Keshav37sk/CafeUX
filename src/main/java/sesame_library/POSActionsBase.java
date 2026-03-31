@@ -6529,7 +6529,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmDiscountButton"))), "Clicked on Confirm Discount button");
 		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
 	}
-	public void validateZeroPriceOfferApplied(){
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.offerApplied"))), "Validate SalesPanel with Offer details", true, 0);
+	public void validateZeroPriceOfferApplied(String OfferName){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.offerApplied",OfferName))), "Validate SalesPanel with Offer details", true, 0);
 	}
 }
