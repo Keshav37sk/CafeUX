@@ -2638,7 +2638,20 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-
-
+    @Test(groups = { "Mobile" })
+    public void CTR_T100342_GATRT_15819_Validate_GMA_reward_orders_should_be_available_to_recall_at_DT_CS() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T100342_GATRT-15819_[SES-25962]_Validate GMA reward orders should be available to recall at DT CS");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "Zero_Price_CTR_T100342.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.validateRefreshIconOnMobileOrder();
+        page.enterMobileCodeAndSubmitOrder("1 S Root Beer",true);
+        page.submitMobileOrderAndValidate();
+        page.validateZeroPriceOfferApplied();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 }
 
