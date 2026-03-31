@@ -6530,14 +6530,10 @@ public class POSActionsBase {
 		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
 	}
 
-
 	public void clickOnMyMAndSubmitOrder(String productName) {
-
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMButton"))), "Click on My M button");
-
 		shortCode = FOEMethodHelper.getLastShortCode();
-		ActionHelper.waitForSpecifiedVisibility(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
 				"Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
 				"Clicked on mobile order code " + shortCode);

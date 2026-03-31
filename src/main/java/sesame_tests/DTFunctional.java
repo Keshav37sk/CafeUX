@@ -2638,7 +2638,6 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-
     @Test(groups = { "Mobile" })
     public void CTR_T87093_GATRT_15705_Validate_Mobile_Order_Preview_Is_Displayed_With_Order_Details_On_Mobile_Order_Screen_Single_Column() throws IOException, InterruptedException {
         LoggerHelper.setTestName("CTR-T87093 GATRT-15705 [SES-26060][AC#1] Validate mobile order preview is displayed with order details on the Mobile Order screen - Single Column");
