@@ -314,7 +314,8 @@ public class POSActionsBase {
 
 			LoggerHelper.info("Clearing orders from OT");
 			// Clearing the orders in Recall Screen
-			navigateToOrderRecall();
+			launchURL("CS");
+            navigateToOrderRecall();
 			List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			while (allLocators.size() > 0) {
 				ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");

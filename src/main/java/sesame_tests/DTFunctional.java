@@ -2638,6 +2638,21 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups={"PlacingOrder"})
+    public void CTR_T1234_OT_CS_Separate_Login(){
+        LoggerHelper.setTestName("CTR-T100309 GATRT-16174 [SES-29376] - Offer details and available items should be displayed on OT staging area when order has offer and all available items");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.launchURL("CS");
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+
+    }
+
 
 
 }
