@@ -6646,4 +6646,74 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
 				"Clicked on Confirm Mobile Order Button");
 	}
+
+	/**
+	 * Validates if a specific category is visible or hidden based on daypart configuration
+	 *
+	 * @param category The category name to validate (e.g., "Drinks", "Dessert")
+	 * @param isVisible Expected visibility state - true if should be visible, false if should be hidden
+	 */
+	public void validateCategoryVisible(String category, boolean isVisible) {
+		if (isVisible) {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
+					"Confirm " + category + " button is present", true, 3000); LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + isVisible);
+		} else {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
+					"Confirm " + category + " button is present", false, 3000); LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + isVisible);
+		}
+	}
+
+	/**
+	 * Helper method to get the product count for the currently selected daypart
+	 *
+	 * @return The number of products visible in the current daypart
+	 */
+	private int getProductCountForCurrentDaypart() {
+		Locator productLocators = page.getByLocator(prop.getProperty("sesameUX.productButtons"));
+		int count = productLocators.count();
+		return count;
+	}
+
+	/**
+	 * Validates that product count remains consistent when toggling between dayparts
+	 *
+	 * @param daypart1 First daypart to validate (e.g., "Breakfast")
+	 * @param daypart2 Second daypart to validate (e.g., "Lunch")
+	 */
+	public void validateProductCountConsistencyBetweenDayparts(String daypart1, String daypart2) {
+		LoggerHelper.info("Validating product count consistency between " + daypart1 + " and " + daypart2);
+		selectDaypart(daypart1);
+		int productCountDaypart1 = getProductCountForCurrentDaypart();
+		LoggerHelper.info("Product count for " + daypart1 + ": " + productCountDaypart1);
+
+		// Select second daypart and get product count
+		selectDaypart(daypart2);
+		int productCountDaypart2 = getProductCountForCurrentDaypart();
+		LoggerHelper.info("Product count for " + daypart2 + ": " + productCountDaypart2);
+
+		// Switch back to first daypart and verify count hasn't changed
+		selectDaypart(daypart1);
+		int productCountDaypart1Again = getProductCountForCurrentDaypart();
+		LoggerHelper.info("Product count for " + daypart1 + " (after toggle): " + productCountDaypart1Again);
+
+		// Validate counts remain consistent
+		if (productCountDaypart1 == productCountDaypart1Again) {
+			LoggerHelper.info("✓ Product count for " + daypart1 + " remained consistent: " + productCountDaypart1);
+		} else {
+			LoggerHelper.error("✗ Product count changed for " + daypart1 + ": " +
+					productCountDaypart1 + " vs " + productCountDaypart1Again);
+		}
+
+		// Switch back to second daypart and verify
+		selectDaypart(daypart2);
+		int productCountDaypart2Again = getProductCountForCurrentDaypart();
+		LoggerHelper.info("Product count for " + daypart2 + " (after toggle): " + productCountDaypart2Again);
+
+		if (productCountDaypart2 == productCountDaypart2Again) {
+			LoggerHelper.info("✓ Product count for " + daypart2 + " remained consistent: " + productCountDaypart2);
+		} else {
+			LoggerHelper.error("✗ Product count changed for " + daypart2 + ": " +
+					productCountDaypart2 + " vs " + productCountDaypart2Again);
+		}
+	}
 }
