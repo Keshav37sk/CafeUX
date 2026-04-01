@@ -6656,11 +6656,14 @@ public class POSActionsBase {
 	public void validateCategoryVisible(String category, boolean isVisible) {
 		if (isVisible) {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
-					"Confirm " + category + " button is present", true, 3000); LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + isVisible);
+					"Confirm " + category + " button is present", true, 3000);
+			LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + isVisible);
 		} else {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
-					"Confirm " + category + " button is present", false, 3000); LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + isVisible);
+					"Confirm " + category + " button is not present", false, 3000);
+			LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + button is not present)")
 		}
+
 	}
 
 	/**
