@@ -2697,6 +2697,26 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"Screen"})
+    public void CTR_T85914_SES_23291_Validate_Categories_Displayed_Based_On_Selected_Day_Part() {
+        LoggerHelper.setTestName("CTR-T85914 [SES-23291]- Validate that categories are displayed based on the selected day part and the products configured for that day part");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Breakfast");
+        page.validateDaypartDisplayed("Breakfast");
+        page.validateCategoryVisible("Drinks", true);
+        page.validateCategoryVisible("Dessert", false);
+        page.selectDaypart("Lunch");
+        page.validateDaypartDisplayed("Lunch");
+        page.validateProductCountConsistencyBetweenDayparts("Breakfast", "Lunch");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
     @Test(groups = {"PlacingOrder"})
     public void CTR_T99041_GATRT_16153_Validate_Selecting_Item_Quantities_Using_Quantity_Shortcut_Bar() {
