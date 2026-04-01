@@ -6629,7 +6629,7 @@ public class POSActionsBase {
 
 	public void removeItemFromChoice(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.removeItemFromChoice", productName))), "Clicked on remove button for " + productName);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeDrinkButton"))), "Clicked on remove drink button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mealChoiceWithClearButton"))), "Clicked Clear 'X' button");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectYourDrinkMsg"))), "Select Drink Message is present", true, 0);
 	}
 }
