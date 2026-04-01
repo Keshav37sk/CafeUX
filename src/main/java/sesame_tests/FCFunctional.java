@@ -1816,7 +1816,7 @@ public class FCFunctional {
 
     @Test(groups = {"Payment"})
     public void CTR_T86554_GATRT_16142_Validate_Crew_Discount_Applied_With_GiftCard() {
-        LoggerHelper.setTestName("CTR-T86554 GATRT-16142 : [SES-24423][AC#6]FC Order:- Validate crew meal applied with gift card certificate");
+        LoggerHelper.setTestName("CTR-T86554 GATRT-16142 [SES-24423] FC:- Validate crew meal applied with gift card certificate");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
@@ -1918,4 +1918,23 @@ public class FCFunctional {
         page.validateDaypartDisplayed("Breakfast");
     }
 
+
+    @Test(groups = {"Payment"})
+    public void CTR_T86539_GATRT_16135_Validate_ManagerMeal_Discount_IsCombined_With_GiftCertificate() {
+        LoggerHelper.setTestName("CTR-T86539 GATRT-16135 : [SES-24223]- Next - Front Counter - Validate manager meal discount is combined with Gift Certificate");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.clickOnManagerMeal();
+        page.applyGiftCertificate("$1");
+        page.validateGiftCertificateSelected("PD $1 Gift Certif.", "-$1.00");
+        page.validateOrderTotalValueUpdated();
+        page.extractSalesPanelData();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validatePreviousOrderDiscountInfo("Manager Meal");
+    }
 }
