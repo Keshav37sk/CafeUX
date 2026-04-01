@@ -2638,6 +2638,45 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"Customization"})
+    public void CTR_T85902_GATRT_16107_Validate_Reset_Button_Disabled_Until_Customization_Completed() {
+        LoggerHelper.setTestName("CTR-T85902 GATRT-16107 [SES-23105][AC#1,AC#2] Validate that reset button should be disabled until customization is completed");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateResetButtonDisabled();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T99041_GATRT_16153_Validate_Selecting_Item_Quantities_Using_Quantity_Shortcut_Bar() {
+        LoggerHelper.setTestName("CTR-T99041 [SES-27249] GATRT-16153 - Next - POS DT - Validate selecting item quantities using the Quantity shortcut bar");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("2");
+        page.selectBigMac();
+        page.validateQuantityResetAfterProductSelection();
+        page.productQuantity("3");
+        page.selectQuarterPounderWithCheese();
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProductFromOrderItemList("Big Mac");
+        page.validateProductCountUpdated("Big Mac", "2");
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        page.validateProductCountUpdated("Quarter Pounder with Cheese", "3");
+        page.validateQuantityResetAfterProductSelection();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
     @Test(groups = { "Screen" })
     public void CTR_T86477_GATRT_15608_Validate_that_pressing_anywhere_on_an_item_row_navigates_to_the_editpage_for_that_item_and_displays_the_Customize_section() {
         LoggerHelper.setTestName("CTR-T86477 GATRT-15608 [SES-24056]  Validate that pressing anywhere on an item row navigates to the edit page for that item and displays the Customize section");
