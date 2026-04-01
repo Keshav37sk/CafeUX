@@ -2728,7 +2728,7 @@ public class DTFunctional {
 
     @Test(groups = { "PlacingOrder" })
     public void CTR_T86143_GATRT_15572_Validate_Remove_Multiple_Items() {
-        LoggerHelper.setTestName("CTR-T86477 GATRT-15608 [SES-23795] [AC#3]- Next - POS DT - Validate crew member is able to remove multiple items individually");
+        LoggerHelper.setTestName("CTR-T86143 GATRT-15572 [SES-23795] [AC#3]- Next - POS DT - Validate crew member is able to remove multiple items individually");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
