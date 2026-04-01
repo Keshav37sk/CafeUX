@@ -6690,7 +6690,7 @@ public class POSActionsBase {
 		} else {
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
 					"Confirm " + category + " button is not present", false, 3000);
-			LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + button is not present)")
+			LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + "button is not present)");
 		}
 
 	}
