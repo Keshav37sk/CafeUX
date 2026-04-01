@@ -2739,5 +2739,44 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86143_GATRT_15572_Validate_Remove_Multiple_Items() {
+        LoggerHelper.setTestName("CTR-T86143 GATRT-15572 [SES-23795] [AC#3]- Next - POS DT - Validate crew member is able to remove multiple items individually");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickMakeAMeal();
+        page.validateCustomizeSectionDisplayed();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.selectProduct("Vanilla Shake");
+        //TODO: Step 4 mentioned About Surcharge Validation but Functionality is yet to implement
+        page.selectProductFromOrderItemList("Vanilla Shake");
+        page.voidItem("Vanilla Shake");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.voidItem("Big Mac");
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = { "Mobile" })
+    public void CTR_T102498_GATRT_16186_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
+        LoggerHelper.setTestName("CTR-T102498 GATRT-16186 [SES-20926] - Validate offer details and product prices display correctly on Order Recall screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","CTR_102498_ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("S Root Beer", true);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 }
 
