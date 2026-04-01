@@ -6614,9 +6614,10 @@ public class POSActionsBase {
 				"Customize section selected is displayed", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Clicked on Customize section on the sales panel");
 	}
-
+	public void validateZeroPriceOfferApplied(String OfferName){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.offerApplied",OfferName))), "Validate SalesPanel with Offer details", true, 0);
+	}
 	public void validateDaypartDisplayed(String daypart){
-
 		String actualDaypart = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.daypart"))), "Daypart selected");
 		commonUtils.strAssertEquals(actualDaypart, daypart, "Daypart selected is "+ actualDaypart);
 	}
@@ -6624,4 +6625,5 @@ public class POSActionsBase {
 	public void validateLaneNotSelected(){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is visible. So No Lane is selected", true, 0);
 
-	}}
+	}
+}
