@@ -17,6 +17,8 @@ import java.util.Objects;
 import java.util.Properties;
 import java.util.Random;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.json.JSONObject;
 import org.slf4j.Logger;
@@ -6509,6 +6511,47 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Validate lane selection popup close button Displayed", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Clicked on close lane selection popup");
     }
+
+	public void clickContinueToPaymentButtonFC() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click Continue to Payment");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))), "Confirm Cashier button is present after clicking Continue to Payment", true, 0);
+	}
+
+	public void validateRMHCDonationPromptNotDisplayed() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationPromptMessage"))), "'Would you like to donate to RMHC?' message should not be displayed as donation was already provided", false, 0);
+	}
+
+	public void selectRMHCRoundUp() {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Click RMHC Round Up");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))), "Confirm RMHC Round Up donation line item is added to order", true, 0);
+	}
+
+	public void selectRMHCFixedDonation(String amount) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.rmhcDonateButton", amount))), "Click RMHC $" + amount + " Donate");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))), "Confirm RMHC $" + amount + " donation line item is added to order", true, 0);
+	}
+
+	public void validateRMHCDonationAmountOnSalesPanel(String expectedAmount) {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.rmhcDonationExpectedAmount", expectedAmount))), "Confirm RMHC donation amount $" + expectedAmount + " is displayed on sales panel", true, 0);
+	}
+
+	public void validateRMHCRoundUpDonationOnSalesPanel() {
+		panelInfo = extractSalesPanelData();
+		double total = panelInfo.getTotal();
+		String expectedTotal = String.format("%.2f", Math.ceil(total));
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.expectedOrderTotalAmount", expectedTotal))), "Confirm order total $" + expectedTotal + " is rounded up to whole dollar after RMHC Round Up", true, 0);
+	}
+
+	public void waitForRMHCDonationPromptTimeout(int timeoutSeconds) {
+		LoggerHelper.info("Waiting " + timeoutSeconds + " seconds for RMHC donation prompt to timeout and disappear");
+		commonUtils.waitForMilliseconds(timeoutSeconds * 1000);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationPromptMessage"))), "RMHC donation prompt should disappear after " + timeoutSeconds + " second timeout", false, 0);
+	}
+
+	public void validateResetButtonDisabled() {
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Reset button is visible on customization panel", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButtonDisabled"))), "Validate Reset button is in disabled state as customization is not completed", true, 0);
+	}
 	public void validateByClickingOnXButtonOnRecallOrderPage(){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
 				"Confirm Finalize Order Button is present", true, 0);
@@ -6528,6 +6571,44 @@ public class POSActionsBase {
 		enterNumberOnNumPad(CustomDiscountAmount);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmDiscountButton"))), "Clicked on Confirm Discount button");
 		posOps.managerAuthentication("pos.reductionLimitReachedAlert", "pos.managerPwdMsg");
+
+	}
+
+	private String extractOrderNumber(String text) {
+		if (text == null) return null;
+		Matcher m = Pattern.compile("#\\s*(\\d+)").matcher(text);
+		return m.find() ? m.group(1) : null; // e.g. "06"
+	}
+
+	public void verifyOrderIDAgainstPrevious() {
+		commonUtils.waitForMilliseconds(3000); // wait for order submitted message to appear
+		if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
+			LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
+					+ " is correctly displayed as the submitted order status on the screen after submitting the order");
+			String orderID = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg"))), "Fetch the Order ID from the submit order popup");
+			navigateToOrderTakingFC();
+			LoggerHelper.info("Extracted Order Number from submit order popup: " + orderID);
+			// Wait until the Previous Order section becomes visible
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+					"Previous Order Section is visible", true, 2000);
+			// Extract the Previous Order ID from the Previous Order section
+			String previousOrderID = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderID"))), "Fetch the Previous Order ID from the previous order section");
+			// Extract only the order number from both strings (removes prefix/labels if any)
+			String OrderNumber = extractOrderNumber(orderID);
+			String previousOrderNumber =extractOrderNumber(previousOrderID);
+			// Compare both extracted order numbers and validate they
+			CommonUtils.strAssertEquals(OrderNumber, previousOrderNumber, "Validate that the Order ID from the submit order popup matches the Previous Order ID from the previous order section");
+			// Log success message when both Order IDs match
+			LoggerHelper.info("Order ID from submit order popup: " + orderID + " matches Previous Order ID: " + previousOrderID + " from the previous order section, validation passed");
+		} else {
+			// Log error if the submitted order confirmation popup did not appear
+			LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+		}
+	}
+	public void validateCustomizeSectionDisplayed(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),
+				"Customize section selected is displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Clicked on Customize section on the sales panel");
 	}
 	public void validateZeroPriceOfferApplied(String OfferName){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.offerApplied",OfferName))), "Validate SalesPanel with Offer details", true, 0);
