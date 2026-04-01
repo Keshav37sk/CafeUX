@@ -2638,6 +2638,21 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "Mobile" })
+    public void CTR_T100342_GATRT_15819_Validate_zero_price_offer_applied_for_GMA_reward_orders_at_DT_CS() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T100342_GATRT-15819_[SES-25962]_Validate zero-price offer applied for GMA reward orders at DT CS");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "Zero_Price_CTR_T100342.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.validateRefreshIconOnMobileOrder();
+        page.enterMobileCodeAndSubmitOrder("1 S Root Beer",true);
+        page.submitMobileOrderAndValidate();
+        page.validateZeroPriceOfferApplied("McPlay FREE any size Soft Drink, no purchase necessary Offer Description: Valid 1x/day");
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
     @Test(groups = {"Customization"})
     public void CTR_T85902_GATRT_16107_Validate_Reset_Button_Disabled_Until_Customization_Completed() {
         LoggerHelper.setTestName("CTR-T85902 GATRT-16107 [SES-23105][AC#1,AC#2] Validate that reset button should be disabled until customization is completed");
@@ -2651,6 +2666,22 @@ public class DTFunctional {
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T85911_GATRT_16108_Validate_Selected_Item_Should_Retain_After_Lane_Confirmation() {
+        LoggerHelper.setTestName("CTR-T85911 GATRT-16108 [SES-23916] - Next - POS DT - Validate selected item is retained after lane confirmation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectBigMac();
+        page.validateLaneSelectionPopUp();
+        page.selectLaneFromPopUpWindow("Lane1");
+        page.selectProduct("Quarter Pounder with Cheese");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+        page.validateLaneNotSelected();
     }
 
     @Test(groups = {"PlacingOrder"})

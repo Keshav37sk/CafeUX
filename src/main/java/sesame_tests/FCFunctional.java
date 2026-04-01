@@ -1895,4 +1895,27 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T85913_GATRT_16109_Validate_Daypart_Sections_Displays_Lunch_And_Breakfast_Menu() {
+        LoggerHelper.setTestName("CTR_T85913_GATRT_16109 [SES-23291][AC#1] - Validate that the daypart section displays two categories: Breakfast and Lunch.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateDaypartDisplayed("Lunch");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validateDaypartDisplayed("Lunch");
+        page.selectDaypart("Breakfast");
+        page.validateDaypartDisplayed("Breakfast");
+        page.selectProduct("Egg McMuffin");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validateDaypartDisplayed("Breakfast");
+    }
+
 }
