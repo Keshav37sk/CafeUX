@@ -6622,10 +6622,9 @@ public class POSActionsBase {
 		commonUtils.strAssertEquals(actualDaypart, daypart, "Daypart selected is "+ actualDaypart);
 	}
 
-	public void validateLaneNotSelected(){
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is visible. So No Lane is selected", true, 0);
-	}
-
+	public void validateLaneNotSelected() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is visible. So No Lane is selected", true, 0);
+    }
     /* Validates that when multiple orders are present in the order recall screen, clicking "Continue to Payment" for each order successfully finalizes them one by one without errors, until all orders are finalized and no more "Continue to Payment" buttons are visible.
      * This method iteratively clicks on the "Continue to Payment" button for each order in the order recall screen, confirms the finalize order pop-up for each, and checks that the order is removed from the recall list after finalization.
      * It ensures that the system can handle multiple orders in the recall screen and that the finalize order process works correctly for each order without leaving any orders unfinalized
@@ -6650,4 +6649,24 @@ public class POSActionsBase {
             allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
         }
     }
+
+	public void clickOnMyMAndSubmitOrder(String productName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMButton"))), "Click on My M button");
+		shortCode = FOEMethodHelper.getLastShortCode();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Clicked on mobile order code " + shortCode);
+		String customerName = "Test";
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", customerName))),
+				"Confirm Mobile Order Customer Name is displayed", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", shortCode))),
+				"Confirm 4 Digit Mobile Order Number is displayed", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", productName))),
+				"Confirm Product Name is displayed", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+				"Confirm Mobile Order Button is visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+				"Clicked on Confirm Mobile Order Button");
+	}
 }
