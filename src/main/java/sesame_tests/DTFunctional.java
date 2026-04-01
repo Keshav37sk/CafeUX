@@ -2725,5 +2725,31 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86143_GATRT_15572_Validate_Remove_Multiple_Item() {
+        LoggerHelper.setTestName("CTR-T86477 GATRT-15608 [SES-23795] [AC#3]- Next - POS DT - Validate crew member is able to remove multiple items individually");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickMakeAMeal();
+        page.validateCustomizeSectionDisplayed();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.selectProduct("Vanilla Shake");
+        //TODO: Step 4 mentioned About Surcharge Validation but Functionality is yet to implement
+        page.selectProductFromOrderItemList("Vanilla Shake");
+        page.voidItem("Vanilla Shake");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.voidItem("Big Mac");
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
