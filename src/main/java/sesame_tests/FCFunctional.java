@@ -840,6 +840,7 @@ public class FCFunctional {
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
         page.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
+        page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
@@ -1778,7 +1779,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = {"PlacingOrder"})
     public void CTR_T99006_GATRT_16151_Validate_Meal_Modification_With_Drink_Replacement() {
         LoggerHelper.setTestName("CTR_T99006_GATRT_16151 FC - Select Big Mac Meal with Coke, add Mango Pineapple Smoothie, go back to meal and remove Coke and change to Strawberry Banana Smoothie");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1794,6 +1795,103 @@ public class FCFunctional {
         page.selectProduct("Strawberry Banana Smoothie");
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Payment"})
+    public void CTR_T86921_GATRT_15646_Verify_that_selecting_the_Custom_$_button_enables_the_keypad_and_shows_error_state_until_an_amount_is_entered() {
+        LoggerHelper.setTestName("CTR-T86921 - GATRT-15646 : [SES-24667]- Next - Verify that selecting the Custom $ button enables the keypad and shows error state until an amount is entered");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(true);
+        page.clickDiscountButton();
+        page.validateAndConfirmCashCustomDiscount("3");
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Payment"})
+    public void CTR_T86554_GATRT_16142_Validate_Crew_Discount_Applied_With_GiftCard() {
+        LoggerHelper.setTestName("CTR-T86554 GATRT-16142 : [SES-24423][AC#6]FC Order:- Validate crew meal applied with gift card certificate");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.applyGiftCertificate("$1");
+        page.validateGiftCertificateSelected("PD $1 Gift Certif.", "-$1.00");
+        page.validateOrderTotalValueUpdated();
+        page.extractSalesPanelData();
+        page.clickOnCrewMeal();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T87282_GATRT_15777_Verify_that_the_confirmation_message_includes_the_correct_order_ID() {
+        LoggerHelper.setTestName("CTR-T87282 GATRT-15777 [SES-23289] Verify that the confirmation message includes the correct order ID");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.verifyOrderIDAgainstPrevious();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86482_GATRT_16124_Validate_RMHC_Message_Display_And_Timeout_FC() {
+        LoggerHelper.setTestName("CTR-T86482 GATRT-16124 [SES-24129][AC#1 and AC#2] Validate RMHC message should display in dynamic feedback bar and disappear after timeout");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.clickContinueToPaymentButtonFC();
+        page.cashierButton();
+        page.waitForRMHCDonationPromptTimeout(30);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86483_GATRT_16125_Validate_Sales_Panel_RMHC_Fixed_Amount_And_RoundUp_FC() {
+        LoggerHelper.setTestName("CTR-T86483 GATRT-16125 [SES-24129][AC#3 and AC#4] Validate the sales panel when fixed amount or round up option selected from RMHC donation options");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.clickContinueToPaymentButtonFC();
+        page.cashierButton();
+        page.selectRMHCFixedDonation("1");
+        page.validateRMHCDonationAmountOnSalesPanel("1.00");
+        page.validateRMHCDonationPromptNotDisplayed();
+        page.selectRMHCRoundUp();
+        page.validateRMHCRoundUpDonationOnSalesPanel();
+        page.validateRMHCDonationPromptNotDisplayed();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86484_GATRT_16126_Validate_RMHC_Donation_Retained_When_Modifying_Order_FC() {
+        LoggerHelper.setTestName("CTR-T86484 GATRT-16126 [SES-24129][AC#5] Validate that the previously added RMHC donation line item is retained when modifying an order that includes an RMHC donation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(true);
+        page.validateRMHCDonationOnSalesPanel();
+        page.clickOrderHeaderMenuButton();
+        page.clickEditOrderButton();
+        page.selectQuarterPounderWithCheese();
+        page.clickContinueToPaymentButtonFC();
+        page.validateRMHCDonationPromptNotDisplayed();
+        page.validateRMHCDonationOnSalesPanel();
+        page.cashierButton();
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }

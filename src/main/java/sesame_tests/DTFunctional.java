@@ -1316,7 +1316,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1456,7 +1456,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.validateRefreshIconOnMobileOrder();
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1841,7 +1841,7 @@ public class DTFunctional {
         page.clickEnterMobileLoyaltyCodeButton();
         page.enterInvalidLoyaltyCode("1234");
         page.validateInvalidLoyaltyCodeErrorMessage();
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -1990,7 +1990,7 @@ public class DTFunctional {
 		page.injectMobileOrder("storeOrder", "ProdInfo.xml");
 		page.launchURL("OT");
 		page.selectLane("Lane 1");
-		page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+		page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
 		page.submitMobileOrderAndValidate();
 		page.navigateToOrderRecall();
 		page.validateCancelOrderOnRecallOrderPage();
@@ -2199,7 +2199,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -2365,7 +2365,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectMultiOrder();
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -2380,7 +2380,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.validateMobileOrderSubmittedMsg();
         page.navigateToOrderRecall();
@@ -2437,7 +2437,7 @@ public class DTFunctional {
         page.validateDTOrderNotRoutedToFC();
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("S Root Beer");
+        page.enterMobileCodeAndSubmitOrder("S Root Beer", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
@@ -2494,7 +2494,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
         page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
@@ -2518,7 +2518,7 @@ public class DTFunctional {
         page.selectLane("Lane 2");
         page.clickMyMMenuButton();
         page.closeLoyaltyCodePopup();
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
@@ -2548,7 +2548,7 @@ public class DTFunctional {
         page.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
         page.launchURL("OT");
         page.selectLane("Lane 2");
-        page.enterMobileCodeAndSubmitOrder("M Coke");
+        page.enterMobileCodeAndSubmitOrder("M Coke", false);
         page.submitMobileOrderAndValidate();
         page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
@@ -2571,6 +2571,126 @@ public class DTFunctional {
         page.tenderScreenDiscountUI();
         page.addAmountOrPercentDiscount("Percent_10");
         page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void CTR_T87270_GATRT_15765_Validate_Finalized_Order_Popup_Is_Closed_When_Clicking_On_X_On_The_Finalize_Order_Modal() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87270 GATRT_15765 [SES-26825][AC#2] Validate finalized order popup is closed when clicking on ‘X’ on the Finalize Order modal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.validateByClickingOnXButtonOnRecallOrderPage();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void CTR_T104347_GATRT_16201_Validate_that_Delivery_order_are_not_routing_to_FCorDT_MyM_order_recall_screen() {
+        LoggerHelper.setTestName("CTR-T104347_GATRT-16201_Validate that Delivery order are not routing to FC/DT MyM order recall screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfoDeliveryOrder.xml");
+        page.launchURL("OT");
+        page.clickEnterMobileOrLoyaltyCodeButton();
+        page.validateLaneSelectionPopUp();
+        page.selectLaneFromPopUpWindow("Lane1");
+        page.validateRecalledMobileOrder();
+        page.closeLoyaltyCodePopupFromTenderScreen();
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = { "Mobile" })
+    public void CTR_T99348_GATRT_16167_DT_Mobile_Order_Code_Displays_Order_Summary() {
+        LoggerHelper.setTestName("CTR-T99348 GATRT-16167 [SES-29445] - Next - POS DT - Validate mobile order code displays order summary");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo.xml");
+        page.launchURL("FC");
+        page.validateDTOrderNotRoutedToFC();
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Mobile" })
+    public void CTR_T100309_GATRT_16174_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
+        LoggerHelper.setTestName("CTR-T100309 GATRT-16174 [SES-29376] - Offer details and available items should be displayed on OT staging area when order has offer and all available items");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("S Root Beer", true);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T85902_GATRT_16107_Validate_Reset_Button_Disabled_Until_Customization_Completed() {
+        LoggerHelper.setTestName("CTR-T85902 GATRT-16107 [SES-23105][AC#1,AC#2] Validate that reset button should be disabled until customization is completed");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateResetButtonDisabled();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T99041_GATRT_16153_Validate_Selecting_Item_Quantities_Using_Quantity_Shortcut_Bar() {
+        LoggerHelper.setTestName("CTR-T99041 [SES-27249] GATRT-16153 - Next - POS DT - Validate selecting item quantities using the Quantity shortcut bar");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("2");
+        page.selectBigMac();
+        page.validateQuantityResetAfterProductSelection();
+        page.productQuantity("3");
+        page.selectQuarterPounderWithCheese();
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProductFromOrderItemList("Big Mac");
+        page.validateProductCountUpdated("Big Mac", "2");
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        page.validateProductCountUpdated("Quarter Pounder with Cheese", "3");
+        page.validateQuantityResetAfterProductSelection();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = { "Screen" })
+    public void CTR_T86477_GATRT_15608_Validate_that_pressing_anywhere_on_an_item_row_navigates_to_the_editpage_for_that_item_and_displays_the_Customize_section() {
+        LoggerHelper.setTestName("CTR-T86477 GATRT-15608 [SES-24056]  Validate that pressing anywhere on an item row navigates to the edit page for that item and displays the Customize section");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickMakeAMeal();
+        page.validateCustomizeSectionDisplayed();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
