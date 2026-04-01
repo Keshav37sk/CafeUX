@@ -2743,7 +2743,7 @@ public class DTFunctional {
         page.selectContinueToPaymentDT();
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
-        page.removeItemFromChoice("Medium Coke");
+        page.removeMealItemFromChoice("Medium Coke");
         page.selectProduct("Sprite");
         page.continueToPayementAndConfirm(false);
         page.payWithExactCash();
