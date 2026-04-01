@@ -1830,6 +1830,19 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T87282_GATRT_15777_Verify_that_the_confirmation_message_includes_the_correct_order_ID() {
+        LoggerHelper.setTestName("CTR-T87282 GATRT-15777 [SES-23289] Verify that the confirmation message includes the correct order ID");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.verifyOrderIDAgainstPrevious();
+        page.navigateToOrderTakingFC();
+    }
+
     @Test(groups = { "PlacingOrder" })
     public void CTR_T86482_GATRT_16124_Validate_RMHC_Message_Display_And_Timeout_FC() {
         LoggerHelper.setTestName("CTR-T86482 GATRT-16124 [SES-24129][AC#1 and AC#2] Validate RMHC message should display in dynamic feedback bar and disappear after timeout");
