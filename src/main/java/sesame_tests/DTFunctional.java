@@ -83,7 +83,7 @@ public class DTFunctional {
         page.selectChocolateMilk();
         page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
        // page.navigateToOrderTakingDT();
@@ -100,7 +100,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -138,7 +138,7 @@ public class DTFunctional {
         page.selectProduct("Ketchup Packet", "Other", "Lunch", "30");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
 //        cleanTest();
     }
 
@@ -151,13 +151,13 @@ public class DTFunctional {
         page.selectProduct("Hot Fudge Sundae", "Sweets");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.addCoupon("Coupon A");
         page.addCoupon("Coupon A");
         page.cashierButton();
         page.payWithExactCash();
-        // page.navigateToOrderTakingDT();
+       // page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Payment"})
@@ -169,7 +169,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        ////page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.addCoupon("Coupon B");
         page.addCoupon("Coupon B");
@@ -188,7 +188,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac Meal");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.addCoupon("Coupon C");
         page.addCoupon("Coupon C");
@@ -206,7 +206,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac Meal");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.addCoupon("Coupon D");
         page.addCoupon("Coupon D");
@@ -224,7 +224,7 @@ public class DTFunctional {
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "2");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.addCoupon("Coupon E");
         page.addCoupon("Coupon E");
@@ -244,7 +244,7 @@ public class DTFunctional {
         page.selectProduct("Minute Maid Orange Juice", "Drinks");
         page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -262,7 +262,7 @@ public class DTFunctional {
         page.selectCustomization("Item", "No", "NO", "Mac Sauce", "Salt");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -280,7 +280,7 @@ public class DTFunctional {
         page.selectCustomization("Item", "Sub", "SUB", "Substitute Regular Bun", "Substitute Mayonnaise");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -298,7 +298,7 @@ public class DTFunctional {
         page.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -322,7 +322,7 @@ public class DTFunctional {
         page.selectProductWithoutSubProductORChoices("Americano");
         page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -337,7 +337,7 @@ public class DTFunctional {
         page.selectBigMac();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
         page.selectModifyOrderDTOnOrderRecall();
         page.continueToPayementAndConfirm(false);
@@ -356,7 +356,7 @@ public class DTFunctional {
         page.makeMeal();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -372,7 +372,7 @@ public class DTFunctional {
         page.selectProduct("13 Cookie Tote");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -392,7 +392,7 @@ public class DTFunctional {
         page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -414,7 +414,7 @@ public class DTFunctional {
         page.kvsValidateGeneralInformation("OT", "DTR", "Stored");
         page.kvsValidateGeneralInformation("OT", "DTP", "Stored");
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.kvsValidateGeneralInformation("OT", "MFY1", "Paid");
@@ -445,7 +445,7 @@ public class DTFunctional {
         page.navigateToPagePreferences();
         page.showPriceToggle("OFF");
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -465,7 +465,7 @@ public class DTFunctional {
         page.selectHappyMealDrink("DASANI Bottled Water");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -487,7 +487,7 @@ public class DTFunctional {
         page.validateMcPickPromotionWithCustomization("McPick 2 for $5", "NO Pickle", "Big Mac", 2);
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -502,7 +502,7 @@ public class DTFunctional {
         page.selectProduct("1 Cookie");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -522,7 +522,7 @@ public class DTFunctional {
         page.selectFlavor("French Vanilla Syrup");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -542,7 +542,7 @@ public class DTFunctional {
         page.selectCustomization("Item", "Add", "ADD", "Sugar");
         page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -562,7 +562,7 @@ public class DTFunctional {
         page.selectCustomization("Item", "Add", "EXTRA", "Caramel Syrup");
         page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -579,7 +579,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -599,7 +599,7 @@ public class DTFunctional {
         page.selectCustomization("Item", "Add", "ADD", "2 Half Strips Bacon");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -615,7 +615,7 @@ public class DTFunctional {
         page.selectProduct("10 pc. Chicken McNuggets");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -633,7 +633,7 @@ public class DTFunctional {
         page.callManagerAuthentication("authenticationHALOHILO");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
     }
 
@@ -648,7 +648,7 @@ public class DTFunctional {
         page.validateCustomizationPanel("Add", true, true, true, true);
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectModifyOrderDTOnOrderRecall();
         page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
         page.extractSalesPanelData();
@@ -676,7 +676,7 @@ public class DTFunctional {
         page.validateMcPickPromotionStructure("McPick 2 for $5");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -691,7 +691,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.clickBackArrowButton();
         page.orderRecallScreenUIValidation();
@@ -713,7 +713,7 @@ public class DTFunctional {
         page.voidItem("Quarter Pounder with Cheese", "1");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -738,7 +738,7 @@ public class DTFunctional {
         page.selectNoSauceOption();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -760,7 +760,7 @@ public class DTFunctional {
         page.clickResetButton();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -778,7 +778,7 @@ public class DTFunctional {
         page.completeMissingMealItems("Coke");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -795,7 +795,7 @@ public class DTFunctional {
         page.incrementStepperValidationCustomization("3 Half Strips Bacon", "ADD", "2");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -812,7 +812,7 @@ public class DTFunctional {
         page.decrementStepperValidationCustomization("3 Half Strips Bacon", "ADD");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -831,7 +831,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -864,7 +864,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac Meal");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.addAmountOrPercentDiscount("Cash_Custom", "10");
         page.cashierButton();
@@ -893,7 +893,7 @@ public class DTFunctional {
         page.voidItem("Vanilla Shake");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.addAmountOrPercentDiscount("Cash_Custom", "10");
         page.cashierButton();
@@ -923,7 +923,7 @@ public class DTFunctional {
         page.validateSubmitMultiOrderButtonOnSalesPanelFooter();
         page.validateMultiOrderSubmissionAlert();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.checkOrderIncludeSlashMultiOrder();
         // page.navigateToOrderTakingDT();
     }
@@ -940,12 +940,12 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectModifyOrderDTOnOrderRecall();
         page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
         page.continueToPayementAndConfirm(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -964,7 +964,7 @@ public class DTFunctional {
         page.validateAddButtonRemainsSelected();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -985,7 +985,7 @@ public class DTFunctional {
         page.selectFlavor("Plain");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1001,7 +1001,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
@@ -1024,7 +1024,7 @@ public class DTFunctional {
         page.selectHappyMealDrink("DASANI Bottled Water");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1040,7 +1040,7 @@ public class DTFunctional {
         page.validateSizesOnCustomizationPanel();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1060,7 +1060,7 @@ public class DTFunctional {
         page.callManagerAuthentication("authenticationHALOHILO");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithHiloHaloCashAmount("");
         // page.navigateToOrderTakingDT();
@@ -1090,7 +1090,7 @@ public class DTFunctional {
         page.promotionNotApplied("1", "Big Mac");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1109,7 +1109,7 @@ public class DTFunctional {
         page.selectProduct("Hamburger");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithOrderTotalRoundUp();
         // page.navigateToOrderTakingDT();
@@ -1125,7 +1125,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$1");
         page.payWithExactCash();
@@ -1145,7 +1145,7 @@ public class DTFunctional {
         page.selectValidDrinkForMeal("Coke");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1171,7 +1171,7 @@ public class DTFunctional {
         page.selectFlavor("French Vanilla Syrup");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1186,7 +1186,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$5");
         page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
@@ -1206,7 +1206,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$5");
         page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
@@ -1234,7 +1234,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1250,7 +1250,7 @@ public class DTFunctional {
         page.validateMainMenuButtonWithPromoOrderBtn();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1266,7 +1266,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$5");
         page.payWithExactCash();
@@ -1297,7 +1297,7 @@ public class DTFunctional {
         page.selectValidDrinkForMeal("Coke");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.validateCardPaymentPopup();
         page.payWithExactCash();
@@ -1315,7 +1315,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$1");
         page.applyGiftCertificate("$1");
@@ -1337,7 +1337,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1353,7 +1353,7 @@ public class DTFunctional {
         page.selectProduct("1 Cookie");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1380,7 +1380,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
@@ -1401,7 +1401,7 @@ public class DTFunctional {
         page.validatePromoPriceTag();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1427,7 +1427,7 @@ public class DTFunctional {
         page.selectBigMac();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
         page.selectContinueToPaymentDT();
         page.clickBackArrowButton();
@@ -1445,7 +1445,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
         page.selectContinueToPaymentDT();
         page.addAmountOrPercentDiscount("Fixed_3");
@@ -1466,7 +1466,7 @@ public class DTFunctional {
         page.selectProduct("Coke", "Drinks");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1491,7 +1491,7 @@ public class DTFunctional {
         page.validatePreviousOrderProductNotDisplayed("Coke");
         page.validatePreviousOrderProductNotDisplayed("Vanilla Shake");
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1507,7 +1507,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
@@ -1527,7 +1527,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
@@ -1553,7 +1553,7 @@ public class DTFunctional {
         page.validateSalesPanelWithVoidItems();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1579,7 +1579,7 @@ public class DTFunctional {
         page.validateProductCountUpdated("Big Mac Meal", "1");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1600,7 +1600,7 @@ public class DTFunctional {
         page.clearHappyMealSelection();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1617,7 +1617,7 @@ public class DTFunctional {
         page.validateDisabledQuantityStepper();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1637,7 +1637,7 @@ public class DTFunctional {
         page.validateDisabledQuantityStepper();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1654,7 +1654,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$5");
         page.applyGiftCertificate("$5");
@@ -1679,7 +1679,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1719,7 +1719,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1734,7 +1734,7 @@ public class DTFunctional {
         page.selectProduct("Egg McMuffin", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1750,7 +1750,7 @@ public class DTFunctional {
         page.selectProduct("Hamburger", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.clickOrderHeaderMenuButton();
         page.validateEditOrderOptionOnTenderMenu();
@@ -1768,7 +1768,7 @@ public class DTFunctional {
         page.selectProduct("Hamburger", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.clickOrderHeaderMenuButton();
         page.validateEditOrderUI();
@@ -1788,7 +1788,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1817,7 +1817,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -1838,7 +1838,7 @@ public class DTFunctional {
         page.validateSalesPanelWithVoidItems();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateVoidedItemNotDisplayedOnRecall("Vanilla Shake");
         page.validateVoidedItemNotDisplayedOnRecall("Coke");
         page.selectContinueToPaymentDT();
@@ -1861,7 +1861,7 @@ public class DTFunctional {
         page.selectCustomization("Meal", "Add", "ADD", "3 Half Strips Bacon");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.expandBagOnOrderRecall();
         page.validateItemsOnBagOnOrderRecall("Big Mac Meal, Big Mac, M Coke, American Cheese, Shredded Lettuce, 3 Half Strips Bacon");
         page.selectContinueToPaymentDT();
@@ -1878,7 +1878,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.validatePresetCashAmountButtons();
         page.payWithOrderTotalRoundUp();
@@ -1906,7 +1906,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
         page.selectContinueToPaymentDT();
         page.clickDiscountButton();
@@ -1931,7 +1931,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
@@ -1950,7 +1950,7 @@ public class DTFunctional {
 		page.selectHappyMealDrink("DASANI Bottled Water");
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -1974,7 +1974,7 @@ public class DTFunctional {
         page.validateOrderLineItems(Arrays.asList("Big Mac", "Large Coke", "Large French Fries"));
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -1993,7 +1993,7 @@ public class DTFunctional {
         page.validateBundleReviewPageOfMealHeader("Big Mac Meal");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2010,7 +2010,7 @@ public class DTFunctional {
         page.selectValidDrinkForMeal("Coke");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.validateCardPaymentPopup();
         page.payWithExactCash();
@@ -2026,7 +2026,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
         page.selectContinueToPaymentDT();
         page.clickDiscountButton();
@@ -2049,7 +2049,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2071,7 +2071,7 @@ public class DTFunctional {
         page.removeCustomizationAndValidateStepperRemoved("Cream");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.expandBagOnOrderRecall();
         page.validateItemsOnBagOnOrderRecall("10 McNuggets, 2 Ketchup Packet, S Premium Roast");
         page.selectContinueToPaymentDT();
@@ -2088,7 +2088,7 @@ public class DTFunctional {
 		page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
 		page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.validateCancelOrderOnRecallOrderPage();
 		page.finalizeMobileOrderPaymentDT();
         page.launchURL("OT");
@@ -2114,7 +2114,7 @@ public class DTFunctional {
 		page.getProductPriceAfterDrinkSelectionAndValidate();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -2128,7 +2128,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.clickMyMMenuButton();
         page.validateLoyaltyMobileOrderModel(false);
@@ -2153,7 +2153,7 @@ public class DTFunctional {
         page.validateInvalidActionPromoPopupAndClickOk();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2172,7 +2172,7 @@ public class DTFunctional {
         page.validateCustomizationNotDisplayed();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2196,7 +2196,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac");
         page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.validateRMHCDonationPromptAndOptions();
         page.payWithExactCash();
@@ -2218,7 +2218,7 @@ public class DTFunctional {
         page.validateSalesPanelWithVoidItems();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2236,7 +2236,7 @@ public class DTFunctional {
         page.clickResetButton();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2257,7 +2257,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2274,7 +2274,7 @@ public class DTFunctional {
         page.validateCustomizationNotDisplayed();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2291,7 +2291,7 @@ public class DTFunctional {
         page.selectProduct("Hamburger");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateOrderDetailsOnRecallScreen("Big Mac, Hamburger");
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
@@ -2309,7 +2309,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
@@ -2325,7 +2325,7 @@ public class DTFunctional {
         page.clickRemoveItemAndValidateMessage();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2344,7 +2344,7 @@ public class DTFunctional {
         page.selectMultiOrder();
         page.validateMultiOrderStateOn();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2381,7 +2381,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2418,7 +2418,7 @@ public class DTFunctional {
         page.selectProduct("Grape Jam", "Other", "Lunch", "1");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.expandBagOnOrderRecall();
         page.validateBagDetailsMoreItemsISDisplayed();
         page.selectContinueToPaymentDT();
@@ -2437,7 +2437,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.clickMyMMenuButton();
         page.validateLoyaltyMobileOrderModel(false);
@@ -2465,7 +2465,7 @@ public class DTFunctional {
         page.validatePromoPriceTag();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2482,7 +2482,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
@@ -2499,7 +2499,7 @@ public class DTFunctional {
         page.submitMobileOrderAndValidate();
         page.validateMobileOrderSubmittedMsg();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
@@ -2522,7 +2522,7 @@ public class DTFunctional {
         page.selectCustomization("Item", "Add", "EXTRA", "Round Egg");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2540,7 +2540,7 @@ public class DTFunctional {
         page.selectCoke();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2558,7 +2558,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("S Root Beer", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
     }
@@ -2574,7 +2574,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2591,7 +2591,7 @@ public class DTFunctional {
         page.validateMcPickPromotionStructure("McPick 2 for $5");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2611,7 +2611,7 @@ public class DTFunctional {
         page.validateErrorMessageOrderInProgressAndClickOk();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.launchURL("OT");
@@ -2619,7 +2619,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
     }
@@ -2644,7 +2644,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
     }
@@ -2660,7 +2660,7 @@ public class DTFunctional {
         page.selectSubProductORChoices();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2676,7 +2676,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("M Coke", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
@@ -2691,7 +2691,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
         page.selectContinueToPaymentDT();
         page.clickDiscountButton();
@@ -2712,7 +2712,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.validateByClickingOnXButtonOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
@@ -2732,7 +2732,7 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2749,7 +2749,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
     }
@@ -2764,7 +2764,7 @@ public class DTFunctional {
         page.enterMobileCodeAndSubmitOrder("S Root Beer", true);
         page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
     }
@@ -2781,7 +2781,7 @@ public class DTFunctional {
         page.submitMobileOrderAndValidate();
         page.validateZeroPriceOfferApplied("McPlay FREE any size Soft Drink, no purchase necessary Offer Description: Valid 1x/day");
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         // page.navigateToOrderTakingDT();
     }
@@ -2795,7 +2795,7 @@ public class DTFunctional {
         page.validateResetButtonDisabled();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2811,7 +2811,7 @@ public class DTFunctional {
         page.selectProduct("Quarter Pounder with Cheese");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.launchURL("OT");
@@ -2839,7 +2839,7 @@ public class DTFunctional {
         page.validateQuantityResetAfterProductSelection();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
@@ -2857,7 +2857,7 @@ public class DTFunctional {
         page.selectCoke();
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        page.navigateToOrderRecall();
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();

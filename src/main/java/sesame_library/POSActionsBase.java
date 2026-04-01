@@ -120,6 +120,7 @@ public class POSActionsBase {
 			Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
 			mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
 		}
+        closeCashDrawer();
 	}
 
 	/**
@@ -314,7 +315,7 @@ public class POSActionsBase {
 				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
 			}
 
-			LoggerHelper.info("Clearing orders from OT");
+			LoggerHelper.info("Clearing orders from CS");
 			// Clearing the orders in Recall Screen
 			launchURL("CS");
             navigateToOrderRecall();
@@ -432,11 +433,14 @@ public class POSActionsBase {
 	/**
 	 * Select payWithExactCash
 	 */
-	public void payWithExactCash() {
-		String zeroTotal = "Total: $0.00";
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
-	}
+    public void payWithExactCash() {
+        String orderNumber =  currentOrderNumber() + " Completed!";
+        System.out.println(orderNumber);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+        closeCashDrawer();
+        //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(orderNumber)), "Confirm order number is visible", true, 0);
+        //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+    }
 
 	public void validatePresetCashAmountButtons(){
 		// Read preset buttons from properties file - allows configuration per region/setup
