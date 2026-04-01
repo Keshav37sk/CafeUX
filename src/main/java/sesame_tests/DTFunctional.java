@@ -2677,5 +2677,22 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+    @Test(groups = { "Screen" })
+    public void CTR_T86477_GATRT_15608_Validate_that_pressing_anywhere_on_an_item_row_navigates_to_the_editpage_for_that_item_and_displays_the_Customize_section() {
+        LoggerHelper.setTestName("CTR-T86477 GATRT-15608 [SES-24056]  Validate that pressing anywhere on an item row navigates to the edit page for that item and displays the Customize section");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickMakeAMeal();
+        page.validateCustomizeSectionDisplayed();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 

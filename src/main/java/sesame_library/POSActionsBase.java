@@ -6605,4 +6605,9 @@ public class POSActionsBase {
 			LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
 		}
 	}
+	public void validateCustomizeSectionDisplayed(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),
+				"Customize section selected is displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Clicked on Customize section on the sales panel");
+	}
 }
