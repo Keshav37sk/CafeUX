@@ -1935,5 +1935,6 @@ public class FCFunctional {
         page.extractSalesPanelData();
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
+        page.validatePreviousOrderDiscountInfo("Manager Meal");
     }
 }
