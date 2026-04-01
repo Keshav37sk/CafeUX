@@ -2815,7 +2815,7 @@ public class POSActionsBase {
         }
 	}
 
-	public void enterMobileCodeAndSubmitOrder(String productName, boolean validateOfferDetails) {
+	public void enterMobileCodeAndSubmitOrder(String productNames, boolean validateOfferDetails) {
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))), "Click on Enter Mobile/Loyalty code button");
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
@@ -2831,8 +2831,12 @@ public class POSActionsBase {
 				"Confirm Mobile Order Customer Name is displayed", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", shortCode))),
 				"Confirm 4 Digit Mobile Order Number is displayed", true, 0);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", productName))),
-				"Confirm Product Name is displayed", true, 0);
+		String[] productList = productNames.split(",");
+		for (String productName : productList) {
+			String trimmedProductName = productName.trim();
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", trimmedProductName))),
+					"Confirm Product Name '" + trimmedProductName + "' is displayed", true, 0);
+		}
 		if (validateOfferDetails) {
 			if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", "Offer Applied"))).isVisible()) {
 				LoggerHelper.info("Offer Applied Message is displayed");
@@ -6612,5 +6616,14 @@ public class POSActionsBase {
 	}
 	public void validateZeroPriceOfferApplied(String OfferName){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.offerApplied",OfferName))), "Validate SalesPanel with Offer details", true, 0);
+	}
+	public void validateDaypartDisplayed(String daypart){
+		String actualDaypart = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.daypart"))), "Daypart selected");
+		commonUtils.strAssertEquals(actualDaypart, daypart, "Daypart selected is "+ actualDaypart);
+	}
+
+	public void validateLaneNotSelected(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is visible. So No Lane is selected", true, 0);
+
 	}
 }
