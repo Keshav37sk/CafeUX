@@ -2638,6 +2638,51 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "Mobile" })
+    public void CTR_T100342_GATRT_15819_Validate_zero_price_offer_applied_for_GMA_reward_orders_at_DT_CS() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T100342_GATRT-15819_[SES-25962]_Validate zero-price offer applied for GMA reward orders at DT CS");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "Zero_Price_CTR_T100342.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.validateRefreshIconOnMobileOrder();
+        page.enterMobileCodeAndSubmitOrder("1 S Root Beer",true);
+        page.submitMobileOrderAndValidate();
+        page.validateZeroPriceOfferApplied("McPlay FREE any size Soft Drink, no purchase necessary Offer Description: Valid 1x/day");
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"Customization"})
+    public void CTR_T85902_GATRT_16107_Validate_Reset_Button_Disabled_Until_Customization_Completed() {
+        LoggerHelper.setTestName("CTR-T85902 GATRT-16107 [SES-23105][AC#1,AC#2] Validate that reset button should be disabled until customization is completed");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateResetButtonDisabled();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T85911_GATRT_16108_Validate_Selected_Item_Should_Retain_After_Lane_Confirmation() {
+        LoggerHelper.setTestName("CTR-T85911 GATRT-16108 [SES-23916] - Next - POS DT - Validate selected item is retained after lane confirmation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectBigMac();
+        page.validateLaneSelectionPopUp();
+        page.selectLaneFromPopUpWindow("Lane1");
+        page.selectProduct("Quarter Pounder with Cheese");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+        page.validateLaneNotSelected();
+    }
     @Test(groups={"PlacingOrder"})
     public void CTR_T1234_OT_CS_Separate_Login(){
         LoggerHelper.setTestName("CTR-T100309 GATRT-16174 [SES-29376] - Offer details and available items should be displayed on OT staging area when order has offer and all available items");
@@ -2654,6 +2699,46 @@ public class DTFunctional {
     }
 
 
-
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T99041_GATRT_16153_Validate_Selecting_Item_Quantities_Using_Quantity_Shortcut_Bar() {
+        LoggerHelper.setTestName("CTR-T99041 [SES-27249] GATRT-16153 - Next - POS DT - Validate selecting item quantities using the Quantity shortcut bar");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.productQuantity("2");
+        page.selectBigMac();
+        page.validateQuantityResetAfterProductSelection();
+        page.productQuantity("3");
+        page.selectQuarterPounderWithCheese();
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProductFromOrderItemList("Big Mac");
+        page.validateProductCountUpdated("Big Mac", "2");
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        page.validateProductCountUpdated("Quarter Pounder with Cheese", "3");
+        page.validateQuantityResetAfterProductSelection();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = { "Screen" })
+    public void CTR_T86477_GATRT_15608_Validate_that_pressing_anywhere_on_an_item_row_navigates_to_the_editpage_for_that_item_and_displays_the_Customize_section() {
+        LoggerHelper.setTestName("CTR-T86477 GATRT-15608 [SES-24056]  Validate that pressing anywhere on an item row navigates to the edit page for that item and displays the Customize section");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickMakeAMeal();
+        page.validateCustomizeSectionDisplayed();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 

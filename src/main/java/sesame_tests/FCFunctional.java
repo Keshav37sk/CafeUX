@@ -632,7 +632,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {""})
+    @Test(groups = {"PlacingOrder"})
     public void CTR_T87354_VerifyMinusButtonDisabledWhenSauceCountIsZero() {
         LoggerHelper.setTestName("CTR-T87354,GATRT 15796, Verify '-' button is disabled when sauce count is 0");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1829,4 +1829,93 @@ public class FCFunctional {
         page.clickOnCrewMeal();
         page.navigateToOrderTakingFC();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T87282_GATRT_15777_Verify_that_the_confirmation_message_includes_the_correct_order_ID() {
+        LoggerHelper.setTestName("CTR-T87282 GATRT-15777 [SES-23289] Verify that the confirmation message includes the correct order ID");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.verifyOrderIDAgainstPrevious();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86482_GATRT_16124_Validate_RMHC_Message_Display_And_Timeout_FC() {
+        LoggerHelper.setTestName("CTR-T86482 GATRT-16124 [SES-24129][AC#1 and AC#2] Validate RMHC message should display in dynamic feedback bar and disappear after timeout");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.clickContinueToPaymentButtonFC();
+        page.cashierButton();
+        page.waitForRMHCDonationPromptTimeout(30);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86483_GATRT_16125_Validate_Sales_Panel_RMHC_Fixed_Amount_And_RoundUp_FC() {
+        LoggerHelper.setTestName("CTR-T86483 GATRT-16125 [SES-24129][AC#3 and AC#4] Validate the sales panel when fixed amount or round up option selected from RMHC donation options");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.clickContinueToPaymentButtonFC();
+        page.cashierButton();
+        page.selectRMHCFixedDonation("1");
+        page.validateRMHCDonationAmountOnSalesPanel("1.00");
+        page.validateRMHCDonationPromptNotDisplayed();
+        page.selectRMHCRoundUp();
+        page.validateRMHCRoundUpDonationOnSalesPanel();
+        page.validateRMHCDonationPromptNotDisplayed();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86484_GATRT_16126_Validate_RMHC_Donation_Retained_When_Modifying_Order_FC() {
+        LoggerHelper.setTestName("CTR-T86484 GATRT-16126 [SES-24129][AC#5] Validate that the previously added RMHC donation line item is retained when modifying an order that includes an RMHC donation");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(true);
+        page.validateRMHCDonationOnSalesPanel();
+        page.clickOrderHeaderMenuButton();
+        page.clickEditOrderButton();
+        page.selectQuarterPounderWithCheese();
+        page.clickContinueToPaymentButtonFC();
+        page.validateRMHCDonationPromptNotDisplayed();
+        page.validateRMHCDonationOnSalesPanel();
+        page.cashierButton();
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T85913_GATRT_16109_Validate_Daypart_Sections_Displays_Lunch_And_Breakfast_Menu() {
+        LoggerHelper.setTestName("CTR_T85913_GATRT_16109 [SES-23291][AC#1] - Validate that the daypart section displays two categories: Breakfast and Lunch.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.validateDaypartDisplayed("Lunch");
+        page.selectProduct("Big Mac");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validateDaypartDisplayed("Lunch");
+        page.selectDaypart("Breakfast");
+        page.validateDaypartDisplayed("Breakfast");
+        page.selectProduct("Egg McMuffin");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+        page.validateDaypartDisplayed("Breakfast");
+    }
+
 }
