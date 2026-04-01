@@ -583,7 +583,7 @@ public class POSActionsBase {
 	public void handleTableTagIdErrorAndRetry(String validTableNumber) {
 		LoggerHelper.info("Handling table tag ID error and retrying with valid number: " + validTableNumber);
 		// Click OK button to dismiss error popup
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click OK button");
 		// Clear and re-enter valid table number
 		clearTagId();
 		enterNumberOnNumPad(validTableNumber);
