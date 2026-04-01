@@ -1,6 +1,5 @@
 package sesame_tests;
 
-import java.io.FileInputStream;
 import java.util.Properties;
 
 import org.testng.annotations.AfterMethod;
@@ -10,20 +9,20 @@ import org.testng.annotations.Test;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.PropertiesFactory;
 import mcd.mobile.config.ExecutionParameters;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
 public class FCSmoke {
-	String FILE_PATH = "src/main/resources/configProperties/us.properties";
-	Properties prop = new Properties();
+	Properties prop;
 	PlaywrightManager playwrightManager;
 	String market = "US";
 
 	@BeforeSuite(groups = { "smoke" })
 	public void setupEnv() {
 		try {
-			prop.load(new FileInputStream(FILE_PATH));
+			prop = PropertiesFactory.loadProperties(market);
 			playwrightManager = PlaywrightManager.getInstance();
 			playwrightManager.startPlaywrightSession();
 			LoggerHelper.createReport("FC Smoke Automation", "FC-Smoke-Auto");
