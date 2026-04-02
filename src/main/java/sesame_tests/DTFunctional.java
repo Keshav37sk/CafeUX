@@ -2818,6 +2818,40 @@ public class DTFunctional {
 //        page.navigateToOrderTakingDT();
         page.validateLaneNotSelected();
     }
+    @Test(groups = { "Mobile" })
+    public void CTR_T87093_GATRT_15705_Validate_Mobile_Order_Preview_Is_Displayed_With_Order_Details_On_Mobile_Order_Screen_Single_Column() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T87093 GATRT-15705 [SES-26060][AC#1] Validate mobile order preview is displayed with order details on the Mobile Order screen - Single Column");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.clickOnMyMAndSubmitOrder("Qtr Cheese");
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T85914_SES_23291_Validate_Categories_Displayed_Based_On_Selected_Day_Part() {
+        LoggerHelper.setTestName("CTR-T85914 [SES-23291]- Validate that categories are displayed based on the selected day part and the products configured for that day part");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Breakfast");
+        page.validateDaypartDisplayed("Breakfast");
+        page.validateCategoryVisible("Drinks", true);
+        page.validateCategoryVisible("Dessert", false);
+        page.selectDaypart("Lunch");
+        page.validateDaypartDisplayed("Lunch");
+        page.validateProductCountConsistencyBetweenDayparts("Breakfast", "Lunch");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 
     @Test(groups = {"PlacingOrder"})
     public void CTR_T99041_GATRT_16153_Validate_Selecting_Item_Quantities_Using_Quantity_Shortcut_Bar() {
@@ -2861,6 +2895,69 @@ public class DTFunctional {
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T86143_GATRT_15572_Validate_Remove_Multiple_Items() {
+        LoggerHelper.setTestName("CTR-T86143 GATRT-15572 [SES-23795] [AC#3]- Next - POS DT - Validate crew member is able to remove multiple items individually");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.clickMakeAMeal();
+        page.validateCustomizeSectionDisplayed();
+        page.validateSmartReminderAlertForMissingChoice();
+        page.selectCoke();
+        page.selectProduct("Vanilla Shake");
+        //TODO: Step 4 mentioned About Surcharge Validation but Functionality is yet to implement
+        page.selectProductFromOrderItemList("Vanilla Shake");
+        page.voidItem("Vanilla Shake");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.voidItem("Big Mac");
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+    @Test(groups = { "Mobile" })
+    public void CTR_T102498_GATRT_16186_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
+        LoggerHelper.setTestName("CTR-T102498 GATRT-16186 [SES-20926] - Validate offer details and product prices display correctly on Order Recall screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","CTR_102498_ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("S Root Beer", true);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Customization" })
+    public void CTR_T86476_GATRT_16122_Validate_Edit_recalled_order_through_Tender_screen() {
+        LoggerHelper.setTestName("CTR-T86476 - GATRT-16122 - [SES-24045]-Validate Edit recalled order through Tender screen");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.makeMeal();
+        page.clearSelectedChoice();
+        page.selectProduct("Coke");
+        page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
+        page.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.clickOrderHeaderMenuButton();
+        page.clickEditOrderButton();
+        page.removeMealItemFromChoice("Medium Coke");
+        page.selectProduct("Sprite");
+        page.continueToPayementAndConfirm(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
     }
 }
 

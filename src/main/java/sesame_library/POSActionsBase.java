@@ -6627,8 +6627,130 @@ public class POSActionsBase {
 		commonUtils.strAssertEquals(actualDaypart, daypart, "Daypart selected is "+ actualDaypart);
 	}
 
-	public void validateLaneNotSelected(){
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is visible. So No Lane is selected", true, 0);
+	public void validateLaneNotSelected() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "'Select Lane' text is visible. So No Lane is selected", true, 0);
+    }
+    /* Validates that when multiple orders are present in the order recall screen, clicking "Continue to Payment" for each order successfully finalizes them one by one without errors, until all orders are finalized and no more "Continue to Payment" buttons are visible.
+     * This method iteratively clicks on the "Continue to Payment" button for each order in the order recall screen, confirms the finalize order pop-up for each, and checks that the order is removed from the recall list after finalization.
+     * It ensures that the system can handle multiple orders in the recall screen and that the finalize order process works correctly for each order without leaving any orders unfinalized
+     */
 
+    public void multipleFinalizeOrder() {
+        navigateToOrderRecall();
+        List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all());
+        if (allLocators.size() == 0) {
+            LoggerHelper.info("No orders found in recall to finalize");
+            return;
+        }
+        while (allLocators.size() > 0) {
+            LoggerHelper.info("Clicking Continue to Payment button for order. Remaining orders in recall: " + allLocators.size());
+            ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCancelButton"))),
+                    "Confirm Finalize Order Cancel Button is present", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))),
+                    "Confirm Finalize Order Button is present", true, 0);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Finalize Order button to finalize the order");
+            navigateToOrderRecall();
+            allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+        }
+    }
+
+	public void clickOnMyMAndSubmitOrder(String productName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMButton"))), "Click on My M button");
+		shortCode = FOEMethodHelper.getLastShortCode();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Clicked on mobile order code " + shortCode);
+		String customerName = "Test";
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", customerName))),
+				"Confirm Mobile Order Customer Name is displayed", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", shortCode))),
+				"Confirm 4 Digit Mobile Order Number is displayed", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", productName))),
+				"Confirm Product Name is displayed", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+				"Confirm Mobile Order Button is visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+				"Clicked on Confirm Mobile Order Button");
+	}
+
+	public void removeMealItemFromChoice(String productName) {
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.removeItemFromChoice", productName))), "Clicked on remove button for " + productName);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mealChoiceWithClearButton"))), "Clicked Clear 'X' button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectYourDrinkMsg"))), "Select Drink Message is present", true, 0);
+	}
+
+	/**
+	 * Validates if a specific category is visible or hidden based on daypart configuration
+	 *
+	 * @param category The category name to validate (e.g., "Drinks", "Dessert")
+	 * @param isVisible Expected visibility state - true if should be visible, false if should be hidden
+	 */
+	public void validateCategoryVisible(String category, boolean isVisible) {
+		if (isVisible) {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
+					"Confirm " + category + " button is present", true, 3000);
+			LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + isVisible);
+		} else {
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
+					"Confirm " + category + " button is not present", false, 3000);
+			LoggerHelper.info("Validating category '" + category + "' visibility. Expected visible: " + "button is not present)");
+		}
+
+	}
+
+	/**
+	 * Helper method to get the product count for the currently selected daypart
+	 *
+	 * @return The number of products visible in the current daypart
+	 */
+	private int getProductCountForCurrentDaypart() {
+		Locator productLocators = page.getByLocator(prop.getProperty("sesameUX.productButtons"));
+		int count = productLocators.count();
+		return count;
+	}
+
+	/**
+	 * Validates that product count remains consistent when toggling between dayparts
+	 *
+	 * @param daypart1 First daypart to validate (e.g., "Breakfast")
+	 * @param daypart2 Second daypart to validate (e.g., "Lunch")
+	 */
+	public void validateProductCountConsistencyBetweenDayparts(String daypart1, String daypart2) {
+		LoggerHelper.info("Validating product count consistency between " + daypart1 + " and " + daypart2);
+		selectDaypart(daypart1);
+		int productCountDaypart1 = getProductCountForCurrentDaypart();
+		LoggerHelper.info("Product count for " + daypart1 + ": " + productCountDaypart1);
+
+		// Select second daypart and get product count
+		selectDaypart(daypart2);
+		int productCountDaypart2 = getProductCountForCurrentDaypart();
+		LoggerHelper.info("Product count for " + daypart2 + ": " + productCountDaypart2);
+
+		// Switch back to first daypart and verify count hasn't changed
+		selectDaypart(daypart1);
+		int productCountDaypart1Again = getProductCountForCurrentDaypart();
+		LoggerHelper.info("Product count for " + daypart1 + " (after toggle): " + productCountDaypart1Again);
+
+		// Validate counts remain consistent
+		if (productCountDaypart1 == productCountDaypart1Again) {
+			LoggerHelper.info("✓ Product count for " + daypart1 + " remained consistent: " + productCountDaypart1);
+		} else {
+			LoggerHelper.error("✗ Product count changed for " + daypart1 + ": " +
+					productCountDaypart1 + " vs " + productCountDaypart1Again);
+		}
+
+		// Switch back to second daypart and verify
+		selectDaypart(daypart2);
+		int productCountDaypart2Again = getProductCountForCurrentDaypart();
+		LoggerHelper.info("Product count for " + daypart2 + " (after toggle): " + productCountDaypart2Again);
+
+		if (productCountDaypart2 == productCountDaypart2Again) {
+			LoggerHelper.info("✓ Product count for " + daypart2 + " remained consistent: " + productCountDaypart2);
+		} else {
+			LoggerHelper.error("✗ Product count changed for " + daypart2 + ": " +
+					productCountDaypart2 + " vs " + productCountDaypart2Again);
+		}
 	}
 }
