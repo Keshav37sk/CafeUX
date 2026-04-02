@@ -546,12 +546,8 @@ public class POSActionsBase {
 			handleTableTagIdErrorAndRetry("10");
 		} else if (tableNum == 0) {
 			// Expect error message: "Tag ID should be greater than 0"
-			// TODO SES-31811: Test will fail due to this bug
-			// https://mcd-tools.atlassian.net/browse/SES-31811
-			LoggerHelper.error("⚠️ Table number is 0. Expecting error message... SES-31811: Test will fail due to this bug");
-            // TODO : Once issue get resolved uncomment below step
-			//ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Error: Tag ID should be greater than 0", true, 0);
-			LoggerHelper.info("✓ Error message displayed correctly: 'Tag ID should be greater than 0'");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Error: Tag ID should be greater than 0", true, 0);
+			LoggerHelper.info("✓ Error message displayed correctly: 'Tag ID should be greater than 0(zero)!!!!'");
 
 			// Handle error scenario and retry with valid table number
 			handleTableTagIdErrorAndRetry("10");
@@ -587,8 +583,7 @@ public class POSActionsBase {
 	public void handleTableTagIdErrorAndRetry(String validTableNumber) {
 		LoggerHelper.info("Handling table tag ID error and retrying with valid number: " + validTableNumber);
 		// Click OK button to dismiss error popup
-		// TODO: if observed pop up uncomment below code
-        //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click OK button");
 		// Clear and re-enter valid table number
 		clearTagId();
 		enterNumberOnNumPad(validTableNumber);
