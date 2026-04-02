@@ -5996,6 +5996,8 @@ public class POSActionsBase {
 		LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
 		// Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
 		if (!isPromoTagVisible && !isAriaSelected) {
+			// To avoid flaky issue due to performance, added wait to ensure the sales panel is updated with the unmarked promo item status before proceeding with further validations
+			commonUtils.waitForMilliseconds(2000);
 			LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected false");
 			promotionNotApplied(number, productName);
 		} else {
