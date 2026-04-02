@@ -2369,7 +2369,7 @@ public class POSActionsBase {
 
 		// Click increment button
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(incrementButtonLocator)), "Clicked increment for " + customizationItem);
-		commonUtils.waitForMilliseconds(2000);
+//		commonUtils.waitForMilliseconds(2000);
 
 		// VALIDATION 1: Verify quantity increased
 		String newQtyText = page.getByLocator(currentQtyLocator).getAttribute("aria-label");
