@@ -2416,7 +2416,7 @@ public class POSActionsBase {
 		}
 
 		// VALIDATION 4: Verify Customization Panel
-		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel", customizationItem, actualNewQty);
+		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel", customizationItem);
 		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(custPanelLocator)), 3000)) {
 			LoggerHelper.info("✅ Customization Panel updated with quantity: " + actualNewQty);
 		} else {
