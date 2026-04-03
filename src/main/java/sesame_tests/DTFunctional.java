@@ -2823,6 +2823,23 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "Screen" })
+    public void CTR_T85915_GATRT_16111_Validate_the_Category_Display_When_All_Products_Are_in_Outage_State() {
+        LoggerHelper.setTestName("CTR-T85915 - GATRT-16111 : Validate the Category Display When All Products Are in Outage State");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Breakfast");
+        page.validateGrayedOutProduct("Egg McMuffin");
+        page.selectDaypart("Lunch");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = {"PlacingOrder"})
     public void CTR_T86863_GATRT_15635_Validate_that_meal_is_added_automatically_when_size_is_selected_previously() {
         LoggerHelper.setTestName("CTR-T86863 GATRT-15635 [SES-24317][AC#1]-Validate that meal is added automatically when size is selected previously");
