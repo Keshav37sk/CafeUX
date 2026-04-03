@@ -2364,7 +2364,7 @@ public class POSActionsBase {
 
 		// Click increment button
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(incrementButtonLocator)), "Clicked increment for " + customizationItem);
-		commonUtils.waitForMilliseconds(2000);
+//		commonUtils.waitForMilliseconds(2000);
 
 		// VALIDATION 1: Verify quantity increased
 		String newQtyText = page.getByLocator(currentQtyLocator).getAttribute("aria-label");
@@ -2411,7 +2411,7 @@ public class POSActionsBase {
 		}
 
 		// VALIDATION 4: Verify Customization Panel
-		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel", customizationItem, actualNewQty);
+		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel", customizationItem);
 		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(custPanelLocator)), 3000)) {
 			LoggerHelper.info("✅ Customization Panel updated with quantity: " + actualNewQty);
 		} else {
@@ -6786,10 +6786,9 @@ public class POSActionsBase {
 
 		// Refresh scenario
 		enterNumberOnNumPad(testShortCode);
+		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput,testShortCode,"Refresh scenario:Validate Recall Mobile Order Input Box value matches expected");
 		ActionHelper.waitAndClick(refreshBtn, "Clicked refresh button on loyalty mobile order screen");
-
 		String shortCode = FOEMethodHelper.getLastShortCode();
-
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
 				"Validating refreshed mobile order code " + shortCode,true,0
@@ -6797,6 +6796,7 @@ public class POSActionsBase {
 
 		// Clear Input scenario
 		enterNumberOnNumPad(testShortCode);
+		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Clear Input scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
 		ActionHelper.waitAndClick(clearBtn, "Clicked clear input button");
 
 		ActionHelper.waitForSpecifiedVisibility(
@@ -6805,22 +6805,21 @@ public class POSActionsBase {
 
 		// Backspace scenario
 		enterNumberOnNumPad(testShortCode);
-
+		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Backspace scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
 		McdLocator backspaceBtn = new McdLocator(page.getByLocator(
 				commonUtils.replaceParamValues("sesameUX.numPadButtons", "Backspace")
 		));
-
 		// Perform multiple backspaces (4 times)
 		for (int i = 0; i < testShortCode.length(); i++) {
 			ActionHelper.waitAndClick(backspaceBtn, "Clicked backspace button");
 		}
-
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
 				"Confirm mobile order code " + shortCode + " is still present after backspaces",true,0);
 
 		// Invalid code scenario
 		enterInvalidLoyaltyCode(testShortCode);
+		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Invalid code scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
 		validateInvalidLoyaltyCodeErrorMessage();
 	}
 

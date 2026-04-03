@@ -2819,7 +2819,6 @@ public class DTFunctional {
         page.removeMealItemFromChoice("Medium Coke");
         page.selectProduct("Sprite");
         page.continueToPayementAndConfirm(false);
-        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 
@@ -2867,5 +2866,37 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86863_GATRT_15635_Validate_that_meal_is_added_automatically_when_size_is_selected_previously() {
+        LoggerHelper.setTestName("CTR-T86863 GATRT-15635 [SES-24317][AC#1]-Validate that meal is added automatically when size is selected previously");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectSize("L");
+        page.selectProduct("Big Mac");
+        page.selectDrinkSize("Large");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87165_GATRT_15738_Verify_that_tapping_the_summary_in_the_dialog_expands_bag_details() {
+        LoggerHelper.setTestName("CTR_T87165_GATRT_15738_Verify_that_tapping_the_summary_in_the_dialog_expands_bag_details");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo_Customize.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("SauEgg McMuffin", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.expandBagOnOrderRecall();
+        page.validateItemsOnBagOnOrderRecall("Sausage Egg McMuffin, Sausage, American Cheese, Round Egg");
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 }
 
