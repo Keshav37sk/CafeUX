@@ -1,6 +1,5 @@
 package sesame_tests;
 
-import FOEHelperMethods.FOEMethodHelper;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import mcd.mobile.config.ExecutionParameters;
