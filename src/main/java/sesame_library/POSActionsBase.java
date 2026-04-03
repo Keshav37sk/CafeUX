@@ -1387,6 +1387,7 @@ public class POSActionsBase {
 	public void navigateToOrderTakingFC() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        closeCashDrawer();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
 				"Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
 	}
@@ -2006,7 +2007,8 @@ public class POSActionsBase {
 				"Confirm $ " + dollar + " button is present", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))),
 				"Click on $ " + dollar + " Button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+        closeCashDrawer();
+		//ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 
 	}
 

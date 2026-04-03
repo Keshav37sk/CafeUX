@@ -280,7 +280,6 @@ public class FCSmoke {
 		page.selectBigMac();
 		page.selectContinueToPaymentFC(false);
 		page.addCoupon("Coupon A");
-		;
 		page.cashierButton();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
