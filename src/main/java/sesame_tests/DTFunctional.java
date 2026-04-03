@@ -2839,5 +2839,21 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86863_GATRT_15635_Validate_that_meal_is_added_automatically_when_size_is_selected_previously() {
+        LoggerHelper.setTestName("CTR-T86863 GATRT-15635 [SES-24317][AC#1]-Validate that meal is added automatically when size is selected previously");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectSize("L");
+        page.selectProduct("Big Mac");
+        page.selectDrinkSize("Large");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
