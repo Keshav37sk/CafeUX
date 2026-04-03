@@ -2819,7 +2819,6 @@ public class DTFunctional {
         page.removeMealItemFromChoice("Medium Coke");
         page.selectProduct("Sprite");
         page.continueToPayementAndConfirm(false);
-        page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 
