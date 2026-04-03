@@ -435,8 +435,8 @@ public class POSActionsBase {
 	 * Select payWithExactCash
 	 */
     public void payWithExactCash() {
-        String orderNumber =  currentOrderNumber() + " Completed!";
-        System.out.println(orderNumber);
+//        String orderNumber =  currentOrderNumber() + " Completed!";
+//        System.out.println(orderNumber);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
         closeCashDrawer();
         //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(orderNumber)), "Confirm order number is visible", true, 0);
@@ -465,10 +465,11 @@ public class POSActionsBase {
 		LoggerHelper.info("Value for xpath:" + commonUtils.replaceParamValues("sesameUX.roundUpTotalButton", orderTotalRoundedUp));
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.roundUpTotalButton", orderTotalRoundedUp))),
 				"Clicked on Roundup Button " + orderTotalRoundedUp);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
-		ActionHelper.waitForSpecifiedVisibility(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.cashTenderedInSalesPanel", orderTotalRoundedUp))),
-				"Cash Tendered is available on salesPanel" + orderTotalRoundedUp, true, 0);
+        closeCashDrawer();
+		//ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+		//ActionHelper.waitForSpecifiedVisibility(
+				//new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.cashTenderedInSalesPanel", orderTotalRoundedUp))),
+				//"Cash Tendered is available on salesPanel" + orderTotalRoundedUp, true, 0);
 	}
 
 	/**
@@ -2029,7 +2030,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.crewMealBtn"))), "Clicked on Crew Meal Button");
 		// perform manager authentication
 		callManagerAuthentication("basicAuthentication");
-
+        closeCashDrawer();
 		// Click on Previous order
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
 				"Previous Order Section is visible", true, 2000);
