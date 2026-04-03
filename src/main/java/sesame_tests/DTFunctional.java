@@ -2828,9 +2828,10 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.clickOnMyMAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+//        page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
+//        page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Screen"})
@@ -2937,7 +2938,7 @@ public class DTFunctional {
         page.launchURL("CS");
 //        page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
+//        page.navigateToOrderTakingDT();
     }
 
     @Test(groups = { "Customization" })

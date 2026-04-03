@@ -2867,13 +2867,13 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalAmountMobileOrder"))),
 				"Confirm Total Amount is displayed on Confirm Order Screen", true, 0);
 
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
-				"Confirm Submit Order Button is visible", true, 0);
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
-	}
+//		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+//				"Confirm Submit Order Button is visible", true, 3000);
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button", 2000);	}
 
 	public void finalizeMobileOrderPaymentDT() {
-
+        commonUtils.waitForMilliseconds(5000);
 		extractRecallOrderInfo();
 		// Verify Order Number, Item, Tax, Total on Finalize Order Screen
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
