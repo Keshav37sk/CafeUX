@@ -2870,5 +2870,90 @@ public class DTFunctional {
         page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86140_GATRT_16120_Validate_Crew_Member_Is_Able_To_Remove_Single_Item_From_Order() {
+        LoggerHelper.setTestName("CTR-T86140 GATRT-16120 [SES-23795] [AC#2]- Next - POS DT - Validate crew member is able to remove single item from an order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.validatedRemoveItemButtonIsEnabled();
+        page.selectProductFromOrderItemList("Coke");
+        page.voidItem("Coke");
+        page.validateSalesPanelWithVoidItems();
+        page.clickRemoveItemAndValidateMessage();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.validateVoidedItemNotDisplayedOnRecall("Coke");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Popup"})
+    public void CTR_T86191_GATRT_15579_Validate_Crew_Member_Able_To_Remove_Product_After_Reaching_Daily_Reduction_Limit() {
+        LoggerHelper.setTestName("CTR-T86191-GATRT-15579 - [SES-23795][AC#5] - Next - POS DT - Validate crew member is able to remove product after reaching daily reduction limit");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.selectProduct("Cheeseburger", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.voidItem("Big Mac");
+        page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        page.voidItem("Quarter Pounder with Cheese");
+        page.validateRemoveItemWithManagerAuth();
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T87059_GATRT_15694_Validate_Sales_Panel_Reflects_Correct_Quantity_When_Switching_Between_Items() {
+        LoggerHelper.setTestName("CTR-T87059 GATRT-15694 [SES-27756][AC#4] - Next - POS DT - Validate sales panel reflects correct quantity when switching between multiple items");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Premium Roast Coffee", "McCafé");
+        page.selectCustomizationWithQuantity("Add", "ADD", "4", "Cream");
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
+        page.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "4");
+        page.selectProductFromOrderItemList("Premium Roast Coffee");
+        page.validateCurrentItemOnCustomizationPanel("Premium Roast Coffee");
+        page.validateProductCountUpdated("Premium Roast Coffee", "1");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.validateCurrentItemOnCustomizationPanel("Big Mac");
+        page.validateProductCountUpdated("Big Mac", "2");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T87051_GATRT_15690_Validate_Selected_Quantity_Reflected_From_Control_Bar() {
+        LoggerHelper.setTestName("CTR-T87051 GATRT-15690 [SES-27756][AC#1] - Next - POS DT - Validate selected quantity is reflected from Control bar");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Premium Roast Coffee", "McCafé");
+        page.productQuantity("4");
+        page.selectCustomization("Item", "Add", "ADD 4", "Cream");
+        page.validateQuantityResetAfterProductSelection();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
