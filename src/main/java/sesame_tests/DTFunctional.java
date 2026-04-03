@@ -940,6 +940,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         page.confirmAndSubmitOrder(false);
+        page.launchURL("CS");
         //page.navigateToOrderRecall();
         page.selectModifyOrderDTOnOrderRecall();
         page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
@@ -2847,10 +2848,11 @@ public class DTFunctional {
         page.validateProductCountConsistencyBetweenDayparts("Breakfast", "Lunch");
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+//        page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+//        page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"PlacingOrder"})
@@ -2917,10 +2919,11 @@ public class DTFunctional {
         page.voidItem("Big Mac");
         page.validateSalesPanelWithVoidItems();
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+//        page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+//        page.navigateToOrderTakingDT();
     }
     @Test(groups = { "Mobile" })
     public void CTR_T102498_GATRT_16186_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
@@ -2931,7 +2934,8 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.enterMobileCodeAndSubmitOrder("S Root Beer", true);
         page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+//        page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
@@ -2949,7 +2953,8 @@ public class DTFunctional {
         page.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
         page.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+//        page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
@@ -2957,7 +2962,7 @@ public class DTFunctional {
         page.selectProduct("Sprite");
         page.continueToPayementAndConfirm(false);
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+//        page.navigateToOrderTakingDT();
     }
 
     @Test(groups = { "Screen" })

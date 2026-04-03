@@ -318,13 +318,14 @@ public class POSActionsBase {
 			LoggerHelper.info("Clearing orders from CS");
 			// Clearing the orders in Recall Screen
 			launchURL("CS");
-            navigateToOrderRecall();
+//            navigateToOrderRecall();
 			List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			while (allLocators.size() > 0) {
 				ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
 				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-				ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
-				navigateToOrderRecall();
+                closeCashDrawer();
+//                ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+//				navigateToOrderRecall();
 				allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			}
 		}
