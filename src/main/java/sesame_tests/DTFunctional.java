@@ -2855,5 +2855,21 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87165_GATRT_15738_Verify_that_tapping_the_summary_in_the_dialog_expands_bag_details() {
+        LoggerHelper.setTestName("CTR_T87165_GATRT_15738_Verify_that_tapping_the_summary_in_the_dialog_expands_bag_details");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo_Customize.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("SauEgg McMuffin", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.expandBagOnOrderRecall();
+        page.validateItemsOnBagOnOrderRecall("Sausage Egg McMuffin, Sausage, American Cheese, Round Egg");
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 }
 
