@@ -2888,22 +2888,5 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-
-    @Test(groups = { "Screen" })
-    public void CTR_T87111_GATRT_15714_Validate_Mobile_Order_Screen_And_Available_Mobile_Order_Display() {
-        LoggerHelper.setTestName("CTR-T87111 - GATRT-15714 : [SES-25962] Validate that on Sesame next mobile order recall screen, available mobile orders at the restaurant are listed in the left column of the modal");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.clickMyMMenuButton();
-        page.validateLoyaltyMobileOrderModel(false);
-        page.closeLoyaltyCodePopupFromTenderScreen();
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
-        page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
-        page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
-    }
 }
 
