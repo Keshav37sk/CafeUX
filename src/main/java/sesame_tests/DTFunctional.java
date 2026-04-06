@@ -340,7 +340,7 @@ public class DTFunctional {
         //page.navigateToOrderRecall();
         page.orderRecallScreenUIValidation();
         page.selectModifyOrderDTOnOrderRecall();
-        page.continueToPayementAndConfirm(false);
+        page.continueToPaymentAndConfirm(false);
         // page.navigateToOrderTakingDT();
 
     }
@@ -652,7 +652,7 @@ public class DTFunctional {
         page.selectModifyOrderDTOnOrderRecall();
         page.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
         page.extractSalesPanelData();
-        page.continueToPayementAndConfirm(false);
+        page.continueToPaymentAndConfirm(false);
         // page.navigateToOrderTakingDT();
     }
 
@@ -944,7 +944,7 @@ public class DTFunctional {
         //page.navigateToOrderRecall();
         page.selectModifyOrderDTOnOrderRecall();
         page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
-        page.continueToPayementAndConfirm(false);
+        page.continueToPaymentAndConfirm(false);
         page.launchURL("CS");
         //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
@@ -1007,7 +1007,7 @@ public class DTFunctional {
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
         page.selectProduct("Minute Maid Orange Juice", "Drinks");
-        page.continueToPayementAndConfirm(false);
+        page.continueToPaymentAndConfirm(false);
         // page.navigateToOrderTakingDT();
     }
 
@@ -1513,7 +1513,7 @@ public class DTFunctional {
         page.clickOrderHeaderMenuButton();
         page.clickEditOrderButton();
         page.validateOrderTakingScreenWithProduct("Big Mac");
-        page.continueToPayementAndConfirm(false);
+        page.continueToPaymentAndConfirm(false);
         // page.navigateToOrderTakingDT();
     }
 
@@ -2961,7 +2961,7 @@ public class DTFunctional {
         page.clickEditOrderButton();
         page.removeMealItemFromChoice("Medium Coke");
         page.selectProduct("Sprite");
-        page.continueToPayementAndConfirm(false);
+        page.continueToPaymentAndConfirm(false);
 //        page.navigateToOrderTakingDT();
     }
 

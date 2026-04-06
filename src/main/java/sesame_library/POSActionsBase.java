@@ -402,7 +402,7 @@ public class POSActionsBase {
 	 *
 	 * @param enableRMHC
 	 */
-	public void continueToPayementAndConfirm(boolean enableRMHC) {
+	public void continueToPaymentAndConfirm(boolean enableRMHC) {
 		String zeroTotal = "Total: $0.00";
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
