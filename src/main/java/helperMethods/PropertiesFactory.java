@@ -5,20 +5,9 @@ import java.io.IOException;
 import java.util.Properties;
 
 /**
- * Factory class for loading properties files with a locale-specific override
- * mechanism.
- *
- * <p>Resolution order:
- * <ol>
- *   <li>Look up the key in the <b>locale-specific</b> properties file
- *       (e.g. {@code us.properties}).</li>
- *   <li>If not found there, fall back to <b>{@code global.properties}</b>.</li>
- * </ol>
- *
- * <p>Usage:
- * <pre>{@code
- * Properties prop = PropertiesFactory.loadProperties("US");
- * }</pre>
+ * Factory class for loading properties files with a locale-specific override mechanism.
+ * Look up the key in the locale-specific properties file (e.g. {@code us.properties})
+ * If not found there, fall back to {@code global.properties}
  */
 public class PropertiesFactory {
 
@@ -27,15 +16,11 @@ public class PropertiesFactory {
 
     /**
      * Loads a merged {@link Properties} object for the given market.
-     *
-     * <p>The returned object first checks the locale file (e.g.
+     * The returned object first checks the locale file (e.g.
      * {@code us.properties}) for a key; if absent, it checks
      * {@code global.properties}.
      *
-     * @param market the market/locale code (e.g. {@code "US"}, {@code "CA"},
-     *               {@code "AU"}).  The value is lowercased and used as the
-     *               filename prefix, so {@code "US"} maps to
-     *               {@code us.properties}.
+     * @param market the market/locale code (e.g. {@code "US"}, {@code "CA"}, {@code "AU"}).
      * @return a {@link Properties} instance with locale-aware fallback behaviour
      * @throws RuntimeException if either properties file cannot be read
      */
@@ -46,10 +31,6 @@ public class PropertiesFactory {
         // Build a merged view: locale values shadow global values.
         return new MergedProperties(localeProps, globalProps);
     }
-
-    // -------------------------------------------------------------------------
-    // Internal helpers
-    // -------------------------------------------------------------------------
 
     private static Properties loadFile(String path) {
         Properties props = new Properties();
@@ -75,9 +56,6 @@ public class PropertiesFactory {
         return props;
     }
 
-    // -------------------------------------------------------------------------
-    // MergedProperties – locale-first, global-fallback
-    // -------------------------------------------------------------------------
 
     /**
      * A {@link Properties} subclass that transparently falls back to a
@@ -98,11 +76,8 @@ public class PropertiesFactory {
 
         /**
          * Returns the value for {@code key}.
-         *
-         * <ol>
-         *   <li>Checks the locale-specific entries loaded into {@code this}.</li>
-         *   <li>Falls back to {@code globalProps} if not found.</li>
-         * </ol>
+         * 1. Checks the locale-specific entries loaded into {@code this}.
+         * 2. Falls back to {@code globalProps} if not found.
          */
         @Override
         public String getProperty(String key) {

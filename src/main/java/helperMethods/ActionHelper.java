@@ -372,6 +372,7 @@ public class ActionHelper {
             LoggerHelper.info(message);
         } else {
             LoggerHelper.error("Failed to " + message);
+            fail("Failed to " + message);
         }
     }
 
@@ -391,6 +392,7 @@ public class ActionHelper {
             return elements;
         } catch (Exception e) {
             LoggerHelper.error("Failed to retrieve elements for " + description + ": " + e.getMessage());
+            //TODO use fail("Failed to " + description);
             throw new RuntimeException("Failed to get all elements for: " + description, e);
         }
     }

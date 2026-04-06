@@ -2818,6 +2818,86 @@ public class DTFunctional {
         page.removeMealItemFromChoice("Medium Coke");
         page.selectProduct("Sprite");
         page.continueToPayementAndConfirm(false);
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Screen" })
+    public void CTR_T85915_GATRT_16111_Validate_the_Category_Display_When_All_Products_Are_in_Outage_State() {
+        LoggerHelper.setTestName("CTR-T85915 - GATRT-16111 : Validate the Category Display When All Products Are in Outage State");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectDaypart("Breakfast");
+        page.validateGrayedOutProduct("Egg McMuffin");
+        page.selectDaypart("Lunch");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86863_GATRT_15635_Validate_that_meal_is_added_automatically_when_size_is_selected_previously() {
+        LoggerHelper.setTestName("CTR-T86863 GATRT-15635 [SES-24317][AC#1]-Validate that meal is added automatically when size is selected previously");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectSize("L");
+        page.selectProduct("Big Mac");
+        page.selectDrinkSize("Large");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void  CTR_T87165_GATRT_15738_Verify_that_tapping_the_summary_in_the_dialog_expands_bag_details() {
+        LoggerHelper.setTestName("CTR_T87165_GATRT_15738_Verify_that_tapping_the_summary_in_the_dialog_expands_bag_details");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo_Customize.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("SauEgg McMuffin", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.expandBagOnOrderRecall();
+        page.validateItemsOnBagOnOrderRecall("Sausage Egg McMuffin, Sausage, American Cheese, Round Egg");
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void CTR_T87085_GATRT_15701_Validate_Crew_Able_Enter_Mobile_Code() {
+        LoggerHelper.setTestName("CTR-T87085 - GATRT-15701 : [SES-26652][Mobile Order]-Validate crew should be able to enter mobile order code on mobile recall page through keyboard");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void CTR_T103881_GATRT_16196_Should_Display_PR_$n_Gift_Cert_AS_Per_POS_Naming_Convention() {
+        LoggerHelper.setTestName("CTR-T103881 - GATRT-16196 : [SES-30074] - POS DT - Should display “PD $n Gift Cert.” on Gift certificate instead of “Cash Tendered $n” as per Legacy POS naming convention");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "4");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.applyGiftCertificate("$1");
+        page.validateGiftCertificateSelected("PD $1 Gift Certif.", "-$1.00");
+        page.applyGiftCertificate("$5");
+        page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }

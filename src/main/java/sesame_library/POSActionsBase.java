@@ -546,12 +546,8 @@ public class POSActionsBase {
 			handleTableTagIdErrorAndRetry("10");
 		} else if (tableNum == 0) {
 			// Expect error message: "Tag ID should be greater than 0"
-			// TODO SES-31811: Test will fail due to this bug
-			// https://mcd-tools.atlassian.net/browse/SES-31811
-			LoggerHelper.error("⚠️ Table number is 0. Expecting error message... SES-31811: Test will fail due to this bug");
-            // TODO : Once issue get resolved uncomment below step
-			//ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Error: Tag ID should be greater than 0", true, 0);
-			LoggerHelper.info("✓ Error message displayed correctly: 'Tag ID should be greater than 0'");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))), "Error: Tag ID should be greater than 0", true, 0);
+			LoggerHelper.info("✓ Error message displayed correctly: 'Tag ID should be greater than 0(zero)!!!!'");
 
 			// Handle error scenario and retry with valid table number
 			handleTableTagIdErrorAndRetry("10");
@@ -587,8 +583,7 @@ public class POSActionsBase {
 	public void handleTableTagIdErrorAndRetry(String validTableNumber) {
 		LoggerHelper.info("Handling table tag ID error and retrying with valid number: " + validTableNumber);
 		// Click OK button to dismiss error popup
-		// TODO: if observed pop up uncomment below code
-        //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click Okay button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Click OK button");
 		// Clear and re-enter valid table number
 		clearTagId();
 		enterNumberOnNumPad(validTableNumber);
@@ -2369,7 +2364,7 @@ public class POSActionsBase {
 
 		// Click increment button
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(incrementButtonLocator)), "Clicked increment for " + customizationItem);
-		commonUtils.waitForMilliseconds(2000);
+//		commonUtils.waitForMilliseconds(2000);
 
 		// VALIDATION 1: Verify quantity increased
 		String newQtyText = page.getByLocator(currentQtyLocator).getAttribute("aria-label");
@@ -2416,7 +2411,7 @@ public class POSActionsBase {
 		}
 
 		// VALIDATION 4: Verify Customization Panel
-		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel", customizationItem, actualNewQty);
+		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel", customizationItem);
 		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(custPanelLocator)), 3000)) {
 			LoggerHelper.info("✅ Customization Panel updated with quantity: " + actualNewQty);
 		} else {
@@ -5996,6 +5991,8 @@ public class POSActionsBase {
 		LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
 		// Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
 		if (!isPromoTagVisible && !isAriaSelected) {
+			// To avoid flaky issue due to performance, added wait to ensure the sales panel is updated with the unmarked promo item status before proceeding with further validations
+			commonUtils.waitForMilliseconds(2000);
 			LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected false");
 			promotionNotApplied(number, productName);
 		} else {
