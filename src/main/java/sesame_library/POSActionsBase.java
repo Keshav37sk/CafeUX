@@ -6771,8 +6771,8 @@ public class POSActionsBase {
 	}
 
 	public void verifyLoyaltyCodeScenarios() {
-
 		String testShortCode = "1234";
+		String shortCode = FOEMethodHelper.getLastShortCode();
 
 		// Locators
 		McdLocator enterMobileCodeBtn = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode")));
@@ -6788,7 +6788,6 @@ public class POSActionsBase {
 		enterNumberOnNumPad(testShortCode);
 		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput,testShortCode,"Refresh scenario:Validate Recall Mobile Order Input Box value matches expected");
 		ActionHelper.waitAndClick(refreshBtn, "Clicked refresh button on loyalty mobile order screen");
-		String shortCode = FOEMethodHelper.getLastShortCode();
 		ActionHelper.waitForSpecifiedVisibility(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
 				"Validating refreshed mobile order code " + shortCode,true,0
