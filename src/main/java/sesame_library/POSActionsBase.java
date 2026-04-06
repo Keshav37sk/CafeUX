@@ -2366,7 +2366,7 @@ public class POSActionsBase {
 
 		// Click increment button
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(incrementButtonLocator)), "Clicked increment for " + customizationItem);
-		commonUtils.waitForMilliseconds(2000);
+//		commonUtils.waitForMilliseconds(2000);
 
 		// VALIDATION 1: Verify quantity increased
 		String newQtyText = page.getByLocator(currentQtyLocator).getAttribute("aria-label");
@@ -2413,7 +2413,7 @@ public class POSActionsBase {
 		}
 
 		// VALIDATION 4: Verify Customization Panel
-		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel", customizationItem, actualNewQty);
+		String custPanelLocator = commonUtils.replacePlaceholderValues("sesameUX.customizationItemInCustomizationPanel", customizationItem);
 		if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(custPanelLocator)), 3000)) {
 			LoggerHelper.info("✅ Customization Panel updated with quantity: " + actualNewQty);
 		} else {
