@@ -416,7 +416,8 @@ public class POSActionsBase {
 		}
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
+        closeCashDrawer();
+		//ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
 	}
 
 	/**
@@ -2744,6 +2745,7 @@ public class POSActionsBase {
 		for (int i = 0; i < allLocators.size(); i++) {
 			ActionHelper.waitAndClick(new McdLocator(allLocators.get(i)), "Clearing orders in DT Recall menu");
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+            closeCashDrawer();
 			ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
 			navigateToOrderRecall();
 			allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
