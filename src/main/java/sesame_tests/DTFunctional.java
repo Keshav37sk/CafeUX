@@ -11,7 +11,6 @@ import org.testng.annotations.Test;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.Properties;
 
