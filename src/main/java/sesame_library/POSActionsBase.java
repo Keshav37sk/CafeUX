@@ -1476,6 +1476,7 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
 		extractRecallOrderInfo();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
+        closeCashDrawer();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Confirm RMHC button is present", true,
 				0);
 	}
@@ -6491,7 +6492,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName))),
                 "Grayed out product is displayed on sales panel" + productName, true, 0);
-        ActionHelper.booleanAssertEquals(
+        ActionHelper.CashbooleanAssertEquals(
                 commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName), "cursor", "not-allowed"),
                 "Product is grayed out and not clickable on sales panel");
     }
