@@ -1937,4 +1937,21 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
         page.validatePreviousOrderDiscountInfo("Manager Meal");
     }
+
+    @Test(groups = {"Grill"})
+    public void CTR_T99175_GATRT_16161_Validate_Sesame_Loads_Ingredients_To_Customize_Grill_Inside_Customization_Panel() {
+        LoggerHelper.setTestName("CTR-T99175-GATRT-16161 - [SES-30019] - Next - Sesame should load ingredients to customize/grill inside customization panel");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.validateCustomizationPanel("No", false, true, true, true);
+        page.validateCustomizationPanel("Light", true, true, true, true);
+        page.validateCustomizationPanel("Only", false, true, true, true);
+        page.validateCustomizationPanel("Add", true, true, true, true);
+        page.validateCustomizationPanel("Sub", false, true, true, true);
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }

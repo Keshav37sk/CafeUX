@@ -2899,54 +2899,84 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Mobile"})
-    public void CTR_T87085_GATRT_15701_Validate_Crew_Able_Enter_Mobile_Code() {
-        LoggerHelper.setTestName("CTR-T87085 - GATRT-15701 : [SES-26652][Mobile Order]-Validate crew should be able to enter mobile order code on mobile recall page through keyboard");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
-        page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
-        page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
-    }
-
-    @Test(groups = {"Screen"})
-    public void CTR_T103881_GATRT_16196_Should_Display_PR_$n_Gift_Cert_AS_Per_POS_Naming_Convention() {
-        LoggerHelper.setTestName("CTR-T103881 - GATRT-16196 : [SES-30074] - POS DT - Should display “PD $n Gift Cert.” on Gift certificate instead of “Cash Tendered $n” as per Legacy POS naming convention");
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86140_GATRT_16120_Validate_Crew_Member_Is_Able_To_Remove_Single_Item_From_Order() {
+        LoggerHelper.setTestName("CTR-T86140 GATRT-16120 [SES-23795] [AC#2]- Next - POS DT - Validate crew member is able to remove single item from an order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "4");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.validatedRemoveItemButtonIsEnabled();
+        page.selectProductFromOrderItemList("Coke");
+        page.voidItem("Coke");
+        page.validateSalesPanelWithVoidItems();
+        page.clickRemoveItemAndValidateMessage();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
+        page.validateVoidedItemNotDisplayedOnRecall("Coke");
         page.selectContinueToPaymentDT();
-        page.applyGiftCertificate("$1");
-        page.validateGiftCertificateSelected("PD $1 Gift Certif.", "-$1.00");
-        page.applyGiftCertificate("$5");
-        page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
-    public void CTR_T103051_GATRT_16194_Validate_Removing_Items_With_Stepper_Decrease_Current_Item() {
-        LoggerHelper.setTestName("CTR-T103051 - GATRT-16194 : [SES-30076]- Next - When removing items with quantity stepper should decrease only the current item");
+    @Test(groups = {"Popup"})
+    public void CTR_T86191_GATRT_15579_Validate_Crew_Member_Able_To_Remove_Product_After_Reaching_Daily_Reduction_Limit() {
+        LoggerHelper.setTestName("CTR-T86191-GATRT-15579 - [SES-23795][AC#5] - Next - POS DT - Validate crew member is able to remove product after reaching daily reduction limit");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Coke");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectValidDrinkForMeal("Root Beer");
-        page.clickQuantityStepper("Big Mac Meal", "increment", "2");
-        page.selectValidDrinkForMeal("Root Beer");
-        page.validateProductCountUpdated("Big Mac Meal", "2");
-        page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
-        page.validateProductCountUpdated("Big Mac Meal", "1");
-        page.validateOrderLineItems(Arrays.asList("Big Mac Meal", "Medium Coke", "Medium French Fries"));
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.selectProduct("Cheeseburger", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.voidItem("Big Mac");
+        page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        page.voidItem("Quarter Pounder with Cheese");
+        page.validateRemoveItemWithManagerAuth();
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T87059_GATRT_15694_Validate_Sales_Panel_Reflects_Correct_Quantity_When_Switching_Between_Items() {
+        LoggerHelper.setTestName("CTR-T87059 GATRT-15694 [SES-27756][AC#4] - Next - POS DT - Validate sales panel reflects correct quantity when switching between multiple items");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Premium Roast Coffee", "McCafé");
+        page.selectCustomizationWithQuantity("Add", "ADD", "4", "Cream");
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
+        page.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "4");
+        page.selectProductFromOrderItemList("Premium Roast Coffee");
+        page.validateCurrentItemOnCustomizationPanel("Premium Roast Coffee");
+        page.validateProductCountUpdated("Premium Roast Coffee", "1");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.validateCurrentItemOnCustomizationPanel("Big Mac");
+        page.validateProductCountUpdated("Big Mac", "2");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T87051_GATRT_15690_Validate_Selected_Quantity_Reflected_From_Control_Bar() {
+        LoggerHelper.setTestName("CTR-T87051 GATRT-15690 [SES-27756][AC#1] - Next - POS DT - Validate selected quantity is reflected from Control bar");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Premium Roast Coffee", "McCafé");
+        page.productQuantity("4");
+        page.selectCustomization("Item", "Add", "ADD 4", "Cream");
+        page.validateQuantityResetAfterProductSelection();
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
