@@ -2885,7 +2885,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Mobile"})
+    @Test(groups = {"Screen"})
     public void CTR_T103881_GATRT_16196_Should_Display_PR_$n_Gift_Cert_AS_Per_POS_Naming_Convention() {
         LoggerHelper.setTestName("CTR-T103881 - GATRT-16196 : [SES-30074] - POS DT - Should display “PD $n Gift Cert.” on Gift certificate instead of “Cash Tendered $n” as per Legacy POS naming convention");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2899,6 +2899,29 @@ public class DTFunctional {
         page.validateGiftCertificateSelected("PD $1 Gift Certif.", "-$1.00");
         page.applyGiftCertificate("$5");
         page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T103051_GATRT_16194_Validate_Removing_Items_With_Stepper_Decrease_Current_Item() {
+        LoggerHelper.setTestName("CTR-T103051 - GATRT-16194 : [SES-30076]- Next - When removing items with quantity stepper should decrease only the current item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Root Beer");
+        page.clickQuantityStepper("Big Mac Meal", "increment", "2");
+        page.selectValidDrinkForMeal("Root Beer");
+        page.validateProductCountUpdated("Big Mac Meal", "2");
+        page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
+        page.validateProductCountUpdated("Big Mac Meal", "1");
+        page.validateOrderLineItems(Arrays.asList("Big Mac Meal", "Medium Coke", "Medium French Fries"));
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
