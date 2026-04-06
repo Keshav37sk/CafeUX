@@ -38,6 +38,7 @@ import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import mcd.core.loggers.LogManager;
 import mcd.mobile.engine.action.MCDMobileActionEngine;
+import org.testng.Assert;
 import posOperations.POSOperationsBase;
 import posOperations.POSValidation;
 import posOperations.PosConstants;
@@ -1123,7 +1124,7 @@ public class POSActionsBase {
 		LoggerHelper.info("KVS ID: " + kvsID);
 		String orderNum = currentOrderNumber();
 		String orderID = orderNum.replace("Order #", "").trim();
-        LoggerHelper.info("KVS ID: " + orderID);
+        LoggerHelper.info("Current Order ID: " + orderID);
 		String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsID, orderID))),
 				"Confirm Order ID is present", true, 0);
@@ -6757,7 +6758,7 @@ public class POSActionsBase {
 
     public String validateRecallSecondOrderFirst(int  numberOfOrders) {
         if (numberOfOrders <= 0) {
-            LoggerHelper.error("Number of orders to inject and submit must be greater than 0. Provided: " + numberOfOrders);
+            Assert.fail("Number of orders in recall must be greater than 0 to perform validation");
             return null;
         }
         // Loop through the orders in reverse order (starting from the last order) to validate that the most recent order is recalled first and appears at the top of the recall list
@@ -6783,8 +6784,7 @@ public class POSActionsBase {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.paySecondOrder", String.valueOf(i), orderID))), "Continue to Payment");
                 payWithExactCash();
             } catch (Exception e) {
-                LoggerHelper.error("Failed to inject or submit order #" + i + ": " + e.getMessage());
-                // Optionally: continue; // to skip failed orders and proceed
+                Assert.fail("Failed to validate and pay for order #" + i + " in recall list. Error: " + e.getMessage());
             }
         }
         return firstOrderID;
