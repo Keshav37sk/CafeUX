@@ -6785,6 +6785,7 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(mobileOrderInput, "Mobile Code Input Field is visible", true, 0);
 
 		// Refresh scenario
+		LoggerHelper.info("Validating Refresh button functionality on Loyalty Mobile Order screen: Entering short code " + testShortCode + " and clicking refresh should keep the same mobile order displayed");
 		enterNumberOnNumPad(testShortCode);
 		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput,testShortCode,"Refresh scenario:Validate Recall Mobile Order Input Box value matches expected");
 		ActionHelper.waitAndClick(refreshBtn, "Clicked refresh button on loyalty mobile order screen");
@@ -6794,6 +6795,7 @@ public class POSActionsBase {
 		);
 
 		// Clear Input scenario
+		LoggerHelper.info("Validating Clear Input button functionality on Loyalty Mobile Order screen: Entering short code " + testShortCode + " and clicking clear should keep the same mobile order displayed");
 		enterNumberOnNumPad(testShortCode);
 		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Clear Input scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
 		ActionHelper.waitAndClick(clearBtn, "Clicked clear input button");
@@ -6803,6 +6805,7 @@ public class POSActionsBase {
 				"Verify mobile order code " + shortCode + " remains after clearing input",true,0);
 
 		// Backspace scenario
+		LoggerHelper.info("Validating Backspace button functionality on Loyalty Mobile Order screen: Entering short code " + testShortCode + " and clicking backspace should keep the same mobile order displayed");
 		enterNumberOnNumPad(testShortCode);
 		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Backspace scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
 		McdLocator backspaceBtn = new McdLocator(page.getByLocator(
@@ -6817,6 +6820,7 @@ public class POSActionsBase {
 				"Confirm mobile order code " + shortCode + " is still present after backspaces",true,0);
 
 		// Invalid code scenario
+		LoggerHelper.info("Validating invalid code scenario on Loyalty Mobile Order screen: Entering invalid short code " + testShortCode + " should display error message and keep the same mobile order displayed");
 		enterInvalidLoyaltyCode(testShortCode);
 		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Invalid code scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
 		validateInvalidLoyaltyCodeErrorMessage();
