@@ -2902,5 +2902,21 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "Mobile" })
+    public void CTR_T86821_GATRT_15620_Validate_Mobile_Order_Preview_Is_Displayed_On_The_Mobile_Order_Screen_Single_Column() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T86821 GATRT-15620 [SES-26060][AC#1][Mobile Order]- Validates mobile order preview is displayed on the Mobile Order screen - Single Column");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","Prodinfo.xml");
+        page.launchURL("OT");
+        page.validateEnterMobileCodeWhenNoActiveOrder();
+        page.selectLane("Lane 2");
+        page.clickOnMyMAndSubmitOrder("Qtr Cheese");
+        page.submitMobileOrderAndValidate();
+        page.validateMobileOrderSubmittedMsg();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
 }
 
