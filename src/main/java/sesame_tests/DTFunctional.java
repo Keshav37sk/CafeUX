@@ -2871,7 +2871,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Mobile"})
     public void CTR_T87085_GATRT_15701_Validate_Crew_Able_Enter_Mobile_Code() {
         LoggerHelper.setTestName("CTR-T87085 - GATRT-15701 : [SES-26652][Mobile Order]-Validate crew should be able to enter mobile order code on mobile recall page through keyboard");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2885,7 +2885,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Mobile"})
     public void CTR_T103881_GATRT_16196_Should_Display_PR_$n_Gift_Cert_AS_Per_POS_Naming_Convention() {
         LoggerHelper.setTestName("CTR-T103881 - GATRT-16196 : [SES-30074] - POS DT - Should display “PD $n Gift Cert.” on Gift certificate instead of “Cash Tendered $n” as per Legacy POS naming convention");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
