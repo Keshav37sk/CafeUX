@@ -6492,7 +6492,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName))),
                 "Grayed out product is displayed on sales panel" + productName, true, 0);
-        ActionHelper.CashbooleanAssertEquals(
+        ActionHelper.booleanAssertEquals(
                 commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.addGrayedOutProduct", productName), "cursor", "not-allowed"),
                 "Product is grayed out and not clickable on sales panel");
     }
