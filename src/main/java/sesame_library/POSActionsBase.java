@@ -6878,4 +6878,10 @@ public class POSActionsBase {
         LoggerHelper.info("KVS ID: " + kvsID);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.headerleftStatus",kvsID,firstOrderID,headerLeftText))), "Confirm 'Swap' text is displayed for second order in recall", true, 0);
     }
+
+    public void navigateToDTOrderTakingFromPagePreference() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))),"Clicked on Back Page Preferences button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
+    }
 }
