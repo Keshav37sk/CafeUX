@@ -1,0 +1,33 @@
+package sesame_library.OrderAction;
+
+import org.testng.log4testng.Logger;
+
+import java.util.Properties;
+
+/**
+ * UK-specific implementation of {@link OrderActionBase}.
+ * Extends the base functionality and can override methods for UK market-specific behavior.
+ */
+public class OrderActionUK extends OrderActionBase {
+    private static final Logger LOGGER = Logger.getLogger(OrderActionUK.class);
+
+    /**
+     * Constructs a new {@code OrderActionUK} instance.
+     * @param prop the {@link Properties} object containing configuration and locators
+     */
+    public OrderActionUK(Properties prop) {
+        super(prop);
+    }
+
+    /**
+     * Selects a product for UK market.
+     * Can be overridden to add UK-specific product selection behavior.
+     */
+    @Override
+    public void selectProduct(String productName) {
+        LOGGER.info("Selecting product for UK market: " + productName);
+        super.selectProduct(productName);
+    }
+}
+
+
