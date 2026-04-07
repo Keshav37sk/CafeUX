@@ -3006,5 +3006,20 @@ public class DTFunctional {
         page.launchURL("OT");
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T85918_GATRT_16113_Next_POS_DT_Validate_Finalize_Paid_Order() {
+        LoggerHelper.setTestName("CTR-T85918 GATRT-16113 [SES-20925] - Next - POS DT - Validate Finalize Paid Order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
