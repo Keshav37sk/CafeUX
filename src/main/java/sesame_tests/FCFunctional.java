@@ -2,6 +2,7 @@ package sesame_tests;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.PropertiesFactory;
 import mcd.mobile.config.ExecutionParameters;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
@@ -10,19 +11,17 @@ import org.testng.annotations.Test;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
-import java.io.FileInputStream;
 import java.util.Properties;
 
 public class FCFunctional {
-    String FILE_PATH = "src/main/resources/configProperties/us.properties";
-    Properties prop = new Properties();
+    Properties prop;
     PlaywrightManager playwrightManager;
     String market = "US";
 
     @BeforeSuite(alwaysRun = true)
     public void setupEnv() {
         try {
-            prop.load(new FileInputStream(FILE_PATH));
+            prop = PropertiesFactory.loadProperties(market);
             playwrightManager = PlaywrightManager.getInstance();
             playwrightManager.startPlaywrightSession();
             LoggerHelper.createReport("FC Functional Automation", "FC-Func-Auto");
