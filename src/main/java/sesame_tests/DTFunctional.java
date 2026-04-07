@@ -3036,5 +3036,23 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Mobile"})
+    public void CTR_T87064_GATRT_15699_Verify_Submit_Mobile_Order_Displays_Success_Messages_In_Dark_Mode() {
+        LoggerHelper.setTestName("CTR-T87064 - GATRT-15699 : [SES-25964] Verify that clicking Submit Order recalls the mobile order and displays success messages. [Dark Mode]");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.validateDarkTheme();
+        page.navigateToDTOrderTakingFromPagePreference();
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+        page.navigateToPagePreferences();
+        page.defaultTheme();
+    }
 }
 
