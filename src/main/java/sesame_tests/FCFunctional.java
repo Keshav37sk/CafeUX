@@ -662,7 +662,7 @@ public class FCFunctional {
         page.promotionItemOnSalesPanel("1", "Filet-O-Fish");
         page.promotionNotApplied("1", "Medium French Fries");
         page.selectTakeout();
-        paymentAction.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
@@ -1045,7 +1045,7 @@ public class FCFunctional {
         page.selectProduct("Big Mac");
         page.selectProduct("Cheeseburger");
         page.selectTakeout();
-        paymentAction.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
         page.clickOnManagerMeal();
         page.clickOnNoTax();
         page.payWithExactCash();
