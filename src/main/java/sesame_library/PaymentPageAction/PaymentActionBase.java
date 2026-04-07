@@ -1247,35 +1247,6 @@ public class PaymentActionBase {
 
     }
 
-    /**
-     * Finalizes a mobile order payment by extracting recall order information, verifying the presence of order details on the finalize order screen, and confirming the order.
-     * This method includes steps to extract recall order information, wait for the visibility of various elements on the finalize order screen (such as order number, item price, tax, total, status, payment method, cancel button, and finalize button), and then clicks on the finalize order button to complete the process.
-     */
-    public void finalizeMobileOrderPaymentDT() {
-        extractRecallOrderInfo();
-        // Verify Order Number, Item, Tax, Total on Finalize Order Screen
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
-                "Confirm Finalize Order Button is present", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Click on Finalize Order");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderNumber"))),
-                "Confirm Finalize Order Number is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderItemPrice"))),
-                "Confirm Finalize Order Item Price is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderTax"))),
-                "Confirm Finalize Order Tax is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderTotal"))),
-                "Confirm Finalize Order Total is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderStatus"))),
-                "Confirm Finalize Order Status is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderPaymentMethod"))),
-                "Confirm Payment Method is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCancelButton"))),
-                "Confirm Finalize Order Cancel Button is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))),
-                "Confirm Finalize Order Button is present", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Finalize Order button");
-    }
-
     //****************************************************HiloHalo*******************************************************************//
 
     /**
