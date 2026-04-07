@@ -17,6 +17,8 @@ import sesame_library.PaymentAction.PaymentActionBase;
 import sesame_library.PaymentAction.PaymentActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
+import sesame_library.PromotionAction.PromotionActionBase;
+import sesame_library.PromotionAction.PromotionActionFactory;
 
 import java.io.FileInputStream;
 import java.util.Properties;
@@ -36,6 +38,7 @@ public abstract class BaseTest {
     protected NavigationActionBase navigate;
     protected PaymentActionBase paymentAction;
     protected AuthenticationActionBase authentication;
+    protected PromotionActionBase promotion;
 
     /**
      * Setup environment before test suite execution
@@ -58,6 +61,7 @@ public abstract class BaseTest {
             navigate = NavigationActionFactory.getInstance(prop, market);
             paymentAction = PaymentActionFactory.getInstance(prop, market);
             authentication = AuthenticationActionFactory.getInstance(prop, market);
+            promotion = PromotionActionFactory.getInstance(prop, market);
 
             // Create report with test-specific name
             LoggerHelper.createReport(getReportName(), getReportFileName());
