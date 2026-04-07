@@ -1,4 +1,4 @@
-package sesame_library.AutheticationPageAction;
+package sesame_library.AuthenticationAction;
 
 import java.util.Properties;
 

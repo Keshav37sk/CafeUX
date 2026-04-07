@@ -1,4 +1,4 @@
-package sesame_library.PaymentPageAction;
+package sesame_library.PaymentAction;
 
 import actions.McdLocator;
 import actions.McdPage;
@@ -12,7 +12,7 @@ import posOperations.ReadRecallOrderPage;
 import posOperations.ReadSalesPanel;
 import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
-import sesame_library.AutheticationPageAction.AuthenticationActionBase;
+import sesame_library.AuthenticationAction.AuthenticationActionBase;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

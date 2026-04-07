@@ -1,4 +1,4 @@
-package sesame_library.AutheticationPageAction;
+package sesame_library.AuthenticationAction;
 
 import org.testng.log4testng.Logger;
 

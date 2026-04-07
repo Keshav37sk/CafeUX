@@ -1,4 +1,4 @@
-package sesame_library.PaymentPageAction;
+package sesame_library.PaymentAction;
 
 import java.util.Properties;
 
