@@ -177,6 +177,36 @@ public class NavigationActionBase {
                 "Validate Sales panel is displayed", true, 0);
     }
 
+    public void validateLaneSelectionPopUp() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.laneSelectionPopup"))),
+                " ✓ Confirm Drive Thru Lane Selection Pop-up and message are  displayed", true, 0);
+    }
+
+    public void selectLaneFromPopUpWindow(String laneNumber) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.laneNumberOption", laneNumber))),
+                "Clicked on laneNumber : " + laneNumber);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
+                "Clicked on confirm lane selection button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+                "Confirm Submit Order button is present", true, 0);
+    }
+
+    public void clickBackArrowButton() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
+    }
+    public void clickCloseLaneSelectionPopUpButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Validate lane selection popup close button Displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Clicked on close lane selection popup");
+    }
+
+    public void pagePreferenceValidation() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Confirm side nav menu button",
+                true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+                "Confirm pagePreferences button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+    }
 
 }
 
