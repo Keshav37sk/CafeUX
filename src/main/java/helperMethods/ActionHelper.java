@@ -457,4 +457,17 @@ public class ActionHelper {
         LoggerHelper.error("Failed to validate: " + description);
         return false;
     }
+
+	public static void waitAndAssertInputValueEquals(McdLocator locator, String expectedValue, String description) {
+		checkLocatorNotNull(locator);
+		String actualValue = retryAction(() -> {
+			waitForVisibleInternal(locator, defaultTimeout);
+			String value = locator.getLocator().inputValue();
+			return value == null ? "" : value.trim();
+		}, description);
+
+		String expected = expectedValue == null ? "" : expectedValue.trim();
+		assertEquals(actualValue, expected, description + " - Input value does not match");
+		LoggerHelper.info(description + " | expected: '" + expected + "', actual: '" + actualValue + "'");
+	}
 }
