@@ -1,8 +1,13 @@
 package helperMethods;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
+import helperMethods.LoggerHelper;
 
 /**
  * Factory class for loading properties files with a locale-specific override mechanism.
@@ -28,8 +33,77 @@ public class PropertiesFactory {
         Properties globalProps = loadFile(GLOBAL_FILE);
         Properties localeProps = tryLoadFile(CONFIG_BASE_PATH + market.toLowerCase() + ".properties");
 
+        // Log duplicates within each file
+        logDuplicatesInProperties(globalProps, "global.properties");
+        logDuplicatesInProperties(localeProps, market.toLowerCase() + ".properties");
+
+        // Log duplicates between locale and global (case-insensitive)
+        logDuplicatesBetweenProperties(localeProps, market.toLowerCase() + ".properties", globalProps, "global.properties");
+
         // Build a merged view: locale values shadow global values.
         return new MergedProperties(localeProps, globalProps);
+    }
+
+    /**
+     * Logs duplicate values (i.e., values that appear for multiple keys) within a single Properties object.
+     * For each duplicate value, reports all keys and the value.
+     */
+    private static void logDuplicatesInProperties(Properties props, String fileName) {
+        if (props == null || props.isEmpty()) return;
+        Map<String, Set<String>> valueToKeys = new HashMap<>();
+        for (Object k : props.keySet()) {
+            String key = k.toString();
+            String value = props.getProperty(key);
+            if (value == null) continue;
+            valueToKeys.computeIfAbsent(value, v -> new HashSet<>()).add(key);
+        }
+        for (Map.Entry<String, Set<String>> entry : valueToKeys.entrySet()) {
+            if (entry.getValue().size() > 1) {
+                for (String key : entry.getValue()) {
+                    LoggerHelper.infoForPropertyDuplicates(
+                        "[PropertiesFactory] Duplicate value in " + fileName + ": key='" + key + "', value='" + entry.getKey() + "' (shared by keys: " + entry.getValue() + ")"
+                    );
+                }
+            }
+        }
+    }
+
+    /**
+     * Logs duplicate values (i.e., values that appear in both Properties objects) and their associated keys.
+     * For each duplicate value, reports all keys from both files that share the value.
+     */
+    private static void logDuplicatesBetweenProperties(Properties propsA, String nameA, Properties propsB, String nameB) {
+        if (propsA == null || propsB == null || propsA.isEmpty() || propsB.isEmpty()) return;
+        Map<String, Set<String>> valueToKeysA = new HashMap<>();
+        for (Object k : propsA.keySet()) {
+            String key = k.toString();
+            String value = propsA.getProperty(key);
+            if (value == null) continue;
+            valueToKeysA.computeIfAbsent(value, v -> new HashSet<>()).add(key);
+        }
+        Map<String, Set<String>> valueToKeysB = new HashMap<>();
+        for (Object k : propsB.keySet()) {
+            String key = k.toString();
+            String value = propsB.getProperty(key);
+            if (value == null) continue;
+            valueToKeysB.computeIfAbsent(value, v -> new HashSet<>()).add(key);
+        }
+        for (String value : valueToKeysA.keySet()) {
+            if (valueToKeysB.containsKey(value)) {
+                Set<String> keysA = valueToKeysA.get(value);
+                Set<String> keysB = valueToKeysB.get(value);
+                for (String keyA : keysA) {
+                    LoggerHelper.infoForPropertyDuplicates(
+                        "[PropertiesFactory] Duplicate value between " + nameA + " and " + nameB + ": key='" + keyA + "' (" + nameA + "), value='" + value + "' (also in keys: " + keysB + " of " + nameB + ")"
+                    );
+                }
+                for (String keyB : keysB) {
+                    LoggerHelper.infoForPropertyDuplicates(
+                        "[PropertiesFactory] Duplicate value between " + nameA + " and " + nameB + ": key='" + keyB + "' (" + nameB + "), value='" + value + "' (also in keys: " + keysA + " of " + nameA + ")"
+                    );
+                }
+            }
+        }
     }
 
     private static Properties loadFile(String path) {
@@ -95,4 +169,3 @@ public class PropertiesFactory {
         }
     }
 }
-
