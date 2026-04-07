@@ -5,8 +5,12 @@ import helperMethods.PlaywrightManager;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
+import sesame_library.AutheticationPageAction.AuthenticationActionBase;
+import sesame_library.AutheticationPageAction.AuthenticationActionFactory;
 import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.LaunchPageAction.PageLauncherFactory;
+import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.OrderAction.OrderActionBase;
 import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.PaymentPageAction.PaymentActionBase;
@@ -27,9 +31,11 @@ public abstract class BaseTest {
     protected String market = "US";
 
     // Components - initialized once in setupEnv
-    protected PageLauncherBase pageLauncher;
-    protected OrderActionBase orderAction;
+    protected PageLauncherBase pageLaunch;
+    protected OrderActionBase order;
+    protected NavigationActionBase navigate;
     protected PaymentActionBase paymentAction;
+    protected AuthenticationActionBase authentication;
 
     /**
      * Setup environment before test suite execution
@@ -47,9 +53,11 @@ public abstract class BaseTest {
             PlaywrightManager.getInstance().startPlaywrightSession();
 
             // Initialize components
-            pageLauncher = PageLauncherFactory.getInstance(prop, market);
-            orderAction = OrderActionFactory.getInstance(prop, market);
+            pageLaunch= PageLauncherFactory.getInstance(prop, market);
+            order = OrderActionFactory.getInstance(prop, market);
+            navigate = NavigationActionFactory.getInstance(prop, market);
             paymentAction = PaymentActionFactory.getInstance(prop, market);
+            authentication = AuthenticationActionFactory.getInstance(prop, market);
 
             // Create report with test-specific name
             LoggerHelper.createReport(getReportName(), getReportFileName());
@@ -104,6 +112,6 @@ public abstract class BaseTest {
      * @return Cleanup mode
      */
     protected String getCleanupMode() {
-        return "OT";
+            return "OT";
     }
 }

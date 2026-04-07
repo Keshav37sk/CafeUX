@@ -2839,6 +2839,34 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = {"Mobile"})
+    public void  CTR_T99151_GATRT_16158_Previous_order_details_should_not_be_displayed_on_the_submit_order_when_it_is_not_a_multi_order() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T99151 GATRT_16158 [SES-29906] - Next - Previous order details should not be displayed on the submit order when it is not a multi-order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.verifyPreviousOrderDisplayOnMobileOrderScreen();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Screen"})
+    public void  CTR_T99049_GATRT_16155_Refresh_button_links_should_work_as_expected_when_entering_characters_into_the_search_box_and_attempt_to_refresh_the_list() {
+        LoggerHelper.setTestName("CTR-T99049 GATRT_16155 [SES-29906] - [SES-29881] - Next - Refresh button/links should work as expected when entering characters into the search box and attempt to refresh the list");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1"); //Steps-1
+        page.verifyLoyaltyCodeScenarios();
+        page.verifyPreviousOrderDisplayOnMobileOrderScreen();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+
     @Test(groups = {"PlacingOrder"})
     public void CTR_T86863_GATRT_15635_Validate_that_meal_is_added_automatically_when_size_is_selected_previously() {
         LoggerHelper.setTestName("CTR-T86863 GATRT-15635 [SES-24317][AC#1]-Validate that meal is added automatically when size is selected previously");
@@ -2868,6 +2896,114 @@ public class DTFunctional {
         page.expandBagOnOrderRecall();
         page.validateItemsOnBagOnOrderRecall("Sausage Egg McMuffin, Sausage, American Cheese, Round Egg");
         page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86140_GATRT_16120_Validate_Crew_Member_Is_Able_To_Remove_Single_Item_From_Order() {
+        LoggerHelper.setTestName("CTR-T86140 GATRT-16120 [SES-23795] [AC#2]- Next - POS DT - Validate crew member is able to remove single item from an order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.validatedRemoveItemButtonIsEnabled();
+        page.selectProductFromOrderItemList("Coke");
+        page.voidItem("Coke");
+        page.validateSalesPanelWithVoidItems();
+        page.clickRemoveItemAndValidateMessage();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.validateVoidedItemNotDisplayedOnRecall("Coke");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Popup"})
+    public void CTR_T86191_GATRT_15579_Validate_Crew_Member_Able_To_Remove_Product_After_Reaching_Daily_Reduction_Limit() {
+        LoggerHelper.setTestName("CTR-T86191-GATRT-15579 - [SES-23795][AC#5] - Next - POS DT - Validate crew member is able to remove product after reaching daily reduction limit");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        page.selectProduct("Cheeseburger", "Sandwiches");
+        page.selectProduct("Coke", "Drinks");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.voidItem("Big Mac");
+        page.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        page.voidItem("Quarter Pounder with Cheese");
+        page.validateRemoveItemWithManagerAuth();
+        page.validateSalesPanelWithVoidItems();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T87059_GATRT_15694_Validate_Sales_Panel_Reflects_Correct_Quantity_When_Switching_Between_Items() {
+        LoggerHelper.setTestName("CTR-T87059 GATRT-15694 [SES-27756][AC#4] - Next - POS DT - Validate sales panel reflects correct quantity when switching between multiple items");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Premium Roast Coffee", "McCafé");
+        page.selectCustomizationWithQuantity("Add", "ADD", "4", "Cream");
+        page.validateQuantityResetAfterProductSelection();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
+        page.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "4");
+        page.selectProductFromOrderItemList("Premium Roast Coffee");
+        page.validateCurrentItemOnCustomizationPanel("Premium Roast Coffee");
+        page.validateProductCountUpdated("Premium Roast Coffee", "1");
+        page.selectProductFromOrderItemList("Big Mac");
+        page.validateCurrentItemOnCustomizationPanel("Big Mac");
+        page.validateProductCountUpdated("Big Mac", "2");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Customization"})
+    public void CTR_T87051_GATRT_15690_Validate_Selected_Quantity_Reflected_From_Control_Bar() {
+        LoggerHelper.setTestName("CTR-T87051 GATRT-15690 [SES-27756][AC#1] - Next - POS DT - Validate selected quantity is reflected from Control bar");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Premium Roast Coffee", "McCafé");
+        page.productQuantity("4");
+        page.selectCustomization("Item", "Add", "ADD 4", "Cream");
+        page.validateQuantityResetAfterProductSelection();
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(priority = -1,groups = {"PlacingOrder"})
+    public void CTR_T104380_GATRT_16204_Validation_Swap_Text_On_KVS() {
+        LoggerHelper.setTestName("CTR-T104380 GATRT-16204 [SES-28163]Validate Swap text should display on the KVS cell when a second order is paid first out of two orders.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.confirmAndSubmitOrder(false);
+        page.selectLane("Lane 1");
+        page.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "1");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.validateRecallSecondOrderFirst(2);
+        page.kvsValidateGeneralInformation("OT", "DTR", "Paid");
+        page.validateSwapTextForMultipleRecalls( "OT", "DTR","Swap");
+        //TODO: Re-enable the server order configuration after the connectivity issue is fixed.
+       //page.serveOrder("dtr");
+        page.kvsValidateGeneralInformation("OT", "DTP", "Paid");
+       // page.serveOrder("dtp");
+        page.launchURL("OT");
         page.navigateToOrderTakingDT();
     }
 
