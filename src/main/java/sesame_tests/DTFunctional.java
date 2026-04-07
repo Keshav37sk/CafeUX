@@ -2983,5 +2983,28 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(priority = -1,groups = {"PlacingOrder"})
+    public void CTR_T104380_GATRT_16204_Validation_Swap_Text_On_KVS() {
+        LoggerHelper.setTestName("CTR-T104380 GATRT-16204 [SES-28163]Validate Swap text should display on the KVS cell when a second order is paid first out of two orders.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.confirmAndSubmitOrder(false);
+        page.selectLane("Lane 1");
+        page.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "1");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.validateRecallSecondOrderFirst(2);
+        page.kvsValidateGeneralInformation("OT", "DTR", "Paid");
+        page.validateSwapTextForMultipleRecalls( "OT", "DTR","Swap");
+        //TODO: Re-enable the server order configuration after the connectivity issue is fixed.
+       //page.serveOrder("dtr");
+        page.kvsValidateGeneralInformation("OT", "DTP", "Paid");
+       // page.serveOrder("dtp");
+        page.launchURL("OT");
+        page.navigateToOrderTakingDT();
+    }
 }
 

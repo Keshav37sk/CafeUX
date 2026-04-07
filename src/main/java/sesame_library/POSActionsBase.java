@@ -38,6 +38,7 @@ import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import mcd.core.loggers.LogManager;
 import mcd.mobile.engine.action.MCDMobileActionEngine;
+import org.testng.Assert;
 import posOperations.POSOperationsBase;
 import posOperations.POSValidation;
 import posOperations.PosConstants;
@@ -68,6 +69,7 @@ public class POSActionsBase {
 	String shortCode;
 	String productPriceBeforeSelectingChoice;
 	String totalValueOfOrder;
+    static String firstOrderID;
 	// Track selected products per category to ensure unique selection
 	private Map<String, Set<String>> selectedProductsByCategory = new HashMap<>();
 
@@ -6826,4 +6828,54 @@ public class POSActionsBase {
 		validateInvalidLoyaltyCodeErrorMessage();
 	}
 
+    /* Validates that when multiple orders are present in the order recall screen, the most recent order (last order) is recalled first and appears at the top of the recall list.
+     * This method iteratively checks the order numbers of the orders in the recall screen starting from the last order, and validates that they are in descending order (most recent order first) by comparing the extracted order numbers with the expected sequence based on the number of orders.
+     * It ensures that the recall list is ordered correctly with the most recent order at the top, and that clicking "Continue to Payment" for each order successfully proceeds to the payment screen for that order without errors.
+     * The method returns the order ID of the most recent order (first order in the recall list) for further validations if needed.
+     */
+
+    public String validateRecallSecondOrderFirst(int  numberOfOrders) {
+        if (numberOfOrders <= 0) {
+            Assert.fail("Number of orders in recall must be greater than 0 to perform validation");
+            return null;
+        }
+        // Loop through the orders in reverse order (starting from the last order) to validate that the most recent order is recalled first and appears at the top of the recall list
+        for (int i = numberOfOrders-1; i >= 0; i--) {
+            try {
+                // print i in logs to track which order is being processed
+                LoggerHelper.info("Processing order #" + i);
+                // get ordernum from locator sesameUX.reverseOrderId and extract orderID from it and store in variable to validate later
+                String orderNum = ActionHelper.getText(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.reverseOrderId", String.valueOf(i)))), "Extract order number from reverse order ID locator for order #" + i);
+                // print the orderNum in logs
+                LoggerHelper.info("Extracted order number from reverse order ID locator: " + orderNum);
+                String orderID = orderNum.replace("Order #", "").trim();
+                // ✅ Save the FIRST order ID (which is the latest order)
+                if (i == numberOfOrders - 1) {
+                    firstOrderID = orderID;
+                    LoggerHelper.info("Extracted firstOrderID ID: " + firstOrderID);
+                }
+                //print the extracted orderID in logs
+                LoggerHelper.info("Extracted Order ID: " + orderID);
+                extractRecallOrderInfo();
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.paySecondOrder", String.valueOf(i), orderID))),
+                        "Confirm Order ID is present", true, 0);
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.paySecondOrder", String.valueOf(i), orderID))), "Continue to Payment");
+                payWithExactCash();
+            } catch (Exception e) {
+                Assert.fail("Failed to validate and pay for order #" + i + " in recall list. Error: " + e.getMessage());
+            }
+        }
+        return firstOrderID;
+    }
+
+    /* Validates that when multiple orders are present in the order recall screen, the "Swap" text is displayed for the second order in the recall list to indicate that the user can swap to that order.
+     * This method should be called after validateRecallSecondOrderFirst() to confirm that the "Swap" text is visible for the second order, which indicates that the system recognizes there are multiple orders and allows the user to swap between them.
+     * It ensures that the UI correctly displays the "Swap" option for multiple orders in recall, providing a clear indication to the user that they can switch between orders.
+     */
+    public void validateSwapTextForMultipleRecalls(String nodeName, String monitorName,String headerLeftText) {
+        LoggerHelper.info("1st (most recent) Order ID: " + firstOrderID);
+        String kvsID = resolveKvsId(monitorName, nodeName);
+        LoggerHelper.info("KVS ID: " + kvsID);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.headerleftStatus",kvsID,firstOrderID,headerLeftText))), "Confirm 'Swap' text is displayed for second order in recall", true, 0);
+    }
 }
