@@ -9,8 +9,7 @@ public class MobileOrderActionUS extends MobileOrderActionBase {
      * US-specific implementation of {@link MobileOrderActionBase}.
      * Extends the base functionality and can override methods for US market-specific navigation behavior.
      */
-    private static final Logger LOGGER = Logger.getLogger(sesame_library.MobileOrderAction.MobileOrderActionUS.class);
-
+    private static final Logger LOGGER = Logger.getLogger(MobileOrderActionUS.class);
     /**
      * Constructs a new {@code MobileOrderActionUS} instance.
      * @param prop the {@link Properties} object containing configuration and locators

@@ -1,9 +1,5 @@
 package sesame_library.MobileOrderAction;
 
-import sesame_library.NavigationAction.NavigationActionBase;
-import sesame_library.NavigationAction.NavigationActionUK;
-import sesame_library.NavigationAction.NavigationActionUS;
-
 import java.util.Properties;
 
 /**
