@@ -74,4 +74,9 @@ public class LoggerHelper {
 		Reporter.log(msg);
 		test.log(Status.WARNING, msg);
 	}
+    
+    public static void infoForPropertyDuplicates(String msg) {
+        log.warn(msg);
+        Reporter.log(msg);
+    }
 }
