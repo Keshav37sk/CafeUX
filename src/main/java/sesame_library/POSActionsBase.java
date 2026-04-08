@@ -327,6 +327,29 @@ public class POSActionsBase {
 				navigateToOrderRecall();
 				allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			}
+
+            // Clearing the mobile order from Mobile/Loyalty Model
+            navigateToOrderTakingDT();
+            selectLane("Lane 1");
+            clickMyMMenuButton();
+            allLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
+            LoggerHelper.info("Locator Size : " + allLocators.size());
+
+            while (allLocators.size() > 0) {
+                ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing Mobile Orders");
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Confirm Mobile Order Button");
+                commonUtils.waitForMilliseconds(3000);
+                //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Confirm Submit Order Button is visible", true, 0);
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
+                selectLane("Lane 1");
+                clickMyMMenuButton();
+                allLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
+            }
+
+            // Clearing the orders in Recall Screen
+            closeLoyaltyCodePopupFromTenderScreen();
+            navigateToOrderRecall();
+            multipleFinalizeOrder();
 		}
 
 		// Clearing order from FC
@@ -6227,7 +6250,7 @@ public class POSActionsBase {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "pointer"), "Validate Enter Button disabled");
         } else {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "auto"), "Validate Backspace button disabled");
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "auto"), "Validate Enter Button disabled");
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "auto"), "Validate Enter Button disabled, open functional defect : SES-28859");
         }
     }
 
