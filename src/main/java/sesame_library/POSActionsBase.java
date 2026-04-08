@@ -6651,6 +6651,12 @@ public class POSActionsBase {
 
 	public void clickOnMyMAndSubmitOrder(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMButton"))), "Click on My M button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderList"))),
+				"Verify mobile order list is displayed in left column", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))),
+				"Refresh Icon is visible on the Mobile order screen", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Clicked on refresh icon on the Mobile order recall screen");
+
 		shortCode = FOEMethodHelper.getLastShortCode();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
 				"Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
@@ -6663,11 +6669,20 @@ public class POSActionsBase {
 				"Confirm 4 Digit Mobile Order Number is displayed", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", productName))),
 				"Confirm Product Name is displayed", true, 0);
+
+		//  Verify back button returns to default state
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderBackButton"))),
+				"Click Back button to return to default modal state");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mcDonaldRewardsHeading"))),
+				"Verify default modal keyboard view displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Clicked on mobile order code " + shortCode);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
 				"Confirm Mobile Order Button is visible", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
 				"Clicked on Confirm Mobile Order Button");
 	}
+
 
 	public void removeMealItemFromChoice(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.removeItemFromChoice", productName))), "Clicked on remove button for " + productName);
@@ -6884,4 +6899,8 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
     }
+
+	public void validateEnterMobileCodeWhenNoActiveOrder(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Select Lane’ appears only when there is no active order, so ‘Enter Mobile’ button is also visible.", true, 0);
+	}
 }

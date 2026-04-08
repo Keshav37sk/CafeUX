@@ -3005,6 +3005,22 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
+    @Test(groups = { "Mobile" })
+    public void CTR_T86821_GATRT_15620_Validate_Mobile_Order_Preview_Is_Displayed_On_The_Mobile_Order_Screen_Single_Column() throws IOException, InterruptedException {
+        LoggerHelper.setTestName("CTR-T86821 GATRT-15620 [SES-26060][AC#1][Mobile Order]- Validates mobile order preview is displayed on the Mobile Order screen - Single Column");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo.xml");
+        page.launchURL("OT");
+        page.validateEnterMobileCodeWhenNoActiveOrder();
+        page.selectLane("Lane 2");
+        page.clickOnMyMAndSubmitOrder("Qtr Cheese");
+        page.submitMobileOrderAndValidate();
+        page.validateMobileOrderSubmittedMsg();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = {"Mobile"})
     public void CTR_T87085_GATRT_15701_Validate_Crew_Able_Enter_Mobile_Code() {
         LoggerHelper.setTestName("CTR-T87085 - GATRT-15701 : [SES-26652][Mobile Order]-Validate crew should be able to enter mobile order code on mobile recall page through keyboard");
@@ -3019,7 +3035,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Mobile"})
+    @Test(groups = {"Payment"})
     public void CTR_T103881_GATRT_16196_Should_Display_PR_$n_Gift_Cert_AS_Per_POS_Naming_Convention() {
         LoggerHelper.setTestName("CTR-T103881 - GATRT-16196 : [SES-30074] - POS DT - Should display “PD $n Gift Cert.” on Gift certificate instead of “Cash Tendered $n” as per Legacy POS naming convention");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3064,6 +3080,29 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"Screen"})
+    public void CTR_T103051_GATRT_16194_Validate_Removing_Items_With_Stepper_Decrease_Current_Item() {
+        LoggerHelper.setTestName("CTR-T103051 - GATRT-16194 : [SES-30076]- Next - When removing items with quantity stepper should decrease only the current item");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectValidDrinkForMeal("Root Beer");
+        page.clickQuantityStepper("Big Mac Meal", "increment", "2");
+        page.selectValidDrinkForMeal("Root Beer");
+        page.validateProductCountUpdated("Big Mac Meal", "2");
+        page.clickQuantityStepper("Big Mac Meal", "decrement", "1");
+        page.validateProductCountUpdated("Big Mac Meal", "1");
+        page.validateOrderLineItems(Arrays.asList("Big Mac Meal", "Medium Coke", "Medium French Fries"));
+        page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
