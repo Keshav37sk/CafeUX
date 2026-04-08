@@ -3108,5 +3108,22 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T85901_GATRT_16106_Validate_Multi_Order_Insertion() {
+        LoggerHelper.setTestName("CTR-T85901 - GATRT-16106 - [SES-20925]-Next POS DT- Validate Multiorder Insertion");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.validateSubmitOrderStatusOnPopup();
+        page.navigateToOrderRecall();
+        page.clickOnInsertOrder("Multi Order");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.continueToPayementAndConfirm(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
 }
 
