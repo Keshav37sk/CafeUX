@@ -1,0 +1,121 @@
+package sesame_tests;
+
+import helperMethods.LoggerHelper;
+import helperMethods.PlaywrightManager;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeSuite;
+import sesame_library.AuthenticationAction.AuthenticationActionBase;
+import sesame_library.AuthenticationAction.AuthenticationActionFactory;
+import sesame_library.LaunchPageAction.PageLauncherBase;
+import sesame_library.LaunchPageAction.PageLauncherFactory;
+import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationActionFactory;
+import sesame_library.OrderAction.OrderActionBase;
+import sesame_library.OrderAction.OrderActionFactory;
+import sesame_library.PaymentAction.PaymentActionBase;
+import sesame_library.PaymentAction.PaymentActionFactory;
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
+import sesame_library.PromotionAction.PromotionActionBase;
+import sesame_library.PromotionAction.PromotionActionFactory;
+
+import java.io.FileInputStream;
+import java.util.Properties;
+
+/**
+ * BaseTest - Common setup and teardown for all test classes
+ * Provides common properties, components, and lifecycle methods
+ */
+public abstract class BaseTest {
+    protected String FILE_PATH = "src/main/resources/configProperties/us.properties";
+    protected Properties prop = new Properties();
+    protected String market = "US";
+
+    // Components - initialized once in setupEnv
+    protected PageLauncherBase pageLaunch;
+    protected OrderActionBase order;
+    protected NavigationActionBase navigate;
+    protected PaymentActionBase paymentAction;
+    protected AuthenticationActionBase authentication;
+    protected PromotionActionBase promotion;
+
+    /**
+     * Setup environment before test suite execution
+     * - Loads properties
+     * - Initializes Playwright
+     * - Initializes page launcher and order action components
+     * - Creates extent report
+     */
+    @BeforeSuite(alwaysRun = true)
+    public void setupEnv() {
+        try {
+            prop.load(new FileInputStream(FILE_PATH));
+
+            // Initialize Playwright
+            PlaywrightManager.getInstance().startPlaywrightSession();
+
+            // Initialize components
+            pageLaunch= PageLauncherFactory.getInstance(prop, market);
+            order = OrderActionFactory.getInstance(prop, market);
+            navigate = NavigationActionFactory.getInstance(prop, market);
+            paymentAction = PaymentActionFactory.getInstance(prop, market);
+            authentication = AuthenticationActionFactory.getInstance(prop, market);
+            promotion = PromotionActionFactory.getInstance(prop, market);
+
+            // Create report with test-specific name
+            LoggerHelper.createReport(getReportName(), getReportFileName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Cleanup after each test method
+     * - Logs cleanup action
+     * - Cleans up order taking state
+     */
+    @AfterMethod(alwaysRun = true)
+    public void cleanTest() {
+        try {
+            LoggerHelper.info("Cleaning up tests");
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.cleanUp(getCleanupMode());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Finish test suite execution
+     * - Generates extent report
+     */
+    @AfterSuite(alwaysRun = true)
+    public void finishSuite() {
+        LoggerHelper.generateReport();
+    }
+
+    /**
+     * Get the report name for the test suite
+     * Override in subclasses to provide custom report names
+     * @return Report name
+     */
+    protected abstract String getReportName();
+
+    /**
+     * Get the report file name for the test suite
+     * Override in subclasses to provide custom report file names
+     * @return Report file name
+     */
+    protected abstract String getReportFileName();
+
+    /**
+     * Get the cleanup mode for the test suite
+     * Default is "OT" (Order Taking)
+     * Override in subclasses if different cleanup mode is needed
+     * @return Cleanup mode
+     */
+    protected String getCleanupMode() {
+            return "OT";
+    }
+}
