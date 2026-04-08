@@ -1,7 +1,5 @@
 package sesame_tests;
 
-import java.io.FileInputStream;
-import java.io.IOException;
 import java.util.Properties;
 
 import org.testng.annotations.AfterMethod;
@@ -11,19 +9,19 @@ import org.testng.annotations.Test;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.PropertiesFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
 public class DTSmoke {
-	String FILE_PATH = "src/main/resources/configProperties/us.properties";
-	Properties prop = new Properties();
+	Properties prop;
 	PlaywrightManager playwrightManager;
 	String market = "US";
 
 	@BeforeSuite(groups = { "smoke" })
 	public void setupEnv() {
 		try {
-			prop.load(new FileInputStream(FILE_PATH));
+			prop = PropertiesFactory.loadProperties(market);
 			playwrightManager = PlaywrightManager.getInstance();
 			playwrightManager.startPlaywrightSession();
 			LoggerHelper.createReport("DT Smoke Automation", "DT-Smoke-Auto");
@@ -399,7 +397,7 @@ public class DTSmoke {
 	}
 
 	@Test(groups = { "smoke" })
-	public void CTR_T100252_GATRT_15475_DT_Mobile_Orders() throws IOException, InterruptedException {
+	public void CTR_T100252_GATRT_15475_DT_Mobile_Orders() {
 		LoggerHelper.setTestName("CTR-T100252 GATRT-15475 DT - Drive Thru Mobile Orders");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.injectMobileOrder("storeOrder","ProdInfo.xml");
@@ -450,7 +448,7 @@ public class DTSmoke {
 	}
 
 	@Test(groups = { "smoke" })
-	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() throws IOException, InterruptedException {
+	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() {
 		LoggerHelper.setTestName("GATRT-16029 [SES-26823][AC2,AC#3 ][DT Linked Payment] Validate end to end order flow for Linked payment");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");

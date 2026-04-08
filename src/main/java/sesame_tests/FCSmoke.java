@@ -10,20 +10,20 @@ import org.testng.annotations.Test;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.PropertiesFactory;
 import mcd.mobile.config.ExecutionParameters;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
 public class FCSmoke {
-	String FILE_PATH = "src/main/resources/configProperties/us.properties";
-	Properties prop = new Properties();
+	Properties prop;
 	PlaywrightManager playwrightManager;
 	String market = "US";
 
 	@BeforeSuite(groups = { "smoke" })
 	public void setupEnv() {
 		try {
-			prop.load(new FileInputStream(FILE_PATH));
+			prop = PropertiesFactory.loadProperties(market);
 			playwrightManager = PlaywrightManager.getInstance();
 			playwrightManager.startPlaywrightSession();
 			LoggerHelper.createReport("FC Smoke Automation", "FC-Smoke-Auto");
@@ -33,26 +33,26 @@ public class FCSmoke {
 		}
 	}
 
-	@AfterMethod(groups = { "smoke" })
-	public void cleanTest() {
-		LoggerHelper.info("Cleaning up tests");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.cleanUp("FC");
-	}
+    @AfterMethod(groups = { "smoke" })
+    public void cleanTest() {
+        LoggerHelper.info("Cleaning up tests");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.cleanUp("FC");
+    }
 
-	@AfterSuite(groups = { "smoke" })
-	public void finishSuite() {
-		LoggerHelper.generateReport();
-	}
+    @AfterSuite(groups = { "smoke" })
+    public void finishSuite() {
+        LoggerHelper.generateReport();
+    }
 
-	@Test(groups = { "smoke" })
+    @Test(groups = { "smoke" })
 	public void CTR_T100431_GATRT_15354_TakeoutOrder() {
 		LoggerHelper.setTestName("CTR-T100431 GATRT-15354 FC - Take out Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("FC");
 		page.selectTakeout();
 		page.selectBigMac();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -64,7 +64,7 @@ public class FCSmoke {
 		page.launchURL("FC");
 		page.selectBigMacMeal();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.clickOrderHeaderMenuButton();
 		page.clickEditOrderButton();
 		page.selectBigMacMeal();
@@ -73,7 +73,7 @@ public class FCSmoke {
 		page.selectFirstItemFromOrderList();
 		page.clickRemoveMealButton();
 		page.callManagerAuthentication("authenticationHALOHILO");
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -88,7 +88,7 @@ public class FCSmoke {
 		page.selectProductFromOrderItemList("Big Mac");
 		page.voidItem("Big Mac");
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -100,7 +100,7 @@ public class FCSmoke {
 		page.launchURL("FC");
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.clickOnNoTax();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
@@ -128,7 +128,7 @@ public class FCSmoke {
 		page.selectTakeout();
 		page.selectBigMac();
 		page.makeMeal();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -140,7 +140,7 @@ public class FCSmoke {
 		page.launchURL("FC");
 		page.selectTakeout();
 		page.selectBigMac();
-		page.selectContinueToPaymentFC(true);
+        page.selectContinueToPaymentFC(true);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -176,7 +176,7 @@ public class FCSmoke {
 		page.selectCategory("Sandwiches");
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 		page.selectDaypart("Lunch");
@@ -194,7 +194,7 @@ public class FCSmoke {
 		page.launchURL("FC");
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.clickOnCrewMeal();
 	}
 
@@ -205,7 +205,7 @@ public class FCSmoke {
 		page.launchURL("FC");
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.clickOnManagerMeal();
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
@@ -231,7 +231,7 @@ public class FCSmoke {
 		page.selectTakeout();
 		page.selectBigMac();
 		page.clickRemoveItemAndValidateMessage();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -248,7 +248,7 @@ public class FCSmoke {
 		page.callManagerAuthentication("authenticationHALOHILO");
 		page.callManagerAuthentication("authenticationHALOHILO");
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.selectExactCash();
 		page.callManagerAuthentication("basicAuthentication");
 		page.navigateToOrderTakingFC();
@@ -266,7 +266,7 @@ public class FCSmoke {
 		page.selectFirstPromoItemList();
 		page.validatePromoPriceTag();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 	}
@@ -278,7 +278,7 @@ public class FCSmoke {
 		page.launchURL("FC");
 		page.selectTakeout();
 		page.selectBigMac();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.addCoupon("Coupon A");
 		page.cashierButton();
 		page.payWithExactCash();
@@ -294,7 +294,7 @@ public class FCSmoke {
 		page.selectCategory("Sandwiches");
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Fixed_1");
 		page.cashierButton();
 		page.payWithExactCash();
@@ -302,7 +302,7 @@ public class FCSmoke {
 		// Custom amount discount
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Cash_Custom", "50");
 		page.cashierButton();
 		page.payWithExactCash();
@@ -317,7 +317,7 @@ public class FCSmoke {
 		page.launchURL("FC");
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Percent_10");
 		page.cashierButton();
 		page.payWithExactCash();
@@ -325,7 +325,7 @@ public class FCSmoke {
 		// Second order with custom percent discount
 		page.selectBigMac();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.addAmountOrPercentDiscount("Percent_Custom", "50");
 		page.cashierButton();
 		page.payWithExactCash();
@@ -341,7 +341,7 @@ public class FCSmoke {
 		page.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
 		page.selectQuarterPounderWithCheese();
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithCashAmount("1246");
 		page.extractSalesPanelData();
 	}
@@ -353,7 +353,7 @@ public class FCSmoke {
 		page.launchURL("FC");
 		page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
 		page.selectTakeout();
-		page.selectContinueToPaymentFC(false);
+        page.selectContinueToPaymentFC(false);
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
 		page.kvsValidateGeneralInformation("FC", "MFY1", "Paid");

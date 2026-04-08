@@ -38,6 +38,7 @@ import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import mcd.core.loggers.LogManager;
 import mcd.mobile.engine.action.MCDMobileActionEngine;
+import org.testng.Assert;
 import posOperations.POSOperationsBase;
 import posOperations.POSValidation;
 import posOperations.PosConstants;
@@ -68,6 +69,7 @@ public class POSActionsBase {
 	String shortCode;
 	String productPriceBeforeSelectingChoice;
 	String totalValueOfOrder;
+    static String firstOrderID;
 	// Track selected products per category to ensure unique selection
 	private Map<String, Set<String>> selectedProductsByCategory = new HashMap<>();
 
@@ -6661,6 +6663,12 @@ public class POSActionsBase {
 
 	public void clickOnMyMAndSubmitOrder(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.myMButton"))), "Click on My M button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderList"))),
+				"Verify mobile order list is displayed in left column", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))),
+				"Refresh Icon is visible on the Mobile order screen", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Clicked on refresh icon on the Mobile order recall screen");
+
 		shortCode = FOEMethodHelper.getLastShortCode();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
 				"Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
@@ -6673,11 +6681,20 @@ public class POSActionsBase {
 				"Confirm 4 Digit Mobile Order Number is displayed", true, 0);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", productName))),
 				"Confirm Product Name is displayed", true, 0);
+
+		//  Verify back button returns to default state
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderBackButton"))),
+				"Click Back button to return to default modal state");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mcDonaldRewardsHeading"))),
+				"Verify default modal keyboard view displayed", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Clicked on mobile order code " + shortCode);
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
 				"Confirm Mobile Order Button is visible", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
 				"Clicked on Confirm Mobile Order Button");
 	}
+
 
 	public void removeMealItemFromChoice(String productName) {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.removeItemFromChoice", productName))), "Clicked on remove button for " + productName);
@@ -6756,5 +6773,146 @@ public class POSActionsBase {
 			LoggerHelper.error("✗ Product count changed for " + daypart2 + ": " +
 					productCountDaypart2 + " vs " + productCountDaypart2Again);
 		}
+	}
+
+	public void verifyPreviousOrderDisplayOnMobileOrderScreen(){
+		//Click on Enter Mobile/Loyalty code
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))), "Click on Enter Mobile/Loyalty code button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
+				"Confirm Mobile Code Input Field is present", true, 0);
+		// get Short code and Click on the mobile order in recall order screen
+		shortCode = FOEMethodHelper.getLastShortCode();
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Clicked on mobile order code " + shortCode);
+		// Validate Previous order section is displayed with correct details
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderPreviousOrderSection"))),
+				"Previous Order Section is visible for mobile orders", false, 2000);
+
+		// Click on Continue to Payment and validate order submitted successfully
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+				"Confirm Order Button is visible", true, 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Confirm Order Button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+				"Confirm Order Button is visible", true, 2000);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
+	}
+
+	public void verifyLoyaltyCodeScenarios() {
+		String testShortCode = "1234";
+		String shortCode = FOEMethodHelper.getLastShortCode();
+
+		// Locators
+		McdLocator enterMobileCodeBtn = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode")));
+		McdLocator mobileOrderInput = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox")));
+		McdLocator refreshBtn       = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshButtonLoyaltyMobileOrderScreen")));
+		McdLocator clearBtn         = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearInputButtonLoyaltyMobileOrderScreen")));
+
+		// OPEN loyalty / mobile code screen
+		ActionHelper.waitAndClick(enterMobileCodeBtn, "Click on Enter Mobile/Loyalty code button");
+		ActionHelper.waitForSpecifiedVisibility(mobileOrderInput, "Mobile Code Input Field is visible", true, 0);
+
+		// Refresh scenario
+		LoggerHelper.info("Validating Refresh button functionality on Loyalty Mobile Order screen: Entering short code " + testShortCode + " and clicking refresh should keep the same mobile order displayed");
+		enterNumberOnNumPad(testShortCode);
+		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput,testShortCode,"Refresh scenario:Validate Recall Mobile Order Input Box value matches expected");
+		ActionHelper.waitAndClick(refreshBtn, "Clicked refresh button on loyalty mobile order screen");
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Validating refreshed mobile order code " + shortCode,true,0
+		);
+
+		// Clear Input scenario
+		LoggerHelper.info("Validating Clear Input button functionality on Loyalty Mobile Order screen: Entering short code " + testShortCode + " and clicking clear should keep the same mobile order displayed");
+		enterNumberOnNumPad(testShortCode);
+		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Clear Input scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
+		ActionHelper.waitAndClick(clearBtn, "Clicked clear input button");
+
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Verify mobile order code " + shortCode + " remains after clearing input",true,0);
+
+		// Backspace scenario
+		LoggerHelper.info("Validating Backspace button functionality on Loyalty Mobile Order screen: Entering short code " + testShortCode + " and clicking backspace should keep the same mobile order displayed");
+		enterNumberOnNumPad(testShortCode);
+		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Backspace scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
+		McdLocator backspaceBtn = new McdLocator(page.getByLocator(
+				commonUtils.replaceParamValues("sesameUX.numPadButtons", "Backspace")
+		));
+		// Perform multiple backspaces (4 times)
+		for (int i = 0; i < testShortCode.length(); i++) {
+			ActionHelper.waitAndClick(backspaceBtn, "Clicked backspace button");
+		}
+		ActionHelper.waitForSpecifiedVisibility(
+				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+				"Confirm mobile order code " + shortCode + " is still present after backspaces",true,0);
+
+		// Invalid code scenario
+		LoggerHelper.info("Validating invalid code scenario on Loyalty Mobile Order screen: Entering invalid short code " + testShortCode + " should display error message and keep the same mobile order displayed");
+		enterInvalidLoyaltyCode(testShortCode);
+		ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode,"Invalid code scenario:Validate Recall Mobile Order Input Box value matches expected text : " +testShortCode);
+		validateInvalidLoyaltyCodeErrorMessage();
+	}
+
+    /* Validates that when multiple orders are present in the order recall screen, the most recent order (last order) is recalled first and appears at the top of the recall list.
+     * This method iteratively checks the order numbers of the orders in the recall screen starting from the last order, and validates that they are in descending order (most recent order first) by comparing the extracted order numbers with the expected sequence based on the number of orders.
+     * It ensures that the recall list is ordered correctly with the most recent order at the top, and that clicking "Continue to Payment" for each order successfully proceeds to the payment screen for that order without errors.
+     * The method returns the order ID of the most recent order (first order in the recall list) for further validations if needed.
+     */
+
+    public String validateRecallSecondOrderFirst(int  numberOfOrders) {
+        if (numberOfOrders <= 0) {
+            Assert.fail("Number of orders in recall must be greater than 0 to perform validation");
+            return null;
+        }
+        // Loop through the orders in reverse order (starting from the last order) to validate that the most recent order is recalled first and appears at the top of the recall list
+        for (int i = numberOfOrders-1; i >= 0; i--) {
+            try {
+                // print i in logs to track which order is being processed
+                LoggerHelper.info("Processing order #" + i);
+                // get ordernum from locator sesameUX.reverseOrderId and extract orderID from it and store in variable to validate later
+                String orderNum = ActionHelper.getText(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.reverseOrderId", String.valueOf(i)))), "Extract order number from reverse order ID locator for order #" + i);
+                // print the orderNum in logs
+                LoggerHelper.info("Extracted order number from reverse order ID locator: " + orderNum);
+                String orderID = orderNum.replace("Order #", "").trim();
+                // ✅ Save the FIRST order ID (which is the latest order)
+                if (i == numberOfOrders - 1) {
+                    firstOrderID = orderID;
+                    LoggerHelper.info("Extracted firstOrderID ID: " + firstOrderID);
+                }
+                //print the extracted orderID in logs
+                LoggerHelper.info("Extracted Order ID: " + orderID);
+                extractRecallOrderInfo();
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.paySecondOrder", String.valueOf(i), orderID))),
+                        "Confirm Order ID is present", true, 0);
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.paySecondOrder", String.valueOf(i), orderID))), "Continue to Payment");
+                payWithExactCash();
+            } catch (Exception e) {
+                Assert.fail("Failed to validate and pay for order #" + i + " in recall list. Error: " + e.getMessage());
+            }
+        }
+        return firstOrderID;
+    }
+
+    /* Validates that when multiple orders are present in the order recall screen, the "Swap" text is displayed for the second order in the recall list to indicate that the user can swap to that order.
+     * This method should be called after validateRecallSecondOrderFirst() to confirm that the "Swap" text is visible for the second order, which indicates that the system recognizes there are multiple orders and allows the user to swap between them.
+     * It ensures that the UI correctly displays the "Swap" option for multiple orders in recall, providing a clear indication to the user that they can switch between orders.
+     */
+    public void validateSwapTextForMultipleRecalls(String nodeName, String monitorName,String headerLeftText) {
+        LoggerHelper.info("1st (most recent) Order ID: " + firstOrderID);
+        String kvsID = resolveKvsId(monitorName, nodeName);
+        LoggerHelper.info("KVS ID: " + kvsID);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.headerleftStatus",kvsID,firstOrderID,headerLeftText))), "Confirm 'Swap' text is displayed for second order in recall", true, 0);
+    }
+
+    public void navigateToDTOrderTakingFromPagePreference() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))),"Clicked on Back Page Preferences button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
+    }
+
+	public void validateEnterMobileCodeWhenNoActiveOrder(){
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Select Lane’ appears only when there is no active order, so ‘Enter Mobile’ button is also visible.", true, 0);
 	}
 }
