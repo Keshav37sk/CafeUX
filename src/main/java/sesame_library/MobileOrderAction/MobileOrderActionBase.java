@@ -8,9 +8,7 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
-import posOperations.ReadRecallOrderPage;
-import posOperations.RecallOrderInfo;
-
+import sesame_library.POSActionsBase;
 
 
 import java.util.Properties;
@@ -20,6 +18,7 @@ public class MobileOrderActionBase {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
+    protected POSActionsBase posActions;
     String shortCode;
 
     /**
@@ -31,6 +30,7 @@ public class MobileOrderActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
+        this.posActions = new POSActionsBase(prop,"US");
     }
     public void verifyLoyaltyCodeScenarios() {
         String testShortCode = "1234";
@@ -214,13 +214,9 @@ public class MobileOrderActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
     }
 
-    public RecallOrderInfo extractRecallOrderInfo() {
-        ReadRecallOrderPage recallInfo = new ReadRecallOrderPage(page, prop);
-        return recallInfo.getRecallOrderInfo();
-    }
 
     public void finalizeMobileOrderPaymentDT() {
-        extractRecallOrderInfo();
+        posActions.extractRecallOrderInfo();
         // Verify Order Number, Item, Tax, Total on Finalize Order Screen
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
                 "Confirm Finalize Order Button is present", true, 0);
@@ -329,6 +325,7 @@ public class MobileOrderActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.laneSelectionPopup"))),
                 "Lane Selection Pop-up is displayed", true, 0);
     }
+
     public void validateDTOrderNotRoutedToFC(){
 
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterMobileCode"))), "Click on Enter Mobile/Loyalty code button");
