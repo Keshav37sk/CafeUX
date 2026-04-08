@@ -339,7 +339,6 @@ public class POSActionsBase {
                 ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing Mobile Orders");
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Confirm Mobile Order Button");
                 commonUtils.waitForMilliseconds(3000);
-                //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Confirm Submit Order Button is visible", true, 0);
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
                 selectLane("Lane 1");
                 clickMyMMenuButton();
