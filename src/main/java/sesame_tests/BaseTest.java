@@ -7,6 +7,8 @@ import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import sesame_library.AuthenticationAction.AuthenticationActionBase;
 import sesame_library.AuthenticationAction.AuthenticationActionFactory;
+import sesame_library.KVSAction.KVSActionBase;
+import sesame_library.KVSAction.KVSActionFactory;
 import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.LaunchPageAction.PageLauncherFactory;
 import sesame_library.NavigationAction.NavigationActionBase;
@@ -19,6 +21,7 @@ import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
+
 
 import java.io.FileInputStream;
 import java.util.Properties;
@@ -39,6 +42,7 @@ public abstract class BaseTest {
     protected PaymentActionBase paymentAction;
     protected AuthenticationActionBase authentication;
     protected PromotionActionBase promotion;
+    protected KVSActionBase kvsAction;
 
     /**
      * Setup environment before test suite execution
@@ -62,6 +66,7 @@ public abstract class BaseTest {
             paymentAction = PaymentActionFactory.getInstance(prop, market);
             authentication = AuthenticationActionFactory.getInstance(prop, market);
             promotion = PromotionActionFactory.getInstance(prop, market);
+            kvsAction = KVSActionFactory.getInstance(prop, market);
 
             // Create report with test-specific name
             LoggerHelper.createReport(getReportName(), getReportFileName());
