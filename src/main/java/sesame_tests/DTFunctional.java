@@ -2473,7 +2473,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Mobile"})
     public void CTR_T99178_GATRT_16162_Sesame_Not_Allow_To_Recall_Order_In_Progress() {
         LoggerHelper.setTestName("CTR-T99178 - GATRT-16162 : [SES-29816] - Next - Sesame should not allow to recall the mobile order when order is in progress");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2499,7 +2499,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Mobile"})
     public void CTR_T87115_GATRT_15717_Validate_Mobile_Recall_Code_Screen_Open_Correctly() {
         LoggerHelper.setTestName("CTR-T87115 - GATRT-15717 : [ses-26014][DT] Validate Mobile Order Recall & Code Entry screen should open correctly after lane selection and button click");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);

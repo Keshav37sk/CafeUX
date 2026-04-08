@@ -8,11 +8,9 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
-import posOperations.ReadRecallOrderPage;
-import posOperations.ReadSalesPanel;
-import posOperations.RecallOrderInfo;
-import posOperations.SalesPanelInfo;
 import sesame_library.AuthenticationAction.AuthenticationActionBase;
+import sesame_library.ScreenAction.ScreenActionBase;
+import posOperations.SalesPanelInfo;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -20,8 +18,8 @@ import java.util.*;
 
 
 /**
- * Base class for Order Action operations.
- * Handles product selection and order-related actions independently.
+ * Base class for payment-related actions in the POS system. Provides common methods and utilities for handling payment processes, order confirmation, and related interactions on the sales panel.
+ * This class can be extended by market-specific implementations (e.g., PaymentActionUS, PaymentActionUK) to provide additional functionality or override existing methods as needed.
  */
 public class PaymentActionBase {
     private static final Logger LOGGER = Logger.getLogger(PaymentActionBase.class);
@@ -31,9 +29,10 @@ public class PaymentActionBase {
     SalesPanelInfo panelInfo;
     String totalValueOfOrder;
     AuthenticationActionBase authentication;
+    ScreenActionBase screenAction;
 
-    /**
-     * Constructs a new OrderActionBase instance.
+ /**
+     * Constructs a new PaymentActionBase instance.
      *
      * @param prop Properties containing configuration and locator values.
      */
@@ -42,22 +41,6 @@ public class PaymentActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-    }
-
-    /**
-     * Extracts sales panel data and maps it to a SalesPanelInfo object.
-     *
-     * @return a SalesPanelInfo object containing the extracted sales panel data
-     */
-
-    public SalesPanelInfo extractSalesPanelData() { // Not payment
-        ReadSalesPanel panels = new ReadSalesPanel(page, prop);
-        return panels.getMappedSalesPanelData("English");
-    }
-
-    public RecallOrderInfo extractRecallOrderInfo() {
-        ReadRecallOrderPage recallInfo = new ReadRecallOrderPage(page, prop);
-        return recallInfo.getRecallOrderInfo();
     }
 
     /**
@@ -270,7 +253,6 @@ public class PaymentActionBase {
             orderNum = "Order #" + num;
         }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
-        extractRecallOrderInfo();
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
         validateRMHCRoundUpOption();
     }
@@ -289,7 +271,7 @@ public class PaymentActionBase {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.rmhcroundup"))), "Enable RMHC");
             validateRMHCRoundUpOption();
         }
-        panelInfo = extractSalesPanelData();
+        panelInfo = screenAction.extractSalesPanelData();
         clickOnConfirmOrder();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm back to order taking menu", true, 0);
     }
@@ -321,7 +303,7 @@ public class PaymentActionBase {
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))),
                     "Confirm RMHC is selected", true, 1000);
         }
-        panelInfo = extractSalesPanelData();
+        panelInfo = screenAction.extractSalesPanelData();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Exact cash button is present", true,
                 0);
     }
@@ -614,7 +596,7 @@ public class PaymentActionBase {
      * Extracts the total amount from the sales panel, calculates the expected rounded-up total, and asserts that the displayed total matches the expected value.
      */
     public void validateRMHCRoundUpDonationOnSalesPanel() {
-        panelInfo = extractSalesPanelData();
+        panelInfo = screenAction.extractSalesPanelData();
         double total = panelInfo.getTotal();
         String expectedTotal = String.format("%.2f", Math.ceil(total));
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.expectedOrderTotalAmount", expectedTotal))), "Confirm order total $" + expectedTotal + " is rounded up to whole dollar after RMHC Round Up", true, 0);
@@ -1237,7 +1219,7 @@ public class PaymentActionBase {
     public void payWithCashAmount(String amount) {
         // If amount is not provided, get the total from SalesPanelInfo
         if (amount.trim().isEmpty()) {
-            SalesPanelInfo salesPanelInfo = extractSalesPanelData();
+            SalesPanelInfo salesPanelInfo = screenAction.extractSalesPanelData();
             amount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
         }
         authentication.enterNumberOnNumPad(amount);
@@ -1319,4 +1301,12 @@ public class PaymentActionBase {
                 "Confirm Loyalty & Mobile Title is present", true, 0);
 
     }
+
+    public void validateEditOrderOptionOnTenderMenu() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.editOrderButton"))), "Clicked on Edit Order option on tender menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))), "Validate navigated back to sales panel after clicking edit order on tender menu", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on continue to payment on tender menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
+    }
 }
+
