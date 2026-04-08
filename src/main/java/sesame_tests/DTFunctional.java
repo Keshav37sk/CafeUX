@@ -2974,10 +2974,11 @@ public class DTFunctional {
         page.selectDaypart("Lunch");
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+       // page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+       // page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Mobile"})
@@ -3034,11 +3035,12 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.enterMobileCodeAndSubmitOrder("SauEgg McMuffin", false);
         page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.expandBagOnOrderRecall();
         page.validateItemsOnBagOnOrderRecall("Sausage Egg McMuffin, Sausage, American Cheese, Round Egg");
         page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
+        //page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"PlacingOrder"})
@@ -3174,9 +3176,10 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
+       // page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Payment"})
@@ -3187,14 +3190,15 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "4");
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+       // page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$1");
         page.validateGiftCertificateSelected("PD $1 Gift Certif.", "-$1.00");
         page.applyGiftCertificate("$5");
         page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+        //page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Mobile"})
@@ -3208,9 +3212,10 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+       // page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
+       // page.navigateToOrderTakingDT();
         page.navigateToPagePreferences();
         page.defaultTheme();
     }
@@ -3224,10 +3229,11 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+       // page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Screen"})
@@ -3247,10 +3253,11 @@ public class DTFunctional {
         page.validateProductCountUpdated("Big Mac Meal", "1");
         page.validateOrderLineItems(Arrays.asList("Big Mac Meal", "Medium Coke", "Medium French Fries"));
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+       // page.navigateToOrderTakingDT();
     }
 }
 
