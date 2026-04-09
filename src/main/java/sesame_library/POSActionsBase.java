@@ -1186,8 +1186,8 @@ public class POSActionsBase {
 	 * with the POS flow.
 	 */
 	public void pressEnterButtonOnPOSScreen() {
-		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cancelButtonRecall"))), "Verify Enter button visible");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cancelButtonRecall"))), "Clicked on enter button");
+		ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnPOS"))), "Verify Enter button visible");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnPOS"))), "Clicked on enter button");
 	}
 
 	/**
@@ -1598,7 +1598,7 @@ public class POSActionsBase {
 	 * BBI-T4504 Sales Panel - When Grill is applied
 	 */
 	public void validateGrillItem() {
-		posOps.validateElementVisible("sesameUX.grillItem", "Sale panel - Order Number validation");
+		posOps.validateElementVisible("sesameUX.grillItems", "Sale panel - Order Number validation");
 
 	}
 
