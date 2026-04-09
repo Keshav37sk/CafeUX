@@ -6934,4 +6934,9 @@ public class POSActionsBase {
 	public void validateEnterMobileCodeWhenNoActiveOrder(){
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))), "Select Lane’ appears only when there is no active order, so ‘Enter Mobile’ button is also visible.", true, 0);
 	}
+
+	public void selectHappyMealFountainDrink(String drinkName) {
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Choose your drink button", 0);
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))), "Selected Happy Meal fountain drink: " + drinkName);
+	}
 }

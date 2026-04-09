@@ -12,6 +12,7 @@ import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Properties;
 
 public class DTFunctional {
@@ -3285,6 +3286,43 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86851_GATRT_15631_Verify_that_an_invalid_drink_choice_for_a_Lunch_Value_Meal_is_charged_separately() {
+        LoggerHelper.setTestName("CTR-T86851 GATRT-15631 [SES-22530][AC#1] - Next - Verify that an invalid drink choice for a Lunch Value Meal is charged separately");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectCategory("Drinks");
+        page.selectPremiumRoastCoffee();
+        page.validateDrinkIsChargedSeparately();
+        page.selectProductFromOrderItemList("Big Mac");
+        page.selectValidDrinkForMeal("Coke");
+        page.confirmAndSubmitOrder(false);
+        page.navigateToOrderRecall();
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = {"PlacingOrder"})
+    public void CTR_T86830_GATRT_15622_Validate_Happy_Meal_Coke_Extra_Small_Size_Selected_And_Complete_Order() {
+        LoggerHelper.setTestName("CTR-T86830 GATRT-15622 [SES-24533] - Validate Happy Meal Coke is Extra Small size and complete order with toy selection");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectHappyMeal();
+        page.selectHamburgerHappyMeal();
+        page.selectToyButton();
+        page.selectHappyMealFountainDrink("Coke");
+        page.validateOrderLineItems(List.of("Extra Small Coke"));
+        page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
