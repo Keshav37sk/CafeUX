@@ -3128,7 +3128,7 @@ public class DTFunctional {
 
     @Test(groups = {"PlacingOrder"})
     public void CTR_T85194_GATRT_16104_Next_POS_DT_Validate_Recall_Order() {
-        LoggerHelper.setTestName("CTR-T85194 GATRT-16104 [SES-20925] - Next - POS DT - Validate Recall Order");
+        LoggerHelper.setTestName("CTR-T85194 - GATRT-16104 [SES-20925] - Next - POS DT - Validate Recall Order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
