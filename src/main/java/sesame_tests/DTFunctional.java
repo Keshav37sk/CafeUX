@@ -2473,7 +2473,7 @@ public class DTFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingDT();
     }
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Mobile"})
     public void CTR_T99178_GATRT_16162_Sesame_Not_Allow_To_Recall_Order_In_Progress() {
         LoggerHelper.setTestName("CTR-T99178 - GATRT-16162 : [SES-29816] - Next - Sesame should not allow to recall the mobile order when order is in progress");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2499,7 +2499,7 @@ public class DTFunctional {
         page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Mobile"})
     public void CTR_T87115_GATRT_15717_Validate_Mobile_Recall_Code_Screen_Open_Correctly() {
         LoggerHelper.setTestName("CTR-T87115 - GATRT-15717 : [ses-26014][DT] Validate Mobile Order Recall & Code Entry screen should open correctly after lane selection and button click");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3123,6 +3123,23 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.continueToPayementAndConfirm(false);
         page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
+    @Test(groups = { "Mobile" })
+    public void CTR_T87111_GATRT_15714_Validate_Mobile_Order_Screen_And_Available_Mobile_Order_Display() {
+        LoggerHelper.setTestName("CTR-T87111 - GATRT-15714 : [SES-25962] Validate that on Sesame next mobile order recall screen, available mobile orders at the restaurant are listed in the left column of the modal");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.clickMyMMenuButton();
+        page.validateLoyaltyMobileOrderModel(false);
+        page.closeLoyaltyCodePopupFromTenderScreen();
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+        page.submitMobileOrderAndValidate();
+        page.navigateToOrderRecall();
+        page.finalizeMobileOrderPaymentDT();
         page.navigateToOrderTakingDT();
     }
 }

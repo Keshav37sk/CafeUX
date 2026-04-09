@@ -11,8 +11,10 @@ import org.testng.log4testng.Logger;
 import java.util.Properties;
 
 /**
- * Base class for POS Navigation operations.
- * Handles navigation between different POS screens and common interaction patterns.
+ * Base class for authentication actions in the Sesame application.
+ * Provides common methods for handling manager authentication, entering numbers on the numpad,
+ * and validating HILO and HALO pop-ups. This class can be extended by market-specific implementations
+ * to provide customized behavior as needed.
  */
 public class AuthenticationActionBase {
     private static final Logger LOGGER = Logger.getLogger(AuthenticationActionBase.class);
@@ -20,10 +22,10 @@ public class AuthenticationActionBase {
     protected Properties prop;
     private final CommonUtils commonUtils;
 
-    /**
-     * Constructs a new NavigationActionBase instance.
+    /** Constructs a new {@code AuthenticationActionBase} instance.
+     * Initializes the Playwright page, properties, and common utilities for use in authentication actions.
      *
-     * @param prop Properties containing configuration and locator values.
+     * @param prop the {@link Properties} object containing configuration and locators
      */
     public AuthenticationActionBase(Properties prop) {
         LOGGER.info("Initializing AuthenticationAction");
@@ -156,16 +158,6 @@ public class AuthenticationActionBase {
         LoggerHelper.info("HALO was validated");
 
         // reportAssert(true,"HALO was validated", page.screenshot());
-    }
-
-    public void tenderScreenDiscountUI(){
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.couponTitle"))),
-                "Confirm coupon Title is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.DiscountTitle"))),
-                "Confirm Discount Title is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.LoyaltyMobileTitle"))),
-                "Confirm Loyalty & Mobile Title is present", true, 0);
-
     }
 
 }
