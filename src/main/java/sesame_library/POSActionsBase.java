@@ -6928,7 +6928,7 @@ public class POSActionsBase {
 
 	public void clickOnInsertOrder(String orderType){
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderButton"))), "Click on Insert Order button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.InsertOrderText"))), "Insert Order popup is visible", true, 0);
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderText"))), "Insert Order popup is visible", true, 0);
 
 		if (orderType.equalsIgnoreCase("Standard Order")) {
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.standardOrder"))), "Clicked on Standard Order");
