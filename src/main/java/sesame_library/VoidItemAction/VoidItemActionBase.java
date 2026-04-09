@@ -51,7 +51,7 @@ public class VoidItemActionBase {
             e.printStackTrace();
         }
         String voidItems = "Voided Items";
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "Clicked on Remove Item");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Clicked on Remove Item");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(voidItems)), "Confirm Void Items Present", true, 0);
     }
 
@@ -61,7 +61,7 @@ public class VoidItemActionBase {
      * @param productName The name of the product to void
      */
     public void voidItem(String productName) {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "void/Remove Item button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "void/Remove Item button");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
                 "Selected " + productName + " From Order Item List");
         ActionHelper.waitForSpecifiedVisibility(
@@ -77,7 +77,7 @@ public class VoidItemActionBase {
      * @param quantity    The quantity to void
      */
     public void voidItem(String productName, String quantity) {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.removeItemButton"))), "void/Remove Item button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "void/Remove Item button");
         callManagerAuthentication("authenticationHALOHILO");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
                 "Selected " + productName + " From Order Item List");
