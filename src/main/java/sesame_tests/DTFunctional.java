@@ -461,7 +461,7 @@ public class DTFunctional {
         page.selectToyButton();
         page.selectCoke();
         page.removeDrink();
-        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.selectHappyMealDrink("DASANI Bottled Water","bottled");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
         //page.navigateToOrderRecall();
@@ -1021,7 +1021,7 @@ public class DTFunctional {
         page.selectHamburgerHappyMeal();
         page.missingItemAlertForHappyMeal();
         page.selectToyButton();
-        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.selectHappyMealDrink("DASANI Bottled Water","bottled");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
         //page.navigateToOrderRecall();
@@ -1230,7 +1230,7 @@ public class DTFunctional {
         page.selectHamburgerHappyMeal();
         page.validateSmartRemainderAlertFloatingScreen();
         page.selectToyButton();
-        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.selectHappyMealDrink("DASANI Bottled Water","bottled");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
         page.launchURL("CS");
@@ -1947,7 +1947,7 @@ public class DTFunctional {
 		page.selectHamburgerHappyMeal();
 		page.validateSelectionsRequired();
 		page.selectToyButton();
-		page.selectHappyMealDrink("DASANI Bottled Water");
+        page.selectHappyMealDrink("DASANI Bottled Water","bottled");
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -3320,7 +3320,7 @@ public class DTFunctional {
         page.selectHappyMeal();
         page.selectHamburgerHappyMeal();
         page.selectToyButton();
-        page.selectHappyMealFountainDrink("Coke");
+        page.selectHappyMealDrink("Coke", "fountain");
         page.validateOrderLineItems(List.of("Extra Small Coke"));
         page.confirmAndSubmitOrder(false);
         page.navigateToOrderRecall();

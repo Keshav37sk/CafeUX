@@ -1228,7 +1228,7 @@ public class FCFunctional {
         page.selectMealWithoutChoice("Cheeseburger Happy Meal");
         page.validateMissingItemsAreUnique();
         page.selectToyButton();
-        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.selectHappyMealDrink("DASANI Bottled Water","bottled");
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();

@@ -4082,7 +4082,7 @@ public class POSActionsBase {
 				"Confirm Choose Your Drink Message is present", true, 0);
 	}
 
-	public void selectHappyMealDrink(String drinkName) {
+	public void selectHappyMealBottledDrink(String drinkName) {
 		ActionHelper.waitAndClickOptionsTimeout(
 				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))),
 				"Clicked on Select Missing drink button", 0);
@@ -6939,5 +6939,14 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Confirm 'Choose your drink' button is present for Happy Meal drink selection", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Choose your drink button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))), "Selected Happy Meal fountain drink: " + drinkName);
+	}
+
+
+	public void selectHappyMealDrink(String drinkName, String drinkType) {
+		if (drinkType.equalsIgnoreCase("fountain")) {
+			selectHappyMealFountainDrink(drinkName);
+		} else if (drinkType.equalsIgnoreCase("bottled")) {
+			selectHappyMealBottledDrink(drinkName);
+		}
 	}
 }
