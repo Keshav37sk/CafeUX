@@ -511,10 +511,10 @@ public class PaymentActionBase {
      */
     public void validateGiftCertificateSelected(String expectedGiftCertificate, String expectedGiftAmount) {
         ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificate", expectedGiftCertificate))),
+                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificateAndAmount", expectedGiftCertificate))),
                 "Validate " + expectedGiftCertificate + " displayed on sales panel of tender screen", true, 0);
         ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftAmount", expectedGiftAmount))),
+                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificateAndAmount", expectedGiftAmount))),
                 "Validate " + expectedGiftAmount + " amount displayed on sales panel of tender screen", true, 0);
     }
 
@@ -539,7 +539,7 @@ public class PaymentActionBase {
     public void validateGiftCertificateNotPresentOnSalesPanel(String expectedGiftCertificate) {
         commonUtils.waitForMilliseconds(5000);
         ActionHelper.booleanAssertEquals(
-                !page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificate", expectedGiftCertificate)).isVisible(),
+                !page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.expectedGiftCertificateAndAmount", expectedGiftCertificate)).isVisible(),
                 "Validating '" + expectedGiftCertificate + "' gift certificate not present");
     }
 
@@ -548,15 +548,15 @@ public class PaymentActionBase {
      * appears inside the expanded Previous Order details panel.
      */
     public void validatePreviousOrderDiscountInfo(String discountType) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.previousOrderCard"))), "Previous order card is visible", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.previousOrderCard"))), "Clicked on previous order card to expand details");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.previousOrderDetailsPanel"))), "Previous order details panel is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderCard"))), "Previous order card is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderCard"))), "Clicked on previous order card to expand details");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderDetailsPanel"))), "Previous order details panel is visible", true, 0);
 
         String discountLocator = "";
         if (discountType.equals("Manager Meal")) {
-            discountLocator = prop.getProperty("fc.managerMealDiscountLabel");
+            discountLocator = prop.getProperty("sesameUX.managerMealDiscountLabel");
         } else if (discountType.equals("Employee Meal")) {
-            discountLocator = prop.getProperty("fc.crewMealDiscountLabel");
+            discountLocator = prop.getProperty("sesameUX.crewMealDiscountLabel");
         } else {
             LoggerHelper.error("Unsupported discount type: " + discountType);
         }
