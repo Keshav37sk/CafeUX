@@ -21,7 +21,8 @@ import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionFactory;
-
+import sesame_library.ScreenAction.ScreenActionBase;
+import sesame_library.ScreenAction.ScreenActionFactory;
 import java.io.FileInputStream;
 import java.util.Properties;
 
@@ -42,6 +43,7 @@ public abstract class BaseTest {
     protected AuthenticationActionBase authentication;
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
+    protected ScreenActionBase screenAction;
 
     /**
      * Setup environment before test suite execution
@@ -66,7 +68,7 @@ public abstract class BaseTest {
             authentication = AuthenticationActionFactory.getInstance(prop, market);
             promotion = PromotionActionFactory.getInstance(prop, market);
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
-
+            screenAction = ScreenActionFactory.getInstance(prop, market);
             // Create report with test-specific name
             LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
