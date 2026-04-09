@@ -7,8 +7,6 @@ import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.markuputils.ExtentColor;
 import com.aventstack.extentreports.markuputils.Markup;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
 import org.testng.*;
 import org.testng.log4testng.Logger;
 
@@ -78,8 +76,20 @@ public class ExtentListeners implements ITestListener, ISuiteListener, IClassLis
 	}
 
 	private String getBase64Image() {
-		//return ((TakesScreenshot) AppiumLib.getDriver()).getScreenshotAs(OutputType.BASE64);
-		return "";
+		try {
+			// Use Playwright to capture screenshot
+			actions.McdPage page = PlaywrightManager.getInstance().getPage();
+			if (page != null) {
+				byte[] screenshot = page.screenshot();
+				return java.util.Base64.getEncoder().encodeToString(screenshot);
+			} else {
+				LOGGER.warn("Cannot take screenshot - Playwright page is null");
+				return "";
+			}
+		} catch (Exception e) {
+			LOGGER.warn("Failed to capture screenshot: " + e.getMessage());
+			return "";
+		}
 	}
 
 	public void onTestFailure(ITestResult result) {
