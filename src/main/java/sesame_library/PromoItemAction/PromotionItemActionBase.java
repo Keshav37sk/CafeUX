@@ -49,10 +49,10 @@ public class PromotionItemActionBase {
      */
     public void promoItem(String text, String quantity) {
         selectProductFromSalesPanel(text);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.quantity", quantity))), "Quantity " + quantity);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.promoItem"))), "Promo Item");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.quantity", quantity))), "Quantity " + quantity);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItem"))), "Promo Item");
         if (Integer.parseInt(quantity) > 2) {
-            posOps.managerAuthentication("pos.promoQtyMgrIdMsg", "pos.managerPwdMsg");
+            posOps.managerAuthentication("sesameUX.promoQtyMgrIdMsg", "sesameUX.managerPwdMsg");
         }
         ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(quantity + "P")), "Promo was not applied on item.");
     }
@@ -74,8 +74,8 @@ public class PromotionItemActionBase {
      * Clicks on promo items button.
      */
     public void clickPromoItemsButton() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))), "Clicked on Promo Items Button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemsButton"))), "Clicked on Promo Items Button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoHeader"))),
                 "Promo selection header select the items you want to promo is displayed", true, 0);
     }
 
@@ -177,15 +177,15 @@ public class PromotionItemActionBase {
      */
     public void validateMainMenuButtonWithPromoOrderBtn() {
         // click on Order Menu button
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))),
                 " Order Menu button is visible in sales panel", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))),
                 "Clicked on Order Menu button in sales panel");
         // Validate Promo Order button is visible and click on it
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemsButton"))),
                 "Promo Order button is visible in main menu", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemsButton"))), "Clicked on Promo Order button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemsButton"))), "Clicked on Promo Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoHeader"))),
                 "Promo Order screen is displayed after clicking Promo Order button", true, 0);
         // Go back to main menu
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mainMenuBackButton"))),
@@ -197,7 +197,7 @@ public class PromotionItemActionBase {
      * @param numberOfItemOnSalesPanel Number of items on sales panel
      */
     public void validatePromoItemModel(int numberOfItemOnSalesPanel) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoHeader"))), "Validate 'Select the items you want to promo' heading displayed on promo item model", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoHeader"))), "Validate 'Select the items you want to promo' heading displayed on promo item model", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoModelSubHeading"))), "Validate 'Select items from the cart to promo' heading displayed on promo item model", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))), "Validate Confirm Selection button visible on promo item model", true, 0);
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("fc.confirmPromoItemSelectionButton"), "cursor", "auto"), "Validate Confirm Selection button disabled on promo item model");
@@ -293,7 +293,7 @@ public class PromotionItemActionBase {
      * Validates promo item with zero price popup.
      */
     public void validatePromoItemWithZeroPricePopup() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.zeroItemPopUpMsg"))),
                 "Validate $0 item popup is displayed after applying promo that makes item price $0",

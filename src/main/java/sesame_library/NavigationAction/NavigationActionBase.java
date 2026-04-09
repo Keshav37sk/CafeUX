@@ -39,10 +39,10 @@ public class NavigationActionBase {
     public void selectLane(String laneInfo) {
         validateLaneVisibilityOnOrderTakingScreen();
         if (laneInfo.equalsIgnoreCase("Lane 1")) {
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))),
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
                     "Clicked on lane 1", 3000);
         } else {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))),
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))),
                     "Clicked on lane 2");
         }
         validateSelectLaneButtonIsNotVisible();
@@ -146,7 +146,7 @@ public class NavigationActionBase {
      * Waits for lane1 selector to be visible as confirmation of Order Taking screen.
      */
     private void validateLaneVisibilityOnOrderTakingScreen() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
                 "As Lane selection button is Visible, Confirmed navigated to Order Taking screen", true, 0);
     }
 
@@ -187,7 +187,7 @@ public class NavigationActionBase {
                 "Clicked on laneNumber : " + laneNumber);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
                 "Clicked on confirm lane selection button", 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Confirm Submit Order button is present", true, 0);
     }
 
@@ -203,15 +203,15 @@ public class NavigationActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Confirm side nav menu button",
                 true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))),
                 "Confirm pagePreferences button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Clicked on pagePreference button");
     }
 
     public void navigateToDTOrderTakingFromPagePreference() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))),"Clicked on Back Page Preferences button");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
     }
 
     public void mainMenuBackButtonFunctionality() {

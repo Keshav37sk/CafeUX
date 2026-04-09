@@ -47,7 +47,7 @@ public class CommonUtils {
 
 	public String returnID(String input) {
 		if (input.equalsIgnoreCase("enter")) {
-			return prop.getProperty("fc.numpadEnter");
+			return prop.getProperty("sesameUX.numpadEnter");
 		} else {
 			return replaceParamValues("numpadBtn", input);
 		}
