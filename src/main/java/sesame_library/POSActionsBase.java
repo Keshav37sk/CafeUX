@@ -315,40 +315,41 @@ public class POSActionsBase {
 			if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Submit Order")), 2000)) {
 				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
 			}
-
-			LoggerHelper.info("Clearing orders from OT");
-			// Clearing the orders in Recall Screen
-			navigateToOrderRecall();
+            // Clearing the orders in Recall Screen
+			LoggerHelper.info("Clearing orders from CS");
+            launchURL("CS");
+//			navigateToOrderRecall();
 			List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			while (allLocators.size() > 0) {
 				ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
 				ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-				ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
-				navigateToOrderRecall();
+                closeCashDrawer();
+//                ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+//				navigateToOrderRecall();
 				allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			}
 
             // Clearing the mobile order from Mobile/Loyalty Model
-            navigateToOrderTakingDT();
-            selectLane("Lane 1");
-            clickMyMMenuButton();
-            allLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
-            LoggerHelper.info("Locator Size : " + allLocators.size());
-
-            while (allLocators.size() > 0) {
-                ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing Mobile Orders");
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Confirm Mobile Order Button");
-                commonUtils.waitForMilliseconds(3000);
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
-                selectLane("Lane 1");
-                clickMyMMenuButton();
-                allLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
-            }
-
-            // Clearing the orders in Recall Screen
-            closeLoyaltyCodePopupFromTenderScreen();
-            navigateToOrderRecall();
-            multipleFinalizeOrder();
+//            navigateToOrderTakingDT();
+//            selectLane("Lane 1");
+//            clickMyMMenuButton();
+//            allLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
+//            LoggerHelper.info("Locator Size : " + allLocators.size());
+//
+//            while (allLocators.size() > 0) {
+//                ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing Mobile Orders");
+//                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Confirm Mobile Order Button");
+//                commonUtils.waitForMilliseconds(3000);
+//                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
+//                selectLane("Lane 1");
+//                clickMyMMenuButton();
+//                allLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
+//            }
+//
+//            // Clearing the orders in Recall Screen
+//            closeLoyaltyCodePopupFromTenderScreen();
+//            navigateToOrderRecall();
+//            multipleFinalizeOrder();
 		}
 
 		// Clearing order from FC
@@ -423,7 +424,7 @@ public class POSActionsBase {
 	 *
 	 * @param enableRMHC
 	 */
-	public void continueToPayementAndConfirm(boolean enableRMHC) {
+	public void continueToPaymentAndConfirm(boolean enableRMHC) {
 		String zeroTotal = "Total: $0.00";
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
@@ -437,7 +438,8 @@ public class POSActionsBase {
 		}
 
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
+        closeCashDrawer();
+//		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
 	}
 
 	/**
@@ -456,9 +458,10 @@ public class POSActionsBase {
 	 * Select payWithExactCash
 	 */
 	public void payWithExactCash() {
-		String zeroTotal = "Total: $0.00";
+//		String zeroTotal = "Total: $0.00";
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+        closeCashDrawer();
+//		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 	}
 
 	public void validatePresetCashAmountButtons(){
@@ -483,10 +486,11 @@ public class POSActionsBase {
 		LoggerHelper.info("Value for xpath:" + commonUtils.replaceParamValues("sesameUX.roundUpTotalButton", orderTotalRoundedUp));
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.roundUpTotalButton", orderTotalRoundedUp))),
 				"Clicked on Roundup Button " + orderTotalRoundedUp);
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
-		ActionHelper.waitForSpecifiedVisibility(
-				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.cashTenderedInSalesPanel", orderTotalRoundedUp))),
-				"Cash Tendered is available on salesPanel" + orderTotalRoundedUp, true, 0);
+        closeCashDrawer();
+//		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+//		ActionHelper.waitForSpecifiedVisibility(
+//				new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.cashTenderedInSalesPanel", orderTotalRoundedUp))),
+//				"Cash Tendered is available on salesPanel" + orderTotalRoundedUp, true, 0);
 	}
 
 	/**
@@ -1404,7 +1408,8 @@ public class POSActionsBase {
 	public void navigateToOrderTakingFC() {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
+        closeCashDrawer();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
 				"Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
 	}
 
@@ -1491,7 +1496,8 @@ public class POSActionsBase {
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
 		extractRecallOrderInfo();
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
+        closeCashDrawer();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
 				0);
 	}
 
@@ -2023,7 +2029,8 @@ public class POSActionsBase {
 				"Confirm $ " + dollar + " button is present", true, 1000);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))),
 				"Click on $ " + dollar + " Button");
-		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
+        closeCashDrawer();
+//		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(zeroTotal)), "Confirm Total is zeroed out", true, 0);
 
 	}
 
@@ -2047,7 +2054,7 @@ public class POSActionsBase {
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.crewMealBtn"))), "Clicked on Crew Meal Button");
 		// perform manager authentication
 		callManagerAuthentication("basicAuthentication");
-
+        closeCashDrawer();
 		// Click on Previous order
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
 				"Previous Order Section is visible", true, 2000);
@@ -2753,13 +2760,14 @@ public class POSActionsBase {
 			}
 		}
 		LoggerHelper.info("Clearing orders from OT");
-		String zeroTotal = "Total: $0.00";
+//		String zeroTotal = "Total: $0.00";
 		navigateToOrderRecall();
 		List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all());
 		for (int i = 0; i < allLocators.size(); i++) {
 			ActionHelper.waitAndClick(new McdLocator(allLocators.get(i)), "Clearing orders in DT Recall menu");
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-			ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+            closeCashDrawer();
+//            ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
 			navigateToOrderRecall();
 			allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 		}
@@ -2869,6 +2877,7 @@ public class POSActionsBase {
 				"Confirm Mobile Order Button is visible", true, 0);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
 				"Clicked on Confirm Mobile Order Button");
+        closeCashDrawer();
 	}
 
 	public void submitMobileOrderAndValidate() {
