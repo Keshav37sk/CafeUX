@@ -151,7 +151,7 @@ public class ScreenActionBase {
     public void validateTenderScreenDisplayed() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "Tender/Cashier screen is visible",
                 true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))),
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),
                 "Exact cash button is present on tender screen", true, 0);
     }
 
@@ -163,7 +163,7 @@ public class ScreenActionBase {
      */
     public void validateTableTagVisible(String TagID) {
         LoggerHelper.info("Validating table tag ID '" + TagID + "' is visible");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.tagId"))), "Table tag container is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tagId"))), "Table tag container is visible", true, 0);
 
         String expectedTagText = "Tag ID" + TagID;
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(expectedTagText)), "Table tag ID '" + TagID + "' is displayed", true, 0);
@@ -190,7 +190,7 @@ public class ScreenActionBase {
                 "Validate myM Button displayed on sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))),
                 "Validate Order Menu Icon displayed on sales panel", true, 0);
-        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"), "cursor", "pointer"),
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.EatInButton"), "cursor", "pointer"),
                 "Validate Eat In button displayed and clickable on sales panel");
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "cursor", "pointer"),
                 "Validate Take Out button displayed and clickable on sales panel");
@@ -255,9 +255,9 @@ public class ScreenActionBase {
      * This method waits for the "Select Table Tag" element to be visible and then clicks it to allow the user to select a table tag for their order.
      */
     public void clickOnSelectTableTag() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Select Table tag is visible",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Select Table tag is visible",
                 true, 0);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Click on Select Table Tag", 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Click on Select Table Tag", 0);
     }
 
     /**
@@ -265,8 +265,8 @@ public class ScreenActionBase {
      * This method waits for the "Confirm Tag Id" button to be visible, clicks it, and then checks for the presence of an error message indicating that the Tag ID should be greater than 0.
      */
     public void validateErrorWhenZeroEnteredOnTableTagSelection() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.confirmTagId"))), "Confirm Tag Id");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmTagId"))), "Confirm Tag Id button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmTagId"))), "Confirm Tag Id");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.errorWhenTableTagZero"))),
                 "Validate error message (Tag ID should be greater than 0) when table tag 0 entered", true, 0);
     }
@@ -291,7 +291,7 @@ public class ScreenActionBase {
      * This method checks the CSS properties of both buttons to confirm that they are visible and can be interacted with by the user.
      */
     public void validateEatInAndTakeOutButtonDisplayed() {
-        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"), "cursor", "pointer"),
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.EatInButton"), "cursor", "pointer"),
                 "Validate Eat In button displayed and clickable on sales panel");
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "cursor", "pointer"),
                 "Validate Take Out button displayed and clickable on sales panel");
@@ -328,11 +328,11 @@ public class ScreenActionBase {
                     "Validate Start an order heading displayed on sales panel", true, 0);
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemHeading"))),
                     "Validate Add Item heading displayed on sales panel", true, 0);
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.eatInTotal"))),
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))),
                     "Validate Eat In Button Enabled on sales panel", true, 0);
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
                     "Validate Take out Button Enabled on sales panel", true, 0);
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.eatInTotal"), "cursor", "pointer"),
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.EatInButton"), "cursor", "pointer"),
                     "Validate Eat In button clickable on sales panel");
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "cursor", "pointer"),
                     "Validate Take Out button clickable on sales panel");
@@ -404,7 +404,7 @@ public class ScreenActionBase {
         // ToDo - After clikcing on Edit Order button in Recall screen, first it will
         // display No orders then it will display the Recall screen. Hence added wait.
         // Need to remove wait from the below line
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Confirm Continue to Payment Button is visible", true, 0);
     }
 
@@ -506,16 +506,16 @@ public class ScreenActionBase {
     public void validateSubmitMultiOrderButtonOnSalesPanelFooter() {
         // Confirm Order button is visible and click on it to go to order confirmation
         // screen
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Confirm Order button is visible on sales panel footer", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Clicked on Confirm Order button on sales panel footer");
         // Validate that the button on the sales panel footer is updated to 'Submit
         // Multi-Order'
         panelInfo = extractSalesPanelData();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Confirm 'Submit Multi-Order' button is displayed on sales panel footer when submitting a multi-order", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Submit Order");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Submit Order");
     }
 
     /**
@@ -583,7 +583,7 @@ public class ScreenActionBase {
         List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all());
         for (int i = 0; i < allLocators.size(); i++) {
             ActionHelper.waitAndClick(new McdLocator(allLocators.get(i)), "Clearing orders in DT Recall menu");
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
             ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
             navigate.navigateToOrderRecall();
             navigate.navigateToOrderRecall();
@@ -596,7 +596,7 @@ public class ScreenActionBase {
      * This method waits for the visibility of the order header menu button and then clicks it to allow users to access additional options related to their order.
      */
     public void clickOrderHeaderMenuButton() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.orderHeaderMenuButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))),
                 "Clicked on the 3 dots next to myM button on the Sales Panel");
     }
 
@@ -605,8 +605,8 @@ public class ScreenActionBase {
      * This method waits for the visibility of the "Edit Order" button and then clicks it to allow users to modify their existing order. After clicking, it waits for the order list to be visible, confirming that the user has successfully navigated to the order editing screen.
      */
     public void clickEditOrderButton() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.editOrderButton"))), "Clicked on Edit Order Button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.firstItemFromOrderList"))), "Order list is visible", true,
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButton"))), "Clicked on Edit Order Button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.firstItemFromOrderList"))), "Order list is visible", true,
                 0);
     }
 
@@ -799,7 +799,7 @@ public class ScreenActionBase {
      */
     public void validateOrderTakingScreenWithProduct(String productName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(productName)), "Product " + productName + " is visible in sales panel", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm order button is visible indicating editable state", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm order button is visible indicating editable state", true, 0);
         LoggerHelper.info("Successfully validated order taking screen with product: " + productName + " ready for editing");
     }
 
@@ -808,10 +808,10 @@ public class ScreenActionBase {
      * This method clicks on the breakfast menu, checks for the visibility of breakfast items, selects a lane, and then verifies that the breakfast items are still displayed without showing any lane selection popup, confirming that users can select a lane and view breakfast items without unnecessary popups.
      */
     public void validateBreakfastScreenOnselectingLane() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.breakfastMenu"))), "Breakfast Menu clicked");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakfastMenu"))), "Breakfast Menu clicked");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakFastItem"))), "Breakfast Item is displayed", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Lane 1 is displayed", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Lane 1 is selected");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Lane 1 is displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Lane 1 is selected");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakFastItem"))), "Breakfast Item is displayed", true, 0);
     }
 
@@ -954,7 +954,7 @@ public class ScreenActionBase {
                 "Clicked on laneNumber : " + laneNumber);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
                 "Clicked on confirm lane selection button", 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Confirm Submit Order button is present", true, 0);
     }
 
@@ -1008,7 +1008,7 @@ public class ScreenActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))),
                 "Clicked on Back Page Preferences button");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm navigated to Order Taking screen",
                 true, 0);
     }
 
@@ -1029,7 +1029,7 @@ public class ScreenActionBase {
             LoggerHelper.info("VALIDATION PASSED: Product images visibility matches Show Images setting (" + (expectedEnabled ? "ON" : "OFF") + ")");
         }
 
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm navigated to Order Taking screen",
                 true, 0);
     }
 }
