@@ -34,9 +34,9 @@ public class POSOperationsBase {
 	 * Goes to manager menu from the POS main screen and enters manager credentials.
 	 */
 	public void gotoManagerMenu() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerButton"))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerButton"))),
 				"Manager Menu Button");
-		managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
+		managerAuthentication("sesameUX.managerIDMsg", "sesameUX.managerPwdMsg");
 	}
 
 	/**
@@ -61,11 +61,11 @@ public class POSOperationsBase {
 	 * @param isFrontCounter    true if Front Counter, false if Drive Through
 	 */
 	public void loginCashier(String loginTypeProperty, boolean isFrontCounter) {
-		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.cashierBtn"))),
+		ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierBtn"))),
 				"Log In Cashier Button", 3000);
 		LoggerHelper.info("Clicked on 'Log In Cashier' button");
 		if (!isFrontCounter && loginTypeProperty.length() > 0) {
-			ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.registerPopUpMsg"))),
+			ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("sesameUX.registerPopUpMsg"))),
 					"Register type selection popup not visible");
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(loginTypeProperty))),
 					"Register Type Selection");
@@ -73,15 +73,15 @@ public class POSOperationsBase {
 			LoggerHelper.info("Cashier Login Prompt Not Visible");
 		}
 		LoggerHelper.info("Enter Employee Time card Number");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))), "Numpad 3 Button");
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.numpad3"))), "Numpad 3 Button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(returnID("enter"))), "Enter Button");
 		LoggerHelper.info("Clicked on 'Enter' button");
 		if (isFrontCounter || ("cs.loginType".equals(loginTypeProperty) && loginTypeProperty.length() > 0)) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))),
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerMenuNumpadEnter"))),
 					"Numpad Enter");
 			LoggerHelper.info("Clicked on 'Numpad Enter' button");
 		}
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierConfirmYes"))),
 				"Yes Button");
 		LoggerHelper.info("Clicked on 'Yes' button");
 		// TSEError Popup is not coming for DE market in latest October Package
@@ -99,7 +99,7 @@ public class POSOperationsBase {
 	 */
 	public void logoutFrontCounterCashier() {
 		LoggerHelper.info("Logout Front Counter Cashier");
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierDrawerChange"))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierDrawerChange"))),
 				"Cashier Drawer Change");
 		assertTrue(page.getByText("Confirm logout for cashier:").isVisible(),
 				"Cashier Logout Confirmation Popup Not Visible");
@@ -166,10 +166,10 @@ public class POSOperationsBase {
 	 * message.
 	 */
 	public void initializeRefund() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.specialFunction"))),
 				"Special Function Button");
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.refund"))), "Refund Button");
-		managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
+		managerAuthentication("sesameUX.managerIDMsg", "sesameUX.managerPwdMsg");
 		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByText(prop.getProperty("pos.refundSmartReminder"))),
 				prop.getProperty("pos.refundMsg"), "Refund Smart Reminder message not displayed correctly.");
 		ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.refundSmartReminder"))),
@@ -207,7 +207,7 @@ public class POSOperationsBase {
                         commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
                 "HILO pop up was displayed : " +msg, true, 2000);
         // reportAssert(true,"HILO pop up was displayed", page.screenshot());
-        managerAuthentication("sesameUX.mngIdMsg", "pos.managerPwdMsg");
+        managerAuthentication("sesameUX.mngIdMsg", "sesameUX.managerPwdMsg");
         LoggerHelper.info("HILO was validated");
         // reportAssert(true,"HILO was validated", page.screenshot());
     }
@@ -223,7 +223,7 @@ public class POSOperationsBase {
                         commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
                 "HILO pop up was displayed" +msg, true, 3000);
         // reportAssert(true,"HALO pop up was displayed", page.screenshot());
-        managerAuthentication("sesameUX.mngIdMsg", "pos.managerPwdMsg");
+        managerAuthentication("sesameUX.mngIdMsg", "sesameUX.managerPwdMsg");
         LoggerHelper.info("HALO was validated");
 
         // reportAssert(true,"HALO was validated", page.screenshot());
@@ -296,7 +296,7 @@ public class POSOperationsBase {
 	 * the properties file and waits for the element to be clickable.
 	 */
 	public void clickNumPadEnterButton() {
-		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))),
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerMenuNumpadEnter"))),
 				"Numpad Enter clicked");
 		LoggerHelper.info("Numpad enter clicked");
 		// reportAssert(true, "Numpad enter clicked", page.screenshot());

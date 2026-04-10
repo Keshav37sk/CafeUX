@@ -138,7 +138,7 @@ public class AuthenticationActionBase {
                         commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
                 "HILO pop up was displayed : " +msg, true, 2000);
         // reportAssert(true,"HILO pop up was displayed", page.screenshot());
-        managerAuthentication("sesameUX.mngIdMsg", "pos.managerPwdMsg");
+        managerAuthentication("sesameUX.mngIdMsg", "sesameUX.managerPwdMsg");
         LoggerHelper.info("HILO was validated");
         // reportAssert(true,"HILO was validated", page.screenshot());
     }
@@ -154,7 +154,7 @@ public class AuthenticationActionBase {
                         commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
                 "HILO pop up was displayed" +msg, true, 3000);
         // reportAssert(true,"HALO pop up was displayed", page.screenshot());
-        managerAuthentication("sesameUX.mngIdMsg", "pos.managerPwdMsg");
+        managerAuthentication("sesameUX.mngIdMsg", "sesameUX.managerPwdMsg");
         LoggerHelper.info("HALO was validated");
 
         // reportAssert(true,"HALO was validated", page.screenshot());

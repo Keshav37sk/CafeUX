@@ -20,7 +20,8 @@ public class LoggerHelper {
 //	String FILE_PATH = "src/main/resources/configProperties/us.properties";
 	static String path = "test-output/ExtentReport.html";
 	public static Logger log = LoggerFactory.getLogger(LoggerHelper.class);
-	static McdPage page = PlaywrightManager.getInstance().getPage();
+	// Removed static initialization - page will be retrieved dynamically to avoid NPE
+	// static McdPage page = PlaywrightManager.getInstance().getPage();
 	static ExtentReports extent;
 	static ExtentTest test;
 
@@ -52,27 +53,50 @@ public class LoggerHelper {
 	public static void info(String msg) {
 		log.info(msg);
 		Reporter.log(msg);
-		test.log(Status.INFO, msg);
+		if (test != null) {
+			test.log(Status.INFO, msg);
+		}
 	}
 
 	public static void debug(String msg) {
 		log.debug(msg);
 		Reporter.log(msg);
-		test.log(Status.INFO, msg);
+		if (test != null) {
+			test.log(Status.INFO, msg);
+		}
 	}
 
 	public static void error(String msg) {
 		log.error(msg);
 		Reporter.log(msg);
-		test.log(Status.FAIL, msg);
-		String converted = Base64.getEncoder().encodeToString(page.screenshot());
-		test.addScreenCaptureFromBase64String(converted, msg);
+
+		// Add null check for test object as well
+		if (test != null) {
+			test.log(Status.FAIL, msg);
+
+			// Get page dynamically and add null check
+			try {
+				McdPage page = PlaywrightManager.getInstance().getPage();
+				if (page != null) {
+					String converted = Base64.getEncoder().encodeToString(page.screenshot());
+					test.addScreenCaptureFromBase64String(converted, msg);
+				} else {
+					log.warn("Cannot take screenshot - page is null (Playwright session may not be initialized)");
+				}
+			} catch (Exception e) {
+				log.warn("Failed to capture screenshot: " + e.getMessage());
+			}
+		} else {
+			log.warn("Cannot log to ExtentReport - test object is null (setTestName() may not have been called)");
+		}
 	}
 
 	public static void warning(String msg) {
 		log.warn(msg);
 		Reporter.log(msg);
-		test.log(Status.WARNING, msg);
+		if (test != null) {
+			test.log(Status.WARNING, msg);
+		}
 	}
     
     public static void infoForPropertyDuplicates(String msg) {
