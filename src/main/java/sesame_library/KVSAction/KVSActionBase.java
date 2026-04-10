@@ -10,6 +10,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
+import org.testng.Assert;
 import org.testng.log4testng.Logger;
 import posOperations.POSOperationsBase;
 import posOperations.PosConstants;
@@ -176,20 +177,16 @@ public class KVSActionBase {
     }
     public void serveOrder(String monitor) {
         try {
-            // reportAssert(true, "Serve the Order", page.screenshot());
             PosConstants serveConstants = new PosConstants(prop.getProperty(monitor + ".node"), prop.getProperty("baseUrl"));
             LoggerHelper.info("Serving order on: " + prop.getProperty("baseUrl") + " for " + monitor);
             Response kvsResponse = RestAssured.given().header("Content-Type", "application/json").body(serveConstants.servePayload(monitor))
                     .post(serveConstants.serveUrl(monitor));
-            // reportAssert(kvsResponse.getStatusCode() == 200,
-            // "Serve order request status code is: " + kvsResponse.getStatusCode(),
-            // page.screenshot());
             LoggerHelper.info("Order is served on " + monitor.toUpperCase() + "Monitor");}
         catch (Exception e) {
             StringWriter sw = new StringWriter();
             PrintWriter pw = new PrintWriter(sw);
             e.printStackTrace(pw);
-            LoggerHelper.error(sw.toString());
+            Assert.fail("Failed to serve order on " + monitor.toUpperCase() + " Monitor: " + e.getMessage());
         }
     }
 
