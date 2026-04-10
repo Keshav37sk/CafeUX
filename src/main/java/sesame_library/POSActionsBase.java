@@ -370,9 +370,7 @@ public class POSActionsBase {
 	 * close out all orders in POS and in DT
 	 */
 	public void cleanUp(String node) {
-		String zeroTotal = "Total: $0.00";
-
-		LoggerHelper.info("Clearing orders from " + node);
+			LoggerHelper.info("Clearing orders from " + node);
 		// TODO: Need to add condition to check tender in URL.
 		// Do exact cash if order is pending on tender screen.
 		if (page.getByLocator(prop.getProperty("sesameUX.cashierButton")).isVisible() && !page.getByLocator(prop.getProperty("sesameUX.tenderStatus")).isVisible()) {
@@ -420,7 +418,6 @@ public class POSActionsBase {
 			}
 			launchURL("CS");
 			// multipleFinalizeOrder();
-
 			List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			if (allLocators.size() == 0) {
 				LoggerHelper.info("No orders found in recall Screen");
@@ -438,9 +435,7 @@ public class POSActionsBase {
 					closeCashDrawer();
 				}
 			}
-
 		}
-
 		// Clearing order from FC
 		if (node.equalsIgnoreCase("FC")) {
 			commonUtils.waitForMilliseconds(5000); // Launch URL taking time to load the page
@@ -450,13 +445,11 @@ public class POSActionsBase {
 					ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
 					ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
 				}
-
 				if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon")).isVisible() || page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
 					resetFulfilmentChannelIfSelectedAny();
 					ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
 					ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
 				}
-
 				// if continue to payment button is visible click on it
 				if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), 2000)) {
 					ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Continue to Payment");
