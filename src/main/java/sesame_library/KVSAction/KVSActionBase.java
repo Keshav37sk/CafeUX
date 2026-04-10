@@ -189,7 +189,7 @@ public class KVSActionBase {
             StringWriter sw = new StringWriter();
             PrintWriter pw = new PrintWriter(sw);
             e.printStackTrace(pw);
-            LoggerHelper.error(sw.toString());
+           Assert.fail("Failed to serve order on " + monitor.toUpperCase() + " Monitor: " + e.getMessage());
         }
     }
 
