@@ -447,7 +447,8 @@ public class POSActionsBase {
 				// disabling Cash drawer, the page is not returning back to Order Taking screen
 				if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), 5000)) {
 					ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-					ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+					closeCashDrawer();
+//					ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
 					navigateToOrderTakingFC();
 				}
 			} else {
