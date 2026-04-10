@@ -2002,6 +2002,7 @@ public class POSActionsBase {
 	 */
 	public void payWithCashAmount() {
 		payWithCashAmount("");
+        closeCashDrawer();
 	}
 
 	/**
@@ -2022,6 +2023,7 @@ public class POSActionsBase {
 		}
 		enterNumberOnNumPad(amount);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
+        closeCashDrawer();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
 				3000);
 
@@ -2830,17 +2832,13 @@ public class POSActionsBase {
 						"Confirm slash is followed by sequence of Multi-Order number " + orderText + "/" + mutltiCount + " is present", true, 0);
 			}
 		}
-		LoggerHelper.info("Clearing orders from OT");
-//		String zeroTotal = "Total: $0.00";
 		navigateToOrderRecall();
 		List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all());
 		for (int i = 0; i < allLocators.size(); i++) {
-			ActionHelper.waitAndClick(new McdLocator(allLocators.get(i)), "Clearing orders in DT Recall menu");
+			ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
             closeCashDrawer();
-//            ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
-			navigateToOrderRecall();
-			allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+			//allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 		}
 	}
 

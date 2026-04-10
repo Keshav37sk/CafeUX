@@ -155,7 +155,7 @@ public class FCSmoke {
 		page.selectBigMac();
 		page.eatInOrder("10");
 		page.payWithCashAmount();
-		page.extractSalesPanelData();
+		//page.extractSalesPanelData();
 	}
 
 	@Test(groups = { "smoke" })
@@ -166,7 +166,7 @@ public class FCSmoke {
 		page.selectBigMac();
 		page.eatInWithoutTableService();
 		page.payWithCashAmount();
-		page.extractSalesPanelData();
+		//page.extractSalesPanelData();
 	}
 
 	@Test(groups = { "smoke" })
@@ -345,7 +345,7 @@ public class FCSmoke {
 		page.selectTakeout();
         page.selectContinueToPaymentFC(false);
 		page.payWithCashAmount("1246");
-		page.extractSalesPanelData();
+		//page.extractSalesPanelData();
 	}
 
 	@Test(groups = { "smoke" }, priority = -1)
