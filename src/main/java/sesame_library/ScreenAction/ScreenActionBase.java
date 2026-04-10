@@ -103,9 +103,9 @@ public class ScreenActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Confirm side nav menu button",
                 true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))),
                 "Confirm pagePreferences button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Clicked on pagePreference button");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.darkThemeBody"))), "Confirm dark theme is applied on body");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.darkThemeBody"))),
                 "Confirm dark theme is applied on header", true, 0);
@@ -416,9 +416,9 @@ public class ScreenActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Confirm side nav menu button",
                 true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))),
                 "Confirm pagePreferences button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Clicked on pagePreference button");
     }
 
     /**
@@ -747,10 +747,10 @@ public class ScreenActionBase {
      * @param expectedCount the expected number of items shown in the Previous Order (e.g., "1")
      */
     public void validatePreviousOrderCount(String expectedCount) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderButton"))), "Previous Order button is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderCard"))), "Previous Order button is visible", true, 0);
 
         // Get the Previous Order button text
-        String previousOrderText = page.getByLocator(prop.getProperty("dt.previousOrderButton")).innerText();
+        String previousOrderText = page.getByLocator(prop.getProperty("sesameUX.previousOrderCard")).innerText();
 
         // Handle singular/plural: "1 Total Item" vs "N Total Items"
         String expectedText = "1".equals(expectedCount)
@@ -772,10 +772,10 @@ public class ScreenActionBase {
      * @param productName The name of the product that should not be displayed in the Previous Order list.
      */
     public void validatePreviousOrderProductNotDisplayed(String productName) {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderButton"))), "Clicked on previous order section");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.previousOrderItems"))), "Previous Order list is Visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderCard"))), "Clicked on previous order section");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderDetailsPanel"))), "Previous Order list is Visible", true, 0);
 
-        String previousOrderItemsText = page.getByLocator(prop.getProperty("dt.previousOrderItems")).innerText();
+        String previousOrderItemsText = page.getByLocator(prop.getProperty("sesameUX.previousOrderDetailsPanel")).innerText();
         if (!previousOrderItemsText.contains(productName)) {
             LoggerHelper.info("✓ " + productName + " is not displayed in Previous Order as expected");
         } else {
