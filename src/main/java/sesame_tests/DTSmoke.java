@@ -399,7 +399,7 @@ public class DTSmoke {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"}, priority = 1000)
 	public void CTR_T100252_GATRT_15475_DT_Mobile_Orders() {
 		LoggerHelper.setTestName("CTR-T100252 GATRT-15475 DT - Drive Thru Mobile Orders");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -450,7 +450,7 @@ public class DTSmoke {
 		cleanTest();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"}, priority = 999)
 	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() {
 		LoggerHelper.setTestName("GATRT-16029 [SES-26823][AC2,AC#3 ][DT Linked Payment] Validate end to end order flow for Linked payment");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
