@@ -222,6 +222,77 @@ public class POSActionsBase {
 		}
 	}
 
+	/**
+	 * @Parameter closeCashDrawer for FC,OT and CS Nodes
+	 **/
+	public void closeCashDrawer(String node) {
+		nodeName = node;
+		PosConstants constantsFC = new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
+		Response CashDrawerState = null;
+
+		for (int i = 1; i <= 3; i++) {
+			if (nodeName.contains("fc")) {
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+						.post(constantsFC.getCashdrawerCloseUrl());
+			} else if (nodeName.contains("ot")) {
+				PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+						.post(constantsOT.getCashdrawerCloseUrl());
+			} else if (nodeName.contains("cs")) {
+				PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+						.post(constantsCS.getCashdrawerCloseUrl());
+			} else if (nodeName.contains("dlv")) {
+				PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+						.post(constantsDLV.getCashdrawerCloseUrl());
+			}
+			JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
+			if (jn.get("state").equals("opened")) {
+				break;
+			} else {
+				try {
+					Thread.sleep(2000);
+				} catch (Exception ex) {
+					ex.printStackTrace();
+				}
+			}
+		}
+		JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
+		if (!jn.get("state").equals("opened")) {
+			LogManager.logDebug(POSActionsBase.class.getName(), " cashdrawer not open" + jn.get("state"));
+		}
+
+		if (nodeName.contains("fc")) {
+			LogManager.logDebug(POSActionsBase.class.getName(), "FC cashdrawer login status " + jn.get("state"));
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+					.post(constantsFC.getCashdrawerCloseUrl());
+			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+		} else if (nodeName.contains("ot")) {
+			PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+			LogManager.logDebug(POSActionsBase.class.getName(), "OT cashdrawer login status " + jn.get("state"));
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+					.post(constantsOT.getCashdrawerCloseUrl());
+			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+		} else if (nodeName.contains("cs")) {
+			PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+			LogManager.logDebug(POSActionsBase.class.getName(), "CS cashdrawer login status " + jn.get("state"));
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+					.post(constantsCS.getCashdrawerCloseUrl());
+			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+		} else if (nodeName.contains("dlv")) {
+			PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+			LogManager.logDebug(POSActionsBase.class.getName(), "DLV cashdrawer login status " + jn.get("state"));
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+					.post(constantsDLV.getCashdrawerCloseUrl());
+			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+		}
+	}
+	
 //    /**
 //     * BBI-T8
 //     * @param driveThruCode, appActionEngine
@@ -376,7 +447,8 @@ public class POSActionsBase {
 				// disabling Cash drawer, the page is not returning back to Order Taking screen
 				if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), 5000)) {
 					ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-					ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+					closeCashDrawer();
+//					ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
 					navigateToOrderTakingFC();
 				}
 			} else {
@@ -1931,6 +2003,7 @@ public class POSActionsBase {
 	 */
 	public void payWithCashAmount() {
 		payWithCashAmount("");
+        closeCashDrawer();
 	}
 
 	/**
@@ -1951,6 +2024,7 @@ public class POSActionsBase {
 		}
 		enterNumberOnNumPad(amount);
 		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
+        closeCashDrawer();
 		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
 				3000);
 
@@ -2759,17 +2833,13 @@ public class POSActionsBase {
 						"Confirm slash is followed by sequence of Multi-Order number " + orderText + "/" + mutltiCount + " is present", true, 0);
 			}
 		}
-		LoggerHelper.info("Clearing orders from OT");
-//		String zeroTotal = "Total: $0.00";
 		navigateToOrderRecall();
 		List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all());
 		for (int i = 0; i < allLocators.size(); i++) {
-			ActionHelper.waitAndClick(new McdLocator(allLocators.get(i)), "Clearing orders in DT Recall menu");
+			ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
 			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
             closeCashDrawer();
-//            ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
-			navigateToOrderRecall();
-			allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+			//allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 		}
 	}
 
@@ -6949,4 +7019,18 @@ public class POSActionsBase {
 			selectHappyMealBottledDrink(drinkName);
 		}
 	}
+  
+	public void clickOnInsertOrder(String orderType){
+		ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderButton"))), "Click on Insert Order button");
+		ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderText"))), "Insert Order popup is visible", true, 0);
+
+		if (orderType.equalsIgnoreCase("Standard Order")) {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.standardOrder"))), "Clicked on Standard Order");
+		} else {
+			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrder"))), "Clicked on Multi Order");
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderBadge"))), "Multi-Order Badge is visible on sales panel", true, 0);
+		}
+
+	}
+
 }

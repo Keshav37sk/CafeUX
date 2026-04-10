@@ -25,6 +25,9 @@ public class DTSmoke {
 			playwrightManager = PlaywrightManager.getInstance();
 			playwrightManager.startPlaywrightSession();
 			LoggerHelper.createReport("DT Smoke Automation", "DT-Smoke-Auto");
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.closeCashDrawer("fc");
+            page.closeCashDrawer("cs");
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -51,7 +54,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -66,7 +69,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectModifyOrderDTOnOrderRecall();
 		page.selectQuarterPounderWithCheese();
 		page.voidItem("Quarter Pounder with Cheese");
@@ -83,7 +86,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -99,7 +102,7 @@ public class DTSmoke {
 		page.makeMeal();
 		page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -115,7 +118,7 @@ public class DTSmoke {
 //		page.selectSelectCustomizedItems();
 //		page.confirmAndSubmitOrder(true);
 //      page.launchURL("CS");
-//		page.navigateToOrderRecall();
+//		//page.navigateToOrderRecall();
 //		page.selectContinueToPaymentDT();
 //		page.payWithExactCash();
 //		// // page.navigateToOrderTakingDT();
@@ -132,7 +135,7 @@ public class DTSmoke {
 		page.clickRemoveItemButton();
 		page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -151,7 +154,7 @@ public class DTSmoke {
 		page.selectQuarterPounderWithCheese();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.checkOrderIncludeSlashMultiOrder();
 		// page.navigateToOrderTakingDT();
 	}
@@ -165,7 +168,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.clickOnNoTax();
 		page.payWithExactCash();
@@ -181,7 +184,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -198,7 +201,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -215,7 +218,7 @@ public class DTSmoke {
 		page.selectDecafCafe();
 		page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -231,7 +234,7 @@ public class DTSmoke {
 		page.clickRemoveItemAndValidateMessage();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -252,7 +255,7 @@ public class DTSmoke {
 		page.callManagerAuthentication("authenticationHALOHILO");
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.selectExactCash();
 		page.callManagerAuthentication("basicAuthentication");
@@ -268,7 +271,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.addCoupon("Coupon A");
 		page.cashierButton();
@@ -290,7 +293,7 @@ public class DTSmoke {
 		page.validatePromoPriceTag();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -306,7 +309,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.addAmountOrPercentDiscount("Percent_10");
 		page.cashierButton();
@@ -319,7 +322,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.addAmountOrPercentDiscount("Percent_Custom", "50");
 		page.cashierButton();
@@ -337,7 +340,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.addAmountOrPercentDiscount("Percent_10");
 		page.cashierButton();
@@ -350,7 +353,7 @@ public class DTSmoke {
 		page.selectBigMac();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.addAmountOrPercentDiscount("Percent_Custom", "50");
 		page.cashierButton();
@@ -369,7 +372,7 @@ public class DTSmoke {
 		page.selectQuarterPounderWithCheese();
 		page.confirmAndSubmitOrder(true);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -389,14 +392,14 @@ public class DTSmoke {
 		page.selectSausageMcMuffin();
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
 		page.clickBackArrowButton();
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"}, priority = 1000)
 	public void CTR_T100252_GATRT_15475_DT_Mobile_Orders() {
 		LoggerHelper.setTestName("CTR-T100252 GATRT-15475 DT - Drive Thru Mobile Orders");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -406,7 +409,7 @@ public class DTSmoke {
 		page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
 		page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.finalizeMobileOrderPaymentDT();
 		// page.navigateToOrderTakingDT();
 	}
@@ -443,11 +446,11 @@ public class DTSmoke {
 		page.selectProduct("Ketchup Packet", "Other", "Lunch", "30");
 		page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		cleanTest();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"}, priority = 999)
 	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() {
 		LoggerHelper.setTestName("GATRT-16029 [SES-26823][AC2,AC#3 ][DT Linked Payment] Validate end to end order flow for Linked payment");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -457,7 +460,7 @@ public class DTSmoke {
 		page.enterMobileCodeAndSubmitOrder("M Coke", false);
 		page.submitMobileOrderAndValidate();
         page.launchURL("CS");
-		page.navigateToOrderRecall();
+		//page.navigateToOrderRecall();
 		page.finalizeMobileOrderPaymentDT();
 		// page.navigateToOrderTakingDT();
 	}

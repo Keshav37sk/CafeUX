@@ -26,6 +26,9 @@ public class FCFunctional {
             playwrightManager.startPlaywrightSession();
             LoggerHelper.createReport("FC Functional Automation", "FC-Func-Auto");
             ExecutionParameters.aiLocatorHandling = false;
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.closeCashDrawer("fc");
+            page.closeCashDrawer("cs");
         } catch (Exception e) {
             e.printStackTrace();
         }
