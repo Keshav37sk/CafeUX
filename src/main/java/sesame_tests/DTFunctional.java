@@ -3125,10 +3125,11 @@ public class DTFunctional {
         page.selectCustomization("Item", "Add", "ADD 4", "Cream");
         page.validateQuantityResetAfterProductSelection();
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+        //page.navigateToOrderTakingDT();
     }
 
     @Test(priority = -1,groups = {"PlacingOrder"})
@@ -3142,16 +3143,18 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "1");
         page.confirmAndSubmitOrder(false);
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.validateRecallSecondOrderFirst(2);
         page.kvsValidateGeneralInformation("OT", "DTR", "Paid");
         page.validateSwapTextForMultipleRecalls( "OT", "DTR","Swap");
         //TODO: Re-enable the server order configuration after the connectivity issue is fixed.
        //page.serveOrder("dtr");
         page.kvsValidateGeneralInformation("OT", "DTP", "Paid");
+        //TODO: Re-enable the server order configuration after the connectivity issue is fixed.
        // page.serveOrder("dtp");
-        page.launchURL("OT");
-        page.navigateToOrderTakingDT();
+        //page.launchURL("OT");
+        //page.navigateToOrderTakingDT();
     }
 
     @Test(groups = { "Mobile" })
@@ -3165,9 +3168,10 @@ public class DTFunctional {
         page.clickOnMyMAndSubmitOrder("Qtr Cheese");
         page.submitMobileOrderAndValidate();
         page.validateMobileOrderSubmittedMsg();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+       // page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
+      //  page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"Mobile"})
@@ -3272,12 +3276,13 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.validateSubmitOrderStatusOnPopup();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.clickOnInsertOrder("Multi Order");
         page.selectProduct("Big Mac", "Sandwiches");
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+        //page.navigateToOrderTakingDT();
     }
 
     @Test(groups = { "Mobile" })
@@ -3292,9 +3297,10 @@ public class DTFunctional {
         page.closeLoyaltyCodePopupFromTenderScreen();
         page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         page.submitMobileOrderAndValidate();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.finalizeMobileOrderPaymentDT();
-        page.navigateToOrderTakingDT();
+        //page.navigateToOrderTakingDT();
     }
 
     @Test(groups = {"PlacingOrder"})
@@ -3306,10 +3312,11 @@ public class DTFunctional {
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.submitOrderPopupMsg();
-        page.navigateToOrderRecall();
+        page.launchURL("CS");
+        //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingDT();
+        //page.navigateToOrderTakingDT();
     }
 }
 
