@@ -35,9 +35,9 @@ public class POSOperationsDE extends POSOperationsBase {
      */
     @Override
     public void gotoManagerMenu() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.specialFunction"))), "Crew Menu");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerButton"))), "Manager Menu");
-        managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.specialFunction"))), "Crew Menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerButton"))), "Manager Menu");
+        managerAuthentication("sesameUX.managerIDMsg", "sesameUX.managerPwdMsg");
     }
 
     /**
@@ -47,7 +47,7 @@ public class POSOperationsDE extends POSOperationsBase {
     @Override
     public void handleTSEErrorPopUp() {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.popUpOKBtn"))), "TSE Error Pop Up OK Button",3000);
-        managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
+        managerAuthentication("sesameUX.managerIDMsg", "sesameUX.managerPwdMsg");
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.printPreviewReturnBtn"))), "Print Preview Return Button",3000);
     }
 }

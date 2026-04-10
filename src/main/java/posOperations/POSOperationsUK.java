@@ -38,7 +38,7 @@ public class POSOperationsUK extends POSOperationsBase {
      */
     @Override
     public void loginCashier(String loginTypeProperty, boolean isFrontCounter) {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.cashierBtn"))), "Log In Cashier Button",2000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierBtn"))), "Log In Cashier Button",2000);
         LOGGER.info("Clicked on 'Log In Cashier' button");
         if (!isFrontCounter && loginTypeProperty.length() > 0) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(loginTypeProperty))), "Register Type Selection");
@@ -46,14 +46,14 @@ public class POSOperationsUK extends POSOperationsBase {
             LOGGER.info("Cashier Login Prompt Not Visible");
         }
         LOGGER.info("Enter Employee Time card Number");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))), "Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.numpad3"))), "Numpad 3");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(returnID("enter"))), "Enter Button");
         LOGGER.info("Clicked on 'Enter' button");
         if (isFrontCounter || ("cs.loginType".equals(loginTypeProperty) && loginTypeProperty.length() > 0)) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))), "Numpad Enter");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerMenuNumpadEnter"))), "Numpad Enter");
             LOGGER.info("Clicked on 'Numpad Enter' button");
         }
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))), "Yes Button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierConfirmYes"))), "Yes Button");
         LOGGER.info("Clicked on 'Yes' button");
         handleTSEErrorPopUp();
     }
@@ -67,7 +67,7 @@ public class POSOperationsUK extends POSOperationsBase {
     public void initializeRefund() {
         gotoManagerMenu();
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.refund"))), "Refund Button");
-        managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
+        managerAuthentication("sesameUX.managerIDMsg", "sesameUX.managerPwdMsg");
         ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(prop.getProperty("pos.refundSmartReminder"))), "Refund Smart Reminder message not displayed correctly.");
     }
 
@@ -78,7 +78,7 @@ public class POSOperationsUK extends POSOperationsBase {
      */
     @Override
     public void tenderRefund(String refundType) {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))), "Confirmation Yes Button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierConfirmYes"))), "Confirmation Yes Button");
         if (refundType.equalsIgnoreCase("cash")) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.tenderRefund"))), refundType + " Button");
         } else if (refundType.equalsIgnoreCase("cancel")) {
