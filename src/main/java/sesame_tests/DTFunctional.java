@@ -3262,6 +3262,24 @@ public class DTFunctional {
         page.payWithExactCash();
        // page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = { "PlacingOrder" })
+    public void CTR_T85901_GATRT_16106_Validate_Multi_Order_Insertion() {
+        LoggerHelper.setTestName("CTR-T85901 - GATRT-16106 - [SES-20925]-Next POS DT- Validate Multiorder Insertion");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.confirmAndSubmitOrder(false);
+        page.validateSubmitOrderStatusOnPopup();
+        page.navigateToOrderRecall();
+        page.clickOnInsertOrder("Multi Order");
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+        page.navigateToOrderTakingDT();
+    }
+
     @Test(groups = { "Mobile" })
     public void CTR_T87111_GATRT_15714_Validate_Mobile_Order_Screen_And_Available_Mobile_Order_Display() {
         LoggerHelper.setTestName("CTR-T87111 - GATRT-15714 : [SES-25962] Validate that on Sesame next mobile order recall screen, available mobile orders at the restaurant are listed in the left column of the modal");
