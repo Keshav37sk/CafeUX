@@ -1,6 +1,5 @@
 package sesame_tests;
 
-import java.io.FileInputStream;
 import java.util.Properties;
 
 import org.testng.annotations.AfterMethod;
@@ -28,6 +27,9 @@ public class FCSmoke {
 			playwrightManager.startPlaywrightSession();
 			LoggerHelper.createReport("FC Smoke Automation", "FC-Smoke-Auto");
 			ExecutionParameters.aiLocatorHandling = false;
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.closeCashDrawer("fc");
+            page.closeCashDrawer("cs");
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

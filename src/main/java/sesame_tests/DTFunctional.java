@@ -27,6 +27,9 @@ public class DTFunctional {
             playwrightManager.startPlaywrightSession();
             LoggerHelper.createReport("DT Functional Automation", "DT-Func-Auto");
             ExecutionParameters.aiLocatorHandling = false;
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.closeCashDrawer("fc");
+            page.closeCashDrawer("cs");
         } catch (Exception e) {
             e.printStackTrace();
         }

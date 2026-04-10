@@ -25,6 +25,9 @@ public class DTSmoke {
 			playwrightManager = PlaywrightManager.getInstance();
 			playwrightManager.startPlaywrightSession();
 			LoggerHelper.createReport("DT Smoke Automation", "DT-Smoke-Auto");
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.closeCashDrawer("fc");
+            page.closeCashDrawer("cs");
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

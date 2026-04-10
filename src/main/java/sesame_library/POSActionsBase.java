@@ -222,6 +222,77 @@ public class POSActionsBase {
 		}
 	}
 
+	/**
+	 * @Parameter closeCashDrawer for FC,OT and CS Nodes
+	 **/
+	public void closeCashDrawer(String node) {
+		nodeName = node;
+		PosConstants constantsFC = new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
+		Response CashDrawerState = null;
+
+		for (int i = 1; i <= 3; i++) {
+			if (nodeName.contains("fc")) {
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+						.post(constantsFC.getCashdrawerCloseUrl());
+			} else if (nodeName.contains("ot")) {
+				PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+						.post(constantsOT.getCashdrawerCloseUrl());
+			} else if (nodeName.contains("cs")) {
+				PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+						.post(constantsCS.getCashdrawerCloseUrl());
+			} else if (nodeName.contains("dlv")) {
+				PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+				CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+						.post(constantsDLV.getCashdrawerCloseUrl());
+			}
+			JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
+			if (jn.get("state").equals("opened")) {
+				break;
+			} else {
+				try {
+					Thread.sleep(2000);
+				} catch (Exception ex) {
+					ex.printStackTrace();
+				}
+			}
+		}
+		JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
+		if (!jn.get("state").equals("opened")) {
+			LogManager.logDebug(POSActionsBase.class.getName(), " cashdrawer not open" + jn.get("state"));
+		}
+
+		if (nodeName.contains("fc")) {
+			LogManager.logDebug(POSActionsBase.class.getName(), "FC cashdrawer login status " + jn.get("state"));
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+					.post(constantsFC.getCashdrawerCloseUrl());
+			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+		} else if (nodeName.contains("ot")) {
+			PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+			LogManager.logDebug(POSActionsBase.class.getName(), "OT cashdrawer login status " + jn.get("state"));
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+					.post(constantsOT.getCashdrawerCloseUrl());
+			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+		} else if (nodeName.contains("cs")) {
+			PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+			LogManager.logDebug(POSActionsBase.class.getName(), "CS cashdrawer login status " + jn.get("state"));
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+					.post(constantsCS.getCashdrawerCloseUrl());
+			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+		} else if (nodeName.contains("dlv")) {
+			PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+			LogManager.logDebug(POSActionsBase.class.getName(), "DLV cashdrawer login status " + jn.get("state"));
+			CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+					.post(constantsDLV.getCashdrawerCloseUrl());
+			JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+			assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+		}
+	}
+	
 //    /**
 //     * BBI-T8
 //     * @param driveThruCode, appActionEngine
