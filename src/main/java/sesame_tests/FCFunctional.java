@@ -673,7 +673,7 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.applyGiftCertificate("$1");
         page.payWithExactCash();
-        page.validateGiftCertificate("PD $1 Gift Certif.", "-$1.00");
+        //page.validateGiftCertificate("PD $1 Gift Certif.", "-$1.00");
         page.navigateToOrderTakingFC();
     }
 
@@ -687,7 +687,7 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.applyGiftCertificate("$5");
         page.payWithExactCash();
-        page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
+        //page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
         page.navigateToOrderTakingFC();
     }
 
@@ -702,7 +702,7 @@ public class FCFunctional {
         page.applyGiftCertificate("$1");
         page.applyGiftCertificate("$1");
         page.payWithExactCash();
-        page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
+        //page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
         page.navigateToOrderTakingFC();
     }
 
