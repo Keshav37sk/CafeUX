@@ -609,13 +609,7 @@ public class FCFunctional {
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
-        page.selectEatIn();
-        page.clickOnSelectTableTag();
-        page.enterNumberOnNumPad("0");
-        page.validateErrorWhenZeroEnteredOnTableTagSelection();
-        page.resetFulfilmentChannelIfSelectedAny();
-        page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
+        page.eatInOrder("0");
         page.payWithExactCash();
     }
 
