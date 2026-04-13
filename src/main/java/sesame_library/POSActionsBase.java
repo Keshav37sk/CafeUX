@@ -4731,11 +4731,11 @@ public class POSActionsBase {
 					"Validate Start an order heading displayed on sales panel", true, 0);
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemHeading"))),
 					"Validate Add Item heading displayed on sales panel", true, 0);
-			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))),
+			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))),
 					"Validate Eat In Button Enabled on sales panel", true, 0);
 			ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
 					"Validate Take out Button Enabled on sales panel", true, 0);
-			ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.EatInButton"), "cursor", "pointer"),
+			ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.EatIn"), "cursor", "pointer"),
 					"Validate Eat In button clickable on sales panel");
 			ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "cursor", "pointer"),
 					"Validate Take Out button clickable on sales panel");
