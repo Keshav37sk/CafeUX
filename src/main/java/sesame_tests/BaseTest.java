@@ -2,6 +2,7 @@ package sesame_tests;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.PropertiesFactory;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
@@ -25,6 +26,7 @@ import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
+
 import java.io.FileInputStream;
 import java.util.Properties;
 
@@ -38,15 +40,15 @@ public abstract class BaseTest {
     protected String market = "US";
 
     // Components - initialized once in setupEnv
-    protected PageLauncherBase pageLaunch;
+    protected PageLauncherBase launch;
     protected OrderActionBase order;
     protected NavigationActionBase navigate;
-    protected PaymentActionBase paymentAction;
+    protected PaymentActionBase payment;
     protected AuthenticationActionBase authentication;
     protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
-    protected ScreenActionBase screenAction;
+    protected ScreenActionBase screen;
 
     /**
      * Setup environment before test suite execution
@@ -58,22 +60,22 @@ public abstract class BaseTest {
     @BeforeSuite(alwaysRun = true)
     public void setupEnv() {
         try {
-            prop.load(new FileInputStream(FILE_PATH));
-
+            // prop.load(new FileInputStream(FILE_PATH));
+            prop = PropertiesFactory.loadProperties(market);
             // Initialize Playwright
             PlaywrightManager.getInstance().startPlaywrightSession();
 
             // Initialize components
-            pageLaunch= PageLauncherFactory.getInstance(prop, market);
+            launch = PageLauncherFactory.getInstance(prop, market);
             order = OrderActionFactory.getInstance(prop, market);
             navigate = NavigationActionFactory.getInstance(prop, market);
-            paymentAction = PaymentActionFactory.getInstance(prop, market);
+            payment = PaymentActionFactory.getInstance(prop, market);
             authentication = AuthenticationActionFactory.getInstance(prop, market);
             customization = CustomizationActionFactory.getInstance(prop, market);
 
             promotion = PromotionActionFactory.getInstance(prop, market);
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
-            screenAction = ScreenActionFactory.getInstance(prop, market);
+            screen = ScreenActionFactory.getInstance(prop, market);
             // Create report with test-specific name
             LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
@@ -109,6 +111,7 @@ public abstract class BaseTest {
     /**
      * Get the report name for the test suite
      * Override in subclasses to provide custom report names
+     *
      * @return Report name
      */
     protected abstract String getReportName();
@@ -116,6 +119,7 @@ public abstract class BaseTest {
     /**
      * Get the report file name for the test suite
      * Override in subclasses to provide custom report file names
+     *
      * @return Report file name
      */
     protected abstract String getReportFileName();
@@ -124,9 +128,10 @@ public abstract class BaseTest {
      * Get the cleanup mode for the test suite
      * Default is "OT" (Order Taking)
      * Override in subclasses if different cleanup mode is needed
+     *
      * @return Cleanup mode
      */
     protected String getCleanupMode() {
-            return "OT";
+        return "OT";
     }
 }

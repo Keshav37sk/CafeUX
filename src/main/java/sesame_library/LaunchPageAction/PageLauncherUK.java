@@ -15,8 +15,8 @@ public class PageLauncherUK extends PageLauncherBase {
      * Constructs a new {@code PageLauncherUK} instance.
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public PageLauncherUK(Properties prop) {
-        super(prop);
+    public PageLauncherUK(Properties prop, String market) {
+        super(prop, market);
     }
 
     /**

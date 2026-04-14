@@ -16,9 +16,9 @@ public class ScreenActionFactory {
      */
     public static ScreenActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new ScreenActionUS(prop);
-            case "UK" -> new ScreenActionUK(prop);
-            default -> new ScreenActionBase(prop);
+            case "US" -> new ScreenActionUS(prop, market);
+            case "UK" -> new ScreenActionUK(prop, market);
+            default -> new ScreenActionBase(prop, market);
         };
     }
 }
