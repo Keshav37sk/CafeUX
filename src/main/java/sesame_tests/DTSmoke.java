@@ -395,7 +395,7 @@ public class DTSmoke {
 		//page.navigateToOrderRecall();
 		page.selectContinueToPaymentDT();
 		page.payWithExactCash();
-		page.clickBackArrowButton();
+		//page.clickBackArrowButton();
 		// page.navigateToOrderTakingDT();
 	}
 
