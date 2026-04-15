@@ -3364,5 +3364,21 @@ public class DTFunctional {
         page.payWithExactCash();
 //        page.navigateToOrderTakingDT();
     }
+
+    @Test(groups = {"Popup"})
+    public void CTR_T99987_GATRT_16170_Validate_Smart_Reminder_Flavor_Selection_Message_For_Cappuccino() {
+        LoggerHelper.setTestName("CTR-T99987 - GATRT-16170 [SES-30438] - Next - POS DT - Validate smart reminder flavor selection message is being displayed for cappuccino");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectCategory("McCafé");
+        page.selectProductWithoutSubProductORChoices("Cappuccino");
+        page.validateMissingIcon();
+        page.selectFlavor("Plain");
+        page.confirmAndSubmitOrder(false);
+        page.launchURL("CS");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+    }
 }
 
