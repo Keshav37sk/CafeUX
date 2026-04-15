@@ -6,6 +6,10 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
+import sesame_library.LaunchPageAction.PageLauncherBase;
+import sesame_library.LaunchPageAction.PageLauncherFactory;
 
 import java.util.Properties;
 
@@ -18,17 +22,21 @@ public class NavigationActionBase {
     protected McdPage page;
     protected Properties prop;
     private final CommonUtils commonUtils;
+    PageLauncherBase launch;
+    private final POSActionsBase posActions;
 
     /**
      * Constructs a new NavigationActionBase instance.
      *
      * @param prop Properties containing configuration and locator values.
      */
-    public NavigationActionBase(Properties prop) {
+    public NavigationActionBase(Properties prop, String market) {
         LOGGER.info("Initializing NavigationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
+        this.posActions = POSActionsFactory.getInstance(prop, market);
+        this.launch = PageLauncherFactory.getInstance(prop, market);
     }
 
     /**
@@ -62,9 +70,11 @@ public class NavigationActionBase {
      * Navigates to Order Taking screen from FC (Front Counter).
      */
     public void navigateToOrderTakingFC() {
-        clickOnSideNavMenu();
-        clickOnOrderTakingButton();
-        validateTakeOutButtonVisibilityOnOrderTakingScreen();
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        launch.closeCashDrawer();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
+                "Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
     }
 
     /**

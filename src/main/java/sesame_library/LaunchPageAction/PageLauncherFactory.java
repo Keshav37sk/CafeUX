@@ -16,9 +16,9 @@ public class PageLauncherFactory {
      */
     public static PageLauncherBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new PageLauncherUS(prop);
-            case "UK" -> new PageLauncherUK(prop);
-            default -> new PageLauncherBase(prop);
+            case "US" -> new PageLauncherUS(prop, market);
+            case "UK" -> new PageLauncherUK(prop, market);
+            default -> new PageLauncherBase(prop, market);
         };
     }
 

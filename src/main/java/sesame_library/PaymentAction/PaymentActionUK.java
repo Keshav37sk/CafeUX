@@ -17,8 +17,8 @@ public class PaymentActionUK extends PaymentActionBase {
      * Constructs a new {@code PaymentActionUK} instance.
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public PaymentActionUK(Properties prop) {
-        super(prop);
+    public PaymentActionUK(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing UK Payment Actions");
 
     }

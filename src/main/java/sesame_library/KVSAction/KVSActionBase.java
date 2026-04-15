@@ -50,7 +50,6 @@ public class KVSActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.pageLaunchedBase = new PageLauncherBase(prop);
     }
 
     /**
