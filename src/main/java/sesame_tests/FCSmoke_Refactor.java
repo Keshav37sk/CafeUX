@@ -15,13 +15,8 @@ import java.util.Properties;
 
 public class FCSmoke_Refactor extends BaseTest {
 
-    {
-        // Assign to the inherited 'market' field from BaseTest (do NOT redeclare it)
-        market = "US-PostMVP";
-    }
-
-
-    @Override
+	String market = "US-PostMVP";
+	@Override
     protected String getReportName() {
         return "FC Smoke Automation - Refactored";
     }
