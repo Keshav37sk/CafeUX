@@ -3373,6 +3373,7 @@ public class DTFunctional {
         page.selectLane("Lane 1");
         page.selectCategory("McCafé");
         page.selectProductWithoutSubProductORChoices("Cappuccino");
+        page.validateMissingIcon();
         page.selectFlavor("Plain");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");

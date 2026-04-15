@@ -7066,4 +7066,8 @@ public class POSActionsBase {
 
 	}
 
+    public  void validateMissingIcon(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectTempType"))), "Missing icon is displayed in Sales Panel and Customization Panel", true, 0);
+    }
+
 }
