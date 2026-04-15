@@ -1117,7 +1117,7 @@ public class PaymentActionBase {
             e.printStackTrace();
         }
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxBtn"))), "Clicked on No Tax Button");
-        authentication.callManagerAuthentication("basicAuthentication");
+        posActions.callManagerAuthentication("basicAuthentication");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))),
                 "Confirm Tax Amount should be $0.00", true, 0);
 
@@ -1348,6 +1348,15 @@ public class PaymentActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
         launch.closeCashDrawer();
 //		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
+    }
+
+    public void eatInWithoutTableService() {
+        selectEatIn();
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Submit Order", 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))), "User On Table Tab Screen",
+                true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))), "No Table Service", 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen", true, 0);
     }
 }
 

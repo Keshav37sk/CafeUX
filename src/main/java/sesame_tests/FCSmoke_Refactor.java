@@ -46,98 +46,104 @@ public class FCSmoke_Refactor extends BaseTest {
 	public void CTR_T100224_GATRT_15335_Modify_After_Total_FC() {
 		LoggerHelper.setTestName("CTR-T100224 GATRT-15335 FC - Modify/change order After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectBigMacMeal();
-		page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-		page.clickOrderHeaderMenuButton();
-		page.clickEditOrderButton();
-		page.selectBigMacMeal();
-		page.selectQuarterPounderWithCheese();
-		page.makeMeal();
-		page.selectFirstItemFromOrderList();
-		page.clickRemoveMealButton();
-		page.callManagerAuthentication("authenticationHALOHILO");
-        page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
+        launch.launchURL("FC");
+        order.selectProduct("Big Mac");
+        order.clickMakeAMeal();
+        order.selectValidDrinkForMeal("Coke");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.clickOrderHeaderMenuButton();
+        screen.clickEditOrderButton();
+        order.selectProduct("Big Mac");
+        order.clickMakeAMeal();
+        order.selectValidDrinkForMeal("Coke");
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        order.clickMakeAMeal();
+        order.selectValidDrinkForMeal("Coke");
+        order.selectFirstItemFromOrderList();
+        order.clickRemoveMealButton();
+        authentication.callManagerAuthentication("authenticationHALOHILO");
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100448_GATRT_15359_Void_Item() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T100448 GATRT-15359 FC - Void item");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectBigMac();
-		page.selectQuarterPounderWithCheese();
-		page.selectProductFromOrderItemList("Big Mac");
-		page.voidItem("Big Mac");
-		page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
+        launch.launchURL("FC");
+        order.selectProduct("Big Mac");
+        order.selectProduct("Quarter Pounder with Cheese");
+		order.selectProductFromOrderItemList("Big Mac");
+        voidItem.voidItem("Big Mac");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100278_GATRT_15347_NoTax_OrderAction() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T100278 GATRT-15347 No Tax OrderAction");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectBigMac();
-		page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-		page.clickOnNoTax();
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
+		launch.launchURL("FC");
+        order.selectProduct("Big Mac");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.clickOnNoTax();
+        payment.payWithExactCash();
+		navigate.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100223_GATRT_15334_Order_For_Breakfast_With_And_Without_Customization_FC() {
 		LoggerHelper.setTestName("CTR-T100223_GATRT-15334_FC - Order for Breakfast Items with and without customizations");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectBreakfastMenu();
-		page.selectEggMcMuffin();
-		page.clickAddAndSelectButter();
-		page.selectSausageMcMuffinWithEgg();
-		page.eatInOrder("10");
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
+		launch.launchURL("FC");
+        order.selectDaypart("Breakfast");
+        order.selectProduct("Egg McMuffin", "Sandwiches");
+		order.clickAddAndSelectButter();
+        order.selectProduct("Sausage McMuffin with Egg", "Sandwiches");
+		payment.eatInOrder("10");
+		payment.payWithExactCash();
+		navigate.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100226_GATRT_15336_Make_Change_Meal() {
 		LoggerHelper.setTestName("CTR-T100226 GATRT-15336 FC - Make/Change Meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectTakeout();
-		page.selectBigMac();
-		page.makeMeal();
-        page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
+		launch.launchURL("FC");
+		payment.selectTakeout();
+        order.selectProduct("Big Mac");
+        order.clickMakeAMeal();
+        order.selectValidDrinkForMeal("Coke");
+        payment.selectContinueToPaymentFC(false);
+		payment.payWithExactCash();
+		navigate.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100263_GATRT_15341_RMHC_Donation() {
 		LoggerHelper.setTestName("CTR-T100263 GATRT-15341 FC - RMHC donation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectTakeout();
-		page.selectBigMac();
-        page.selectContinueToPaymentFC(true);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
+		launch.launchURL("FC");
+		payment.selectTakeout();
+        order.selectProduct("Big Mac");
+        payment.selectContinueToPaymentFC(true);
+		payment.payWithExactCash();
+		navigate.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100221_GATRT_15332_Eat_In_With_Table_Service_FC() {
 		LoggerHelper.setTestName("CTR-T100221 GATRT-15332 FC - Eat in with Table service");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectBigMac();
-		page.eatInOrder("10");
-		page.payWithCashAmount();
+		launch.launchURL("FC");
+        order.selectProduct("Big Mac");
+		payment.eatInOrder("10");
+		payment.payWithCashAmount();
 		//page.extractSalesPanelData();
 	}
 
@@ -145,10 +151,10 @@ public class FCSmoke_Refactor extends BaseTest {
 	public void CTR_T100436_GATRT_15355_Eat_In_Order_Without_Table_Service_FC() {
 		LoggerHelper.setTestName("CTR-T100436 GATRT-15355 FC - Eat in Order without Table service");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectBigMac();
-		page.eatInWithoutTableService();
-		page.payWithCashAmount();
+		launch.launchURL("FC");
+        order.selectProduct("Big Mac");
+		payment.eatInWithoutTableService();
+		payment.payWithCashAmount();
 		//page.extractSalesPanelData();
 	}
 
@@ -156,44 +162,40 @@ public class FCSmoke_Refactor extends BaseTest {
 	public void CTR_T100287_GATRT_15351_FC_Tendering_Options_Validation_Cash() {
 		LoggerHelper.setTestName("CTR-T100287 GATRT-15351 FC-Tendering Options Validation: Cash");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectDaypart("Lunch");
-		page.selectCategory("Sandwiches");
-		page.selectBigMac();
-		page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
-		page.selectDaypart("Lunch");
-		page.selectCategory("Sandwiches");
-		page.selectBigMac();
-		page.eatInOrder("5");
-		page.payWithDollarCash("10");
-		page.navigateToOrderTakingFC();
+		launch.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+		payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+		payment.payWithExactCash();
+		navigate.navigateToOrderTakingFC();
+        order.selectProduct("Big Mac", "Sandwiches");
+		payment.eatInOrder("5");
+		payment.payWithDollarCash("10");
+		navigate.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100277_GATRT_15346_CrewMeal_OrderAction() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T100277 GATRT-15346 FC - Crew Meal");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectBigMac();
-		page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-		page.clickOnCrewMeal();
+		launch.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+		payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+		payment.clickOnCrewMeal();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100228_GATRT_15337_ManagerMeal_OrderAction() throws InterruptedException {
 		LoggerHelper.setTestName("CTR-T100228 GATRT-15337 FC - Performing Manager Meal Validation");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("FC");
-		page.selectBigMac();
-		page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-		page.clickOnManagerMeal();
-		page.payWithExactCash();
-		page.navigateToOrderTakingFC();
+		launch.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+		payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+		payment.clickOnManagerMeal();
+		payment.payWithExactCash();
+		navigate.navigateToOrderTakingFC();
 	}
 
 	@Test(groups = { "smoke" })
