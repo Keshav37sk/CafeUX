@@ -372,19 +372,15 @@ public class POSActionsBase {
 	 */
 	public void cleanUp(String node) {
 			LoggerHelper.info("Clearing orders from " + node);
-		// TODO: Need to add condition to check tender in URL.
-		// Do exact cash if order is pending on tender screen.
-		if (page.getByLocator(prop.getProperty("sesameUX.cashierButton")).isVisible() && !page.getByLocator(prop.getProperty("sesameUX.tenderStatus")).isVisible()) {
-			ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-		}
-        if (page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder")).isVisible()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
-        }
-        if (page.getByText("Submit Order").isVisible()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
-        }
 
         if (node.equalsIgnoreCase("OT")) {
+            if (page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
+            }
+            commonUtils.waitForMilliseconds(3000);
+            if (page.getByText("Submit Order").isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
+            }
 			// Check if it's in the product selection stage
 			launchURL(node);
 			selectLane("Lane 1");
@@ -429,6 +425,12 @@ public class POSActionsBase {
 		}
 		// Clearing order from FC
 		if (node.equalsIgnoreCase("FC")) {
+            // TODO: Need to add condition to check tender in URL.
+            // Do exact cash if order is pending on tender screen.
+            if (page.getByLocator(prop.getProperty("sesameUX.cashierButton")).isVisible() && !page.getByLocator(prop.getProperty("sesameUX.tenderStatus")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+            }
+
 			commonUtils.waitForMilliseconds(5000); // Launch URL taking time to load the page
 			// to check if TakeOut/EatIn is not selected
 			if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
