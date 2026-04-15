@@ -40,11 +40,11 @@ public class FCSmoke_Refactor extends BaseTest {
     public void CTR_T100431_GATRT_15354_TakeoutOrder() {
         LoggerHelper.setTestName("CTR-T100431 GATRT-15354 FC - Take out Order");
         launch.launchURL("FC");
-//        payment.selectTakeout();
-//        order.selectProduct("Big Mac");
-//        payment.selectContinueToPaymentFC(false);
-//        payment.payWithExactCash();
-//        navigate.navigateToOrderTakingFC();
+        payment.selectTakeout();
+        order.selectProduct("Big Mac");
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
     }
 
 	@Test(groups = { "smoke" })
