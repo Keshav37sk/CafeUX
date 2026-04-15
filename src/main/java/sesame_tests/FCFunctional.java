@@ -551,6 +551,9 @@ public class FCFunctional {
         page.launchURL("FC");
         page.selectTakeout();
         page.validateAddItemButtonDisabled();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
     }
 
     @Test(groups = {"Screen"})
@@ -603,7 +606,7 @@ public class FCFunctional {
     // The below test case is currently failing due to a known issue. It is expected
     // to pass once the bug is fixed.
     // Ticket : https://mcd-tools.atlassian.net/browse/SES-31811
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T99176_GATRT_15816_Validate_Error_Message_Displayed_When_Zero_Entered_Into_Tag_ID() {
         LoggerHelper.setTestName("CTR-T99176 - GATRT-15816 : Validate that error message should be displayed when entering '0' into Tag id field");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -613,7 +616,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87200_GATRT_15744_Verify_Sales_Panel_Active_When_Item_Added() {
         LoggerHelper.setTestName("CTR-T87200 - GATRT-15744 : [SES-23199] Verify that Sales Panel transitions to Active state when at least one item is added.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -851,6 +854,9 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
         page.selectTakeout();
         page.validateAddItemsButtonDisabled();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
 
@@ -876,7 +882,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87274_GATRT_15769_Validate_ContinuePayment_Button_Active_ChannelAsTakeOut() {
         LoggerHelper.setTestName(
                 "CTR-T87274 GATRT-15769 [SES-23333] FC Validate Continue to Payment button is activated once fulfillment channel selected as take out");
@@ -891,7 +897,7 @@ public class FCFunctional {
         page.validatePreviousOrderInfo();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87199_GATRT_15743_Verify_Sales_Panel_Inactive_when_No_Item_And_Channel_Selected() {
         LoggerHelper
                 .setTestName("CTR-T87199 - GATRT-15743 : [SES-23199] Verify that Sales Panel is inactive when no items are added and no channel is selected");
@@ -905,7 +911,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T86389_GATRT_15594_Validate_Fulfillment_Options_In_Sales_Panel() {
         LoggerHelper.setTestName(
                 "CTR-T86389 - GATRT-15594 : [SES-23182] - Next - Front Counter - Validate selection of fulfillment channel options in Sales Panel when starting an order");
@@ -950,7 +956,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87310_GATRT_15785_Validate_Table_Tag_Selection_Screen() {
         LoggerHelper.setTestName("CTR-T87310 - GATRT-15785 - [SES-23259][AC#3[FC Table Tag] Validate table Tag selection screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -960,7 +966,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87311_GATRT_15786_FC_TableTag_ConfirmOrderButton_NotVisible_EatIn() {
         LoggerHelper.setTestName(
                 "CTR-T87311 - GATRT-15786 - [SES-23268][AC#1[FC Table Tag] Validate confirm order button should not be visible on sales panel when fulfillment channel is selected as Eat In");
@@ -1088,7 +1094,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T86454_GATRT_15605_Validate_Submit_Button_Disabled_When_No_Channel_Selected() {
         LoggerHelper.setTestName(
                 "CTR-T86454 - GATRT-15605 - [SES-23256][AC#1] - Next - Front Counter - Validate Submit button is disabled if no channel is selected");
@@ -1194,7 +1200,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T86388_GATRT_15593_Validate_Fulfillment_Channel_Options_In_SalesPanel_When_Starting_Order() {
         LoggerHelper.setTestName(
                 "CTR-T86388 - GATRT-15593: [SES-23160][AC#1] - Next - Front Counter - Validate fulfillment channel options in Sales Panel when starting an order");
@@ -1203,7 +1209,7 @@ public class FCFunctional {
         page.validateSalesPanelOnceFCLaunched();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87201_GATRT_15745_Verify_Selecting_Channel_Updates_SalesPanel_And_Disables_SelectChannel_Button() {
         LoggerHelper
                 .setTestName("CTR-T87201 - GATRT-15745: [SES-23199] Verify that selecting channel updates sales panel and disables “Select Channel” button.");
@@ -1269,7 +1275,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87290_GATRT_15781_Validate_System_Should_Not_Allow_More_Than_3_Digits_In_TableTag_Id() {
         LoggerHelper.setTestName("GATRT-15781 - CTR-T87290 - [SES-23275][AC#1][FC Table Tag][Validate system should not allow to enter more than 3 digits into table tag id text box");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1279,7 +1285,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87272_GATRT_15767_Validate_Notification_Displayed_When_No_FulfillmentChannel_Selected() {
         LoggerHelper.setTestName("CTR-T87272 - GATRT-15767 - [SES-23257][AC#1][FC Channel]-Validate notification message displayed when no fulfillment channel is selected");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1580,7 +1586,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T99051_GATRT_16156_TestTableTagDisplayAfterTenderReturn() {
         LoggerHelper.setTestName("CTR-T99051 [SES-30065] GATRT-16156 Next - After back from tender, Select Tag Id button should not be displayed");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1636,7 +1642,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87313_GATRT_15788_Verify_TableTag_Selection_Appears_After_Clicking_SelectTableTag() {
         LoggerHelper.setTestName("GATRT-15788 - CTR-T87313 - [SES-23273] Verify Table Tag selection appears after clicking \"Select Table Tag\"");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1646,7 +1652,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-	@Test(groups = {"Screen"})
+	@Test(groups = {"Screen1"})
 	public void CTR_T87065_GATRT_15700_Verify_submitting_an_invalid_loyalty_code() {
 		LoggerHelper.setTestName("CTR-T87065-GATRT-15700 [SES-25964] Verify submitting an invalid loyalty code");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1711,7 +1717,7 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87312_GATRT_15787_Verify_TableTag_Selection_Appears_After_Clicking_SelectTableTag() {
         LoggerHelper.setTestName("GATRT-15787 - CTR-T87312 - [SES-23268][AC#2[FC Table Tag] Validate \"Select Table Tag\" button should be enabled on order edit screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
