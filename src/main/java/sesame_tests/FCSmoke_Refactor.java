@@ -14,7 +14,9 @@ import sesame_library.POSActionsFactory;
 import java.util.Properties;
 
 public class FCSmoke_Refactor extends BaseTest {
-    @Override
+
+	String market = "US-PostMVP";
+	@Override
     protected String getReportName() {
         return "FC Smoke Automation - Refactored";
     }

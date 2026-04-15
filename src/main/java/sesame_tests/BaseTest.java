@@ -27,7 +27,6 @@ import sesame_library.MobileOrderAction.MobileOrderActionFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
 
-import java.io.FileInputStream;
 import java.util.Properties;
 
 /**
@@ -35,7 +34,6 @@ import java.util.Properties;
  * Provides common properties, components, and lifecycle methods
  */
 public abstract class BaseTest {
-    protected String FILE_PATH = "src/main/resources/configProperties/us.properties";
     protected Properties prop = new Properties();
     protected String market = "US";
 
@@ -50,6 +48,7 @@ public abstract class BaseTest {
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
 
+
     /**
      * Setup environment before test suite execution
      * - Loads properties
@@ -60,13 +59,14 @@ public abstract class BaseTest {
     @BeforeSuite(alwaysRun = true)
     public void setupEnv() {
         try {
-            // prop.load(new FileInputStream(FILE_PATH));
             prop = PropertiesFactory.loadProperties(market);
+            LoggerHelper.info("Loaded properties for market: " + market + " with fallback to global.properties");
+
             // Initialize Playwright
             PlaywrightManager.getInstance().startPlaywrightSession();
 
             // Initialize components
-            launch = PageLauncherFactory.getInstance(prop, market);
+            launch= PageLauncherFactory.getInstance(prop, market);
             order = OrderActionFactory.getInstance(prop, market);
             navigate = NavigationActionFactory.getInstance(prop, market);
             payment = PaymentActionFactory.getInstance(prop, market);
