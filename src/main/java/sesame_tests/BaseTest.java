@@ -67,7 +67,6 @@ public abstract class BaseTest {
 
             // Initialize components
             launch= PageLauncherFactory.getInstance(prop, market);
-            launch = PageLauncherFactory.getInstance(prop, market);
             order = OrderActionFactory.getInstance(prop, market);
             navigate = NavigationActionFactory.getInstance(prop, market);
             payment = PaymentActionFactory.getInstance(prop, market);
