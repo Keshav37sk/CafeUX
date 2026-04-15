@@ -1826,7 +1826,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T85897_GATRT_15567_Validate_Void_Items_Section() {
         LoggerHelper.setTestName("CTR-T85897-GATRT-15567 - [SES-23980] - Next - POS DT - Validate voided items section on Sesame Next UI");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2102,7 +2102,7 @@ public class DTFunctional {
 		page.closeLoyaltyCodePopup();
 	}
 
-	@Test(groups = {"PlacingOrder"})
+	@Test(groups = {"PlacingOrder1"})
 	public void  CTR_T86197_GATRT_15584_Validate_that_bottle_deposit_amount_should_increase_if_increasing_the_quantity_of_eligible_items() {
 		LoggerHelper.setTestName("CTR_T86197_GATRT_15584_[SES-22049]_Validate that bottle deposit amount should increase if increasing the quantity of eligible items");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2190,7 +2190,7 @@ public class DTFunctional {
         page.validateMenuCategoriesAndSubCategories();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T86534_Validate_RMHC_Donation_Prompt_On_Order_Recall() {
         LoggerHelper.setTestName("CTR-T86534 ,GATRT 16130 Validate RMHC donation prompt reappears with additional donation options on order recall from DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2206,7 +2206,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T86533_GATRT_16129_Validate_Void_RMHC_Donation_Line() {
         LoggerHelper.setTestName("CTR-T86533 ,GATRT 16129 Validate donation line item can be voided after adding RMHC donation to order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2245,7 +2245,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86902_GATRT_15643_DT_Verify_No_Reminder_Alert_When_Valid_Drink_Selected_For_Value_Meal() {
         LoggerHelper.setTestName("CTR-T86902 GATRT-15643 [SES-22530][AC#2] - Next - POS DT - Verify that no reminder alert is displayed when a valid drink is selected for a Value Meal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2283,7 +2283,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T86798_GATRT_15619_Validate_the_order_displayed_on_the_Order_Recall_screen_after_being_stored() {
         LoggerHelper.setTestName(
                 "CTR-T86798-GATRT-15619_[SES-26012][AC#1]_[Order Recall]Next_Validate quantity of the required selection choices is displayed on Customization and sales panel");
@@ -2334,7 +2334,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T99290_GATRT_16164_POS_DT_Validate_When_multi_order_is_selected_on_DTOT_it_is_asking_for_lane_to_be_selected_again() {
         LoggerHelper.setTestName("CTR-T99290 GATRT-16164 [SES-29816] -POS DT - When multi-order is selected on DTOT it is asking for lane to be selected again.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2390,7 +2390,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T99346_GATRT_16166_POS_DT_Validate_DisplayOfSubsetItemsWithMoreItemsIndicatorWhenExpandingLargeRecalledOrder() {
         LoggerHelper.setTestName("CTR-T99346 GATRT-16166 [SES-29846] - Next - Display subset of items and More items indicator when expanding a large recalled order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2531,7 +2531,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T86439_GATRT_15599_Customize_Meal() {
         LoggerHelper.setTestName("CTR-T86439 GATRT-15599 [SES-24056][AC#2]Validate that the user is able to customize a meal and successfully submit the order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2653,7 +2653,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T86195_GATRT_15582_Replace_Choices_For_Meal() {
         LoggerHelper.setTestName("CTR-T86195 GATRT-15582 [SES-23252][AC#2]-Validate that crew member should be able to update /change side items for value meal using replace button(Side choice button in current POS)");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2804,7 +2804,7 @@ public class DTFunctional {
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
     }
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T85911_GATRT_16108_Validate_Selected_Item_Should_Retain_After_Lane_Confirmation() {
         LoggerHelper.setTestName("CTR-T85911 GATRT-16108 [SES-23916] - Next - POS DT - Validate selected item is retained after lane confirmation");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2859,7 +2859,7 @@ public class DTFunctional {
 //        page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T99041_GATRT_16153_Validate_Selecting_Item_Quantities_Using_Quantity_Shortcut_Bar() {
         LoggerHelper.setTestName("CTR-T99041 [SES-27249] GATRT-16153 - Next - POS DT - Validate selecting item quantities using the Quantity shortcut bar");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2903,7 +2903,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86143_GATRT_15572_Validate_Remove_Multiple_Items() {
         LoggerHelper.setTestName("CTR-T86143 GATRT-15572 [SES-23795] [AC#3]- Next - POS DT - Validate crew member is able to remove multiple items individually");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3016,7 +3016,7 @@ public class DTFunctional {
     }
 
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T86863_GATRT_15635_Validate_that_meal_is_added_automatically_when_size_is_selected_previously() {
         LoggerHelper.setTestName("CTR-T86863 GATRT-15635 [SES-24317][AC#1]-Validate that meal is added automatically when size is selected previously");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3050,7 +3050,7 @@ public class DTFunctional {
         //page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T86140_GATRT_16120_Validate_Crew_Member_Is_Able_To_Remove_Single_Item_From_Order() {
         LoggerHelper.setTestName("CTR-T86140 GATRT-16120 [SES-23795] [AC#2]- Next - POS DT - Validate crew member is able to remove single item from an order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3139,7 +3139,7 @@ public class DTFunctional {
         //page.navigateToOrderTakingDT();
     }
 
-    @Test(priority = -1,groups = {"PlacingOrder"})
+    @Test(priority = -1,groups = {"PlacingOrder1"})
     public void CTR_T104380_GATRT_16204_Validation_Swap_Text_On_KVS() {
         LoggerHelper.setTestName("CTR-T104380 GATRT-16204 [SES-28163]Validate Swap text should display on the KVS cell when a second order is paid first out of two orders.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3234,7 +3234,7 @@ public class DTFunctional {
         page.defaultTheme();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T85918_GATRT_16113_Next_POS_DT_Validate_Finalize_Paid_Order() {
         LoggerHelper.setTestName("CTR-T85918 GATRT-16113 [SES-20925] - Next - POS DT - Validate Finalize Paid Order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3274,7 +3274,7 @@ public class DTFunctional {
        // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T85901_GATRT_16106_Validate_Multi_Order_Insertion() {
         LoggerHelper.setTestName("CTR-T85901 - GATRT-16106 - [SES-20925]-Next POS DT- Validate Multiorder Insertion");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3310,7 +3310,7 @@ public class DTFunctional {
         //page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T85194_GATRT_16104_Next_POS_DT_Validate_Recall_Order() {
         LoggerHelper.setTestName("CTR-T85194 - GATRT-16104 [SES-20925] - Next - POS DT - Validate Recall Order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
