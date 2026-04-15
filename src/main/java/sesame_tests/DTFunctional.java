@@ -3287,7 +3287,7 @@ public class DTFunctional {
         //page.navigateToOrderRecall();
         page.clickOnInsertOrder("Multi Order");
         page.selectProduct("Big Mac", "Sandwiches");
-        page.selectContinueToPaymentDT();
+        page.continueToPaymentCS();
         page.payWithExactCash();
         //page.navigateToOrderTakingDT();
     }
