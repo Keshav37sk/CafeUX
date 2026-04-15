@@ -60,31 +60,30 @@ public class DTSmoke_Refactor extends BaseTest {
 	@Test(groups = { "smoke" })
 	public void CTR_T100508_GATRT_15369_Ordering_RMHC_RoundUP_DT() {
 		LoggerHelper.setTestName("CTR-T100508 GATRT-15369 Ordering and RMHC RoundUP");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.confirmAndSubmitOrder(true);
-        page.launchURL("CS");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		order.selectProduct("Big Mac");
+		payment.confirmAndSubmitOrder(false);
+		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
+		payment.selectContinueToPaymentDT();
+		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100445_GATRT_15358_Make_Change_Meal_Selection() {
 		LoggerHelper.setTestName("CTR-T100445 GATRT-15358 DT - Make/Change Meal");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.makeMeal();
-		page.confirmAndSubmitOrder(true);
-        page.launchURL("CS");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		order.selectProduct("Big Mac");
+		order.clickMakeAMeal();
+		order.selectDrinkForMeal("Coke");
+		payment.confirmAndSubmitOrder(false);
+		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
+		payment.selectContinueToPaymentDT();
+		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
 	}
 
@@ -107,17 +106,16 @@ public class DTSmoke_Refactor extends BaseTest {
 	@Test(groups = { "smoke" })
 	public void CTR_T100272_GATRT_15345_Void_Items() {
 		LoggerHelper.setTestName("CTR-T100272 GATRT-15345 DT - Voiding");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.selectCoke();
-		page.clickRemoveItemButton();
-		page.confirmAndSubmitOrder(true);
-        page.launchURL("CS");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		order.selectProduct("Big Mac");
+		order.selectProduct("Coke", "Drinks", "Lunch", "1");
+		voidItem.clickRemoveItemButton();
+		payment.confirmAndSubmitOrder(false);
+		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
+		payment.selectContinueToPaymentDT();
+		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
 	}
 
@@ -142,31 +140,30 @@ public class DTSmoke_Refactor extends BaseTest {
 	@Test(groups = { "smoke" })
 	public void CTR_T100475_GATRT_15364_NoTax_OrderAction() {
 		LoggerHelper.setTestName("CTR-T100475 GATRT-15364 NoTax OrderAction");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.confirmAndSubmitOrder(false);
-        page.launchURL("CS");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		order.selectProduct("Big Mac");
+		order.selectProduct("Big Mac");
+		payment.confirmAndSubmitOrder(false);
+		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.clickOnNoTax();
-		page.payWithExactCash();
+		payment.selectContinueToPaymentDT();
+		payment.clickOnNoTax();
+		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
 	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100280_GATRT_15348_Recall_On_DT_Order_From_Register_Recall() {
 		LoggerHelper.setTestName("CTR-T100280 GATRT-15348 DT - Recall on DT Order from Register 13 (Image Recall/Recall)");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.confirmAndSubmitOrder(false);
-        page.launchURL("CS");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		order.selectProduct("Big Mac");
+		payment.confirmAndSubmitOrder(false);
+		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
+		payment.selectContinueToPaymentDT();
+		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
 	}
 
@@ -174,16 +171,14 @@ public class DTSmoke_Refactor extends BaseTest {
 	public void CTR_T100487_GATRT_15366_DT_Tendering_Options_Validation_Cash() {
 		LoggerHelper.setTestName("CTR-T100487 GATRT-15366 DT-Tendering Options Validation: Cash");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectDaypart("Lunch");
-		page.selectCategory("Sandwiches");
-		page.selectBigMac();
-		page.confirmAndSubmitOrder(false);
-        page.launchURL("CS");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		order.selectProduct("Big Mac", "Drinks", "Lunch", "1");
+		payment.confirmAndSubmitOrder(false);
+		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.payWithExactCash();
+		payment.selectContinueToPaymentDT();
+		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
 	}
 
@@ -245,17 +240,18 @@ public class DTSmoke_Refactor extends BaseTest {
 	@Test(groups = { "smoke" })
 	public void CTR_T100483_GATRT_15469_Coupon_Validation_DT() {
 		LoggerHelper.setTestName("CTR-T100483 GATRT-15469 Coupon Validation - DT");
-		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-		page.launchURL("OT");
-		page.selectLane("Lane 1");
-		page.selectBigMac();
-		page.confirmAndSubmitOrder(false);
-        page.launchURL("CS");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		order.selectProduct("Big Mac");
+		payment.confirmAndSubmitOrder(false);
+		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
-		page.selectContinueToPaymentDT();
-		page.addCoupon("Coupon A");
-		page.cashierButton();
-		page.payWithExactCash();
+		launch.launchURL("CS");
+		//page.navigateToOrderRecall();
+		payment.selectContinueToPaymentDT();
+		payment.addCoupon("Coupon A");
+		payment.cashierButton();
+		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
 	}
 
