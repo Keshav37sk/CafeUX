@@ -27,7 +27,6 @@ import sesame_library.MobileOrderAction.MobileOrderActionFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
 
-import java.io.FileInputStream;
 import java.util.Properties;
 
 /**
@@ -35,7 +34,6 @@ import java.util.Properties;
  * Provides common properties, components, and lifecycle methods
  */
 public abstract class BaseTest {
-    protected String FILE_PATH = "src/main/resources/configProperties/us.properties";
     protected Properties prop = new Properties();
     protected String market = "US";
 
@@ -50,16 +48,6 @@ public abstract class BaseTest {
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
 
-    /**
-     * Get the properties file path for this test.
-     * Override this method to use a custom properties file path.
-     * Default implementation returns FILE_PATH.
-     *
-     * @return The path to the properties file to load
-     */
-    protected String getPropertiesFilePath() {
-        return FILE_PATH;
-    }
 
     /**
      * Setup environment before test suite execution
@@ -71,9 +59,8 @@ public abstract class BaseTest {
     @BeforeSuite(alwaysRun = true)
     public void setupEnv() {
         try {
-            String propertiesFilePath = getPropertiesFilePath();
-            prop = PropertiesFactory.loadPropertiesFromFile(propertiesFilePath);
-            LoggerHelper.info("Loaded properties from: " + propertiesFilePath + " with fallback to global.properties");
+            prop = PropertiesFactory.loadProperties(market);
+            LoggerHelper.info("Loaded properties for market: " + market + " with fallback to global.properties");
 
             // Initialize Playwright
             PlaywrightManager.getInstance().startPlaywrightSession();
