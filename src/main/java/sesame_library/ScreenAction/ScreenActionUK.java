@@ -15,8 +15,8 @@ public class ScreenActionUK extends ScreenActionBase {
      * Constructs a new {@code ScreenActionUK} instance.
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public ScreenActionUK(Properties prop) {
-        super(prop);
+    public ScreenActionUK(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing UK Screen Actions");
     }
 }

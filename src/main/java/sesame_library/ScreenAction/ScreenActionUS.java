@@ -15,8 +15,8 @@ public class ScreenActionUS extends ScreenActionBase {
      * Constructs a new {@code ScreenActionUS} instance.
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public ScreenActionUS(Properties prop) {
-        super(prop);
+    public ScreenActionUS(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing US Screen Actions");
     }
 }

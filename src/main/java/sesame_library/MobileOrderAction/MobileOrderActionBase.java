@@ -8,6 +8,7 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
+import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.POSActionsBase;
 
 
@@ -19,6 +20,7 @@ public class MobileOrderActionBase {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected POSActionsBase posActions;
+    PageLauncherBase launch;
     String shortCode;
 
     /**
@@ -31,6 +33,7 @@ public class MobileOrderActionBase {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.posActions = new POSActionsBase(prop,"US");
+        this.launch= new PageLauncherBase(prop,"US");
     }
     public void verifyLoyaltyCodeScenarios() {
         String testShortCode = "1234";
@@ -195,6 +198,7 @@ public class MobileOrderActionBase {
                 "Confirm Mobile Order Button is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
                 "Clicked on Confirm Mobile Order Button");
+        launch.closeCashDrawer();
     }
 
     public void submitMobileOrderAndValidate() {

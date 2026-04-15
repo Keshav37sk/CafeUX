@@ -23,7 +23,7 @@ public class RefactoringReferenceTest extends BaseTest {
 
     @Override
     protected String getCleanupMode() {
-        return "OT";  // Change to "FC" if your tests primarily use Front Counter
+        return "FC";  // Change to "FC" if your tests primarily use Front Counter
     }
 
 

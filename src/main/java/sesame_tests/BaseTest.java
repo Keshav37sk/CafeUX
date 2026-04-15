@@ -26,16 +26,13 @@ import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
+
+import java.io.FileInputStream;
 import java.util.Properties;
 
 /**
  * BaseTest - Common setup and teardown for all test classes
  * Provides common properties, components, and lifecycle methods
- *
- * Supports multiple property file strategies:
- * - Default: uses PropertiesFactory for market-aware property loading
- * - Custom: override getPropertiesFilePath() to use a custom property file
- *   that overrides global.properties
  */
 public abstract class BaseTest {
     protected String FILE_PATH = "src/main/resources/configProperties/us.properties";
@@ -83,6 +80,7 @@ public abstract class BaseTest {
 
             // Initialize components
             launch= PageLauncherFactory.getInstance(prop, market);
+            launch = PageLauncherFactory.getInstance(prop, market);
             order = OrderActionFactory.getInstance(prop, market);
             navigate = NavigationActionFactory.getInstance(prop, market);
             payment = PaymentActionFactory.getInstance(prop, market);
@@ -127,6 +125,7 @@ public abstract class BaseTest {
     /**
      * Get the report name for the test suite
      * Override in subclasses to provide custom report names
+     *
      * @return Report name
      */
     protected abstract String getReportName();
@@ -134,6 +133,7 @@ public abstract class BaseTest {
     /**
      * Get the report file name for the test suite
      * Override in subclasses to provide custom report file names
+     *
      * @return Report file name
      */
     protected abstract String getReportFileName();
@@ -142,9 +142,10 @@ public abstract class BaseTest {
      * Get the cleanup mode for the test suite
      * Default is "OT" (Order Taking)
      * Override in subclasses if different cleanup mode is needed
+     *
      * @return Cleanup mode
      */
     protected String getCleanupMode() {
-            return "OT";
+        return "OT";
     }
 }

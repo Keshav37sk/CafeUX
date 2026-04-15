@@ -13,12 +13,15 @@ import posOperations.ReadSalesPanel;
 import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
 import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
+import sesame_library.LaunchPageAction.PageLauncherBase;
+import sesame_library.LaunchPageAction.PageLauncherFactory;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Properties;
-
 import static org.testng.Assert.assertEquals;
 
 /**
@@ -34,17 +37,20 @@ public class ScreenActionBase {
     SalesPanelInfo panelInfo;
     ScreenActionBase screenAction;
     NavigationActionBase navigate;
-
+    private final POSActionsBase posActions;
+    PageLauncherBase launch;
     /** Constructs a new {@code ScreenActionBase} instance.
      * Initializes the Playwright page, properties, and common utilities for use in screen actions.
      *
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public ScreenActionBase(Properties prop) {
+    public ScreenActionBase(Properties prop, String market) {
         LOGGER.info("Initializing ScreenAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
+        this.posActions = POSActionsFactory.getInstance(prop, market);
+        this.launch = PageLauncherFactory.getInstance(prop, market);
     }
 
     /**
@@ -577,19 +583,16 @@ public class ScreenActionBase {
                         "Confirm slash is followed by sequence of Multi-Order number " + orderText + "/" + mutltiCount + " is present", true, 0);
             }
         }
-        LoggerHelper.info("Clearing orders from OT");
-        String zeroTotal = "Total: $0.00";
         navigate.navigateToOrderRecall();
         List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all());
         for (int i = 0; i < allLocators.size(); i++) {
-            ActionHelper.waitAndClick(new McdLocator(allLocators.get(i)), "Clearing orders in DT Recall menu");
+            ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-            ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
-            navigate.navigateToOrderRecall();
-            navigate.navigateToOrderRecall();
-            allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+            launch.closeCashDrawer();
+            //allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
         }
     }
+
 
     /**
      * Clicks on the order header menu button (three dots) next to the myM button on the sales panel of the POS interface.

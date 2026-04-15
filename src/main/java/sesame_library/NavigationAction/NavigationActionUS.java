@@ -15,8 +15,8 @@ public class NavigationActionUS extends NavigationActionBase {
      * Constructs a new {@code NavigationActionUS} instance.
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public NavigationActionUS(Properties prop) {
-        super(prop);
+    public NavigationActionUS(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing US Navigation Actions");
     }
 }
