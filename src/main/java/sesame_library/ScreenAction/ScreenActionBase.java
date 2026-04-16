@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Properties;
+
 import static org.testng.Assert.assertEquals;
 
 /**
@@ -39,7 +40,9 @@ public class ScreenActionBase {
     NavigationActionBase navigate;
     private final POSActionsBase posActions;
     PageLauncherBase launch;
-    /** Constructs a new {@code ScreenActionBase} instance.
+
+    /**
+     * Constructs a new {@code ScreenActionBase} instance.
      * Initializes the Playwright page, properties, and common utilities for use in screen actions.
      *
      * @param prop the {@link Properties} object containing configuration and locators
@@ -106,9 +109,9 @@ public class ScreenActionBase {
      * This method checks for the presence of the dark theme toggle, clicks it, and then verifies that the dark theme is applied to both the body and header elements.
      */
     public void validateDarkTheme() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Confirm side nav menu button",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Confirm side nav menu button",
                 true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))),
                 "Confirm pagePreferences button", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Clicked on pagePreference button");
@@ -157,7 +160,7 @@ public class ScreenActionBase {
     public void validateTenderScreenDisplayed() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "Tender/Cashier screen is visible",
                 true, 0);
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),
                 "Exact cash button is present on tender screen", true, 0);
     }
 
@@ -240,8 +243,8 @@ public class ScreenActionBase {
         } else {
             LoggerHelper.info("✓ Previous order info retrieved successfully:");
             LoggerHelper.info(previousOrderInfo);
-            if (page.getByLocator(prop.getProperty("dt.multiOrderButton")).isVisible()) {
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))),
+            if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))),
                         "Clicked on Multi-Order button on SalesPannel");
                 ActionHelper.waitForSpecifiedVisibility(
                         new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))),
@@ -250,7 +253,7 @@ public class ScreenActionBase {
                 // multi order button should not be displayed on privious order info section as
                 // per requirement, so waiting for it to be not visible to confirm that multi
                 // order button is not displayed.
-                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))),
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))),
                         "Confirm Multi-Order button is not displayed in previous  order section", false, 1000);
             }
         }
@@ -395,7 +398,7 @@ public class ScreenActionBase {
                 true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceSummary"))), "Order price summary is visible",
                 true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))),
                 "continue payment button is visible", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))),
                 "continue payment button is visible", true, 0);
@@ -406,7 +409,7 @@ public class ScreenActionBase {
 
     // This method is to Edit the Order on Order Recall Screen
     public void selectModifyOrderDTOnOrderRecall() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.editOrderButton"))), "Clicked on modify order");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButton"))), "Clicked on modify order");
         // ToDo - After clikcing on Edit Order button in Recall screen, first it will
         // display No orders then it will display the Recall screen. Hence added wait.
         // Need to remove wait from the below line
@@ -419,9 +422,9 @@ public class ScreenActionBase {
      * This method checks for the visibility of the side navigation menu button, clicks it to open the menu, and then verifies that the page preferences option is visible and clickable, allowing users to access and modify their page preferences.
      */
     public void pagePreferenceValidation() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Confirm side nav menu button",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Confirm side nav menu button",
                 true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))),
                 "Confirm pagePreferences button", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Clicked on pagePreference button");
@@ -460,7 +463,7 @@ public class ScreenActionBase {
                 "Confirm high contrast toggle is applied on body");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferenceBackButton"))),
                 "Clicked on pagePreferenceBackButton");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
         pagePreferenceValidation();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.highContrastToggle"))),
                 "Confirm high contrast text is visible indicating high contrast mode is applied", true, 2000);
@@ -489,7 +492,7 @@ public class ScreenActionBase {
                 "Confirm largeText toggle is applied on body");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferenceBackButton"))),
                 "Clicked on pagePreferenceBackButton");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
         pagePreferenceValidation();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.largeTextToggle"))),
                 "Confirm large text is visible indicating large text mode is applied", true, 2000);
@@ -584,12 +587,12 @@ public class ScreenActionBase {
             }
         }
         navigate.navigateToOrderRecall();
-        List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all());
+        List<Locator> allLocators = new ArrayList<>(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all());
         for (int i = 0; i < allLocators.size(); i++) {
             ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
             launch.closeCashDrawer();
-            //allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+            //allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
         }
     }
 
@@ -662,9 +665,9 @@ public class ScreenActionBase {
      * This method waits for the visibility of the "Continue to Payment" button, clicks it to proceed to the payment screen, and then checks for the presence of the finalize order popup. Finally, it clicks on the "Cancel" button within the finalize order popup and verifies that the user is navigated back to the Order Recall screen, confirming that the cancel order functionality works as expected.
      */
     public void validateCancelOrderOnRecallOrderPage() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))),
                 "Confirm Finalize Order Button is present", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Click on Finalize Order");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))), "Click on Finalize Order");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderPopup"))),
                 "Finalize order popup is displayed", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cancelPaymentButton"))), "Click on Cancel Button on finalize order popup");
@@ -1010,7 +1013,7 @@ public class ScreenActionBase {
                 "Show Images toggle state applied", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))),
                 "Clicked on Back Page Preferences button");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm navigated to Order Taking screen",
                 true, 0);
     }

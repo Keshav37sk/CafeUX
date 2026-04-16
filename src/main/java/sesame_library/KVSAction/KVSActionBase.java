@@ -43,6 +43,7 @@ public class KVSActionBase {
 
     /**
      * Constructs a new KVSActionBase instance.
+     *
      * @param prop Properties containing configuration and locator values.
      */
     public KVSActionBase(Properties prop) {
@@ -98,7 +99,7 @@ public class KVSActionBase {
      * Validates order status on KVS screen.
      *
      * @param orderNumber The order number
-     * @param status The expected status (e.g., "Preparing", "Ready", "Completed")
+     * @param status      The expected status (e.g., "Preparing", "Ready", "Completed")
      */
     public void validateOrderStatus(String orderNumber, String status) {
         LoggerHelper.info("========== Validating Order Status on KVS ==========");
@@ -114,7 +115,7 @@ public class KVSActionBase {
      * Validates order items displayed on KVS.
      *
      * @param orderNumber The order number
-     * @param itemName The item name to validate
+     * @param itemName    The item name to validate
      */
     public void validateOrderItemOnKVS(String orderNumber, String itemName) {
         LoggerHelper.info("========== Validating Order Item on KVS ==========");
@@ -130,8 +131,8 @@ public class KVSActionBase {
      * Validates item quantity on KVS screen.
      *
      * @param orderNumber The order number
-     * @param itemName The item name
-     * @param quantity The expected quantity
+     * @param itemName    The item name
+     * @param quantity    The expected quantity
      */
     public void validateItemQuantityOnKVS(String orderNumber, String itemName, String quantity) {
         LoggerHelper.info("========== Validating Item Quantity on KVS ==========");
@@ -174,14 +175,15 @@ public class KVSActionBase {
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.kvsOrderCard", orderNumber))),
                 "Clicked on order " + orderNumber);
     }
+
     public void serveOrder(String monitor) {
         try {
             PosConstants serveConstants = new PosConstants(prop.getProperty(monitor + ".node"), prop.getProperty("baseUrl"));
             LoggerHelper.info("Serving order on: " + prop.getProperty("baseUrl") + " for " + monitor);
             Response kvsResponse = RestAssured.given().header("Content-Type", "application/json").body(serveConstants.servePayload(monitor))
                     .post(serveConstants.serveUrl(monitor));
-            LoggerHelper.info("Order is served on " + monitor.toUpperCase() + "Monitor");}
-        catch (Exception e) {
+            LoggerHelper.info("Order is served on " + monitor.toUpperCase() + "Monitor");
+        } catch (Exception e) {
             StringWriter sw = new StringWriter();
             PrintWriter pw = new PrintWriter(sw);
             e.printStackTrace(pw);
@@ -212,7 +214,7 @@ public class KVSActionBase {
     /**
      * Validates order customizations displayed on KVS.
      *
-     * @param orderNumber The order number
+     * @param orderNumber   The order number
      * @param customization The customization text to validate
      */
     public void validateOrderCustomization(String orderNumber, String customization) {
@@ -259,7 +261,7 @@ public class KVSActionBase {
      * Validates order priority indicator on KVS.
      *
      * @param orderNumber The order number
-     * @param priority The priority level (e.g., "High", "Normal", "Low")
+     * @param priority    The priority level (e.g., "High", "Normal", "Low")
      */
     public void validateOrderPriority(String orderNumber, String priority) {
         LoggerHelper.info("========== Validating Order Priority on KVS ==========");
@@ -275,7 +277,7 @@ public class KVSActionBase {
      * Validates order type indicator on KVS.
      *
      * @param orderNumber The order number
-     * @param orderType The order type (e.g., "Dine-In", "Takeout", "Delivery", "Drive-Thru")
+     * @param orderType   The order type (e.g., "Dine-In", "Takeout", "Delivery", "Drive-Thru")
      */
     public void validateOrderType(String orderNumber, String orderType) {
         LoggerHelper.info("========== Validating Order Type on KVS ==========");
@@ -302,7 +304,7 @@ public class KVSActionBase {
     /**
      * Performs KVS validation with offer.
      *
-     * @param spotNumber The spot number to validate
+     * @param spotNumber  The spot number to validate
      * @param dataRecords The data records containing order information
      */
     public void doKvsValidationWithOffer(String spotNumber, Map<String, Object> dataRecords) {
@@ -318,10 +320,10 @@ public class KVSActionBase {
      * name - KVS product quantity - Paid - Timer These elements are dynamically
      * located using parameterized locators.
      *
-     * @param nodeName The name of the node (e.g., "FC", "OT")
+     * @param nodeName    The name of the node (e.g., "FC", "OT")
      * @param monitorName name of monitor(kvs, fcx, dtp, etc.) on which operation to
      *                    be performed.
-     * @param status The expected order status to validate
+     * @param status      The expected order status to validate
      */
     public void kvsValidateGeneralInformation(String nodeName, String monitorName, String status) {
         if (("MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName))) {
@@ -380,7 +382,7 @@ public class KVSActionBase {
      * "OT", and other nodes to return the corresponding KVS ID.
      *
      * @param monitorName The name of the monitor (e.g., "MFY1", "DTR", "FCX")
-     * @param nodeName The name of the node (e.g., "FC", "OT")
+     * @param nodeName    The name of the node (e.g., "FC", "OT")
      * @return The resolved KVS ID
      */
     private String resolveKvsId(String monitorName, String nodeName) {
@@ -470,12 +472,13 @@ public class KVSActionBase {
      * This method should be called after validateRecallSecondOrderFirst() to confirm that the "Swap" text is visible for the second order, which indicates that the system recognizes there are multiple orders and allows the user to swap between them.
      * It ensures that the UI correctly displays the "Swap" option for multiple orders in recall, providing a clear indication to the user that they can switch between orders.
      */
-    public void validateSwapTextForMultipleRecalls(String nodeName, String monitorName,String headerLeftText) {
+    public void validateSwapTextForMultipleRecalls(String nodeName, String monitorName, String headerLeftText) {
         LoggerHelper.info("1st (most recent) Order ID: " + firstOrderID);
         String kvsID = resolveKvsId(monitorName, nodeName);
         LoggerHelper.info("KVS ID: " + kvsID);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.headerleftStatus",kvsID,firstOrderID,headerLeftText))), "Confirm 'Swap' text is displayed for second order in recall", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.headerleftStatus", kvsID, firstOrderID, headerLeftText))), "Confirm 'Swap' text is displayed for second order in recall", true, 0);
     }
+
     /**
      * Validate pending order status on KVS Monitor
      */
