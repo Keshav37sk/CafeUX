@@ -1956,5 +1956,4 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
-
 }
