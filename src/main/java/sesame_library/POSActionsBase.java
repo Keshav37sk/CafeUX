@@ -404,6 +404,7 @@ public class POSActionsBase {
 			}
 			launchURL("CS");
 			// multipleFinalizeOrder();
+            commonUtils.waitForMilliseconds(3000);
 			List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
 			if (allLocators.size() == 0) {
 				LoggerHelper.info("No orders found in recall Screen");
@@ -1580,8 +1581,15 @@ public class POSActionsBase {
         }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
         extractRecallOrderInfo();
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.continueToPaymentButtonWithOrderID",orderNum))), "Continue to Payment");
-        //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
+        try {
+            // Try the property-based locator with order number first
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.continueToPaymentButtonWithOrderID",orderNum))), "Continue to Payment");
+            LoggerHelper.info("Clicked on Continue to Payment button using parameterized locator with order number: " + orderNum);
+        } catch (Exception e) {
+            LoggerHelper.info("Failed to click with parameterized locator, trying fallback ID-based locator");
+            // Fallback to the simple ID-based locator
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
+        }
         closeCashDrawer();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
                 0);
@@ -7065,5 +7073,14 @@ public class POSActionsBase {
 		}
 
 	}
+    public void continueToPaymentCS() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue toPayment Button is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on Continue to Payment button for order in recall");
+
+    }
+
+    public  void validateMissingIcon(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectTempType"))), "Missing icon is displayed in Sales Panel and Customization Panel", true, 0);
+    }
 
 }
