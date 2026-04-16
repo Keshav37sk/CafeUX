@@ -62,7 +62,7 @@ public class NavigationActionBase {
     public void navigateToOrderRecall() {
         clickOnSideNavMenu();
         clickOnOrderRecallButton();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.orderRecallText"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.orderRecall"))),
                 "Confirm navigated to Order Recall screen", true, 2000);
     }
 
@@ -70,10 +70,10 @@ public class NavigationActionBase {
      * Navigates to Order Taking screen from FC (Front Counter).
      */
     public void navigateToOrderTakingFC() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
         launch.closeCashDrawer();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
                 "Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
     }
 
@@ -129,7 +129,7 @@ public class NavigationActionBase {
      * Reduces code duplication across navigation methods.
      */
     private void clickOnSideNavMenu() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))),
                 "Clicked on side nav menu");
     }
 
@@ -138,7 +138,7 @@ public class NavigationActionBase {
      * Reduces code duplication in navigation methods.
      */
     private void clickOnOrderRecallButton() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallButton"))),
                 "Clicked on order recall button");
     }
 
@@ -147,7 +147,7 @@ public class NavigationActionBase {
      * Reduces code duplication in navigation methods.
      */
     private void clickOnOrderTakingButton() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))),
                 "Clicked on order taking button");
     }
 
@@ -165,7 +165,7 @@ public class NavigationActionBase {
      * Waits for takeout selector to be visible as confirmation of Order Taking screen.
      */
     private void validateTakeOutButtonVisibilityOnOrderTakingScreen() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
                 "Confirm navigated to FC sales panel screen as Takeout Button is Visible , once order is completed in Order Taking screen", true, 0);
     }
 
@@ -174,7 +174,7 @@ public class NavigationActionBase {
      * Used after selecting a lane to confirm that the button is no longer displayed.
      */
     private void validateSelectLaneButtonIsNotVisible() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))),
                 "Confirm Select Lane is not visible", false, 2000);
     }
 
@@ -204,23 +204,24 @@ public class NavigationActionBase {
     public void clickBackArrowButton() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
     }
+
     public void clickCloseLaneSelectionPopUpButton() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Validate lane selection popup close button Displayed", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Clicked on close lane selection popup");
     }
 
     public void pagePreferenceValidation() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Confirm side nav menu button",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Confirm side nav menu button",
                 true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))),
                 "Confirm pagePreferences button", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Clicked on pagePreference button");
     }
 
     public void navigateToDTOrderTakingFromPagePreference() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))),"Clicked on Back Page Preferences button");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))), "Clicked on Back Page Preferences button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
     }
 
@@ -228,9 +229,9 @@ public class NavigationActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))),
                 "Quantity selector is visible", true, 1000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))), "Clicked on quantity selector");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on Main menu button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Side Navigation panel visible after clicking main menu button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on Order Taking button on side navigation panel");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on Main menu button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Side Navigation panel visible after clicking main menu button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on Order Taking button on side navigation panel");
     }
 
 }

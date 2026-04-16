@@ -30,7 +30,8 @@ public class PromotionItemActionBase {
 
     /**
      * Constructs a new PromotionItemActionBase instance.
-     * @param prop Properties containing configuration and locator values.
+     *
+     * @param prop   Properties containing configuration and locator values.
      * @param market Market identifier (US, UK, CA, etc.)
      */
     public PromotionItemActionBase(Properties prop, String market) {
@@ -44,7 +45,8 @@ public class PromotionItemActionBase {
 
     /**
      * Applies promo item to a selected product.
-     * @param text Product name
+     *
+     * @param text     Product name
      * @param quantity Quantity of promo items
      */
     public void promoItem(String text, String quantity) {
@@ -59,6 +61,7 @@ public class PromotionItemActionBase {
 
     /**
      * Helper method to select product from sales panel.
+     *
      * @param productName Name of the product to select
      */
     private void selectProductFromSalesPanel(String productName) {
@@ -83,8 +86,8 @@ public class PromotionItemActionBase {
      * Selects first promo item from list.
      */
     public void selectFirstPromoItemList() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.firstPromoItemList"))), "Selected first promo item from the list");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.firstPromoItemList"))), "Selected first promo item from the list");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPromoItemSelectionButton"))),
                 "Clicked on confirm promo item selection button");
     }
 
@@ -92,7 +95,7 @@ public class PromotionItemActionBase {
      * Validates promo price tag.
      */
     public void validatePromoPriceTag() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemTagConfirmation"))),
                 "1 Promo item added confirmation is displayed", true, 0);
     }
 
@@ -138,9 +141,10 @@ public class PromotionItemActionBase {
 
     /**
      * Validates McPick promotion without customization.
+     *
      * @param promotionName The promotion name
-     * @param itemName The item name
-     * @param itemCount How many times this item should appear
+     * @param itemName      The item name
+     * @param itemCount     How many times this item should appear
      */
     public void validateMcPickPromotion(String promotionName, String itemName, int itemCount) {
         LoggerHelper.info("========== Starting McPick Promotion Validation with Item Count ==========");
@@ -163,7 +167,8 @@ public class PromotionItemActionBase {
 
     /**
      * Validates promotion item on sales panel.
-     * @param number Promotion number
+     *
+     * @param number      Promotion number
      * @param productName Product name
      */
     public void promotionItemOnSalesPanel(String number, String productName) {
@@ -194,34 +199,37 @@ public class PromotionItemActionBase {
 
     /**
      * Validates promo item model.
+     *
      * @param numberOfItemOnSalesPanel Number of items on sales panel
      */
     public void validatePromoItemModel(int numberOfItemOnSalesPanel) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoHeader"))), "Validate 'Select the items you want to promo' heading displayed on promo item model", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoModelSubHeading"))), "Validate 'Select items from the cart to promo' heading displayed on promo item model", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))), "Validate Confirm Selection button visible on promo item model", true, 0);
-        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("fc.confirmPromoItemSelectionButton"), "cursor", "auto"), "Validate Confirm Selection button disabled on promo item model");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPromoItemSelectionButton"))), "Validate Confirm Selection button visible on promo item model", true, 0);
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.confirmPromoItemSelectionButton"), "cursor", "auto"), "Validate Confirm Selection button disabled on promo item model");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mainMenuBackButton"))), "Validate Cancel button visible on promo item model", true, 0);
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mainMenuBackButton"), "cursor", "pointer"), "Validate Cancel button clickable on sales panel");
         ActionHelper.booleanAssertEquals(!page.getByLocator(prop.getProperty("sesameUX.currentItemPanel")).isVisible(), "Validate sales panel access is blocked");
 
-        for(int i=1; i <= numberOfItemOnSalesPanel; i++) {
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.promoItemsOnPromoModel", String.valueOf(i)) , "background", "rgba(0, 0, 0, 0)"), "Validate all promo item on promo model are not selected by default");
+        for (int i = 1; i <= numberOfItemOnSalesPanel; i++) {
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.promoItemsOnPromoModel", String.valueOf(i)), "background", "rgba(0, 0, 0, 0)"), "Validate all promo item on promo model are not selected by default");
         }
     }
 
     /**
      * Selects and validates promo item.
+     *
      * @param productName Product name
      */
     public void selectAndValidatePromoItem(String productName) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectPromoItem", productName))), "Item selected from promo item list");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPromoItemSelectionButton"))),
                 "Selected " + productName + " From Promo Item List");
     }
 
     /**
      * Validates selected promo item on sales panel.
+     *
      * @param quantity Quantity
      */
     public void validateSelectedPromoItemOnSalesPanel(String quantity) {
@@ -232,7 +240,7 @@ public class PromotionItemActionBase {
      * Validates promo item not removed.
      */
     public void validatePromoItemNotRemoved() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemTagConfirmation"))),
                 "Selected Promo Item From Sales panel");
         //ToDo to remove this wait. currently due to performance issue, it is taking time to reflect the selected promo item on sales panel, so added wait to avoid flaky issue
         commonUtils.waitForMilliseconds(1000);
@@ -242,7 +250,7 @@ public class PromotionItemActionBase {
                 "Promo item remove confirmation dialog is displayed", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.additionalDiscountOkBtn"))),
                 "Clicked on OK button on promo item remove confirmation dialog");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemTagConfirmation"))),
                 "Validate selected promo item is not removed from sales panel", true, 0);
     }
 
@@ -262,19 +270,20 @@ public class PromotionItemActionBase {
 
     /**
      * Validates promo item unmarking updates price.
-     * @param number Promotion number
+     *
+     * @param number      Promotion number
      * @param productName Product name
      */
     public void validatePromoItemUnmarkingUpdatesPrice(String number, String productName) {
         //unselect promo item by clicking on it again on promo model and confirm the selection
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.promoItemsOnPromoModel", number))), "Clicked on selected promo item again to unmark it");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.confirmPromoItemSelectionButton"))), "Clicked on Confirm Selection button after unmarking promo item");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPromoItemSelectionButton"))), "Clicked on Confirm Selection button after unmarking promo item");
         //Validate the item is unmarked as promo on sales panel by checking the absence of promo tag and aria-selected is false
         Locator salesPanelItems = page.getByLocator(prop.getProperty("sesameUX.orderListItemName"));
         Locator selectedPromoItemOnSalesPanel = salesPanelItems.filter(new Locator.FilterOptions().setHasText(productName));
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(selectedPromoItemOnSalesPanel), "Validate the item is still visible on sales panel after unmarking it as promo", true, 2000);
         // validate visible selectedPromoItemOnSalesPanel with productName and aria-selected false and promo tag is not visible
-        boolean isPromoTagVisible = new McdLocator(page.getByLocator(prop.getProperty("fc.promoItemTagConfirmation"))).isVisible();
+        boolean isPromoTagVisible = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemTagConfirmation"))).isVisible();
         boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
         LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
         // Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
