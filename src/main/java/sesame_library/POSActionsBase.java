@@ -585,10 +585,10 @@ public class POSActionsBase {
         // Check if the message contains specific keywords to determine which validation to perform
         if (message.contains("products") || message.contains(expectedQtyMsg)) {
             // reportAssert(true,"Validating HILO", page.screenshot());
-            posOps.validateHILO(message);
+            callManagerAuthentication("authenticationHALOHILO");
         } else if (message.contains("$") || message.contains(expectedAmtMsg)) {
             // reportAssert(true,"Validating HALO", page.screenshot());
-            posOps.validateHALO(message);
+            callManagerAuthentication("authenticationHALOHILO");
         } else {
             LoggerHelper.error("HALO/HILO validation is not performed ");
             //reportAssert(false,"Pop up not displayed", page.screenshot());
@@ -4803,7 +4803,7 @@ public class POSActionsBase {
         }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlertPopup"))),
                 "Item is voided after entering ManagerAuth ", true, 0);
-        posOps.managerAuthentication("sesameUX.reductionLimitReachedAlertPopup", "sesameUX.managerPwdMsg");
+        callManagerAuthentication("authenticationHALOHILO");
     }
 
     public void validateSalesPanelWithVoidItems() {
@@ -5782,7 +5782,7 @@ public class POSActionsBase {
                 "Validate 'Confirm Discount' button is disabled");
         enterNumberOnNumPad(CustomDiscountAmount);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmDiscountButton"))), "Clicked on Confirm Discount button");
-        posOps.managerAuthentication("sesameUX.reductionLimitReachedAlertPopup", "sesameUX.managerPwdMsg");
+        callManagerAuthentication("authenticationHALOHILO");
 
     }
 
