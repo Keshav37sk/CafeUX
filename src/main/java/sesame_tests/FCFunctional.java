@@ -1956,4 +1956,13 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+    @Test(groups = { "Screen" })
+    public void CTR_T86451_GATRT_16121_Validate_NoOrdersInQueue_OnOrderRecallScreen() {
+        LoggerHelper.setTestName("CTR-T86451 - GATRT-16121 - [SES-23934][AC#1] - Next - POS DT - Validate message on Order recall screen when there is no order to recall");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.navigateToOrderRecall();
+        page.validateNoOrdersOnOrderRecallScreen();
+    }
 }

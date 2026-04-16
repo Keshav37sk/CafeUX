@@ -7083,4 +7083,12 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectTempType"))), "Missing icon is displayed in Sales Panel and Customization Panel", true, 0);
     }
 
+    public void validateNoOrdersOnOrderRecallScreen() {
+        // Validate Order Recall screen header
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))), "Order Recall screen header 'Order Recall' is displayed", true, 0);
+
+        // Validate 'No orders in queue' text is displayed
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "'No orders in queue' text is displayed below the bag icon on the Order Recall screen", true, 0);
+    }
+
 }
