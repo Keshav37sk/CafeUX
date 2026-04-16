@@ -13,7 +13,6 @@ import posOperations.ReadSalesPanel;
 import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
 import sesame_library.NavigationAction.NavigationActionBase;
-import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 import sesame_library.LaunchPageAction.PageLauncherBase;
@@ -55,8 +54,6 @@ public class ScreenActionBase {
         this.commonUtils = new CommonUtils(prop);
         this.posActions = POSActionsFactory.getInstance(prop, market);
         this.launch = PageLauncherFactory.getInstance(prop, market);
-        this.navigate = NavigationActionFactory.getInstance(prop, market);
-        extractSalesPanelData();
     }
 
     /**
@@ -556,12 +553,8 @@ public class ScreenActionBase {
      * @return A string representing the current order number in the format "Order #XX".
      */
     public String currentOrderNumber() {
-        // Extract sales panel data first to populate panelInfo
-        if (panelInfo == null) {
-            panelInfo = extractSalesPanelData();
-        }
         int num = panelInfo.getOrderNum();
-        String orderNum;
+        String orderNum = "";
         if (num < 10) {
             orderNum = "Order #0" + num;
         } else {
