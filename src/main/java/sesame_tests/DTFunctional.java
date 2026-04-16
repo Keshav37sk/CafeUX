@@ -3381,9 +3381,9 @@ public class DTFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = {"PlacingOrder"})
     public void CTR_T85916_GATRT_16112_Validate_Order_Insertion() {
-        LoggerHelper.setTestName("CTR-T85916 - GATRT-16112 - [SES-20925]-Next POS DT- Validate Order Insertion");
+        LoggerHelper.setTestName("CTR-T85916 - GATRT-16112 -[SES-20925]-Next POS DT-Validate Order Insertion");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
@@ -3393,10 +3393,10 @@ public class DTFunctional {
         page.launchURL("CS");
         page.clickOnInsertOrder("Standard Order");
         page.selectProduct("Big Mac", "Sandwiches");
-        page.selectContinueToPaymentForInsertedOrder();
+        page.continueToPaymentCS();
         page.clickBackArrowButton();
         page.selectProduct("Cheeseburger", "Sandwiches");
-        page.selectContinueToPaymentForInsertedOrder();
+        page.continueToPaymentCS();
         page.payWithExactCash();
         page.validateOrderRecallScreenForInsertedOrder();
         page.selectContinueToPaymentDT();
