@@ -17,6 +17,7 @@ import posOperations.PosConstants;
 import posOperations.ReadSalesPanel;
 import posOperations.SalesPanelInfo;
 import sesame_library.LaunchPageAction.PageLauncherBase;
+import sesame_library.LaunchPageAction.PageLauncherFactory;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -46,11 +47,12 @@ public class KVSActionBase {
      *
      * @param prop Properties containing configuration and locator values.
      */
-    public KVSActionBase(Properties prop) {
+    public KVSActionBase(Properties prop, String market) {
         LOGGER.info("Initializing KVSActionBase");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
+        this.pageLaunchedBase = new PageLauncherBase(prop, market);
     }
 
     /**
