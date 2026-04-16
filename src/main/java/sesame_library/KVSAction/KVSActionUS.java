@@ -15,8 +15,8 @@ public class KVSActionUS extends KVSActionBase {
      * Constructs a new {@code KVSActionUS} instance.
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public KVSActionUS(Properties prop) {
-        super(prop);
+    public KVSActionUS(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initialized KVSActionUS for US market");
     }
 

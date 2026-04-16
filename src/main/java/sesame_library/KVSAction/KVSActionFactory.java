@@ -17,9 +17,9 @@ public class KVSActionFactory {
      */
     public static KVSActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new KVSActionUS(prop);
-            case "UK" -> new KVSActionUK(prop);
-            default -> new KVSActionBase(prop);
+            case "US" -> new KVSActionUS(prop, market);
+            case "UK" -> new KVSActionUK(prop, market);
+            default -> new KVSActionBase(prop, market);
         };
     }
 }
