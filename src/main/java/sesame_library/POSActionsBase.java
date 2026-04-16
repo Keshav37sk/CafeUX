@@ -403,7 +403,9 @@ public class POSActionsBase {
 //		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
     }
 
-
+    public void selectExactCash() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "ExactCash Performed");
+    }
     /**
      * Select payWithExactCash
      */
