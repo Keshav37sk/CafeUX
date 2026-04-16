@@ -26,6 +26,8 @@ import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
+import sesame_library.VoidItemAction.VoidItemActionBase;
+import sesame_library.VoidItemAction.VoidItemActionFactory;
 
 import java.util.Properties;
 
@@ -47,6 +49,7 @@ public abstract class BaseTest {
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
+    protected VoidItemActionBase voidItem;
 
 
     /**
@@ -76,6 +79,7 @@ public abstract class BaseTest {
             promotion = PromotionActionFactory.getInstance(prop, market);
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
             screen = ScreenActionFactory.getInstance(prop, market);
+            voidItem = VoidItemActionFactory.getInstance(prop, market);
             // Create report with test-specific name
             LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
