@@ -39,7 +39,7 @@ public class PaymentActionBase {
     POSActionsBase posActions;
     PageLauncherBase launch;
 
- /**
+    /**
      * Constructs a new PaymentActionBase instance.
      *
      * @param prop Properties containing configuration and locator values.
@@ -265,13 +265,12 @@ public class PaymentActionBase {
         }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
         posActions.extractRecallOrderInfo();
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.continueToPaymentButtonWithOrderID",orderNum))), "Continue to Payment");
-        //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.continueToPayementButton"))), "Continue to Payment");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.continueToPaymentButtonWithOrderID", orderNum))), "Continue to Payment");
+        //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))), "Continue to Payment");
         launch.closeCashDrawer();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
                 0);
     }
-
 
 
     /**
@@ -1307,7 +1306,7 @@ public class PaymentActionBase {
         }
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))),
                 "Clicked on Back Page Preferences button");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm navigated to Order Taking screen",
                 true, 0);
     }
@@ -1332,6 +1331,7 @@ public class PaymentActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on continue to payment on tender menu");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
     }
+
     public void continueToPaymentAndConfirm(boolean enableRMHC) {
         String zeroTotal = "Total: $0.00";
 
@@ -1349,6 +1349,7 @@ public class PaymentActionBase {
         launch.closeCashDrawer();
 //		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
     }
+
     public void continueToPaymentCS() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue toPayment Button is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on Continue to Payment button for order in recall");

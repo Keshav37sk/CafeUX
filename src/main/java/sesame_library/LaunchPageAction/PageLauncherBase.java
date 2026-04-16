@@ -23,7 +23,7 @@ import static org.testng.Assert.assertEquals;
 /**
  * Base class for Page Launcher automation.
  * Handles page initialization and URL launching for different node types (OT, FC, CS, etc.)
- *
+ * <p>
  * Note: Navigation operations have been moved to NavigationActionBase.
  * This class focuses solely on launching URLs for different POS nodes.
  */
@@ -38,6 +38,7 @@ public class PageLauncherBase {
     /**
      * Constructs a new PageLauncherBase instance.
      * Initializes the Playwright page.
+     *
      * @param prop Properties containing configuration and locator values.
      */
     public PageLauncherBase(Properties prop, String market) {
@@ -151,5 +152,5 @@ public class PageLauncherBase {
             assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
         }
     }
-    
+
 }

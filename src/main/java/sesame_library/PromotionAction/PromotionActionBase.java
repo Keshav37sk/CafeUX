@@ -26,6 +26,7 @@ public class PromotionActionBase {
 
     /**
      * Constructs a new PromotionActionBase instance.
+     *
      * @param prop Properties containing configuration and locator values.
      */
     public PromotionActionBase(Properties prop) {
@@ -55,24 +56,25 @@ public class PromotionActionBase {
         // Click on Ok button of the popup
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.additionalDiscountOkBtn"))), "Clicked on  Ok Button");
         //Validate Meal Type Should not be visible on Sales Panel Total
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountSectionSalesPanel",mealType.equalsIgnoreCase("Crew Meal")?"Employee Meal":mealType))),"Confirmed - Meal Type -"+ mealType +" is not visible on Sales panel", false, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountSectionSalesPanel", mealType.equalsIgnoreCase("Crew Meal") ? "Employee Meal" : mealType))), "Confirmed - Meal Type -" + mealType + " is not visible on Sales panel", false, 0);
     }
 
-      public SalesPanelInfo extractSalesPanelData() {
-          ReadSalesPanel panels = new ReadSalesPanel(page, prop);
-          return panels.getMappedSalesPanelData("English");
-      }
+    public SalesPanelInfo extractSalesPanelData() {
+        ReadSalesPanel panels = new ReadSalesPanel(page, prop);
+        return panels.getMappedSalesPanelData("English");
+    }
 
-      public void promotionPriceSalesPanel(String number, String productName) {
-          panelInfo = extractSalesPanelData();
-          String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
-          ActionHelper.waitForSpecifiedVisibility(
-                  new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionPriceSalesPanel", number, subtotal))),
-                  "Confirm McPick " + number + " for $" + subtotal + "display on sales panel", true, 0);
-          ActionHelper.waitForSpecifiedVisibility(
-                  new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))),
-                  "Confirm " + number + " " + productName + "display on sales panel", true, 0);
-      }
+    public void promotionPriceSalesPanel(String number, String productName) {
+        panelInfo = extractSalesPanelData();
+        String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionPriceSalesPanel", number, subtotal))),
+                "Confirm McPick " + number + " for $" + subtotal + "display on sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))),
+                "Confirm " + number + " " + productName + "display on sales panel", true, 0);
+    }
+
     /**
      * Validates the structure of a McPick promotion.
      * Checks for promotion group heading, tag icon, and title.
@@ -109,10 +111,10 @@ public class PromotionActionBase {
     /**
      * Validates a McPick promotion with customization for the same item multiple times.
      *
-     * @param promotionName The promotion name (e.g., "McPick 2 for $5")
+     * @param promotionName          The promotion name (e.g., "McPick 2 for $5")
      * @param firstItemCustomization The customization text for the first item (e.g., "NO Pickle")
-     * @param itemName The item name (e.g., "Big Mac")
-     * @param itemCount How many times this item should appear (e.g., 2)
+     * @param itemName               The item name (e.g., "Big Mac")
+     * @param itemCount              How many times this item should appear (e.g., 2)
      */
     public void validateMcPickPromotionWithCustomization(String promotionName, String firstItemCustomization, String itemName, int itemCount) {
         LoggerHelper.info("========== Starting McPick Promotion Validation with Item Count ==========");
@@ -163,8 +165,8 @@ public class PromotionActionBase {
      * Validates a McPick promotion with item count.
      *
      * @param promotionName The promotion name
-     * @param itemName The item name
-     * @param itemCount Expected item count
+     * @param itemName      The item name
+     * @param itemCount     Expected item count
      */
     public void validateMcPickPromotion(String promotionName, String itemName, int itemCount) {
         LoggerHelper.info("========== Starting McPick Promotion Validation with Item Count ==========");
@@ -192,7 +194,7 @@ public class PromotionActionBase {
     /**
      * Validates that a promotion is NOT applied to the specified product.
      *
-     * @param number The number/quantity
+     * @param number      The number/quantity
      * @param productName The product name
      */
     public void promotionNotApplied(String number, String productName) {
@@ -229,7 +231,6 @@ public class PromotionActionBase {
         }
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPopup"))), "Clicked on promotion popup popup to close");
     }
-
 
 
 }
