@@ -694,6 +694,7 @@ public class POSActionsBase {
     }
 
     public void selectTakeout() {
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
     }
 
@@ -3575,10 +3576,11 @@ public class POSActionsBase {
 
     // This method is click on Select Drink and select valid drink
     public void selectValidDrinkForMeal(String drink) {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
-                "Clicked on Select Drink", 3000);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
-                "Clicked on drink option: " + drink, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                "Clicked on Select Drink");
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
+                "Clicked on drink option: " + drink);
     }
 
     public void validateUpdatedSizeProductInOrderList() {
