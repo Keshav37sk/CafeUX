@@ -3,11 +3,14 @@ package sesame_tests;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
+import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import sesame_library.AuthenticationAction.AuthenticationActionBase;
 import sesame_library.AuthenticationAction.AuthenticationActionFactory;
+import sesame_library.KVSAction.KVSActionBase;
+import sesame_library.KVSAction.KVSActionFactory;
 import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.LaunchPageAction.PageLauncherFactory;
 import sesame_library.NavigationAction.NavigationActionBase;
@@ -20,6 +23,8 @@ import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
+import sesame_library.PromoItemAction.PromotionItemActionBase;
+import sesame_library.PromoItemAction.PromotionItemActionFactory;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
@@ -50,6 +55,8 @@ public abstract class BaseTest {
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
     protected VoidItemActionBase voidItem;
+    protected PromotionItemActionBase promoItem;
+    protected KVSActionBase kvs;
 
 
     /**
@@ -80,6 +87,8 @@ public abstract class BaseTest {
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
             screen = ScreenActionFactory.getInstance(prop, market);
             voidItem = VoidItemActionFactory.getInstance(prop, market);
+            promoItem = PromotionItemActionFactory.getInstance(prop, market);
+            kvs = KVSActionFactory.getInstance(prop, market);
             // Create report with test-specific name
             LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
@@ -91,6 +100,7 @@ public abstract class BaseTest {
      * Cleanup after each test method
      * - Logs cleanup action
      * - Cleans up order taking state
+     * - Clears TestSessionData for next test
      */
     @AfterMethod(alwaysRun = true)
     public void cleanTest() {
@@ -98,6 +108,9 @@ public abstract class BaseTest {
             LoggerHelper.info("Cleaning up tests");
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.cleanUp(getCleanupMode());
+            // Clear TestSessionData after test completes
+            TestSessionData.getInstance().clear();
+            LoggerHelper.info("TestSessionData cleared for next test");
         } catch (Exception e) {
             e.printStackTrace();
         }

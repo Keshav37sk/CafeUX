@@ -585,10 +585,10 @@ public class POSActionsBase {
         // Check if the message contains specific keywords to determine which validation to perform
         if (message.contains("products") || message.contains(expectedQtyMsg)) {
             // reportAssert(true,"Validating HILO", page.screenshot());
-            posOps.validateHILO(message);
+            callManagerAuthentication("authenticationHALOHILO");
         } else if (message.contains("$") || message.contains(expectedAmtMsg)) {
             // reportAssert(true,"Validating HALO", page.screenshot());
-            posOps.validateHALO(message);
+            callManagerAuthentication("authenticationHALOHILO");
         } else {
             LoggerHelper.error("HALO/HILO validation is not performed ");
             //reportAssert(false,"Pop up not displayed", page.screenshot());
@@ -644,16 +644,16 @@ public class POSActionsBase {
         LoggerHelper.info("KVS ID: " + kvsID);
         String orderNum = currentOrderNumber();
         String orderID = orderNum.replace("Order #", "").trim();
-        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.orderID", kvsID, orderID))),
+        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("kvs.kvsQuantity"))), "")).trim();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsID, orderID))),
                 "Confirm Order ID is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.productNameOnCell"))), "Confirm product name is visible",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible",
                 true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productQuantityOnCell", quantity))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", quantity))),
                 "Confirm product quantity is visible", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.timerVisibilityOnCell"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.timerVisibilityOnCell"))),
                 "Confirm product timer is visible", true, 0);
-        McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderStatus", Status)));
+        McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orderStatus", Status)));
         String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvsOrderStatus";
         McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty(orderStatus)));
         ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
@@ -694,6 +694,7 @@ public class POSActionsBase {
     }
 
     public void selectTakeout() {
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
     }
 
@@ -2581,9 +2582,10 @@ public class POSActionsBase {
         String DrinkName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
                 "Selected Drink name");
         // Select default first choice
-        ActionHelper.waitAndClickOptionsTimeout(
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitAndClick(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
-                "Selected Drink is : " + DrinkName, 5000);
+                "Selected Drink is : " + DrinkName);
     }
 
     /**
@@ -3575,10 +3577,11 @@ public class POSActionsBase {
 
     // This method is click on Select Drink and select valid drink
     public void selectValidDrinkForMeal(String drink) {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
-                "Clicked on Select Drink", 3000);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
-                "Clicked on drink option: " + drink, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                "Clicked on Select Drink");
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
+                "Clicked on drink option: " + drink);
     }
 
     public void validateUpdatedSizeProductInOrderList() {
@@ -4803,7 +4806,7 @@ public class POSActionsBase {
         }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlertPopup"))),
                 "Item is voided after entering ManagerAuth ", true, 0);
-        posOps.managerAuthentication("sesameUX.reductionLimitReachedAlertPopup", "sesameUX.managerPwdMsg");
+        callManagerAuthentication("authenticationHALOHILO");
     }
 
     public void validateSalesPanelWithVoidItems() {
@@ -5782,7 +5785,7 @@ public class POSActionsBase {
                 "Validate 'Confirm Discount' button is disabled");
         enterNumberOnNumPad(CustomDiscountAmount);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmDiscountButton"))), "Clicked on Confirm Discount button");
-        posOps.managerAuthentication("sesameUX.reductionLimitReachedAlertPopup", "sesameUX.managerPwdMsg");
+        callManagerAuthentication("authenticationHALOHILO");
 
     }
 
@@ -6150,6 +6153,20 @@ public class POSActionsBase {
 
     public void validateMissingIcon() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectTempType"))), "Missing icon is displayed in Sales Panel and Customization Panel", true, 0);
+    }
+
+    public void validateOrderRecallScreenForInsertedOrder(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))), "Validated that inserted order is completed, hence only non-paid orders appear on the recall order screen", true, 0);
+
+    }
+
+
+    public void validateNoOrdersOnOrderRecallScreen() {
+        // Validate Order Recall screen header
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))), "Order Recall screen header 'Order Recall' is displayed", true, 0);
+
+        // Validate 'No orders in queue' text is displayed
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "'No orders in queue' text is displayed below the bag icon on the Order Recall screen", true, 0);
     }
 
 }

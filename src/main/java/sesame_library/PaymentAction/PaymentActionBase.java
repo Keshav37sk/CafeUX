@@ -7,10 +7,12 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.TestSessionData;
 import org.testng.log4testng.Logger;
 import posOperations.ReadRecallOrderPage;
 import posOperations.RecallOrderInfo;
 import sesame_library.AuthenticationAction.AuthenticationActionBase;
+import sesame_library.AuthenticationAction.AuthenticationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 import sesame_library.LaunchPageAction.PageLauncherBase;
@@ -51,6 +53,7 @@ public class PaymentActionBase {
         this.commonUtils = new CommonUtils(prop);
         this.posActions = POSActionsFactory.getInstance(prop, market);
         this.launch = PageLauncherFactory.getInstance(prop, market);
+        this.authentication = AuthenticationActionFactory.getInstance(prop, market);
     }
 
     /**
@@ -320,9 +323,15 @@ public class PaymentActionBase {
                     "Confirm RMHC is selected", true, 1000);
         }
         panelInfo = posActions.extractSalesPanelData();
+        LoggerHelper.info("Sales Panel Info after extracting data: " + panelInfo.getOrderNum() + ", " + panelInfo.getSubtotal() + ", " + panelInfo.getTax() + ", " + panelInfo.getTotal());
+        
+        // Store panelInfo in TestSessionData for access from other classes (e.g., KVS validation)
+        TestSessionData.getInstance().setSalesPanelInfo(panelInfo);
+        
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Exact cash button is present", true,
                 0);
     }
+    
 
     /**
      * Payment with exact cash
@@ -1241,10 +1250,10 @@ public class PaymentActionBase {
     public void payWithCashAmount(String amount) {
         // If amount is not provided, get the total from SalesPanelInfo
         if (amount.trim().isEmpty()) {
-            SalesPanelInfo salesPanelInfo = screenAction.extractSalesPanelData();
+            SalesPanelInfo salesPanelInfo = posActions.extractSalesPanelData();
             amount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
         }
-        authentication.enterNumberOnNumPad(amount);
+        posActions.enterNumberOnNumPad(amount);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
         launch.closeCashDrawer();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
