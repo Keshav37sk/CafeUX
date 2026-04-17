@@ -3,6 +3,7 @@ package sesame_tests;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
+import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
@@ -99,6 +100,7 @@ public abstract class BaseTest {
      * Cleanup after each test method
      * - Logs cleanup action
      * - Cleans up order taking state
+     * - Clears TestSessionData for next test
      */
     @AfterMethod(alwaysRun = true)
     public void cleanTest() {
@@ -106,6 +108,9 @@ public abstract class BaseTest {
             LoggerHelper.info("Cleaning up tests");
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.cleanUp(getCleanupMode());
+            // Clear TestSessionData after test completes
+            TestSessionData.getInstance().clear();
+            LoggerHelper.info("TestSessionData cleared for next test");
         } catch (Exception e) {
             e.printStackTrace();
         }

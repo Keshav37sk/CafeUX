@@ -7,6 +7,7 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.TestSessionData;
 import org.testng.log4testng.Logger;
 import posOperations.ReadRecallOrderPage;
 import posOperations.RecallOrderInfo;
@@ -322,9 +323,15 @@ public class PaymentActionBase {
                     "Confirm RMHC is selected", true, 1000);
         }
         panelInfo = posActions.extractSalesPanelData();
+        LoggerHelper.info("Sales Panel Info after extracting data: " + panelInfo.getOrderNum() + ", " + panelInfo.getSubtotal() + ", " + panelInfo.getTax() + ", " + panelInfo.getTotal());
+        
+        // Store panelInfo in TestSessionData for access from other classes (e.g., KVS validation)
+        TestSessionData.getInstance().setSalesPanelInfo(panelInfo);
+        
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Exact cash button is present", true,
                 0);
     }
+    
 
     /**
      * Payment with exact cash

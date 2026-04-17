@@ -8,16 +8,17 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.TestSessionData;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.log4testng.Logger;
-import posOperations.POSOperationsBase;
 import posOperations.PosConstants;
 import posOperations.ReadSalesPanel;
 import posOperations.SalesPanelInfo;
 import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.LaunchPageAction.PageLauncherFactory;
+import sesame_library.POSActionsBase;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -40,6 +41,7 @@ public class KVSActionBase {
     SalesPanelInfo panelInfo;
     static String firstOrderID;
     protected PageLauncherBase pageLaunchedBase;
+    protected POSActionsBase posAction;
 
 
     /**
@@ -53,23 +55,9 @@ public class KVSActionBase {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.pageLaunchedBase = new PageLauncherBase(prop, market);
+        this.posAction = new POSActionsBase(prop, market);
     }
 
-    /**
-     * Gets the current order number in formatted string.
-     *
-     * @return The formatted order number (e.g., "Order #05" or "Order #15")
-     */
-    public String currentOrderNumber() {
-        int num = panelInfo.getOrderNum();
-        String orderNum = "";
-        if (num < 10) {
-            orderNum = "Order #0" + num;
-        } else {
-            orderNum = "Order #" + num;
-        }
-        return orderNum;
-    }
 
     /**
      * Validates that KVS screen is displayed.
@@ -358,9 +346,20 @@ public class KVSActionBase {
         LoggerHelper.info(" Lunch KVS ---- " + monitorName);
         String kvsID = resolveKvsId(monitorName, nodeName);
         LoggerHelper.info("KVS ID: " + kvsID);
-        String orderNum = currentOrderNumber();
+        // Try to get panelInfo from TestSessionData first (shared from PaymentBase)
+        panelInfo = TestSessionData.getInstance().getSalesPanelInfo();
+        // If not available in TestSessionData, extract fresh data from page
+        if (panelInfo == null) {
+            LoggerHelper.error("panelInfo not found in TestSessionData, extracting fresh data from page");
+        } else {
+            LoggerHelper.info("Retrieved panelInfo from TestSessionData: Order #" + panelInfo.getOrderNum());
+        }
+        // Apply currentOrderNumber() formatting logic
+        int orderNumber = panelInfo.getOrderNum();
+        String orderNum = orderNumber < 10 ? "Order #0" + orderNumber : "Order #" + orderNumber;
+        LoggerHelper.info("Current Order Number: " + orderNum);
         String orderID = orderNum.replace("Order #", "").trim();
-        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
+        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("kvs.kvsQuantity"))), "")).trim();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsID, orderID))),
                 "Confirm Order ID is present", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible",
@@ -398,15 +397,7 @@ public class KVSActionBase {
         }
     }
 
-    /**
-     * Extracts sales panel data.
-     *
-     * @return SalesPanelInfo object containing sales panel data
-     */
-    public SalesPanelInfo extractSalesPanelData() {
-        ReadSalesPanel panels = new ReadSalesPanel(page, prop);
-        return panels.getMappedSalesPanelData("English");
-    }
+
 
     /**
      * Validates KVS order count.
@@ -451,7 +442,22 @@ public class KVSActionBase {
      */
     public void validateMainORB(String monitorName, String expectedState) {
         pageLaunchedBase.launchURL(monitorName);
-        String orderNum = currentOrderNumber();
+        
+        // Try to get panelInfo from TestSessionData first (shared from PaymentBase)
+        panelInfo = TestSessionData.getInstance().getSalesPanelInfo();
+        // If not available in TestSessionData, extract fresh data from page
+        if (panelInfo == null) {
+            LoggerHelper.info("panelInfo not found in TestSessionData, extracting fresh data from page");
+            panelInfo = posAction.extractSalesPanelData();
+        } else {
+            LoggerHelper.info("Retrieved panelInfo from TestSessionData for ORB validation: Order #" + panelInfo.getOrderNum());
+        }
+        
+        // Apply currentOrderNumber() formatting logic
+        int orderNumber = panelInfo.getOrderNum();
+        String orderNum = orderNumber < 10 ? "Order #0" + orderNumber : "Order #" + orderNumber;
+        LoggerHelper.info("Validating ORB for Order: " + orderNum);
+        
         if (orderNum == null || orderNum.isEmpty()) {
             ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("kvs.orbText"))), "ORB monitor was not loaded properly.");
             return;
