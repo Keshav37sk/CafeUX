@@ -644,16 +644,16 @@ public class POSActionsBase {
         LoggerHelper.info("KVS ID: " + kvsID);
         String orderNum = currentOrderNumber();
         String orderID = orderNum.replace("Order #", "").trim();
-        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.kvsQuantity"))), "")).trim();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.orderID", kvsID, orderID))),
+        String quantity = (ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("kvs.kvsQuantity"))), "")).trim();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsID, orderID))),
                 "Confirm Order ID is present", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.productNameOnCell"))), "Confirm product name is visible",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible",
                 true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productQuantityOnCell", quantity))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", quantity))),
                 "Confirm product quantity is visible", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.timerVisibilityOnCell"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.timerVisibilityOnCell"))),
                 "Confirm product timer is visible", true, 0);
-        McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderStatus", Status)));
+        McdLocator kvsOrderStatus = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orderStatus", Status)));
         String orderStatus = (monitorName.equalsIgnoreCase("DTR") || monitorName.equalsIgnoreCase("DLVP")) ? "kvs.orderCompleteStatus" : "kvsOrderStatus";
         McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty(orderStatus)));
         ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
