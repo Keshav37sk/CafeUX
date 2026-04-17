@@ -323,25 +323,24 @@ public class FCSM_Refactor extends BaseTest {
 		//page.extractSalesPanelData();
 	}
 
-    //Need to Check and fix KVS realted tc hence commenting the testcase for now
-//	@Test(groups = { "smoke" }, priority = -1)
-//	public void CTR_T100235_GATRT_15474_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
-//		LoggerHelper.setTestName("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		launch.launchURL("FC");
-//		order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
-//		payment.selectTakeout();
-//        payment.selectContinueToPaymentFC(false);
-//		payment.payWithExactCash();
-//		navigate.navigateToOrderTakingFC();
-//		kvs.kvsValidateGeneralInformation("FC", "MFY1", "Paid");
-//		kvs.serveOrder("kvs");
-//		kvs.kvsValidateGeneralInformation("FC", "FCX", "Paid");
-//		kvs.serveOrder("fcx");
-//		kvs.validateMainORB("ORB", "nowserving");
-//		launch.launchURL("FC");
-//		navigate.navigateToOrderTakingFC();
-//	}
+	@Test(groups = { "smoke" }, priority = -1)
+	public void CTR_T100235_GATRT_15474_FC_ORB_Monitor_Display_bumping() throws InterruptedException {
+		LoggerHelper.setTestName("CTR-T100235 GATRT-15474 FC - ORB Monitor Display/bumping");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		launch.launchURL("FC");
+		order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+		payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+		payment.payWithExactCash();
+		navigate.navigateToOrderTakingFC();
+		kvs.kvsValidateGeneralInformation("FC", "MFY1", "Paid");
+		kvs.serveOrder("kvs");
+		kvs.kvsValidateGeneralInformation("FC", "FCX", "Paid");
+		kvs.serveOrder("fcx");
+		kvs.validateMainORB("ORB", "nowserving");
+		launch.launchURL("FC");
+		navigate.navigateToOrderTakingFC();
+	}
 
     //Product Outage Test Case ,Product Code 383 , McCrispy Meal
 	@Test(groups = { "smoke" })
