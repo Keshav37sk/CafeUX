@@ -8,8 +8,11 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 
+import com.microsoft.playwright.options.WaitForSelectorState;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
+import mcd.core.loggers.LogManager;
+import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,6 +25,9 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import posOperations.*;
+import sesame_library.POSActionsBase;
+
+import static org.testng.Assert.assertEquals;
 
 public class POSActionBaseLegacy {
     private CommonUtils commonUtils;
@@ -31,16 +37,131 @@ public class POSActionBaseLegacy {
     String market;
     POSOperationsBase posOps;
     POSValidation posValid;
-    SalesPanelInfo panelInfo;
+    SalesPanelInfoLegacy panelInfo;
+    String cachedOrbOrderNumber = "";
+    String baseURL = "";
+    String nodeName = "";
 
 
-    public POSActionBaseLegacy(Properties inProp, String inMarket) {
+    public POSActionBaseLegacy(Properties inProp, String inMarket, String nodeName) {
         prop = inProp;
         market = inMarket;
-        page = PlaywrightManager.getInstance().getPage();
+        this.nodeName = nodeName;
+        page = PlaywrightManager.getInstance().getPageForNode(nodeName);
+        //page = PlaywrightManager.getInstance().getPage();
         commonUtils = new CommonUtils(prop);
         posOps = PosOperationFactory.getInstance(prop, market);
         posValid = new POSValidation(prop);
+    }
+
+    public void launchURL(String node) {
+        int timeOuts = 60 * 4 * 1000;
+        String nodeKey = switch (node.toUpperCase()) {
+            case "FC" -> "pos.fcIP";
+            case "OT" -> "pos.otIP";
+            case "CS" -> "pos.csIP";
+            case "MFY1" -> "kvs1";
+            case "MFY2" -> "kvs2";
+            case "DTP" -> "DTP";
+            case "DTR" -> "DTR";
+            case "FCX" -> "kvs.fcxIP";
+            case "DLV" -> "pos.dlvIP";
+            case "DLVP" -> "DLVP";
+            case "DLVR" -> "DLVR";
+            case "ORB" -> "kvs.orbIP";
+            default -> "";
+        };
+        nodeName = nodeKey;
+        this.baseURL = prop.getProperty(nodeKey);
+
+        // Resolve the correct page for this node; fall back to default page if not found
+        if (page == null) {
+            page = PlaywrightManager.getInstance().getPageForNode(node);
+        }
+        if (page == null) {
+            page = PlaywrightManager.getInstance().getPage();
+        }
+        if (page == null) {
+            throw new IllegalStateException("Playwright page is null for node: " + node + ". Ensure PlaywrightManager.startPlaywrightSession() was called.");
+        }
+
+        if (baseURL == null || baseURL.trim().isEmpty()) {
+            throw new IllegalStateException("No URL configured for node: " + node + " (property key: " + nodeKey + ")");
+        }
+
+        if (baseURL.toUpperCase().contains("FC") && page.getByLocator(prop.getProperty("pos.Change")).isVisible() || page.getByLocator(prop.getProperty("pos.cashierLoginInfo")).isVisible()
+        ) {
+            //timeOuts = 60 * 6 * 1000;
+            LoggerHelper.info("POS screen is already loaded, skipping navigation and login for node: " + node);
+        } else {
+            page.navigate(baseURL);
+        }
+        // POS nodes: wait for loader to disappear then log in
+        if (baseURL.toUpperCase().contains("POS")) {
+            Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
+            mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
+            loginUser(node);
+        }
+        // Non-POS nodes (KVS, ORB, etc.) just navigate — no login needed
+    }
+
+    public void loginUser(String nodeName) {
+        commonUtils.waitForMilliseconds(2000);
+        McdLocator cashierLoginInfo = new McdLocator(page.getByLocator(prop.getProperty("pos.cashierLoginInfo")));
+
+        if (!ActionHelper.checkForElementVisibility(cashierLoginInfo, 3000)) {
+            LoggerHelper.info("Cashier Login Info is not visible.");
+            return;
+        }
+
+        String cashierLoginInfoText = ActionHelper.getText(cashierLoginInfo, "cashier Login Info");
+        if (cashierLoginInfoText == null || cashierLoginInfoText.trim().isEmpty()) {
+            LoggerHelper.info("Cashier Login Info text is blank. Continuing with login flow.");
+            gotoManagerMenu();
+            if (nodeName.toUpperCase().contains("FC") || nodeName.toUpperCase().contains("DLV")) {
+                loginCashier("", true);
+            } else {
+                String loginType = (nodeName.toUpperCase().contains("OT") ? "ot.loginType" : (nodeName.toUpperCase().contains("CS") ? "cs.loginType" : ""));
+                loginCashier(loginType, false);
+            }
+            return;
+        }
+
+        LoggerHelper.info("User has already logged in");
+    }
+
+    public void gotoManagerMenu() {
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerButton"))), "Click on Manager Menu Button");
+        managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
+    }
+
+    public void loginCashier(String loginTypeProperty, boolean isFrontCounter) {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.cashierBtn"))), "Log In Cashier Button", 3000);
+        LoggerHelper.info("Clicked on 'Log In Cashier' button");
+        if (!isFrontCounter && loginTypeProperty.length() > 0) {
+            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.registerPopUpMsg"))), "Register type selection popup not visible");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(loginTypeProperty))), "Register Type Selection");
+        } else {
+            LoggerHelper.info("Cashier Login Prompt Not Visible");
+        }
+        LoggerHelper.info("Enter Employee Time card Number");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))), "Numpad 3 Button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.returnID("enter"))), "Enter Button");
+        LoggerHelper.info("Clicked on 'Enter' button");
+        if (isFrontCounter || ("cs.loginType".equals(loginTypeProperty) && loginTypeProperty.length() > 0)) {
+            commonUtils.waitForMilliseconds(3000);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))), "Numpad Enter");
+            LoggerHelper.info("Clicked on 'Numpad Enter' button");
+        }
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))), "Yes Button");
+        LoggerHelper.info("Clicked on 'Yes' button");
+        commonUtils.waitForMilliseconds(1000);
+        if (!isFrontCounter) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "Back Button");
+            LoggerHelper.info("Clicked on 'Back' button");
+        }
     }
 
     public void selectMeal(String menu, String size, String product, String drink) {
@@ -84,19 +205,16 @@ public class POSActionBaseLegacy {
     public void skimPopup() {
         String popupMsgLocator = prop.getProperty("pos.popUpMsg");
         String skimOkLocator = prop.getProperty("pos.skimPopup");
-
         if (popupMsgLocator == null || popupMsgLocator.trim().isEmpty() || skimOkLocator == null || skimOkLocator.trim().isEmpty()) {
             LoggerHelper.info("Skim popup locators are not configured. Skipping skim popup handling.");
             return;
         }
-
         McdLocator skimOkButton = new McdLocator(page.getByLocator(skimOkLocator));
-        boolean skimVisible = ActionHelper.checkForElementVisibility(skimOkButton, 1000);
+        boolean skimVisible = ActionHelper.checkForElementVisibility(skimOkButton, 3000);
         if (!skimVisible) {
             LoggerHelper.info("Skim popup is not visible. Continuing test flow.");
             return;
         }
-
         String skimPopupText = ActionHelper.getText(new McdLocator(page.getByLocator(popupMsgLocator)), "Skim Popup");
         LoggerHelper.info("Skim popup displayed : " + skimPopupText);
         ActionHelper.waitAndClickOptionsTimeout(skimOkButton, "Skim OK Popup", 3000);
@@ -221,6 +339,7 @@ public class POSActionBaseLegacy {
         page.navigate(monitorUrl);
         String orderNum = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("kvs.orbOrderNumber"))), "Order Number");
         LoggerHelper.info("ORB Monitor Order Number: " + orderNum);
+        cachedOrbOrderNumber = orderNum == null ? "" : orderNum.trim();
         if (orderNum == null || orderNum.isEmpty()) {
             ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("kvs.orbText"))), "ORB monitor was not loaded properly.");
             LoggerHelper.info("'Watch here for your number...' text is displayed on the ORB monitor.");
@@ -270,8 +389,8 @@ public class POSActionBaseLegacy {
     }
 
     private void kvsValidation(String nodeName, String monitorName, String status) {
+        //launchKvsMonitor(monitorName);
         String orderId = resolveCurrentOrderIdFromPos();
-        launchKvsMonitor(monitorName);
         LoggerHelper.info("Launch KVS ---- " + monitorName);
 
         LoggerHelper.info("========== KVS Validation Details ==========");
@@ -283,12 +402,12 @@ public class POSActionBaseLegacy {
         LoggerHelper.info("KVS ID: " + kvsID);
         LoggerHelper.info("Order ID (from POS): " + orderId);
 
-        if (orderId == null || orderId.isEmpty()) {
+        if (orderId.isEmpty()) {
             orderId = extractOrderIdFromKvsCell();
             LoggerHelper.info("Order ID (from KVS Cell): " + orderId);
         }
 
-        if (orderId != null && !orderId.isEmpty() && kvsID != null && !kvsID.isEmpty()) {
+        if (!orderId.isEmpty() && !kvsID.isEmpty()) {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("kvs.orderID", kvsID, orderId))), "Confirm Order ID is present", true, 0);
             LoggerHelper.info("✓ Order ID Validation: PASSED (KVS ID: " + kvsID + ", Order ID: " + orderId + ")");
         } else {
@@ -300,8 +419,8 @@ public class POSActionBaseLegacy {
         LoggerHelper.info("✓ Product Name Validation: PASSED");
 
         String quantity = readKvsQuantityText();
-        LoggerHelper.info("Product Quantity (Text): " + (quantity != null ? quantity : "N/A"));
-        if (quantity != null && !quantity.isEmpty()) {
+        LoggerHelper.info("Product Quantity (Text): " + quantity);
+        if (!quantity.isEmpty()) {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.productQuantityOnCell", quantity))), "Confirm product quantity is visible", true, 0);
             LoggerHelper.info("✓ Product Quantity Validation: PASSED (Quantity: " + quantity + ")");
         } else {
@@ -375,14 +494,50 @@ public class POSActionBaseLegacy {
 
     private String resolveCurrentOrderIdFromPos() {
         try {
-            panelInfo = new ReadSalesPanel(page, prop).getMappedSalesPanelData("English");
+            McdPage posPage = PlaywrightManager.getInstance().getPageForNode("FC");
+            if (posPage == null) {
+                posPage = PlaywrightManager.getInstance().getPage();
+            }
+            panelInfo = new SalesPanelInfoLegacy(posPage, prop);
             int num = panelInfo.getOrderNum();
-            return num < 10 ? "0" + num : String.valueOf(num);
+            String orderNum = "Order #1" + String.format("%02d", num);
+            LoggerHelper.info("Current Order Number from POS: " + orderNum);
+            return orderNum;
         } catch (Exception ex) {
-            LoggerHelper.info("Unable to read current order number from POS panel. Falling back to KVS value.");
+            LoggerHelper.info("Unable to read current order number from POS panel.");
             return "";
         }
     }
+//    private String resolveCurrentOrderIdFromPos() {
+//        try {
+//            panelInfo = new ReadSalesPanel(page, prop).getMappedSalesPanelData("English");
+//            int num = panelInfo.getOrderNum();
+//
+//            String formatted = num < 10 ? "0" + num : String.valueOf(num);
+//
+//            LoggerHelper.info("Current Order Number from POS (raw): " + num);
+//            LoggerHelper.info("Current Order Number from POS (formatted): " + formatted);
+//            System.out.println ("Current Order Number from POS: " + num);
+//            System.out.println ("Current Order Number from POS (formatted): " + formatted);
+//            return formatted;
+//        } catch (Exception ex) {
+//            LoggerHelper.info("Unable to read current order number from POS panel. Falling back to KVS value.");
+//            return "";
+//        }
+//    }
+
+//    private String resolveCurrentOrderIdFromPos() {
+//        try {
+//            panelInfo = new ReadSalesPanel(page, prop).getMappedSalesPanelData("English");
+//            int num = panelInfo.getOrderNum();
+//
+//            return num < 10 ? "0" + num : String.valueOf(num);
+//            System.out.println("Current Order Number from POS: " + num);
+//        } catch (Exception ex) {
+//            LoggerHelper.info("Unable to read current order number from POS panel. Falling back to KVS value.");
+//            return "";
+//        }
+//    }
 
     private String extractOrderIdFromKvsCell() {
         try {
@@ -434,11 +589,11 @@ public class POSActionBaseLegacy {
         String expectedQtyMsg = prop.getProperty("pos.highQtyMsgExp");
         String expectedAmtMsg = prop.getProperty("pos.highAmtMsgExp");
         // Check if the message contains specific keywords to determine which validation to perform
-        if (message.contains("products") || message.contains(expectedQtyMsg)) {
+        if (message != null && (message.contains("products") || message.contains(expectedQtyMsg))) {
             LoggerHelper.info("HILO message detected based on content.");
             validateHILO();
             validateHILOHALO();
-        } else if (message.contains("$") || message.contains(expectedAmtMsg)) {
+        } else if (message != null && (message.contains("$") || message.contains(expectedAmtMsg))) {
             LoggerHelper.info("HALO message detected based on content.");
             validateHALO();
         } else {
@@ -453,9 +608,26 @@ public class POSActionBaseLegacy {
         LoggerHelper.info("HILO validated successfully.");
     }
 
+    public String currentOrderNumber() {
+        if (panelInfo == null) {
+            return resolveCurrentOrderIdFromPos();
+        }
+        try {
+            int num = panelInfo.getOrderNum();
+            return num < 10 ? "10" + num : "1" + num; // Prefixing with '1' to ensure it doesn't match the KVS format which is just numbers
+        } catch (Exception ex) {
+            LoggerHelper.info("Unable to format current order number from cached POS panel data.");
+            return "";
+        }
+    }
+
     public void miniOrbValidation(String monitorName) {
+        String orderNumber = cachedOrbOrderNumber;
+        if (orderNumber == null || orderNumber.isEmpty()) {
+            orderNumber = currentOrderNumber();
+        }
         launchKvsMonitor(monitorName);
-        String orderNumber = resolveCurrentOrderIdFromPos();
+        System.out.println("Resolved order number for Mini ORB validation: " + orderNumber);
         if (orderNumber == null || orderNumber.trim().isEmpty()) {
             LoggerHelper.info("Could not resolve order number from POS. Skipping Mini ORB validation.");
             return;
@@ -494,4 +666,100 @@ public class POSActionBaseLegacy {
             LoggerHelper.error(sw.toString());
         }
     }
+
+    /**
+     * close out all orders in POS and in DT
+     */
+    public void cleanUp(String node) {
+        String zeroTotal = "Total: $0.00";
+
+        LoggerHelper.info("Clearing orders from " + node);
+        // TODO: Need to add condition to check tender in URL.
+        // Do exact cash if order is pending on tender screen.
+        if (page.getByLocator(prop.getProperty("sesameUX.cashierButton")).isVisible() && !page.getByLocator(prop.getProperty("sesameUX.tenderStatus")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+        }
+        launchURL(node);
+        // Clearing order from DT
+        if (node.equalsIgnoreCase("OT")) {
+            // Check if it's in the product selection stage
+            if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+            }
+            // Check if it's in the order confirmation stage
+            if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Submit Order")), 2000)) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
+            }
+
+            LoggerHelper.info("Clearing orders from OT");
+            // Clearing the orders in Recall Screen
+            navigateToOrderRecall();
+            List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+            while (allLocators.size() > 0) {
+                ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+                ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+                navigateToOrderRecall();
+                allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
+            }
+        }
+
+        // Clearing order from FC
+        if (node.equalsIgnoreCase("FC")) {
+            commonUtils.waitForMilliseconds(5000); // Launch URL taking time to load the page
+            // to check if TakeOut/EatIn is not selected
+            if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
+                if (page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) {
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                }
+
+                if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon")).isVisible() || page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+                    resetFulfilmentChannelIfSelectedAny();
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                }
+
+                // if continue to payment button is visible click on it
+                if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Continue to Payment");
+                }
+                // Tendering the order with exact cash and clicking on Back button since after
+                // disabling Cash drawer, the page is not returning back to Order Taking screen
+                if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), 5000)) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
+                    ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
+                    navigateToOrderTakingFC();
+                }
+            } else {
+                LoggerHelper.info("No existing orders found on " + node);
+            }
+        }
+    }
+
+    public void navigateToOrderRecall() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.orderRecallText"))),
+                "Confirm navigated to Order Recall screen", true, 2000);
+    }
+
+    public void navigateToOrderTakingFC() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
+                "Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
+    }
+
+    public void resetFulfilmentChannelIfSelectedAny() {
+        if (!page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) {
+            if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))),
+                        "Clicked takeout reset button");
+            } else if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked Eat In reset button");
+            }
+        }
+    }
+
 }
