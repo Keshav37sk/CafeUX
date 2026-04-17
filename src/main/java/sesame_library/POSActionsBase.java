@@ -2582,9 +2582,10 @@ public class POSActionsBase {
         String DrinkName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
                 "Selected Drink name");
         // Select default first choice
-        ActionHelper.waitAndClickOptionsTimeout(
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitAndClick(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
-                "Selected Drink is : " + DrinkName, 5000);
+                "Selected Drink is : " + DrinkName);
     }
 
     /**
