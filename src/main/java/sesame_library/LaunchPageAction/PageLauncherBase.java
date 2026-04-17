@@ -78,7 +78,9 @@ public class PageLauncherBase {
             Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
             mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
         }
-        closeCashDrawer();
+        if ("fc".equalsIgnoreCase(nodeName) ||"ot".equalsIgnoreCase(nodeName) ||"cs".equalsIgnoreCase(nodeName)) {
+            closeCashDrawer();
+        }
 
     }
 
