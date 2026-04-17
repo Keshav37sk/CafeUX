@@ -11,6 +11,7 @@ import org.testng.log4testng.Logger;
 import posOperations.ReadRecallOrderPage;
 import posOperations.RecallOrderInfo;
 import sesame_library.AuthenticationAction.AuthenticationActionBase;
+import sesame_library.AuthenticationAction.AuthenticationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 import sesame_library.LaunchPageAction.PageLauncherBase;
@@ -51,6 +52,7 @@ public class PaymentActionBase {
         this.commonUtils = new CommonUtils(prop);
         this.posActions = POSActionsFactory.getInstance(prop, market);
         this.launch = PageLauncherFactory.getInstance(prop, market);
+        this.authentication = AuthenticationActionFactory.getInstance(prop, market);
     }
 
     /**
@@ -1241,10 +1243,10 @@ public class PaymentActionBase {
     public void payWithCashAmount(String amount) {
         // If amount is not provided, get the total from SalesPanelInfo
         if (amount.trim().isEmpty()) {
-            SalesPanelInfo salesPanelInfo = screenAction.extractSalesPanelData();
+            SalesPanelInfo salesPanelInfo = posActions.extractSalesPanelData();
             amount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
         }
-        authentication.enterNumberOnNumPad(amount);
+        posActions.enterNumberOnNumPad(amount);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
         launch.closeCashDrawer();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
