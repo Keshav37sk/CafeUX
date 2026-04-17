@@ -1225,6 +1225,16 @@ public class OrderActionBase {
         }
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMac"))), "Clicked on Big Mac");
     }
+
+    public void selectCoke() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Clicked on coke");
+    }
+    public void selectChickenMcNuggets() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))),
+                "Confirm ChickenMcNuggets is present", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Clicked on ChickenMcNuggets",
+                0);
+    }
 }
 
 

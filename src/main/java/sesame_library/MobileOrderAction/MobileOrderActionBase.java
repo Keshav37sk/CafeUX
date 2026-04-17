@@ -211,7 +211,7 @@ public class MobileOrderActionBase {
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
                 "Confirm mobile order code " + shortCode + " is present in Confirm Order Section", true, 0);
         String customerName = "Test";
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileOrderField", customerName))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileCustomerName", customerName))),
                 "Confirm Mobile Order Customer Name is displayed on Confirm Order Screen", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.taxAmountMobileOrder"))),
                 "Confirm Tax Amount is displayed on Confirm Order Screen", true, 0);
@@ -221,6 +221,8 @@ public class MobileOrderActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
                 "Confirm Submit Order Button is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitMobileOrderButton"))), "Clicked on Submit Order Button");
+
     }
 
 
