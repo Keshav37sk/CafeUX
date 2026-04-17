@@ -1038,5 +1038,26 @@ public class ScreenActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm navigated to Order Taking screen",
                 true, 0);
     }
+
+    // Multi order button is only visible in sales panel, so added method in DT
+    // class, if in future if there is requirement to show multi order button in
+    // other sales panel then we can move this method to
+    // common sales panel class and reuse the code.
+    public void selectMultiOrder() {
+        if (page.getByLocator(prop.getProperty("dt.multiOrderButton")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on multi-order button");
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))),
+                    "Confirm Multi-Order is displayed on SalesPannel", true, 1000);
+        } else {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))),
+                    "Confirm Multi-Order button is not displayed on SalesPannel", false, 1000);
+        }
+    }
+
+    public void clickNumpadBackButton() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.numpadBackButton"))), "Numpad Back > Button clicked");
+    }
 }
+
 
