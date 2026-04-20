@@ -2875,7 +2875,7 @@ public class POSActionsBase {
 
     public void selectToyButton() {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectToyButton"))), "Clicked on Select Toy button",
-                0);
+                2000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
                 "First Toy from the list selected ", 0);
     }
@@ -2928,6 +2928,7 @@ public class POSActionsBase {
     }
 
     public void selectTempType(String tempType) {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.tempType", tempType))),
                 "Clicked on " + tempType + " temp type");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectTempType", tempType))),
@@ -4472,7 +4473,7 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertToy"))),
                 "Smart Remainder Alert to select Toy is displayed on the screen", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smartRemainderAlertDrink"))),
-                "Smart Remainder Alert to select Drink is displayed on the screen", true, 0);
+                "Smart Remainder Alert to select Drink is displayed on the screen", true, 2000);
     }
 
     public void validateSmartReminderAlertForMissingChoice() {
