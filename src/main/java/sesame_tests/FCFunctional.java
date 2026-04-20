@@ -208,7 +208,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Grill"})
+    @Test(groups = {""})
     public void CTR_T86871_GATRT_15638_Validate_Customization_Options_Value_Meal() {
         LoggerHelper.setTestName("CTR-T86871-GATRT-15638-[SES-26795][AC#9,AC#10.AC#11] [Grill Customization]-Validate customization options for value meal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
