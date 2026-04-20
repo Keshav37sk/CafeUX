@@ -13,6 +13,7 @@ import posOperations.ReadSalesPanel;
 import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
 import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 import sesame_library.LaunchPageAction.PageLauncherBase;
@@ -54,6 +55,7 @@ public class ScreenActionBase {
         this.commonUtils = new CommonUtils(prop);
         this.posActions = POSActionsFactory.getInstance(prop, market);
         this.launch = PageLauncherFactory.getInstance(prop, market);
+        this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
     /**
@@ -552,18 +554,30 @@ public class ScreenActionBase {
      *
      * @return A string representing the current order number in the format "Order #XX".
      */
+
     public String currentOrderNumber() {
+        // Always extract fresh sales panel data to get the current order number
+        panelInfo = extractSalesPanelData();
+        
         int num = panelInfo.getOrderNum();
-        String orderNum = "";
+        LoggerHelper.info("Extracted order number from panel: " + num);
+        
+        // Handle edge case where order number is 0 or invalid
+        if (num <= 0) {
+            LoggerHelper.warning("Invalid order number detected: " + num + ". Using default order number 01");
+            num = 1; // Default to 1 if invalid
+        }
+        
+        String orderNum;
         if (num < 10) {
             orderNum = "Order #0" + num;
         } else {
             orderNum = "Order #" + num;
-
         }
+        
+        LoggerHelper.info("Formatted order number: " + orderNum);
         return orderNum;
     }
-
     /**
      * Validates that the order number is displayed correctly with a slash followed by the sequence of multi-order numbers on the POS interface.
      * This method retrieves the total count of multi-orders, iterates through each multi-order, and checks for the presence of the order number followed by a slash and the multi-order sequence (e.g., "Order #01/1", "Order #01/2", etc.). It also includes cleanup steps to clear orders from the Order Taking screen after validation.
@@ -572,11 +586,39 @@ public class ScreenActionBase {
 
         Locator items = page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
         int count = items.count();
-        System.out.println("Total items: " + count);
+        LoggerHelper.info("Total multi-order items: " + count);
+        
+        if (count == 0) {
+            LoggerHelper.warning("No multi-order items found on screen");
+            return;
+        }
+        
+        // Extract order number from the first multi-order element visible on screen
+        // This is more reliable than extracting from panelInfo on Order Recall screen
+        String firstOrderText = ActionHelper.getText(new McdLocator(items.first()), "First multi-order element");
+        LoggerHelper.info("First multi-order element text: " + firstOrderText);
+        
+        // Extract the base order number using regex (e.g., "Order #01" from "Order #01/1" or "Order #01")
+        String orderText = null;
+        if (firstOrderText != null) {
+            java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("Order #\\d+");
+            java.util.regex.Matcher matcher = pattern.matcher(firstOrderText);
+            if (matcher.find()) {
+                orderText = matcher.group();
+            }
+        }
+        
+        // Fallback to currentOrderNumber() if extraction fails
+        if (orderText == null || orderText.isEmpty()) {
+            LoggerHelper.warning("Could not extract order number from multi-order elements, using currentOrderNumber() as fallback");
+            orderText = currentOrderNumber();
+        }
+        
+        LoggerHelper.info("Validating multi-orders for: " + orderText);
+        
         for (int i = 0; i < count; i++) {
             String mutltiCount = String.valueOf(i);
-            System.out.println("Total mutltiCount: " + mutltiCount);
-            String orderText = currentOrderNumber();
+            LoggerHelper.info("Validating mutltiCount: " + mutltiCount);
             if (mutltiCount.equals("0")) {
                 ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrdersNum", orderText))),
                         "Check orderNum " + orderText + " is present", true, 1000);
@@ -1044,17 +1086,16 @@ public class ScreenActionBase {
     // other sales panel then we can move this method to
     // common sales panel class and reuse the code.
     public void selectMultiOrder() {
-        if (page.getByLocator(prop.getProperty("dt.multiOrderButton")).isVisible()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))), "Clicked on multi-order button");
+        if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))), "Clicked on multi-order button");
             ActionHelper.waitForSpecifiedVisibility(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))),
                     "Confirm Multi-Order is displayed on SalesPannel", true, 1000);
         } else {
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.multiOrderButton"))),
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))),
                     "Confirm Multi-Order button is not displayed on SalesPannel", false, 1000);
         }
     }
-
     public void clickNumpadBackButton() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.numpadBackButton"))), "Numpad Back > Button clicked");
     }

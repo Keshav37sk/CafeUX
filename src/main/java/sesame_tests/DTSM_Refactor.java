@@ -112,23 +112,23 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-//	@Test(groups = { "smoke" })
-//	public void CTR_T100269_GATRT_15344_Multi_Order() {
-//		LoggerHelper.setTestName("CTR-T100269 GATRT-15344 DT - Multi Order");
-//		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-//		launch.launchURL("OT");
-//		navigate.selectLane("Lane 1");
-//		order.selectProduct("Big Mac");
-//		payment.confirmAndSubmitOrder(false);
-//		navigate.selectLane("Lane 1");
-//		screen.selectMultiOrder();
-//		order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
-//		payment.confirmAndSubmitOrder(false);
-//		launch.launchURL("CS");
-//		//page.navigateToOrderRecall();
-//		screen.checkOrderIncludeSlashMultiOrder();
-//		// page.navigateToOrderTakingDT();
-//	}
+	@Test(groups = { "smoke" })
+	public void CTR_T100269_GATRT_15344_Multi_Order() {
+		LoggerHelper.setTestName("CTR-T100269 GATRT-15344 DT - Multi Order");
+		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		order.selectProduct("Big Mac");
+		payment.confirmAndSubmitOrder(false);
+        navigate.selectLane("Lane 1");
+		screen.selectMultiOrder();
+		order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+		payment.confirmAndSubmitOrder(false);
+		launch.launchURL("CS");
+		//page.navigateToOrderRecall();
+		screen.checkOrderIncludeSlashMultiOrder();
+		// page.navigateToOrderTakingDT();
+	}
 
 	@Test(groups = { "smoke" })
 	public void CTR_T100475_GATRT_15364_NoTax_OrderAction() {
@@ -355,58 +355,64 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-//	@Test(groups = {"smoke"}, priority = 1000)
-//	public void CTR_T100252_GATRT_15475_DT_Mobile_Orders() {
-//		LoggerHelper.setTestName("CTR-T100252 GATRT-15475 DT - Drive Thru Mobile Orders");
-//		mobileOrder.injectMobileOrder("storeOrder","ProdInfo.xml");
-//		launch.launchURL("OT");
-//		navigate.selectLane("Lane 1");
-//		mobileOrder.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
-//		mobileOrder.submitMobileOrderAndValidate();
-//        launch.launchURL("CS");
-//		//page.navigateToOrderRecall();
-//		mobileOrder.finalizeMobileOrderPaymentDT();
-//		// page.navigateToOrderTakingDT();
-//	}
+	@Test(groups = {"smoke"}, priority = 1000)
+	public void CTR_T100252_GATRT_15475_DT_Mobile_Orders() {
+		LoggerHelper.setTestName("CTR-T100252 GATRT-15475 DT - Drive Thru Mobile Orders");
+		mobileOrder.injectMobileOrder("storeOrder","ProdInfo.xml");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		mobileOrder.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+		mobileOrder.submitMobileOrderAndValidate();
+        launch.launchURL("CS");
+		//page.navigateToOrderRecall();
+		mobileOrder.finalizeMobileOrderPaymentDT();
+		// page.navigateToOrderTakingDT();
+	}
 
-//	@Test(groups = { "smoke" })
-//	public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
-//		LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
-//		launch.launchURL("OT");
-//		navigate.selectLane("Lane 1");
-//		order.selectDaypart("Lunch");
-//		order.productQuantity("16");
-//		order.selectProduct("Coke","Drinks");
-//		screen.clickNumpadBackButton();
-//		navigate.selectLane("Lane 1");
-//		order.productQuantity("16");
-//		order.selectProduct("Coke","Drinks");
-//		payment.handleHiloHalo();
-//		payment.confirmAndSubmitOrder(false);
-//		navigate.selectLane("Lane 1");
-//		order.selectProduct("Chicken McNuggets", "Chicken", "Lunch", "5");
-//		screen.clickNumpadBackButton();
-//		navigate.selectLane("Lane 1");
-//		order.selectProduct("Chicken McNuggets", "Chicken", "Lunch", "5");
-//		payment.handleHiloHalo();
-//		order.selectProduct("Ketchup Packet", "Other", "Lunch", "30");
-//		payment.confirmAndSubmitOrder(false);
-//        launch.launchURL("CS");
-//		//page.navigateToOrderRecall();
-//		cleanTest();
-//	}
+    @Test(groups = { "smoke" })
+    public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
+        LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
+        launch.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectDaypart("Lunch");
+        order.productQuantity("16");
+        order.selectCategory("Drinks");
+        order.selectCoke();
+        screen.clickNumpadBackButton();
+        navigate.selectLane("Lane 1");
+        order.productQuantity("16");
+        order.selectCategory("Drinks");
+        order.selectCoke();
+        payment.handleHiloHalo();
+        payment.confirmAndSubmitOrder(false);
+        navigate.selectLane("Lane 1");
+        order.productQuantity("5");
+        order.selectCategory("Chicken");
+        order.selectChickenMcNuggets();
+        screen.clickNumpadBackButton();
+        navigate.selectLane("Lane 1");
+        order.productQuantity("5");
+        order.selectCategory("Chicken");
+        order.selectChickenMcNuggets();
+        payment.handleHiloHalo();
+        order.selectProduct("Ketchup Packet", "Other", "Lunch", "30");
+        payment.confirmAndSubmitOrder(false);
+        launch.launchURL("CS");
+        //page.navigateToOrderRecall();
+        cleanTest();
+    }
 
-//	@Test(groups = {"smoke"}, priority = 999)
-//	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() {
-//		LoggerHelper.setTestName("GATRT-16029 [SES-26823][AC2,AC#3 ][DT Linked Payment] Validate end to end order flow for Linked payment");
-//		mobileOrder.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
-//		launch.launchURL("OT");
-//		navigate.selectLane("Lane 1");
-//		mobileOrder.enterMobileCodeAndSubmitOrder("M Coke", false);
-//		mobileOrder.submitMobileOrderAndValidate();
-//        launch.launchURL("CS");
-//		//page.navigateToOrderRecall();
-//		mobileOrder.finalizeMobileOrderPaymentDT();
-//		// page.navigateToOrderTakingDT();
-//	}
+	@Test(groups = {"smoke"}, priority = 999)
+	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() {
+		LoggerHelper.setTestName("GATRT-16029 [SES-26823][AC2,AC#3 ][DT Linked Payment] Validate end to end order flow for Linked payment");
+		mobileOrder.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");
+		launch.launchURL("OT");
+		navigate.selectLane("Lane 1");
+		mobileOrder.enterMobileCodeAndSubmitOrder("M Coke", false);
+		mobileOrder.submitMobileOrderAndValidate();
+        launch.launchURL("CS");
+		//page.navigateToOrderRecall();
+		mobileOrder.finalizeMobileOrderPaymentDT();
+		// page.navigateToOrderTakingDT();
+	}
 }
