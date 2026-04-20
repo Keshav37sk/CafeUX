@@ -2928,6 +2928,7 @@ public class POSActionsBase {
     }
 
     public void selectTempType(String tempType) {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.tempType", tempType))),
                 "Clicked on " + tempType + " temp type");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectTempType", tempType))),
