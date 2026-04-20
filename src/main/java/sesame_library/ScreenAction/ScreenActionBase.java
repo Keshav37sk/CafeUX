@@ -586,7 +586,7 @@ public class ScreenActionBase {
 
         Locator items = page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
         int count = items.count();
-        System.out.println("Total multi-order items: " + count);
+        LoggerHelper.info("Total multi-order items: " + count);
         
         if (count == 0) {
             LoggerHelper.warning("No multi-order items found on screen");
@@ -618,7 +618,7 @@ public class ScreenActionBase {
         
         for (int i = 0; i < count; i++) {
             String mutltiCount = String.valueOf(i);
-            System.out.println("Validating mutltiCount: " + mutltiCount);
+            LoggerHelper.info("Validating mutltiCount: " + mutltiCount);
             if (mutltiCount.equals("0")) {
                 ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrdersNum", orderText))),
                         "Check orderNum " + orderText + " is present", true, 1000);
