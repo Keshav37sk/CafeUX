@@ -33,7 +33,7 @@ public class DTSM_Refactor extends BaseTest {
         payment.payWithExactCash();
     }
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100442_GATRT_15357_Modify_After_Total() {
 		LoggerHelper.setTestName("CTR-T100442 GATRT-15357 DT - Modify/change order After Total");
 		launch.launchURL("OT");
@@ -50,7 +50,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100508_GATRT_15369_Ordering_RMHC_RoundUP_DT() {
 		LoggerHelper.setTestName("CTR-T100508 GATRT-15369 Ordering and RMHC RoundUP");
 		launch.launchURL("OT");
@@ -64,7 +64,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100445_GATRT_15358_Make_Change_Meal_Selection() {
 		LoggerHelper.setTestName("CTR-T100445 GATRT-15358 DT - Make/Change Meal");
 		launch.launchURL("OT");
@@ -96,7 +96,7 @@ public class DTSM_Refactor extends BaseTest {
 //		// // page.navigateToOrderTakingDT();
 //	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100272_GATRT_15345_Void_Items() {
 		LoggerHelper.setTestName("CTR-T100272 GATRT-15345 DT - Voiding");
 		launch.launchURL("OT");
@@ -112,7 +112,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100269_GATRT_15344_Multi_Order() {
 		LoggerHelper.setTestName("CTR-T100269 GATRT-15344 DT - Multi Order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -130,7 +130,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100475_GATRT_15364_NoTax_OrderAction() {
 		LoggerHelper.setTestName("CTR-T100475 GATRT-15364 NoTax OrderAction");
 		launch.launchURL("OT");
@@ -146,7 +146,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100280_GATRT_15348_Recall_On_DT_Order_From_Register_Recall() {
 		LoggerHelper.setTestName("CTR-T100280 GATRT-15348 DT - Recall on DT Order from Register 13 (Image Recall/Recall)");
 		launch.launchURL("OT");
@@ -160,7 +160,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100487_GATRT_15366_DT_Tendering_Options_Validation_Cash() {
 		LoggerHelper.setTestName("CTR-T100487 GATRT-15366 DT-Tendering Options Validation: Cash");
 		launch.launchURL("OT");
@@ -174,7 +174,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100471_GATRT_15363_McCafe_With_Without_Customization() {
 		LoggerHelper.setTestName("CTR-T100471 GATRT-15363 McCafe With Without Customization");
 		launch.launchURL("OT");
@@ -190,7 +190,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100490_GATRT_15368_RemoveItem_Atleast1Item_Message_Validation_DT() {
 		LoggerHelper.setTestName("CTR-T100490 GATRT-15368 Remove Item and Atleast 1 Item Message Validation");
 		launch.launchURL("OT");
@@ -206,7 +206,7 @@ public class DTSM_Refactor extends BaseTest {
 
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100489_GATRT_15367_DT_Tendering_Options_Validation_HALO_HILO() {
 		LoggerHelper.setTestName("CTR-T100489 GATRT-15367 DT-Tendering Options Validation HALO/HILO");
 		launch.launchURL("OT");
@@ -226,7 +226,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100483_GATRT_15469_Coupon_Validation_DT() {
 		LoggerHelper.setTestName("CTR-T100483 GATRT-15469 Coupon Validation - DT");
 		launch.launchURL("OT");
@@ -242,7 +242,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100449_GATRT_15360_Promo_Item_Validation_DT() {
 		LoggerHelper.setTestName("CTR-T100449 GATRT-15360 Promo Item Validation - DT");
 		launch.launchURL("OT");
@@ -261,7 +261,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100450_GATRT_15361_DT_Percent_Discount_Validation() {
 		LoggerHelper.setTestName("CTR-T100450 GATRT-15361 DT -Percent Discount Validation");
 		// First order with 10% discount
@@ -292,7 +292,7 @@ public class DTSM_Refactor extends BaseTest {
 //		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100484_GATRT_15365_DT_Amount_Discount_Validation() {
 		LoggerHelper.setTestName("CTR-T100484 GATRT-15365 DT -Amount Discount Validation");
 		// First order with 10% discount
@@ -322,7 +322,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100468_GATRT_15362_DT_Order_Lunch_Or_Dinner_Items_With_And_Without_Customizations() {
 		LoggerHelper.setTestName("CTR-T100468 GATRT-15362 DT - Order lunch/dinner items with and without customizations");
 		launch.launchURL("OT");
@@ -338,7 +338,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = { "smoke" })
+	@Test(groups = {"smoke"})
 	public void CTR_T100439_GATRT_15356_Breakfast_Items_With_Without_Customization() {
 		LoggerHelper.setTestName("CTR-T100439 GATRT-15356 Breakfast Items With Without Customization");
 		launch.launchURL("OT");
@@ -369,7 +369,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-    @Test(groups = { "smoke" })
+    @Test(groups = {"smoke"})
     public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
         LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
         launch.launchURL("OT");
