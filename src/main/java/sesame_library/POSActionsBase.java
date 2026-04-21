@@ -692,6 +692,17 @@ public class POSActionsBase {
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "Confirm Select Lane is not visible", false,
                 2000);
+        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+            page.reload();
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm Select Lane is ready", true, 3000);
+            if (laneInfo.equalsIgnoreCase("Lane 1")) {
+                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Clicked on lane 1", 3000);
+            } else {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))), "Clicked on lane 2");
+            }
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "Confirm Select Lane is not visible", false,
+                    2000);
+        }
     }
 
     public void selectTakeout() {
@@ -2078,6 +2089,8 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))),
                 "Confirm Finalize Order Button is present", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Finalize Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.finalizeOrderButtonWithOrderID", orderIDOnRecallScreen))),
+                "Clicked Finalize Order Button is present",false,3000);
     }
 
     /**
