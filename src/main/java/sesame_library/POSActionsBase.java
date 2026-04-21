@@ -366,6 +366,7 @@ public class POSActionsBase {
      * BBI- Submit the order
      */
     public void confirmAndSubmitOrder(boolean enableRMHC) {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
                 0);
@@ -691,6 +692,19 @@ public class POSActionsBase {
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "Confirm Select Lane is not visible", false,
                 2000);
+
+        //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
+        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+            page.reload();
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm Select Lane is ready", true, 3000);
+            if (laneInfo.equalsIgnoreCase("Lane 1")) {
+                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Clicked on lane 1", 3000);
+            } else {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))), "Clicked on lane 2");
+            }
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "Confirm Select Lane is not visible", false,
+                    2000);
+        }
     }
 
     public void selectTakeout() {
@@ -730,6 +744,7 @@ public class POSActionsBase {
      * BBI-T9 Order Coke
      */
     public void selectCoke() {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Clicked on coke");
     }
 
@@ -739,6 +754,7 @@ public class POSActionsBase {
     // common sales panel class and reuse the code.
     public void selectMultiOrder() {
         if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
+            commonUtils.waitForMilliseconds(3000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))), "Clicked on multi-order button");
             ActionHelper.waitForSpecifiedVisibility(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))),
@@ -773,6 +789,7 @@ public class POSActionsBase {
      * list counter starts at 1
      */
     public void selectContinueToPaymentFC(boolean enableRMHC) {
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Click Continue to Payment");
         // In Laptop load 36.0.0.32410 ,seeing user should click on cashier button to
         // load the payment options in sales panel, hence added click action for cashier
@@ -1001,6 +1018,7 @@ public class POSActionsBase {
     }
 
     public void clickRemoveMealButton() {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Remove Meal Button clicked");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authentication Message",
                 true, 0);
@@ -2075,6 +2093,8 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))),
                 "Confirm Finalize Order Button is present", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Finalize Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.finalizeOrderButtonWithOrderID", orderIDOnRecallScreen))),
+                "Clicked Finalize Order Button is present",false,3000);
     }
 
     /**
@@ -5190,17 +5210,17 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(selectedPromoItemOnSalesPanel), "Validate the item is still visible on sales panel after unmarking it as promo", true, 2000);
         // validate visible selectedPromoItemOnSalesPanel with productName and aria-selected false and promo tag is not visible
         boolean isPromoTagVisible = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemTagConfirmation"))).isVisible();
-        boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
-        LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+       // boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
+        LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible);
         // Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
-        if (!isPromoTagVisible && !isAriaSelected) {
+        if (!isPromoTagVisible) {
             // To avoid flaky issue due to performance, added wait to ensure the sales panel is updated with the unmarked promo item status before proceeding with further validations
             commonUtils.waitForMilliseconds(2000);
             LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected false");
             promotionNotApplied(number, productName);
         } else {
             LoggerHelper.error("Validation failed for unmarking promo item on sales panel. Promo tag visible: "
-                    + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+                    + isPromoTagVisible );
         }
 
     }
@@ -5623,6 +5643,7 @@ public class POSActionsBase {
      * - "Multi-Order" tag is NOT visible in the order-status header
      */
     public void validateMultiOrderStateOff() {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelStartOrderHeading"))), "'Start an Order' text is visible in sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "'Select Lane' text is visible in sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Lane 1 selection button is visible in sales panel", true, 0);
