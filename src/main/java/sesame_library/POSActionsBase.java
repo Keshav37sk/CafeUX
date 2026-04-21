@@ -789,6 +789,7 @@ public class POSActionsBase {
      * list counter starts at 1
      */
     public void selectContinueToPaymentFC(boolean enableRMHC) {
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Click Continue to Payment");
         // In Laptop load 36.0.0.32410 ,seeing user should click on cashier button to
         // load the payment options in sales panel, hence added click action for cashier
@@ -1017,6 +1018,7 @@ public class POSActionsBase {
     }
 
     public void clickRemoveMealButton() {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Remove Meal Button clicked");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authentication Message",
                 true, 0);
