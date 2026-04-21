@@ -380,7 +380,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T86978_GATRT_15658_Validate_Edit_Customization_OrderTaking_Screen_POS_DT() {
         LoggerHelper.setTestName(
                 "CTR-T86978-GATRT-15658-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items on order taking screen");
@@ -530,7 +530,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T86442_GATRT_15602_validate_customization_panel_when_ordering_a_McCafé_Latte() {
         LoggerHelper.setTestName(
                 "CTR-T86442 GATRT-15602 [SES-24128] Validate that size options are displayed on the customization panel when ordering a McCafé Latte.");
@@ -550,7 +550,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T86865_GATRT_15636_Validate_customization_section_for_McCafe_item() {
         LoggerHelper.setTestName("CTR-T86865 GATRT-15636 [SES-24114] Validate customization section for McCafe item");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -639,7 +639,7 @@ public class DTFunctional {
         page.selectContinueToPaymentDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T86973_GATRT_15657_Validate_Edit_Customization_OrderRecall_Screen_POS_DT() {
         LoggerHelper.setTestName(
                 "CTR-T86973-GATRT-15657-[SES-26081][Order Recall][Issue Fixed][Customization]-Validate that crew should be able to edit customization for items when editing any order from recall page");
@@ -746,7 +746,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T86438_GATRT_15598_Validate_That_Only_Customization_Is_Cleared_When_Crew_Member_Clicks_Clear() {
         LoggerHelper.setTestName(
                 "GATRT-15598 - CTR-T86438 [SES-24056][AC#1]-Validate that Only customization is cleared, when Crew member clicks on Clear from meal customized panel");
@@ -768,7 +768,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T86147_GATRT_15576_Validate_That_User_Should_Be_Able_To_Clear_Selection() {
         LoggerHelper.setTestName("GATRT-15576 - CTR-T86147 [SES-22030][AC#1] Validate that user should be able to clear the selection choice from value meal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -786,7 +786,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T87057_GATRT_15692_Validate_Customization_Increment_Stepper() {
         LoggerHelper.setTestName("CTR_T87057_GATRT-15692_[SES-27756][AC#2] - Next - POS DT - Validate quantity increment using stepper");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -803,7 +803,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T87058_GATRT_15693_Validate_Customization_Decrement_Stepper() {
         LoggerHelper.setTestName("CTR_T87058_GATRT-15693_[SES-27756][AC#3] - Next - POS DT - Validate quantity decrement using stepper");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -973,7 +973,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T8612_Validate_crew_member_is_able_to_update_product_quantity_using_Customization_Panel() {
         LoggerHelper.setTestName("CTR_T8612_GATRT-15577_Validate crew member is able to update product quantity using Customization Panel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1033,7 +1033,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T86450_GATRT_15604_Validate_Size_Option_SalesPanel_CustomizationPanel() {
         LoggerHelper.setTestName("CTR-T86450 GATRT-15604 [SES-24128][AC#1]-Validate that size options should be display for customized items on sales panel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2058,7 +2058,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = { "Customization" })
+    @Test(groups = { "Customization1" })
     public void CTR_T99293_GATRT_16165_DT_Validate_Product_Name_Displayed_After_Removing_Customizations() {
         LoggerHelper.setTestName("CTR-T99293 - [SES-24640] - GATRT-16165 Next - Validate Product name should be displayed instead of qty stepper when removing all customizations.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3096,7 +3096,7 @@ public class DTFunctional {
 //        page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T87059_GATRT_15694_Validate_Sales_Panel_Reflects_Correct_Quantity_When_Switching_Between_Items() {
         LoggerHelper.setTestName("CTR-T87059 GATRT-15694 [SES-27756][AC#4] - Next - POS DT - Validate sales panel reflects correct quantity when switching between multiple items");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3121,7 +3121,7 @@ public class DTFunctional {
 //        page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Customization"})
+    @Test(groups = {"Customization1"})
     public void CTR_T87051_GATRT_15690_Validate_Selected_Quantity_Reflected_From_Control_Bar() {
         LoggerHelper.setTestName("CTR-T87051 GATRT-15690 [SES-27756][AC#1] - Next - POS DT - Validate selected quantity is reflected from Control bar");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
