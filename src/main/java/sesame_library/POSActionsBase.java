@@ -366,6 +366,7 @@ public class POSActionsBase {
      * BBI- Submit the order
      */
     public void confirmAndSubmitOrder(boolean enableRMHC) {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
                 0);
@@ -730,6 +731,7 @@ public class POSActionsBase {
      * BBI-T9 Order Coke
      */
     public void selectCoke() {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Clicked on coke");
     }
 
@@ -739,6 +741,7 @@ public class POSActionsBase {
     // common sales panel class and reuse the code.
     public void selectMultiOrder() {
         if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
+            commonUtils.waitForMilliseconds(3000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))), "Clicked on multi-order button");
             ActionHelper.waitForSpecifiedVisibility(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))),
@@ -5623,6 +5626,7 @@ public class POSActionsBase {
      * - "Multi-Order" tag is NOT visible in the order-status header
      */
     public void validateMultiOrderStateOff() {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelStartOrderHeading"))), "'Start an Order' text is visible in sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "'Select Lane' text is visible in sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Lane 1 selection button is visible in sales panel", true, 0);
