@@ -36,6 +36,7 @@ import sesame_library.VoidItemAction.VoidItemActionFactory;
 
 import java.util.Properties;
 
+
 /**
  * BaseTest - Common setup and teardown for all test classes
  * Provides common properties, components, and lifecycle methods
@@ -82,7 +83,6 @@ public abstract class BaseTest {
             payment = PaymentActionFactory.getInstance(prop, market);
             authentication = AuthenticationActionFactory.getInstance(prop, market);
             customization = CustomizationActionFactory.getInstance(prop, market);
-
             promotion = PromotionActionFactory.getInstance(prop, market);
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
             screen = ScreenActionFactory.getInstance(prop, market);
@@ -90,6 +90,9 @@ public abstract class BaseTest {
             promoItem = PromotionItemActionFactory.getInstance(prop, market);
             kvs = KVSActionFactory.getInstance(prop, market);
             // Create report with test-specific name
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.closeCashDrawer("fc");
+            page.closeCashDrawer("cs");
             LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
             e.printStackTrace();
