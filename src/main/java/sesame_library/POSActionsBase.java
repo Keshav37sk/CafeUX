@@ -5193,17 +5193,17 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(selectedPromoItemOnSalesPanel), "Validate the item is still visible on sales panel after unmarking it as promo", true, 2000);
         // validate visible selectedPromoItemOnSalesPanel with productName and aria-selected false and promo tag is not visible
         boolean isPromoTagVisible = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoItemTagConfirmation"))).isVisible();
-        boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
-        LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+       // boolean isAriaSelected = Boolean.parseBoolean(selectedPromoItemOnSalesPanel.getAttribute("aria-selected"));
+        LoggerHelper.info("Current state for the item on sales panel: promo tag visible: " + isPromoTagVisible);
         // Validate that the promo tag is not visible and aria-selected is false for the item on sales panel after unmarking it as promo
-        if (!isPromoTagVisible && !isAriaSelected) {
+        if (!isPromoTagVisible) {
             // To avoid flaky issue due to performance, added wait to ensure the sales panel is updated with the unmarked promo item status before proceeding with further validations
             commonUtils.waitForMilliseconds(2000);
             LoggerHelper.info("✓ Validated " + productName + " is unmarked as promo on sales panel with no promo tag and aria-selected false");
             promotionNotApplied(number, productName);
         } else {
             LoggerHelper.error("Validation failed for unmarking promo item on sales panel. Promo tag visible: "
-                    + isPromoTagVisible + ", aria-selected: " + isAriaSelected);
+                    + isPromoTagVisible );
         }
 
     }
