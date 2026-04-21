@@ -2874,10 +2874,9 @@ public class POSActionsBase {
     }
 
     public void selectToyButton() {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectToyButton"))), "Clicked on Select Toy button",
-                2000);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
-                "First Toy from the list selected ", 0);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectToyButton"))), "Clicked on Select Toy button", 0);
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "First Toy from the list selected ", 0);
     }
 
     public void selectChocolateMilk() {
@@ -5107,6 +5106,7 @@ public class POSActionsBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeToy"))), "Clicked on edit toy button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeToy"))),
                 "Confirm edit toy selection choice is visible", true, 0);
+        commonUtils.waitForMilliseconds(4000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeToyConfirmation"))), "Toy is removed from the order");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.toyRemovedWithCriticalIcon"))),
                 "Confirm toy is removed from the order and Critical Icon is displayed", true, 2000);
