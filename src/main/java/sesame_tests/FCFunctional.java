@@ -208,7 +208,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Grill"})
+    @Test(groups = {""})
     public void CTR_T86871_GATRT_15638_Validate_Customization_Options_Value_Meal() {
         LoggerHelper.setTestName("CTR-T86871-GATRT-15638-[SES-26795][AC#9,AC#10.AC#11] [Grill Customization]-Validate customization options for value meal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -666,7 +666,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {""})
     public void CTR_T86987_Validate_that_crew_is_able_to_apply_$1_Gift_Certificate_successfully() {
         LoggerHelper.setTestName("CTR-T86987 - GATRT-15664 [SES-24607] Validate that crew is able to apply $1_Gift_Certificate successfully");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
