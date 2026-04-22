@@ -275,6 +275,10 @@ public class POSActionsBase {
         LoggerHelper.info("Clearing orders from " + node);
 
         if (node.equalsIgnoreCase("OT")) {
+            // If lane is already selected
+            if(page.getByLocator(prop.getProperty("sesameUX.DTSalesPanelAddItemsButton")).isVisible()) {
+                launchURL(node);
+            }
             if (page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder")).isVisible()) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
             }
@@ -3263,6 +3267,7 @@ public class POSActionsBase {
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))),
                 "Clicked on Select Missing drink button", 0);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectBottled"))), "Clicked on Bottled button", 0);
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))),
                 "Clicked on happy meal drink : " + drinkName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
@@ -3597,6 +3602,7 @@ public class POSActionsBase {
 
     // This method is click on Select Drink and select valid drink
     public void selectValidDrinkForMeal(String drink) {
+        commonUtils.waitForMilliseconds(4000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
                 "Clicked on Select Drink");
         commonUtils.waitForMilliseconds(3000);
@@ -3713,7 +3719,9 @@ public class POSActionsBase {
     }
 
     public void selectDrink() {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "Selected Drink ", 0);
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drink"))), "Selected Drink ", 0);
     }
 

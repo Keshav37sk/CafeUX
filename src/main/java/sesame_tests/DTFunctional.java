@@ -1728,7 +1728,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T99152_GATRT_16159_DT_Breakfast_screen_should_stay_after_or_before_selecting_the_lane() {
         LoggerHelper.setTestName("CTR_T99152 GATRT-16159 [SES-28551]POS DT - Breakfast screen should stay after or before selecting the lane");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1743,7 +1743,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T86759_GATRT_15614_Validate_edit_order_option_should_be_available_on_tender_menu_for_unpaid_order() {
         LoggerHelper.setTestName("CTR-T86759_GATRT-15614_[SES-23996]_Validate_edit_order_option_should_be_available_on_tender_menu_for_unpaid_order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1761,7 +1761,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T86761_GATRT_15616_Validate_edit_order_UI_Screen() {
         LoggerHelper.setTestName("CTR-T86761_GATRT-15616_[SES-23996]_Validate_edit_order_UI_Screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1872,7 +1872,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T86800_GATRT_16147_Validate_Preset_Amount_on_Order_Total() {
         LoggerHelper.setTestName("CTR-T86800- GATRT-16147 - [SES-24051][PresetAmount]Validate that preset amount for $5, $10,$20, $50, or$ Next dollar amount cash amount buttons on cashier panel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1888,7 +1888,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T86262_GATRT_15585_Validate_Clearing_Preset_Quantity_on_Order_Menu() {
         LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23510] [AC#5]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Order Menu button");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1940,7 +1940,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-	@Test(groups = {"Screen"})
+	@Test(groups = {"ScreenBatch2"})
 	public void CTR_T86146_GATRT_15575_Validate_that_Selection_Required_button_should_navigate_to_the_required_selection_of_the_selected_item_or_bundle_or_the_item_nearest_to_the_top_of_the_sales_panel() {
 		LoggerHelper.setTestName("CTR-T86146 GATRT-15575 [SES-22030][AC#1] Validate that Selection Required button should navigate to the required selection of the selected item/bundle or the item nearest to the top of the sales panel");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1983,7 +1983,7 @@ public class DTFunctional {
 		// page.navigateToOrderTakingDT();
 	}
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
         LoggerHelper.setTestName("CTR-T86473_GATRT-15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2122,7 +2122,7 @@ public class DTFunctional {
 		page.payWithExactCash();
 		// page.navigateToOrderTakingDT();
 	}
-    @Test(groups = { "Screen" })
+    @Test(groups = { "Mobile" })
     public void CTR_T87105_GATRT_15713_Validate_System_Show_Invalid_Loyalty() {
         LoggerHelper.setTestName("CTR-T87105 - GATRT-15713 : [SES-24059] Validate that system shows error for invalid loyalty code and does not proceed");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2181,7 +2181,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T99155_Validate_SubCategories_Displayed_Under_TopLevel_Categories() {
         LoggerHelper.setTestName("CTR-T99155,GATRT 16160 Validate all sub-categories are displayed below their top level category");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2431,7 +2431,7 @@ public class DTFunctional {
 
     // TODO SES-28859: Test will fail due to this bug
     // https://mcd-tools.atlassian.net/browse/SES-28859
-    @Test(groups = { "Screen" })
+    @Test(groups = { "Mobile" })
     public void CTR_T87101_GATRT_15710_Verify_Clicking_Loyalty_Icon_Open_And_Close_Correctly() {
         LoggerHelper.setTestName("CTR-T87101 - GATRT-15710 : [SES-24059] Verify that clicking the Loyalty icon opens the modal and it closes correctly");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2567,7 +2567,7 @@ public class DTFunctional {
     }
 
 
-    @Test(groups = { "Screen" })
+    @Test(groups = { "ScreenBatch2" })
     public void CTR_T102969_GATRT_16192_Validate_putting_one_product_of_specific_size_into_outage_does_not_affect_the_products_other_dimensions() {
         LoggerHelper.setTestName("CTR-T102969 - GATRT-16192 : Validate putting one product of specific size into outage does not affect the product's other dimensions");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2837,7 +2837,7 @@ public class DTFunctional {
 //        page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T85914_SES_23291_Validate_Categories_Displayed_Based_On_Selected_Day_Part() {
         LoggerHelper.setTestName("CTR-T85914 [SES-23291]- Validate that categories are displayed based on the selected day part and the products configured for that day part");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2884,7 +2884,7 @@ public class DTFunctional {
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
     }
-    @Test(groups = { "Screen" })
+    @Test(groups = { "ScreenBatch2" })
     public void CTR_T86477_GATRT_15608_Validate_that_pressing_anywhere_on_an_item_row_navigates_to_the_editpage_for_that_item_and_displays_the_Customize_section() {
         LoggerHelper.setTestName("CTR-T86477 GATRT-15608 [SES-24056]  Validate that pressing anywhere on an item row navigates to the edit page for that item and displays the Customize section");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2968,7 +2968,7 @@ public class DTFunctional {
 //        page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = { "Screen" })
+    @Test(groups = { "ScreenBatch2" })
     public void CTR_T85915_GATRT_16111_Validate_the_Category_Display_When_All_Products_Are_in_Outage_State() {
         LoggerHelper.setTestName("CTR-T85915 - GATRT-16111 : Validate the Category Display When All Products Are in Outage State");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3250,7 +3250,7 @@ public class DTFunctional {
        // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"ScreenBatch2"})
     public void CTR_T103051_GATRT_16194_Validate_Removing_Items_With_Stepper_Decrease_Current_Item() {
         LoggerHelper.setTestName("CTR-T103051 - GATRT-16194 : [SES-30076]- Next - When removing items with quantity stepper should decrease only the current item");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3403,7 +3403,7 @@ public class DTFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = { "Screen" })
+    @Test(groups = { "ScreenBatch2" })
     public void CTR_T86451_GATRT_16121_Validate_NoOrdersInQueue_OnOrderRecallScreen() {
         LoggerHelper.setTestName("CTR-T86451 - GATRT-16121 - [SES-23934][AC#1] - Next - POS DT - Validate message on Order recall screen when there is no order to recall");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
