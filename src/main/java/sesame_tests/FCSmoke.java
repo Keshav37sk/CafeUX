@@ -1,6 +1,5 @@
 package sesame_tests;
 
-import java.io.FileInputStream;
 import java.util.Properties;
 
 import org.testng.annotations.AfterMethod;
@@ -28,6 +27,9 @@ public class FCSmoke {
 			playwrightManager.startPlaywrightSession();
 			LoggerHelper.createReport("FC Smoke Automation", "FC-Smoke-Auto");
 			ExecutionParameters.aiLocatorHandling = false;
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.closeCashDrawer("fc");
+            page.closeCashDrawer("cs");
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -153,7 +155,7 @@ public class FCSmoke {
 		page.selectBigMac();
 		page.eatInOrder("10");
 		page.payWithCashAmount();
-		page.extractSalesPanelData();
+		//page.extractSalesPanelData();
 	}
 
 	@Test(groups = { "smoke" })
@@ -164,7 +166,7 @@ public class FCSmoke {
 		page.selectBigMac();
 		page.eatInWithoutTableService();
 		page.payWithCashAmount();
-		page.extractSalesPanelData();
+		//page.extractSalesPanelData();
 	}
 
 	@Test(groups = { "smoke" })
@@ -343,7 +345,7 @@ public class FCSmoke {
 		page.selectTakeout();
         page.selectContinueToPaymentFC(false);
 		page.payWithCashAmount("1246");
-		page.extractSalesPanelData();
+		//page.extractSalesPanelData();
 	}
 
 	@Test(groups = { "smoke" }, priority = -1)

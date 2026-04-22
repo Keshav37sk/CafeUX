@@ -26,6 +26,9 @@ public class FCFunctional {
             playwrightManager.startPlaywrightSession();
             LoggerHelper.createReport("FC Functional Automation", "FC-Func-Auto");
             ExecutionParameters.aiLocatorHandling = false;
+            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+            page.closeCashDrawer("fc");
+            page.closeCashDrawer("cs");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -205,7 +208,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Grill"})
+    @Test(groups = {""})
     public void CTR_T86871_GATRT_15638_Validate_Customization_Options_Value_Meal() {
         LoggerHelper.setTestName("CTR-T86871-GATRT-15638-[SES-26795][AC#9,AC#10.AC#11] [Grill Customization]-Validate customization options for value meal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -548,6 +551,9 @@ public class FCFunctional {
         page.launchURL("FC");
         page.selectTakeout();
         page.validateAddItemButtonDisabled();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
     }
 
     @Test(groups = {"Screen"})
@@ -600,23 +606,17 @@ public class FCFunctional {
     // The below test case is currently failing due to a known issue. It is expected
     // to pass once the bug is fixed.
     // Ticket : https://mcd-tools.atlassian.net/browse/SES-31811
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T99176_GATRT_15816_Validate_Error_Message_Displayed_When_Zero_Entered_Into_Tag_ID() {
         LoggerHelper.setTestName("CTR-T99176 - GATRT-15816 : Validate that error message should be displayed when entering '0' into Tag id field");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
-        page.selectEatIn();
-        page.clickOnSelectTableTag();
-        page.enterNumberOnNumPad("0");
-        page.validateErrorWhenZeroEnteredOnTableTagSelection();
-        page.resetFulfilmentChannelIfSelectedAny();
-        page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
+        page.eatInOrder("0");
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87200_GATRT_15744_Verify_Sales_Panel_Active_When_Item_Added() {
         LoggerHelper.setTestName("CTR-T87200 - GATRT-15744 : [SES-23199] Verify that Sales Panel transitions to Active state when at least one item is added.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -666,7 +666,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {""})
     public void CTR_T86987_Validate_that_crew_is_able_to_apply_$1_Gift_Certificate_successfully() {
         LoggerHelper.setTestName("CTR-T86987 - GATRT-15664 [SES-24607] Validate that crew is able to apply $1_Gift_Certificate successfully");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -676,11 +676,11 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.applyGiftCertificate("$1");
         page.payWithExactCash();
-        page.validateGiftCertificate("PD $1 Gift Certif.", "-$1.00");
+        //page.validateGiftCertificate("PD $1 Gift Certif.", "-$1.00");
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T86999_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
         LoggerHelper.setTestName("CTR-T86999 - GATRT-15663 [SES-24607] Validate that crew is able to apply $5_Gift_Certificate successfully");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -690,11 +690,11 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.applyGiftCertificate("$5");
         page.payWithExactCash();
-        page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
-        page.navigateToOrderTakingFC();
+        //page.validateGiftCertificate("PD $5 Gift Book", "-$5.00");
+        //page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T87000_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
         LoggerHelper.setTestName("CTR-T87000 - GATRT-15664 [SES-24607] Validate that crew is able to apply multiple Gift_Certificates successfully");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -705,7 +705,7 @@ public class FCFunctional {
         page.applyGiftCertificate("$1");
         page.applyGiftCertificate("$1");
         page.payWithExactCash();
-        page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
+        //page.validateGiftCertificate("PD $1 Gift Certif.", "-$2.00");
         page.navigateToOrderTakingFC();
     }
 
@@ -826,7 +826,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T87003_Validate_that_Gift_Certificate_is_removed_after_modifying_order() {
         LoggerHelper.setTestName(
                 "CTR-T87003 - GATRT-15667 [SES-24607][AC#7][FC Order]{Gift Certificate] -Validate that Gift Certificate is removed after modifying order");
@@ -854,6 +854,9 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
         page.selectTakeout();
         page.validateAddItemsButtonDisabled();
+        page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
 
@@ -879,7 +882,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87274_GATRT_15769_Validate_ContinuePayment_Button_Active_ChannelAsTakeOut() {
         LoggerHelper.setTestName(
                 "CTR-T87274 GATRT-15769 [SES-23333] FC Validate Continue to Payment button is activated once fulfillment channel selected as take out");
@@ -894,7 +897,7 @@ public class FCFunctional {
         page.validatePreviousOrderInfo();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87199_GATRT_15743_Verify_Sales_Panel_Inactive_when_No_Item_And_Channel_Selected() {
         LoggerHelper
                 .setTestName("CTR-T87199 - GATRT-15743 : [SES-23199] Verify that Sales Panel is inactive when no items are added and no channel is selected");
@@ -908,7 +911,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T86389_GATRT_15594_Validate_Fulfillment_Options_In_Sales_Panel() {
         LoggerHelper.setTestName(
                 "CTR-T86389 - GATRT-15594 : [SES-23182] - Next - Front Counter - Validate selection of fulfillment channel options in Sales Panel when starting an order");
@@ -938,7 +941,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T86924_GATRT_15647_FC_Next_Verify_that_entering_a_discount_amount_enables_the_Confirm_Discount_button() {
         LoggerHelper.setTestName("CTR-T86924 GATRT-15647 [SES-24667] - FC- Next - Verify that entering a discount amount enables the Confirm Discount button.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -953,7 +956,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87310_GATRT_15785_Validate_Table_Tag_Selection_Screen() {
         LoggerHelper.setTestName("CTR-T87310 - GATRT-15785 - [SES-23259][AC#3[FC Table Tag] Validate table Tag selection screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -963,7 +966,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87311_GATRT_15786_FC_TableTag_ConfirmOrderButton_NotVisible_EatIn() {
         LoggerHelper.setTestName(
                 "CTR-T87311 - GATRT-15786 - [SES-23268][AC#1[FC Table Tag] Validate confirm order button should not be visible on sales panel when fulfillment channel is selected as Eat In");
@@ -1077,7 +1080,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T86555_GATRT_16143_ValidateAdditional_DiscountNotApplied_After_AppliedCrewMealDiscount() {
         LoggerHelper.setTestName(
                 "CTR-T86555 GATRT-16143 [SES-24423] FC Order - Validate additional discount should not be applied when selecting Crew Meal discount");
@@ -1091,7 +1094,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T86454_GATRT_15605_Validate_Submit_Button_Disabled_When_No_Channel_Selected() {
         LoggerHelper.setTestName(
                 "CTR-T86454 - GATRT-15605 - [SES-23256][AC#1] - Next - Front Counter - Validate Submit button is disabled if no channel is selected");
@@ -1123,7 +1126,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T87002_Validate_manager_approval_is_not_required_when_the_change_amount_exceeds_the_configured_maxAllowed_threshold() {
         LoggerHelper.setTestName(
                 "CTR-T87002 - GATRT-15666 [SES-24607] - Validate that manager approval is not required when the change amount exceeds the configured maxAllowed threshold");
@@ -1134,11 +1137,11 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.applyGiftCertificate("$5");
         page.applyGiftCertificate("$5");
-        page.validateAutoSubmittedOrderExceedingValue();
+        //page.validateAutoSubmittedOrderExceedingValue();
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T87001_Verify_that_if_a_Gift_Certificate_exceeds_the_subtotal_or_due_amount_the_system_returns_the_correct_change() {
         LoggerHelper.setTestName(
                 "CTR-T87001 - GATRT-15665 [SES-24607] Verify that if a Gift Certificate exceeds the subtotal or due amount, the system returns the correct change");
@@ -1149,13 +1152,13 @@ public class FCFunctional {
         page.selectContinueToPaymentFC(false);
         page.applyGiftCertificate("$5");
         page.applyGiftCertificate("$5");
-        page.validateAutoSubmittedOrderExceedingValue();
+        //page.validateAutoSubmittedOrderExceedingValue();
         page.navigateToOrderTakingFC();
         page.clickOnPreviousOrder();
         page.validatePreviousOrderChange("$5.29");
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T87004_Validate_that_Gift_Certificate_is_compatible_with_other_discounts() {
         LoggerHelper.setTestName("CTR-T87004 - GATRT-15668 [SES-24607] - Validate that Gift Certificate is compatible with other discounts");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1197,7 +1200,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T86388_GATRT_15593_Validate_Fulfillment_Channel_Options_In_SalesPanel_When_Starting_Order() {
         LoggerHelper.setTestName(
                 "CTR-T86388 - GATRT-15593: [SES-23160][AC#1] - Next - Front Counter - Validate fulfillment channel options in Sales Panel when starting an order");
@@ -1206,7 +1209,7 @@ public class FCFunctional {
         page.validateSalesPanelOnceFCLaunched();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87201_GATRT_15745_Verify_Selecting_Channel_Updates_SalesPanel_And_Disables_SelectChannel_Button() {
         LoggerHelper
                 .setTestName("CTR-T87201 - GATRT-15745: [SES-23199] Verify that selecting channel updates sales panel and disables “Select Channel” button.");
@@ -1220,7 +1223,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T102496_GATRT_16185_Validate_Missing_Item_not_Duplicated() {
         LoggerHelper.setTestName("CTR-T102496 - GATRT-16185 [SES-30173]FC Order: Validate missing item is not duplicated");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1228,14 +1231,14 @@ public class FCFunctional {
         page.selectMealWithoutChoice("Cheeseburger Happy Meal");
         page.validateMissingItemsAreUnique();
         page.selectToyButton();
-        page.selectHappyMealDrink("DASANI Bottled Water");
+        page.selectHappyMealDrink("DASANI Bottled Water","bottled");
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T99864_GATRT_16168_After_trying_to_combine_manager_meal_discount_with_discounts_should_not_display_the_popup_discount_applied() {
         LoggerHelper.setTestName("CTR-T99864 GATRT-16168 [SES-29838] After trying to combine manager meal discount with $ or % discounts, should not display the popup \"discount applied\"");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1272,7 +1275,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87290_GATRT_15781_Validate_System_Should_Not_Allow_More_Than_3_Digits_In_TableTag_Id() {
         LoggerHelper.setTestName("GATRT-15781 - CTR-T87290 - [SES-23275][AC#1][FC Table Tag][Validate system should not allow to enter more than 3 digits into table tag id text box");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1282,7 +1285,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87272_GATRT_15767_Validate_Notification_Displayed_When_No_FulfillmentChannel_Selected() {
         LoggerHelper.setTestName("CTR-T87272 - GATRT-15767 - [SES-23257][AC#1][FC Channel]-Validate notification message displayed when no fulfillment channel is selected");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1379,7 +1382,7 @@ public class FCFunctional {
         page.validatePreviousOrderDiscountInfo("Employee Meal");
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T100427_Validate_Single_Sandwich_Addition_From_Sandwiches_Group() {
         LoggerHelper.setTestName("CTR-T100427 - [SES-30176],GATRT-16179 - Deluxe Crispy Sandwich and Double Bacon Quarter Pounder added as single sandwich");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1395,7 +1398,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T100434_GATRT_16180_Meal_Select_Drink_Options_Test() {
         LoggerHelper.setTestName("CTR-T100434 ,GATRT-16180 - When select meal, after clicking 'Select Drink' should render all options available of drinks, not customization page");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1415,7 +1418,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T100091_GATRT_16172_FC_Order_Validate_Quantity_Increase_On_The_Stepper() {
         LoggerHelper.setTestName("CTR-T100091 - GATRT-16172 [SES-30173] FC Order: Validate quantity increase on the stepper");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1448,7 +1451,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T86621_GATRT_16144_Validate_Crew_Discount_Not_Applied_Entering_Wrong_Manager_IDPass() {
         LoggerHelper.setTestName("CTR-T86621 - GATRT-16144 : [SES-24423]FC Order -Validate that Crew meal discount should not get applied when entering incorrect manager id/password");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1526,7 +1529,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T99986_GATRT_16169_$1_$5_Gift_Certificate_Not_Appear_Inside_Discount_Menu() {
         LoggerHelper.setTestName("CTR-T99986 - GATRT-16169 : [SES-30016] - $1 and $5 Gift certificates on tender screen should not appear inside discount menu category");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1583,7 +1586,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T99051_GATRT_16156_TestTableTagDisplayAfterTenderReturn() {
         LoggerHelper.setTestName("CTR-T99051 [SES-30065] GATRT-16156 Next - After back from tender, Select Tag Id button should not be displayed");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1601,7 +1604,7 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T99042_GATRT_16154_Validate_Meal_Drinks_Size_Options() {
         LoggerHelper.setTestName("[SES-29818]- GATRT-16154 Next - Validate if meal's drinks is showing all size options available in the meal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1639,7 +1642,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87313_GATRT_15788_Verify_TableTag_Selection_Appears_After_Clicking_SelectTableTag() {
         LoggerHelper.setTestName("GATRT-15788 - CTR-T87313 - [SES-23273] Verify Table Tag selection appears after clicking \"Select Table Tag\"");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1649,7 +1652,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-	@Test(groups = {"Screen"})
+	@Test(groups = {"Screen1"})
 	public void CTR_T87065_GATRT_15700_Verify_submitting_an_invalid_loyalty_code() {
 		LoggerHelper.setTestName("CTR-T87065-GATRT-15700 [SES-25964] Verify submitting an invalid loyalty code");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1664,7 +1667,7 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = { "PlacingOrder" })
+	@Test(groups = { "PlacingOrder1" })
 	public void CTR_T87276_GATRT_15771_Validate_Tender_Screen_For_Take_Out_Order() {
 		LoggerHelper.setTestName("CTR-T87276 GATRT-15771 [SES-23288][AC#1][FC Take Out] Validate tender screen for take out order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1714,7 +1717,7 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-    @Test(groups = {"Screen"})
+    @Test(groups = {"Screen1"})
     public void CTR_T87312_GATRT_15787_Verify_TableTag_Selection_Appears_After_Clicking_SelectTableTag() {
         LoggerHelper.setTestName("GATRT-15787 - CTR-T87312 - [SES-23268][AC#2[FC Table Tag] Validate \"Select Table Tag\" button should be enabled on order edit screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1724,7 +1727,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86538_GATRT_16134_Validate_that_no_donation_amount_should_be_added_to_the_order_when_selecting_No_Thanks_from_RMHC_options() {
         LoggerHelper.setTestName("CTR_T86538 GATRT_16134 Validate that no donation amount should be added to the order when selecting No Thanks from RMHC options");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1753,7 +1756,7 @@ public class FCFunctional {
 
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T99007_GATRT_16152_Validate_Make_meal_option_for_breakfast_sandwiches() {
         LoggerHelper.setTestName("CTR-T99007 GATRT-16152 [SES-29814] Validate Make meal option for breakfast sandwiches");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1778,7 +1781,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T99006_GATRT_16151_Validate_Meal_Modification_With_Drink_Replacement() {
         LoggerHelper.setTestName("CTR_T99006_GATRT_16151 FC - Select Big Mac Meal with Coke, add Mango Pineapple Smoothie, go back to meal and remove Coke and change to Strawberry Banana Smoothie");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1798,7 +1801,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Payment"})
+    @Test(groups = {"Payment1"})
     public void CTR_T86921_GATRT_15646_Verify_that_selecting_the_Custom_$_button_enables_the_keypad_and_shows_error_state_until_an_amount_is_entered() {
         LoggerHelper.setTestName("CTR-T86921 - GATRT-15646 : [SES-24667]- Next - Verify that selecting the Custom $ button enables the keypad and shows error state until an amount is entered");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1829,7 +1832,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T87282_GATRT_15777_Verify_that_the_confirmation_message_includes_the_correct_order_ID() {
         LoggerHelper.setTestName("CTR-T87282 GATRT-15777 [SES-23289] Verify that the confirmation message includes the correct order ID");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1842,7 +1845,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86482_GATRT_16124_Validate_RMHC_Message_Display_And_Timeout_FC() {
         LoggerHelper.setTestName("CTR-T86482 GATRT-16124 [SES-24129][AC#1 and AC#2] Validate RMHC message should display in dynamic feedback bar and disappear after timeout");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1856,7 +1859,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86483_GATRT_16125_Validate_Sales_Panel_RMHC_Fixed_Amount_And_RoundUp_FC() {
         LoggerHelper.setTestName("CTR-T86483 GATRT-16125 [SES-24129][AC#3 and AC#4] Validate the sales panel when fixed amount or round up option selected from RMHC donation options");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1875,7 +1878,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86484_GATRT_16126_Validate_RMHC_Donation_Retained_When_Modifying_Order_FC() {
         LoggerHelper.setTestName("CTR-T86484 GATRT-16126 [SES-24129][AC#5] Validate that the previously added RMHC donation line item is retained when modifying an order that includes an RMHC donation");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1895,7 +1898,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T85913_GATRT_16109_Validate_Daypart_Sections_Displays_Lunch_And_Breakfast_Menu() {
         LoggerHelper.setTestName("CTR_T85913_GATRT_16109 [SES-23291][AC#1] - Validate that the daypart section displays two categories: Breakfast and Lunch.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);

@@ -41,7 +41,7 @@ public class POSOperationsCA extends POSOperationsBase {
     public void initializeRefund() {
         gotoManagerMenu();
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.refund"))), "Refund Button");
-        managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
+        managerAuthentication("sesameUX.managerIDMsg", "sesameUX.managerPwdMsg");
         ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.refundMsg"))), "Refund Smart Reminder message not displayed correctly.");
     }
 
