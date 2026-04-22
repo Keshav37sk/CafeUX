@@ -20,6 +20,7 @@ import sesame_library.LaunchPageAction.PageLauncherFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import posOperations.SalesPanelInfo;
 
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
@@ -525,6 +526,7 @@ public class PaymentActionBase {
         totalValueOfOrder = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
         if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
             clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
+            launch.closeCashDrawer();
         } else {
             LoggerHelper.error("Unsupported Gift Certificate: " + giftCertificateValue);
         }
