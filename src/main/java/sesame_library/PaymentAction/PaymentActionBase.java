@@ -69,6 +69,7 @@ public class PaymentActionBase {
      * Assumes that the button is already visible and ready for interaction.
      */
     public void clickOnConfirmOrder() {
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on Confirm Order button");
     }
 
