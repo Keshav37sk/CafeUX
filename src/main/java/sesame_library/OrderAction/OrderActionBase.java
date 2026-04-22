@@ -1189,9 +1189,9 @@ public class OrderActionBase {
     }
 
     public void clickRemoveMealButton() {
-        commonUtils.waitForMilliseconds(3000);
+        commonUtils.waitForMilliseconds(3000); // Wait for 2 seconds to ensure the customization panel is fully loaded and the remove button is in an interactive state
+        // This prevents premature clicks before the UI completes rendering after item selection from order list
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Remove Meal Button clicked");
-        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authentication Message",
                 true, 0);
     }
