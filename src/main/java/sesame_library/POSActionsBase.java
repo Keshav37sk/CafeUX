@@ -827,6 +827,7 @@ public class POSActionsBase {
         extractRecallOrderInfo();
         try {
             // Try the property-based locator with order number first
+            commonUtils.waitForMilliseconds(3000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.continueToPaymentButtonWithOrderID", orderNum))), "Continue to Payment");
             LoggerHelper.info("Clicked on Continue to Payment button using parameterized locator with order number: " + orderNum);
         } catch (Exception e) {
