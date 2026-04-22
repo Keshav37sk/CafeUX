@@ -416,7 +416,7 @@ public class ScreenActionBase {
 
     // This method is to Edit the Order on Order Recall Screen
     public void selectModifyOrderDTOnOrderRecall() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButton"))), "Clicked on modify order");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), "Clicked on modify order");
         // ToDo - After clikcing on Edit Order button in Recall screen, first it will
         // display No orders then it will display the Recall screen. Hence added wait.
         // Need to remove wait from the below line
