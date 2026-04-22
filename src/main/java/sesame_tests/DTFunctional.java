@@ -1210,6 +1210,7 @@ public class DTFunctional {
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
         //page.navigateToOrderRecall();
+        page.closeCashDrawer();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$5");
         page.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
@@ -1319,6 +1320,7 @@ public class DTFunctional {
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
         //page.navigateToOrderRecall();
+        page.closeCashDrawer();
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$1");
         page.applyGiftCertificate("$1");
@@ -1658,6 +1660,7 @@ public class DTFunctional {
         page.validateSubmitOrderStatusOnPopup();
         page.launchURL("CS");
         //page.navigateToOrderRecall();
+        page.closeCashDrawer(); //For this flow after cash drawer close its continuepamentbutton is visible for flow
         page.selectContinueToPaymentDT();
         page.applyGiftCertificate("$5");
         page.applyGiftCertificate("$5");
