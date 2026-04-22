@@ -836,7 +836,7 @@ public class POSActionsBase {
         }
         closeCashDrawer();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
-                0);
+                1000);
     }
 
     /*
@@ -4252,6 +4252,7 @@ public class POSActionsBase {
     // @param giftCertificateValue, The readable value of the gift certificate
     // (e.g., "$1", "$5").
     public void applyGiftCertificate(String giftCertificateValue) {
+        commonUtils.waitForMilliseconds(1000);
         totalValueOfOrder = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
         if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
             clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
@@ -4517,7 +4518,7 @@ public class POSActionsBase {
     }
 
     public void validateAutoSubmittedOrderExceedingValue() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "Order submission message has been displayed on the screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "Order submission message has been displayed on the screen", true, 1000);
     }
 
     /**
