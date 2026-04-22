@@ -1223,7 +1223,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T102496_GATRT_16185_Validate_Missing_Item_not_Duplicated() {
         LoggerHelper.setTestName("CTR-T102496 - GATRT-16185 [SES-30173]FC Order: Validate missing item is not duplicated");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1382,7 +1382,7 @@ public class FCFunctional {
         page.validatePreviousOrderDiscountInfo("Employee Meal");
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T100427_Validate_Single_Sandwich_Addition_From_Sandwiches_Group() {
         LoggerHelper.setTestName("CTR-T100427 - [SES-30176],GATRT-16179 - Deluxe Crispy Sandwich and Double Bacon Quarter Pounder added as single sandwich");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1398,7 +1398,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T100434_GATRT_16180_Meal_Select_Drink_Options_Test() {
         LoggerHelper.setTestName("CTR-T100434 ,GATRT-16180 - When select meal, after clicking 'Select Drink' should render all options available of drinks, not customization page");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1418,7 +1418,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T100091_GATRT_16172_FC_Order_Validate_Quantity_Increase_On_The_Stepper() {
         LoggerHelper.setTestName("CTR-T100091 - GATRT-16172 [SES-30173] FC Order: Validate quantity increase on the stepper");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1604,7 +1604,7 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T99042_GATRT_16154_Validate_Meal_Drinks_Size_Options() {
         LoggerHelper.setTestName("[SES-29818]- GATRT-16154 Next - Validate if meal's drinks is showing all size options available in the meal");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1667,7 +1667,7 @@ public class FCFunctional {
 		page.navigateToOrderTakingFC();
 	}
 
-	@Test(groups = { "PlacingOrder" })
+	@Test(groups = { "PlacingOrder1" })
 	public void CTR_T87276_GATRT_15771_Validate_Tender_Screen_For_Take_Out_Order() {
 		LoggerHelper.setTestName("CTR-T87276 GATRT-15771 [SES-23288][AC#1][FC Take Out] Validate tender screen for take out order");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1727,7 +1727,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86538_GATRT_16134_Validate_that_no_donation_amount_should_be_added_to_the_order_when_selecting_No_Thanks_from_RMHC_options() {
         LoggerHelper.setTestName("CTR_T86538 GATRT_16134 Validate that no donation amount should be added to the order when selecting No Thanks from RMHC options");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1756,7 +1756,7 @@ public class FCFunctional {
 
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T99007_GATRT_16152_Validate_Make_meal_option_for_breakfast_sandwiches() {
         LoggerHelper.setTestName("CTR-T99007 GATRT-16152 [SES-29814] Validate Make meal option for breakfast sandwiches");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1781,7 +1781,7 @@ public class FCFunctional {
         page.payWithExactCash();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T99006_GATRT_16151_Validate_Meal_Modification_With_Drink_Replacement() {
         LoggerHelper.setTestName("CTR_T99006_GATRT_16151 FC - Select Big Mac Meal with Coke, add Mango Pineapple Smoothie, go back to meal and remove Coke and change to Strawberry Banana Smoothie");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1832,7 +1832,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T87282_GATRT_15777_Verify_that_the_confirmation_message_includes_the_correct_order_ID() {
         LoggerHelper.setTestName("CTR-T87282 GATRT-15777 [SES-23289] Verify that the confirmation message includes the correct order ID");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1845,7 +1845,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86482_GATRT_16124_Validate_RMHC_Message_Display_And_Timeout_FC() {
         LoggerHelper.setTestName("CTR-T86482 GATRT-16124 [SES-24129][AC#1 and AC#2] Validate RMHC message should display in dynamic feedback bar and disappear after timeout");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1859,7 +1859,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86483_GATRT_16125_Validate_Sales_Panel_RMHC_Fixed_Amount_And_RoundUp_FC() {
         LoggerHelper.setTestName("CTR-T86483 GATRT-16125 [SES-24129][AC#3 and AC#4] Validate the sales panel when fixed amount or round up option selected from RMHC donation options");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1878,7 +1878,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = { "PlacingOrder" })
+    @Test(groups = { "PlacingOrder1" })
     public void CTR_T86484_GATRT_16126_Validate_RMHC_Donation_Retained_When_Modifying_Order_FC() {
         LoggerHelper.setTestName("CTR-T86484 GATRT-16126 [SES-24129][AC#5] Validate that the previously added RMHC donation line item is retained when modifying an order that includes an RMHC donation");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1898,7 +1898,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"PlacingOrder"})
+    @Test(groups = {"PlacingOrder1"})
     public void CTR_T85913_GATRT_16109_Validate_Daypart_Sections_Displays_Lunch_And_Breakfast_Menu() {
         LoggerHelper.setTestName("CTR_T85913_GATRT_16109 [SES-23291][AC#1] - Validate that the daypart section displays two categories: Breakfast and Lunch.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
