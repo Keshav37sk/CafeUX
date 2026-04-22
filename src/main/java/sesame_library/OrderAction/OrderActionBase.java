@@ -1189,7 +1189,9 @@ public class OrderActionBase {
     }
 
     public void clickRemoveMealButton() {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Remove Meal Button clicked");
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authentication Message",
                 true, 0);
     }
