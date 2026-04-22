@@ -353,14 +353,13 @@ public class PaymentActionBase {
      * Validates the presence of the "TakeOut" tab and clicks it to proceed with takeout selection.
      */
     public void selectTakeout() {
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
-//        if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
-//            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on EatIn Button");
-//            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
-//                    "Confirm Continue to payment button is visible ", true, 0);
-//        } else if (page.getByLocator(prop.getProperty("sesameUX.TakeOut")).isVisible()) {
-//            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-//        }
+        //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
+        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+            page.reload();
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
+        }
     }
 
     /**
@@ -774,10 +773,15 @@ public class PaymentActionBase {
      * 5. Validates that the "Add Items" button is displayed and disabled on the sales panel.
      */
     public void validateSalesPanelOnceFulfilmentSelected() {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         commonUtils.waitForMilliseconds(3000);
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "background-color", "rgb(41, 41, 41)"),
                 "Validate Take out button highlighted on sales panel");
+        //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
+        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+            page.reload();
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
+        }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelTimerIcon"))),
                 "Validate Timer Icon displayed on sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelChangeFulfillmentTypeHeading"))),
