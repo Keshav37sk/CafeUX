@@ -199,7 +199,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Payment"},priority = -3)
+    @Test(groups = {"Payment"})
     public void CTR_T86981_GATRT_15659_DT_Coupon_D() {
         LoggerHelper.setTestName("CTR-T86981-GATRT-15659-[SES-24606] - Next - POS DT - Validate Coupon D");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1180,7 +1180,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Payment"},priority = -3)
+    @Test(groups = {"Payment"})
     public void CTR_T86972_GATRT_15656_Validate_Gift_Certificate_Compatible_With_Other_Discount() {
         LoggerHelper.setTestName("CTR-T86972 - GATRT-15656 : [SES-24566][DT Order] Validate that Gift Certificate is compatible with other discounts");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1200,7 +1200,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Payment"}, priority = -2)
+    @Test(groups = {"Payment"})
     public void CTR_T86971_GATRT_15655_Validate_Gift_Certificate_Removed_Modifying_Order() {
         LoggerHelper.setTestName("CTR-T86971 - GATRT-15655 : [SES-24566][DT Order]-Validate that Gift Certificate is removed after modifying order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1260,7 +1260,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Payment"},priority = -1 )
+    @Test(groups = {"Payment"})
     public void CTR_T86967_GATRT_15651_DT_Validate_that_crew_is_able_to_apply_$5_Gift_Certificate_successfully() {
         LoggerHelper.setTestName("CTR_T86967 GATRT-15651 [SES-24566][AC#2][DT Order]-Validate that crew is able to apply $5 Gift Certificate successfully");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -1308,7 +1308,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Payment"},priority = -1)
+    @Test(groups = {"Payment"})
     public void CTR_T86968_GATRT_15652_DT_Validate_that_crew_is_able_to_apply_multiple_Gift_Certificates_successfully() {
         LoggerHelper.setTestName(
                 "CTR_T86968 GATRT-15652 [SES-24566][AC#3][DT Order]-Validate that crew should be able to apply multiple Gift Certificates successfully");
@@ -1648,7 +1648,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(groups = {"Payment"}, priority = -2)
+    @Test(groups = {"Payment"})
     public void CTR_T86969_GATRT_15653_DT_Verify_that_if_a_Gift_Certificate_exceeds_the_subtotal_or_due_amount_the_system_returns_the_correct_change() {
         LoggerHelper.setTestName(
                 "CTR_T86969 GATRT-15653 [SES-24566][AC#4 ,AC#5][DT Order]-Validate that when the crew applies a Gift Certificate that exceeds the subtotal or due amount, the system correctly returns change based on the tender type and rounds the change to the nearest valid amount.");
