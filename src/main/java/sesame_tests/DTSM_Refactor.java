@@ -196,7 +196,7 @@ public class DTSM_Refactor extends BaseTest {
 		launch.launchURL("OT");
 		navigate.selectLane("Lane 1");
 		order.selectProduct("Big Mac");
-		voidItem.clickRemoveItemButton();
+       order.clickRemoveItemAndValidateMessage();
 		payment.confirmAndSubmitOrder(false);
 		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
