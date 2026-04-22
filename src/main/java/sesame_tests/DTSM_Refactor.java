@@ -71,7 +71,7 @@ public class DTSM_Refactor extends BaseTest {
 		navigate.selectLane("Lane 1");
 		order.selectProduct("Big Mac");
 		order.clickMakeAMeal();
-		order.selectDrinkForMeal("Coke");
+		order.selectCoke();
 		payment.confirmAndSubmitOrder(false);
 		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -179,9 +179,9 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100471 GATRT-15363 McCafe With Without Customization");
 		launch.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.selectProduct("Premium Roast Coffee", "McCafe");
+		order.selectProduct("Premium Roast Coffee", "McCafé");
 		customization.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
-		order.selectProduct("Decaf Cafe", "McCafe");
+		order.selectProduct("Decaf Coffee", "McCafé");
 		payment.confirmAndSubmitOrder(false);
 		launch.launchURL("CS");
 		//page.navigateToOrderRecall();
