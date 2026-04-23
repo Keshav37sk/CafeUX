@@ -1217,15 +1217,11 @@ public class OrderActionBase {
         String message = "The order must contain at least 1 item. Please add another item before removing this one.";
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Clicked on Remove Item");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(message)), "Confirm order must contain at least 1 item Message displayed", true,
-                0);
+                2000);
     }
     public void selectBigMac() {
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.bigMac"))), "Clicked on Big Mac");
+        commonUtils.waitForMilliseconds(1000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))), "Clicked on Big Mac");
     }
 
     public void selectCoke() {

@@ -110,7 +110,7 @@ public class FCSM_Refactor extends BaseTest {
 		payment.selectTakeout();
         order.selectProduct("Big Mac");
         order.clickMakeAMeal();
-        order.selectValidDrinkForMeal("Coke");
+        order.selectCoke();
         payment.selectContinueToPaymentFC(false);
 		payment.payWithExactCash();
 		navigate.navigateToOrderTakingFC();
