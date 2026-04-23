@@ -275,11 +275,7 @@ public class POSActionsBase {
         LoggerHelper.info("Clearing orders from " + node);
 
         if (node.equalsIgnoreCase("OT")) {
-            // If lane is already selected
-            if(page.getByLocator(prop.getProperty("sesameUX.DTSalesPanelAddItemsButton")).isVisible()) {
-                launchURL(node);
-            }
-            if (page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder")).isVisible()) {
+            if (!page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrderDisabled")).isVisible()) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
             }
             commonUtils.waitForMilliseconds(3000);
@@ -288,7 +284,11 @@ public class POSActionsBase {
             }
             // Check if it's in the product selection stage
             launchURL(node);
-            selectLane("Lane 1");
+            //selectLane("Lane 1");
+
+            if (page.getByLocator(prop.getProperty("sesameUX.lane1NotSelected")).isVisible()) {
+                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Clicked on lane 1", 3000);
+            }
             //MobileOrders
             clickMyMMenuButton();
             if (page.getByLocator(prop.getProperty("sesameUX.noMobileOrdersFound")).isVisible()) {
@@ -342,12 +342,14 @@ public class POSActionsBase {
             if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
                 if (page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) {
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                    //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
                 }
-                if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon")).isVisible() || page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
-                    resetFulfilmentChannelIfSelectedAny();
+                commonUtils.waitForMilliseconds(2000);
+                if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+//                    resetFulfilmentChannelIfSelectedAny();
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on Eat In Reset button");
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                    //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
                 }
                 // if continue to payment button is visible click on it
                 if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), 2000)) {
@@ -901,6 +903,7 @@ public class POSActionsBase {
      */
     public void voidItem(String productName) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "void/Remove Item button");
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
                 "Selected " + productName + " From Order Item List");
         ActionHelper.waitForSpecifiedVisibility(
