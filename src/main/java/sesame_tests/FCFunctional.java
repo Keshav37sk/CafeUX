@@ -78,7 +78,7 @@ public class FCFunctional {
         page.navigateToOrderTakingFC();
     }
 
-    @Test(timeOut = 300000, groups = {"Customization"}, priority  =999)
+    @Test(timeOut = 300000, groups = {"Customization"}, priority = 999)
     public void CTR_T87605_GATRT_15807_FC_RemoveProduct_Validate_CustomizationScreen_SalesPanel() {
         LoggerHelper
                 .setTestName("CTR-T87605_GATRT-15807_Validate removing an item from sales panel updates the customization screen and sales panel correctly");
