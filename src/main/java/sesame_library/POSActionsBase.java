@@ -2551,7 +2551,7 @@ public class POSActionsBase {
         // Validate Smart reminder message is visible on the choice popup
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choicePopupMsg"))),
-                "Choice suggestion popup is visible", true, 0);
+                "Choice suggestion popup is visible", true, 1000);
 
         // Get all available sauce options
         Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
