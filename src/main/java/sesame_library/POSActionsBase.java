@@ -718,6 +718,7 @@ public class POSActionsBase {
         //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
         if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
             page.reload();
+            commonUtils.waitForMilliseconds(2000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         }
     }
@@ -763,6 +764,7 @@ public class POSActionsBase {
     // other sales panel then we can move this method to
     // common sales panel class and reuse the code.
     public void selectMultiOrder() {
+        commonUtils.waitForMilliseconds(3000);
         if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
             commonUtils.waitForMilliseconds(3000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))), "Clicked on multi-order button");
@@ -3411,7 +3413,8 @@ public class POSActionsBase {
             buttonLocator = prop.getProperty("sesameUX.wellDoneButton");
         }
 
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonLocator)), "Ask Me button is visible", 3000);
+        commonUtils.waitForMilliseconds(2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(buttonLocator)), "Ask Me button is visible");
         // Validation : Verify the option appears in Sales Panel under the product
         LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName);
         ActionHelper.waitForSpecifiedVisibility(
@@ -4411,6 +4414,7 @@ public class POSActionsBase {
             LoggerHelper.error("No drink options found");
         }
         // To select first drink choice
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ");
     }
 
@@ -6163,7 +6167,9 @@ public class POSActionsBase {
 
     public void selectHappyMealFountainDrink(String drinkName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Confirm 'Choose your drink' button is present for Happy Meal drink selection", true, 0);
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Choose your drink button");
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))), "Selected Happy Meal fountain drink: " + drinkName);
     }
 
