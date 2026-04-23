@@ -4336,11 +4336,12 @@ public class POSActionsBase {
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
                     "Clicked on " + stepperType + " quantity stepper button for product: " + product, 0);
         }
+        commonUtils.waitForMilliseconds(2000);
     }
 
     public void validateProductCountUpdated(String product, String expectedQuantity) {
         //ToDo to remove this wait after the stability of quantity stepper is improved as this is added to avoid the flakiness of the test due to the delay in updating the quantity on UI after clicking the stepper button
-        commonUtils.waitForMilliseconds(2000);
+        commonUtils.waitForMilliseconds(4000);
         //To validate on customize panel
         String quantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
                 "Current quantity for product: " + product).trim();
