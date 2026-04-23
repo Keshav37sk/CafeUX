@@ -394,7 +394,7 @@ public class POSActionsBase {
      */
     public void continueToPaymentAndConfirm(boolean enableRMHC) {
         String zeroTotal = "Total: $0.00";
-
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
                 0);
