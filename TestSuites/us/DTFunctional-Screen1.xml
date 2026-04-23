@@ -6,7 +6,7 @@
 	<test name="DT Screen Validation">
 		<groups>
 			<run>
-				<include name="ScreenBatch2" />
+				<include name="Screen1" />
 			</run>
 		</groups>
 		<classes>
