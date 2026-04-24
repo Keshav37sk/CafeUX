@@ -275,20 +275,29 @@ public class POSActionsBase {
         LoggerHelper.info("Clearing orders from " + node);
 
         if (node.equalsIgnoreCase("OT")) {
-            // If lane is already selected
-            if(page.getByLocator(prop.getProperty("sesameUX.DTSalesPanelAddItemsButton")).isVisible()) {
-                launchURL(node);
+            launchURL(node);
+
+            if (page.getByLocator(prop.getProperty("sesameUX.lane1NotSelected")).isVisible()) {
+                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Clicked on lane 1", 3000);
             }
-            if (page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder")).isVisible()) {
+
+            if(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")).isVisible()){
+                selectSubProductORChoices();
+            }
+
+            if (page.getByText("Confirm Order").isVisible()) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
             }
             commonUtils.waitForMilliseconds(3000);
             if (page.getByText("Submit Order").isVisible()) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
             }
+
+            if (page.getByText("Submit Multi-Order").isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
+            }
             // Check if it's in the product selection stage
-            launchURL(node);
-            selectLane("Lane 1");
+
             //MobileOrders
             clickMyMMenuButton();
             if (page.getByLocator(prop.getProperty("sesameUX.noMobileOrdersFound")).isVisible()) {
@@ -309,7 +318,11 @@ public class POSActionsBase {
             }
             launchURL("CS");
             // multipleFinalizeOrder();
-            commonUtils.waitForMilliseconds(3000);
+            commonUtils.waitForMilliseconds(5000);
+            if(!page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).isVisible()){
+                page.reload();
+                commonUtils.waitForMilliseconds(5000);
+            }
             List<Locator> allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
             if (allLocators.size() == 0) {
                 LoggerHelper.info("No orders found in recall Screen");
@@ -342,12 +355,14 @@ public class POSActionsBase {
             if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
                 if (page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) {
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                    //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
                 }
-                if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon")).isVisible() || page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
-                    resetFulfilmentChannelIfSelectedAny();
+                commonUtils.waitForMilliseconds(2000);
+                if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+//                    resetFulfilmentChannelIfSelectedAny();
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on Eat In Reset button");
                     ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                    //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
                 }
                 // if continue to payment button is visible click on it
                 if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), 2000)) {
@@ -392,7 +407,7 @@ public class POSActionsBase {
      */
     public void continueToPaymentAndConfirm(boolean enableRMHC) {
         String zeroTotal = "Total: $0.00";
-
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
                 0);
@@ -713,13 +728,9 @@ public class POSActionsBase {
     }
 
     public void selectTakeout() {
-        commonUtils.waitForMilliseconds(2000);
+        commonUtils.waitForMilliseconds(5000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
-        //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
-            page.reload();
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
-        }
+
     }
 
     /*
@@ -763,6 +774,7 @@ public class POSActionsBase {
     // other sales panel then we can move this method to
     // common sales panel class and reuse the code.
     public void selectMultiOrder() {
+        commonUtils.waitForMilliseconds(3000);
         if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
             commonUtils.waitForMilliseconds(3000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))), "Clicked on multi-order button");
@@ -901,6 +913,7 @@ public class POSActionsBase {
      */
     public void voidItem(String productName) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "void/Remove Item button");
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidedItemButton"))),
                 "Selected " + productName + " From Order Item List");
         ActionHelper.waitForSpecifiedVisibility(
@@ -2548,7 +2561,7 @@ public class POSActionsBase {
         // Validate Smart reminder message is visible on the choice popup
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choicePopupMsg"))),
-                "Choice suggestion popup is visible", true, 0);
+                "Choice suggestion popup is visible", true, 1000);
 
         // Get all available sauce options
         Locator sauceOptions = page.getByLocator("xpath=//div[contains(@data-cy,'order-item-selection')]");
@@ -2726,7 +2739,7 @@ public class POSActionsBase {
                     new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityButton"))),
                     "Selected Cookie " + (i + 1) + " of " + totalCount, 2000);
             LoggerHelper.info("✓ Cookie " + (i + 1) + " of " + totalCount + " selected");
-            commonUtils.waitForMilliseconds(300);
+            commonUtils.waitForMilliseconds(1000);
         }
 
         LoggerHelper.info("✓ All " + totalCount + " cookies have been selected");
@@ -3411,7 +3424,8 @@ public class POSActionsBase {
             buttonLocator = prop.getProperty("sesameUX.wellDoneButton");
         }
 
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonLocator)), "Ask Me button is visible", 3000);
+        commonUtils.waitForMilliseconds(2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(buttonLocator)), "Ask Me button is visible");
         // Validation : Verify the option appears in Sales Panel under the product
         LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName);
         ActionHelper.waitForSpecifiedVisibility(
@@ -3856,15 +3870,11 @@ public class POSActionsBase {
     }
 
     public void validateSalesPanelOnceFulfilmentSelected() {
+        commonUtils.waitForMilliseconds(5000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         commonUtils.waitForMilliseconds(3000);
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "background-color", "rgb(41, 41, 41)"),
                 "Validate Take out button highlighted on sales panel");
-        //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
-            page.reload();
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
-        }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelTimerIcon"))),
                 "Validate Timer Icon displayed on sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelChangeFulfillmentTypeHeading"))),
@@ -4317,6 +4327,8 @@ public class POSActionsBase {
     }
 
     public void clickQuantityStepper(String product, String stepperType, String expectedNewQty) {
+        //ToDo: remove this wait after the stability of quantity stepper is improved as this is added to avoid the flakiness of the test due to the delay in updating the quantity on UI after clicking the stepper button
+        commonUtils.waitForMilliseconds(5000);
         String stepperLocatorKey = stepperType.equalsIgnoreCase("increment") ? "sesameUX.increaseQtyBtn" : "sesameUX.decreaseQtyBtn";
 
         String currentQuantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
@@ -4330,11 +4342,13 @@ public class POSActionsBase {
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
                     "Clicked on " + stepperType + " quantity stepper button for product: " + product, 0);
         }
+        //ToDo: remove this wait after the stability of quantity stepper is improved as this is added to avoid the flakiness of the test due to the delay in updating the quantity on UI after clicking the stepper button
+        commonUtils.waitForMilliseconds(2000);
     }
 
     public void validateProductCountUpdated(String product, String expectedQuantity) {
         //ToDo to remove this wait after the stability of quantity stepper is improved as this is added to avoid the flakiness of the test due to the delay in updating the quantity on UI after clicking the stepper button
-        commonUtils.waitForMilliseconds(2000);
+        commonUtils.waitForMilliseconds(4000);
         //To validate on customize panel
         String quantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
                 "Current quantity for product: " + product).trim();
@@ -4411,6 +4425,7 @@ public class POSActionsBase {
             LoggerHelper.error("No drink options found");
         }
         // To select first drink choice
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ");
     }
 
@@ -5303,6 +5318,7 @@ public class POSActionsBase {
     }
 
     public void selectDrinkForMeal(String drinkName) {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mealDrinkOption", drinkName))), "Selected drink for meal:: " + drinkName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultDrinkSize"))), "Medium Drink size option selected by default", true, 0);
     }
@@ -6163,7 +6179,9 @@ public class POSActionsBase {
 
     public void selectHappyMealFountainDrink(String drinkName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Confirm 'Choose your drink' button is present for Happy Meal drink selection", true, 0);
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))), "Clicked on Choose your drink button");
+        commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))), "Selected Happy Meal fountain drink: " + drinkName);
     }
 

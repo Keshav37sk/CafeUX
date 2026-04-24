@@ -96,7 +96,7 @@ public class FCSM_Refactor extends BaseTest {
         order.selectDaypart("Breakfast");
         order.selectProduct("Egg McMuffin", "Sandwiches");
 		order.clickAddAndSelectButter();
-        order.selectProduct("Sausage McMuffin with Egg", "Sandwiches");
+        order.selectProduct("Sausage McMuffin", "Sandwiches");
 		payment.eatInOrder("10");
 		payment.payWithExactCash();
 		navigate.navigateToOrderTakingFC();
@@ -110,7 +110,7 @@ public class FCSM_Refactor extends BaseTest {
 		payment.selectTakeout();
         order.selectProduct("Big Mac");
         order.clickMakeAMeal();
-        order.selectValidDrinkForMeal("Coke");
+        order.selectCoke();
         payment.selectContinueToPaymentFC(false);
 		payment.payWithExactCash();
 		navigate.navigateToOrderTakingFC();
