@@ -2978,7 +2978,7 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectDaypart("Breakfast");
-        page.validateGrayedOutProduct("Sausage McMuffin");
+        page.validateGrayedOutProduct("Sausage McMuffin with Egg");
         page.selectDaypart("Lunch");
         page.selectProduct("Big Mac", "Sandwiches");
         page.confirmAndSubmitOrder(false);

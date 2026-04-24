@@ -4323,6 +4323,8 @@ public class POSActionsBase {
     }
 
     public void clickQuantityStepper(String product, String stepperType, String expectedNewQty) {
+        //ToDo: remove this wait after the stability of quantity stepper is improved as this is added to avoid the flakiness of the test due to the delay in updating the quantity on UI after clicking the stepper button
+        commonUtils.waitForMilliseconds(5000);
         String stepperLocatorKey = stepperType.equalsIgnoreCase("increment") ? "sesameUX.increaseQtyBtn" : "sesameUX.decreaseQtyBtn";
 
         String currentQuantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
@@ -4336,6 +4338,7 @@ public class POSActionsBase {
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
                     "Clicked on " + stepperType + " quantity stepper button for product: " + product, 0);
         }
+        //ToDo: remove this wait after the stability of quantity stepper is improved as this is added to avoid the flakiness of the test due to the delay in updating the quantity on UI after clicking the stepper button
         commonUtils.waitForMilliseconds(2000);
     }
 
