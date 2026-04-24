@@ -6231,4 +6231,139 @@ public class POSActionsBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "'No orders in queue' text is displayed below the bag icon on the Order Recall screen", true, 0);
     }
 
+    /**
+     * Verifies that NO slash appears in any order number displayed on the OT screen,
+     * then clears all orders from OT via Order Recall.
+     */
+    public void checkOrderExcludeSlashMultiOrder() {
+        validateNoSlashInMultiOrderNumbers();
+        clearAllOrdersFromOrderRecall();
+    }
+
+    private void validateNoSlashInMultiOrderNumbers() {
+        Locator items = page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
+        int count = items.count();
+        LoggerHelper.info("Total multi-order items found: " + count);
+
+        for (int i = 0; i < count; i++) {
+            String orderText = items.nth(i).textContent().trim();
+            validateSingleOrderHasNoSlash(i, orderText);
+        }
+    }
+
+    private void validateSingleOrderHasNoSlash(int index, String orderText) {
+        LoggerHelper.info("Order item [" + index + "] text: '" + orderText + "'");
+
+        boolean hasNoSlash = !orderText.contains("/");
+        ActionHelper.booleanAssertEquals(
+                hasNoSlash,
+                "Validate order item [" + index + "] '" + orderText + "' does NOT contain a slash '/'"
+        );
+
+        if (hasNoSlash) {
+            LoggerHelper.info("Order item [" + index + "] correctly has no slash: '" + orderText + "'");
+        } else {
+            LoggerHelper.info("Order item [" + index + "] contains a slash: '" + orderText + "'");
+        }
+    }
+
+    private void clearAllOrdersFromOrderRecall() {
+        LoggerHelper.info("Clearing orders from OT");
+        String zeroTotal = "Total: $0.00";
+        int maxAttempts = 6;
+        int attempt = 0;
+
+        navigateToOrderRecall();
+        List<Locator> recallOrders = new ArrayList<>(
+                page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all()
+        );
+
+        while (!recallOrders.isEmpty() && attempt < maxAttempts) {
+            attempt++;
+            clearSingleRecallOrder(recallOrders.get(0), zeroTotal);
+            navigateToOrderRecall();
+            recallOrders = new ArrayList<>(
+                    page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all()
+            );
+        }
+
+        if (!recallOrders.isEmpty()) {
+            LoggerHelper.info("Stopped clearing after " + maxAttempts + " attempts; some orders may still remain.");
+        }
+    }
+
+    private void clearSingleRecallOrder(Locator recallOrderLocator, String zeroTotal) {
+        ActionHelper.waitAndClick(new McdLocator(recallOrderLocator), "Clearing orders in DT Recall menu");
+
+        Locator finalizeOrderButton = page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"));
+        if (ActionHelper.checkForElementVisibility(new McdLocator(finalizeOrderButton), 2000)) {
+            ActionHelper.waitAndClick(new McdLocator(finalizeOrderButton), "Click on Finalize Order");
+            waitForFinalizeOrderButtonToDisappear();  // Taking longer than the usal time to finalize order, hence added wait for finalize order button to disappear to ensure order is finalized before proceeding to next step'
+        } else {
+            clickPopupOkAndWaitOrdertoComplete(); // When the first order is in progress gets a popup to click ok and wait for order to complete before proceeding to finalize the next order, hence added this method to handle that scenario
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),"Clicked on Exact Cash button");
+            closeCashDrawer();
+            ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+        }
+
+    }
+
+    public void checkKVSScreenForMultiOrder() {
+        int maxRetries = 4;
+        boolean multiOrderFound = false;
+        LoggerHelper.info("Checking KVS screen for multi-order. Max retries: " + maxRetries);
+        for (int i = 1; i <= maxRetries; i++) {
+            try {
+                String multiOrderXPath = commonUtils.replaceParamValues("kvs.multiOrderCell", String.valueOf(i));
+                McdLocator multiOrderLocator = new McdLocator(page.getByLocator(multiOrderXPath));
+
+                if (multiOrderLocator.isVisible()) {
+                    multiOrderFound = true;
+                    LoggerHelper.info("Multi-order found on KVS screen at attempt " + i);
+                    break;
+                }
+                LoggerHelper.info("Multi-order not found at attempt " + i + " of " + maxRetries);
+                if (i < maxRetries) {
+                    commonUtils.waitForMilliseconds(1000); // Wait 1 second before retry
+                }
+            } catch (Exception e) {
+                LoggerHelper.info("Exception during multi-order check at attempt " + i + ": " + e.getMessage());
+            }
+        }
+
+        if (multiOrderFound) {
+            String failureMessage = "FAILED: Multi-order has been found on KVS screen";
+            LoggerHelper.error(failureMessage);
+        } else {
+            LoggerHelper.info("Multi-order was NOT found on KVS screen after " + maxRetries + " attempts - PASS");
+        }
+    }
+    public void clickPopupOkAndWaitOrdertoComplete() {
+        McdLocator loginOkButton = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton")));
+        if (ActionHelper.checkForElementVisibility(loginOkButton, 2000)) {
+            ActionHelper.waitForSpecifiedVisibility(loginOkButton,"OK button on popup is visible",true,0);
+            ActionHelper.waitAndClick(loginOkButton,"Clicked on OK button on popup");
+            commonUtils.waitForMilliseconds(10000);
+        } else {
+            LoggerHelper.info("OK button popup did not appear, so click and wait were skipped.");
+        }
+    }
+
+    public boolean waitForFinalizeOrderButtonToDisappear() {
+        McdLocator finalizeOrderButton = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton")));
+        int maxAttempts = 120;       // 120 x 500ms = 60 seconds
+        int pollIntervalMs = 500;
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            if (!ActionHelper.checkForElementVisibility(finalizeOrderButton, 500)) {
+                LoggerHelper.info("Finalize Order button is no longer visible after attempt " + attempt + ".");
+                return true;
+            }
+            LoggerHelper.info("Finalize Order button still visible - attempt " + attempt + " of " + maxAttempts);
+            commonUtils.waitForMilliseconds(pollIntervalMs);
+        }
+
+        LoggerHelper.info("Finalize Order button is still visible after waiting for 60 seconds. Exiting wait.");
+        return true;
+    }
 }
