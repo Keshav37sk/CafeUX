@@ -116,7 +116,7 @@ public class FCSmoke {
 		page.selectBreakfastMenu();
 		page.selectEggMcMuffin();
 		page.clickAddAndSelectButter();
-		page.selectSausageMcMuffinWithEgg();
+		page.selectSausageMcMuffin();
 		page.eatInOrder("10");
 		page.payWithExactCash();
 		page.navigateToOrderTakingFC();
