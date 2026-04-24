@@ -275,20 +275,29 @@ public class POSActionsBase {
         LoggerHelper.info("Clearing orders from " + node);
 
         if (node.equalsIgnoreCase("OT")) {
-            if (!page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrderDisabled")).isVisible()) {
+            launchURL(node);
+
+            if (page.getByLocator(prop.getProperty("sesameUX.lane1NotSelected")).isVisible()) {
+                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Clicked on lane 1", 3000);
+            }
+
+            if(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")).isVisible()){
+                selectSubProductORChoices();
+            }
+
+            if (page.getByText("Confirm Order").isVisible()) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
             }
             commonUtils.waitForMilliseconds(3000);
             if (page.getByText("Submit Order").isVisible()) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
             }
-            // Check if it's in the product selection stage
-            launchURL(node);
-            //selectLane("Lane 1");
 
-            if (page.getByLocator(prop.getProperty("sesameUX.lane1NotSelected")).isVisible()) {
-                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Clicked on lane 1", 3000);
+            if (page.getByText("Submit Multi-Order").isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
             }
+            // Check if it's in the product selection stage
+
             //MobileOrders
             clickMyMMenuButton();
             if (page.getByLocator(prop.getProperty("sesameUX.noMobileOrdersFound")).isVisible()) {
@@ -309,7 +318,11 @@ public class POSActionsBase {
             }
             launchURL("CS");
             // multipleFinalizeOrder();
-            commonUtils.waitForMilliseconds(3000);
+            commonUtils.waitForMilliseconds(5000);
+            if(!page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).isVisible()){
+                page.reload();
+                commonUtils.waitForMilliseconds(5000);
+            }
             List<Locator> allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
             if (allLocators.size() == 0) {
                 LoggerHelper.info("No orders found in recall Screen");
@@ -2726,7 +2739,7 @@ public class POSActionsBase {
                     new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQuantityButton"))),
                     "Selected Cookie " + (i + 1) + " of " + totalCount, 2000);
             LoggerHelper.info("✓ Cookie " + (i + 1) + " of " + totalCount + " selected");
-            commonUtils.waitForMilliseconds(300);
+            commonUtils.waitForMilliseconds(1000);
         }
 
         LoggerHelper.info("✓ All " + totalCount + " cookies have been selected");
@@ -5305,6 +5318,7 @@ public class POSActionsBase {
     }
 
     public void selectDrinkForMeal(String drinkName) {
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mealDrinkOption", drinkName))), "Selected drink for meal:: " + drinkName);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultDrinkSize"))), "Medium Drink size option selected by default", true, 0);
     }
