@@ -3415,4 +3415,25 @@ public class DTFunctional {
         page.navigateToOrderRecall();
         page.validateNoOrdersOnOrderRecallScreen();
     }
+
+    @Test(groups = {"screen"})
+    public void  CTR_T99010_GATRT_15812_Validate_Orders_should_not_be_showing_as_multiorder_unless_multi_order_button_is_selected_If_first_order_is_DT_mobile_order() {
+        LoggerHelper.setTestName("CTR-T99010 GATRT_15812 [SES-28290][IssueCoverage]Validate Orders should not be showing as multiorder unless multi order button is selected If first order is DT mobile order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");         // Placing Mobile Order #1
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+        page.submitMobileOrderAndValidate();
+        page.selectLane("Lane 1");       // Placing regular order #2
+        page.selectProduct("13 Cookie Tote");
+        page.confirmAndSubmitOrder(false);
+        page.selectLane("Lane 1");         // Placing regular order #3
+        page.selectProduct("Hot Fudge Sundae", "Sweets");
+        page.confirmAndSubmitOrder(false);
+        page.launchURL("CS");       // recall orders on CS and validate orders on Recall screen and KVS
+        page.checkOrderExcludeSlashMultiOrder();
+        page.kvsValidateGeneralInformation("OT", "DTP", "Stored");
+        page.checkKVSScreenForMultiOrder();
+    }
 }
