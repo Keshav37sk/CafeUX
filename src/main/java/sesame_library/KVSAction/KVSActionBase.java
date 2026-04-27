@@ -346,16 +346,12 @@ public class KVSActionBase {
         LoggerHelper.info(" Lunch KVS ---- " + monitorName);
         String kvsID = resolveKvsId(monitorName, nodeName);
         LoggerHelper.info("KVS ID: " + kvsID);
-        // Try to get panelInfo from TestSessionData first (shared from PaymentBase)
-        panelInfo = TestSessionData.getInstance().getSalesPanelInfo();
-        // If not available in TestSessionData, extract fresh data from page
-        if (panelInfo == null) {
-            LoggerHelper.error("panelInfo not found in TestSessionData, extracting fresh data from page");
-        } else {
-            LoggerHelper.info("Retrieved panelInfo from TestSessionData: Order #" + panelInfo.getOrderNum());
+        int orderNumber = resolveSessionOrderNumber("KVS validation");
+        if (orderNumber <= 0) {
+            Assert.fail("Unable to resolve order number for KVS validation from TestSessionData");
+            return;
         }
-        // Apply currentOrderNumber() formatting logic
-        int orderNumber = panelInfo.getOrderNum();
+
         String orderNum = orderNumber < 10 ? "Order #0" + orderNumber : "Order #" + orderNumber;
         LoggerHelper.info("Current Order Number: " + orderNum);
         String orderID = orderNum.replace("Order #", "").trim();
@@ -442,19 +438,14 @@ public class KVSActionBase {
      */
     public void validateMainORB(String monitorName, String expectedState) {
         pageLaunchedBase.launchURL(monitorName);
-        
-        // Try to get panelInfo from TestSessionData first (shared from PaymentBase)
-        panelInfo = TestSessionData.getInstance().getSalesPanelInfo();
-        // If not available in TestSessionData, extract fresh data from page
-        if (panelInfo == null) {
-            LoggerHelper.info("panelInfo not found in TestSessionData, extracting fresh data from page");
-            panelInfo = posAction.extractSalesPanelData();
-        } else {
-            LoggerHelper.info("Retrieved panelInfo from TestSessionData for ORB validation: Order #" + panelInfo.getOrderNum());
+
+        int orderNumber = resolveSessionOrderNumber("ORB validation");
+        if (orderNumber <= 0) {
+            LoggerHelper.error("Unable to resolve order number for ORB validation");
+            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("kvs.orbText"))), "ORB monitor was not loaded properly.");
+            return;
         }
-        
-        // Apply currentOrderNumber() formatting logic
-        int orderNumber = panelInfo.getOrderNum();
+
         String orderNum = orderNumber < 10 ? "Order #0" + orderNumber : "Order #" + orderNumber;
         LoggerHelper.info("Validating ORB for Order: " + orderNum);
         
@@ -474,6 +465,23 @@ public class KVSActionBase {
         } else {
             LoggerHelper.error("Invalid expected state provided: " + expectedState);
         }
+    }
+
+    private int resolveSessionOrderNumber(String context) {
+        int orderNumber = TestSessionData.getInstance().getOrderNumber();
+        if (orderNumber > 0) {
+            LoggerHelper.info("Resolved order number " + orderNumber + " from TestSessionData context for " + context);
+            return orderNumber;
+        }
+
+        panelInfo = TestSessionData.getInstance().getSalesPanelInfo();
+        if (panelInfo != null && panelInfo.getOrderNum() > 0) {
+            LoggerHelper.info("Resolved order number " + panelInfo.getOrderNum() + " from TestSessionData panelInfo for " + context);
+            return panelInfo.getOrderNum();
+        }
+
+        LoggerHelper.error("Order number not available in TestSessionData for " + context);
+        return 0;
     }
 
     /* Validates that when multiple orders are present in the order recall screen, the "Swap" text is displayed for the second order in the recall list to indicate that the user can swap to that order.

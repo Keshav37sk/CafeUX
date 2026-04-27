@@ -327,9 +327,10 @@ public class PaymentActionBase {
         panelInfo = posActions.extractSalesPanelData();
         LoggerHelper.info("Sales Panel Info after extracting data: " + panelInfo.getOrderNum() + ", " + panelInfo.getSubtotal() + ", " + panelInfo.getTax() + ", " + panelInfo.getTotal());
         
-        // Store panelInfo in TestSessionData for access from other classes (e.g., KVS validation)
-        TestSessionData.getInstance().setSalesPanelInfo(panelInfo);
-        
+        // Store panelInfo under extracted order number for parallel-safe cross-action access.
+        TestSessionData.getInstance().setSalesPanelInfo(panelInfo.getOrderNum(), panelInfo);
+        TestSessionData.getInstance().setCurrentOrderNumber(String.valueOf(panelInfo.getOrderNum()));
+
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Exact cash button is present", true,
                 0);
     }
