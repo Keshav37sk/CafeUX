@@ -304,6 +304,7 @@ public class PaymentActionBase {
      * @param enableRMHC a boolean indicating whether to enable RMHC round-up option
      */
     public void selectContinueToPaymentFC(boolean enableRMHC) {
+        LoggerHelper.info("[PaymentActionBase] Enter selectContinueToPaymentFC | enableRMHC=" + enableRMHC);
         clickOnConfirmOrder();
         // In Laptop load 36.0.0.32410 ,seeing user should click on cashier button to
         // load the payment options in sales panel, hence added click action for cashier
@@ -330,9 +331,12 @@ public class PaymentActionBase {
         // Store panelInfo under extracted order number for parallel-safe cross-action access.
         TestSessionData.getInstance().setSalesPanelInfo(panelInfo.getOrderNum(), panelInfo);
         TestSessionData.getInstance().setCurrentOrderNumber(String.valueOf(panelInfo.getOrderNum()));
+        LoggerHelper.info("[REPORT_CONFIRMATION][PAYMENT][STORE->TestSessionData] OrderNumber=" + panelInfo.getOrderNum());
+        LoggerHelper.info("[PaymentActionBase] TestSessionData updated from FC flow | order=" + panelInfo.getOrderNum());
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Exact cash button is present", true,
                 0);
+        LoggerHelper.info("[PaymentActionBase] Exit selectContinueToPaymentFC | order=" + panelInfo.getOrderNum());
     }
     
 
