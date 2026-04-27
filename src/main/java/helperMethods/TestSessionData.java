@@ -35,6 +35,7 @@ public class TestSessionData {
             synchronized (TestSessionData.class) {
                 if (instance == null) {
                     instance = new TestSessionData();
+                    LoggerHelper.info("[TestSessionData] Singleton initialized");
                 }
             }
         }
@@ -48,7 +49,7 @@ public class TestSessionData {
      */
     public void setSalesPanelInfo(SalesPanelInfo salesPanelInfo) {
         if (salesPanelInfo == null) {
-            LoggerHelper.error("Cannot store Sales Panel Info - input is null");
+            LoggerHelper.error(logPrefix() + "Cannot store Sales Panel Info - input is null");
             return;
         }
 
@@ -57,11 +58,11 @@ public class TestSessionData {
         currentOrderContext.set(orderNumber);
         currentOrderNumber.set(String.valueOf(orderNumber));
 
-        LoggerHelper.info("Sales Panel Info stored in TestSessionData: Order #" + 
+        LoggerHelper.info(logPrefix() + "Sales Panel Info stored: Order #" + 
             salesPanelInfo.getOrderNum() + ", Subtotal: $" + 
             salesPanelInfo.getSubtotal() + ", Tax: $" + 
             salesPanelInfo.getTax() + ", Total: $" + 
-            salesPanelInfo.getTotal());
+            salesPanelInfo.getTotal() + ", ActiveOrderEntries=" + salesPanelInfoByOrder.size());
     }
 
     /**
@@ -72,13 +73,15 @@ public class TestSessionData {
      */
     public void setSalesPanelInfo(int orderNumber, SalesPanelInfo salesPanelInfo) {
         if (salesPanelInfo == null) {
-            LoggerHelper.error("Cannot store Sales Panel Info for order #" + orderNumber + " - input is null");
+            LoggerHelper.error(logPrefix() + "Cannot store Sales Panel Info for order #" + orderNumber + " - input is null");
             return;
         }
 
         salesPanelInfoByOrder.put(orderNumber, salesPanelInfo);
         currentOrderContext.set(orderNumber);
         currentOrderNumber.set(String.valueOf(orderNumber));
+        LoggerHelper.info(logPrefix() + "Sales Panel Info stored by explicit key: Order #" + orderNumber
+                + ", ActiveOrderEntries=" + salesPanelInfoByOrder.size());
     }
     
     /**
@@ -89,13 +92,15 @@ public class TestSessionData {
     public SalesPanelInfo getSalesPanelInfo() {
         Integer orderNumber = resolveCurrentOrderNumber();
         if (orderNumber == null) {
-            LoggerHelper.error("Sales Panel Info key is not available in TestSessionData for current thread.");
+            LoggerHelper.error(logPrefix() + "Sales Panel Info key is not available for current thread.");
             return null;
         }
 
         SalesPanelInfo salesPanelInfo = salesPanelInfoByOrder.get(orderNumber);
         if (salesPanelInfo == null) {
-            LoggerHelper.error("Sales Panel Info is null in TestSessionData for order #" + orderNumber + ". It may not have been set yet.");
+            LoggerHelper.error(logPrefix() + "Sales Panel Info not found for order #" + orderNumber);
+        } else {
+            LoggerHelper.info(logPrefix() + "Sales Panel Info retrieved for order #" + orderNumber);
         }
         return salesPanelInfo;
     }
@@ -107,7 +112,13 @@ public class TestSessionData {
      * @return The stored SalesPanelInfo object, or null if not set
      */
     public SalesPanelInfo getSalesPanelInfo(int orderNumber) {
-        return salesPanelInfoByOrder.get(orderNumber);
+        SalesPanelInfo salesPanelInfo = salesPanelInfoByOrder.get(orderNumber);
+        if (salesPanelInfo == null) {
+            LoggerHelper.error(logPrefix() + "No Sales Panel Info mapped for explicit order #" + orderNumber);
+        } else {
+            LoggerHelper.info(logPrefix() + "Sales Panel Info retrieved by explicit key for order #" + orderNumber);
+        }
+        return salesPanelInfo;
     }
     
     /**
@@ -123,7 +134,7 @@ public class TestSessionData {
             currentOrderContext.set(parsedOrderNumber);
         }
 
-        LoggerHelper.info("Current order number stored in TestSessionData: " + orderNumber);
+        LoggerHelper.info(logPrefix() + "Current order number context set to: " + orderNumber);
     }
     
     /**
@@ -132,7 +143,11 @@ public class TestSessionData {
      * @return The stored order number, or null if not set
      */
     public String getCurrentOrderNumber() {
-        return currentOrderNumber.get();
+        String orderNumber = currentOrderNumber.get();
+        if (orderNumber == null) {
+            LoggerHelper.info(logPrefix() + "Current order number context is empty");
+        }
+        return orderNumber;
     }
     
     /**
@@ -174,12 +189,15 @@ public class TestSessionData {
      * Clear current thread's order context and its mapped data.
      */
     public void clear() {
+        int beforeClearSize = salesPanelInfoByOrder.size();
         Integer orderNumber = resolveCurrentOrderNumber();
         if (orderNumber != null) {
             salesPanelInfoByOrder.remove(orderNumber);
-            LoggerHelper.info("Clearing TestSessionData data for order #" + orderNumber);
+            LoggerHelper.info(logPrefix() + "Cleared TestSessionData for order #" + orderNumber
+                    + ", EntriesBefore=" + beforeClearSize + ", EntriesAfter=" + salesPanelInfoByOrder.size());
         } else {
-            LoggerHelper.info("Clearing TestSessionData thread context without order key");
+            LoggerHelper.info(logPrefix() + "Cleared thread context without order key"
+                    + ", EntriesBefore=" + beforeClearSize + ", EntriesAfter=" + salesPanelInfoByOrder.size());
         }
 
         currentOrderContext.remove();
@@ -191,10 +209,11 @@ public class TestSessionData {
      * Use this for suite-level cleanup only.
      */
     public void clearAll() {
-        LoggerHelper.info("Clearing all TestSessionData data across orders");
+        LoggerHelper.info("[TestSessionData] Clearing all order data across threads. EntriesBefore=" + salesPanelInfoByOrder.size());
         salesPanelInfoByOrder.clear();
         currentOrderContext.remove();
         currentOrderNumber.remove();
+        LoggerHelper.info("[TestSessionData] ClearAll complete. EntriesAfter=" + salesPanelInfoByOrder.size());
     }
     
     /**
@@ -261,6 +280,9 @@ public class TestSessionData {
         }
 
         String orderNumberText = currentOrderNumber.get();
+        if (orderNumberText != null) {
+            LoggerHelper.info(logPrefix() + "Resolved order context from text value: " + orderNumberText);
+        }
         return tryParseOrderNumber(orderNumberText);
     }
 
@@ -276,9 +298,13 @@ public class TestSessionData {
             }
             return Integer.parseInt(digitsOnly);
         } catch (NumberFormatException ex) {
-            LoggerHelper.error("Unable to parse order number: " + orderNumberText);
+            LoggerHelper.error(logPrefix() + "Unable to parse order number: " + orderNumberText);
             return null;
         }
+    }
+
+    private String logPrefix() {
+        return "[TestSessionData][Thread-" + Thread.currentThread().getId() + "] ";
     }
 }
 
