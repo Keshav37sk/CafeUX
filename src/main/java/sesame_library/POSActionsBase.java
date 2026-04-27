@@ -6298,12 +6298,14 @@ public class POSActionsBase {
         Locator finalizeOrderButton = page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"));
         if (ActionHelper.checkForElementVisibility(new McdLocator(finalizeOrderButton), 2000)) {
             ActionHelper.waitAndClick(new McdLocator(finalizeOrderButton), "Click on Finalize Order");
-            waitForFinalizeOrderButtonToDisappear();  // Taking longer than the usal time to finalize order, hence added wait for finalize order button to disappear to ensure order is finalized before proceeding to next step'
+            waitForFinalizeOrderButtonToDisappear();  // Taking longer than the ussal time to finalize order, hence added wait for finalize order button to disappear to ensure order is finalized before proceeding to next step'
         } else {
             clickPopupOkAndWaitOrdertoComplete(); // When the first order is in progress gets a popup to click ok and wait for order to complete before proceeding to finalize the next order, hence added this method to handle that scenario
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),"Clicked on Exact Cash button");
             closeCashDrawer();
-            ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+            //ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+            boolean zeroTotalVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+            ActionHelper.booleanAssertEquals(zeroTotalVisible, "Validate total is zeroed out after completing payment for recalled order");
         }
 
     }
@@ -6334,11 +6336,12 @@ public class POSActionsBase {
         if (multiOrderFound) {
             String failureMessage = "FAILED: Multi-order has been found on KVS screen";
             LoggerHelper.error(failureMessage);
+            Assert.fail(failureMessage);
         } else {
             LoggerHelper.info("Multi-order was NOT found on KVS screen after " + maxRetries + " attempts - PASS");
         }
     }
-    public void clickPopupOkAndWaitOrdertoComplete() {
+    private void clickPopupOkAndWaitOrdertoComplete() {
         McdLocator loginOkButton = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton")));
         if (ActionHelper.checkForElementVisibility(loginOkButton, 2000)) {
             ActionHelper.waitForSpecifiedVisibility(loginOkButton,"OK button on popup is visible",true,0);
@@ -6364,6 +6367,6 @@ public class POSActionsBase {
         }
 
         LoggerHelper.info("Finalize Order button is still visible after waiting for 60 seconds. Exiting wait.");
-        return true;
+        return false;
     }
 }
