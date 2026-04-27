@@ -2947,7 +2947,7 @@ public class DTFunctional {
 //        page.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = { "Customization" })
+    @Test(timeOut = 300000, groups = { "Customization" }, priority = 1000)
     public void CTR_T86476_GATRT_16122_Validate_Edit_recalled_order_through_Tender_screen() {
         LoggerHelper.setTestName("CTR-T86476 - GATRT-16122 - [SES-24045]-Validate Edit recalled order through Tender screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
