@@ -319,10 +319,6 @@ public class POSActionsBase {
             launchURL("CS");
             // multipleFinalizeOrder();
             commonUtils.waitForMilliseconds(5000);
-            if(!page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).isVisible()){
-                page.reload();
-                commonUtils.waitForMilliseconds(5000);
-            }
             List<Locator> allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
             if (allLocators.size() == 0) {
                 LoggerHelper.info("No orders found in recall Screen");
