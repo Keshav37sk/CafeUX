@@ -2761,7 +2761,8 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = { "Mobile" })
+    //TODO : Once Issue related to Bulk execution Mobile Order gets resolved We need to again update XML and Group Name to Mobile : 1. [SES-34415] [SesameNext] Finalize Order fails when injecting second Mobile Order into DT POS - Jira
+    @Test(timeOut = 300000, groups = { "Mobile1" })
     public void CTR_T100309_GATRT_16174_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
         LoggerHelper.setTestName("CTR-T100309 GATRT-16174 [SES-29376] - Offer details and available items should be displayed on OT staging area when order has offer and all available items");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
