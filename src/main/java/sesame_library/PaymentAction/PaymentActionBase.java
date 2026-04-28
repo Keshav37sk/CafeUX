@@ -19,6 +19,7 @@ import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.LaunchPageAction.PageLauncherFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import posOperations.SalesPanelInfo;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 
 import java.math.BigDecimal;
@@ -55,6 +56,7 @@ public class PaymentActionBase {
         this.posActions = POSActionsFactory.getInstance(prop, market);
         this.launch = PageLauncherFactory.getInstance(prop, market);
         this.authentication = AuthenticationActionFactory.getInstance(prop, market);
+        this.screenAction = ScreenActionFactory.getInstance(prop, market);
     }
 
     /**
@@ -101,6 +103,13 @@ public class PaymentActionBase {
     /**
      * Selects the "Exact Cash" payment option during the payment process.
      * Validates that the total amount is zeroed out after selecting the exact cash option.
+     */
+    /**
+     * *
+     * * - **[BBI-T9015](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9015)**
+     * * Validates the selection of the "Exact Cash" payment option on the payment screen.
+     * This test case ensures that when the "Exact Cash" option is selected, the appropriate process for handling cash payments is initiated and that the user can successfully complete the payment using cash.
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct prompts and options are displayed for cash payments and that the payment is processed correctly.
      */
     public void payWithExactCash() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
@@ -943,7 +952,7 @@ public class PaymentActionBase {
      * validations pass, it logs success messages; otherwise, it logs error
      * messages.
      */
-    private void validateTakeOutFulfillmentChannelSelection() {
+    public void validateTakeOutFulfillmentChannelSelection() {
         // Wait for Take Out option to be visible
         McdLocator takeOutOption = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut")));
         ActionHelper.waitForSpecifiedVisibility(takeOutOption, "Confirm Take Out fulfillment channel option is visible", true, 0);
@@ -1379,6 +1388,46 @@ public class PaymentActionBase {
                 true, 0);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTableService"))), "No Table Service", 3000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "User On Cashier Screen", true, 0);
+    }
+
+    /**
+     * Validates that the submitted order status popup message is displayed on the POS interface after submitting an order.
+     * This method checks for the visibility of the order submission popup message and logs a confirmation message if it is displayed correctly. If the popup message is not visible, it logs an error message indicating that the submitted order status is not visible on the screen after submitting the order.
+     */
+    public void validateSubmitOrderStatusOnPopup() {
+        if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
+            LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
+                    + " is correctly displayed as the submitted order status on the screen after submitting the order");
+        } else {
+            LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+        }
+    }
+
+    /**
+     * * - **[BBI-T9033](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9033)**
+     * * - **[BBI-T9055](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9055)**
+     * <p>
+     * Validates the selection of the "Confirm Order" button on the payment screen and ensures that the order details are correctly reflected on the sales panel.
+     * This test case ensures that when the "Confirm Order" button is selected, the order details, including the items ordered, subtotal, tax, total, and any applicable options (such as "RMH Round Up"),
+     * are accurately displayed on the sales panel
+     * and that the "Submit Order" button is available for the user to finalize the order.
+     */
+    public void validateConfirmAndSubmitOrder() {
+        confirmAndSubmitOrder(true);
+        screenAction.validateSubmitOrderStatusOnPopup();
+    }
+
+    /**
+     * *
+     * * - **[BBI-T9001](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9001)**
+     * * Validates the process of selecting the "Continue to Payment" option on the front counter home screen.
+     * This test case ensures that when the "Continue to Payment" option is selected, the user is directed to the payment screen and that the appropriate options for payment are displayed.
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct payment options (e.g., Card, Cash) and order actions are displayed on the payment screen.
+     */
+    public void validateAndSelectContinueToPayment() {
+        selectContinueToPaymentDT();
+        //TODO: Add more validations as needed based on the test case requirements
+        // Need to add validation "Payment options (Card, Cash) and Order Actions should be displayed"
     }
 }
 

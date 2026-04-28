@@ -15,8 +15,8 @@ public class AuthenticationActionUK extends AuthenticationActionBase {
      * Constructs a new {@code AuthenticationActionUK} instance.
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public AuthenticationActionUK(Properties prop) {
-        super(prop);
+    public AuthenticationActionUK(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing UK Authentication Actions");
     }
 }

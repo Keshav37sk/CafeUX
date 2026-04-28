@@ -1116,6 +1116,25 @@ public class ScreenActionBase {
         // Validate 'No orders in queue' text is displayed
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "'No orders in queue' text is displayed below the bag icon on the Order Recall screen", true, 0);
     }
+
+    /**
+     * Validates the welcome text message on the default main order taking screen.
+     */
+    public void validateWelcomeTextMessage() {
+        String welcomeMssage = "Welcome to McDonald's. Do you have a mobile code?";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(welcomeMssage)), "Validate Welcome to McDonald's text message is displayed on default main order taking screen and Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
+
+    }
+
+    /**
+     * * - **[BBI-T8988](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T8988/)**
+     * * - **[BBI-T9319](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9319/)**
+     *Validates that clicking on each menu category displays the corresponding sub-categories and products, ensuring that users can navigate through the menu and see the correct items under each category on the POS interface. This method iterates through a predefined list of categories, selects each one, and checks for the visibility of the associated sub-category sections and product buttons to confirm that the menu structure is functioning as expected.
+     */
+    public void validateMenuCategories() {
+        validateMenuCategoriesAndSubCategories();
+    }
+
 }
 
 

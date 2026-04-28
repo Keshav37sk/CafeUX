@@ -16,9 +16,9 @@ public class AuthenticationActionFactory {
      */
     public static AuthenticationActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new AuthenticationActionUS(prop);
-            case "UK" -> new AuthenticationActionUK(prop);
-            default -> new AuthenticationActionBase(prop);
+            case "US" -> new AuthenticationActionUS(prop, market);
+            case "UK" -> new AuthenticationActionUK(prop, market);
+            default -> new AuthenticationActionBase(prop, market);
         };
     }
 }

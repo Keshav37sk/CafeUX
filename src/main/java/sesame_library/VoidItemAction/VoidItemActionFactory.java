@@ -17,8 +17,8 @@ public class VoidItemActionFactory {
      */
     public static VoidItemActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new VoidItemActionUS(prop);
-            case "UK" -> new VoidItemActionUK(prop);
+            case "US" -> new VoidItemActionUS(prop, market);
+            case "UK" -> new VoidItemActionUK(prop, market);
             default -> new VoidItemActionBase(prop, market);
         };
     }

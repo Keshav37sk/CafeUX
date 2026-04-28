@@ -26,9 +26,10 @@ public class MobileOrderActionBase {
     /**
      * Constructs a new MobileOrderActionBase instance.
      *
-     * @param prop Properties containing configuration and locator values.
+     * @param prop   Properties containing configuration and locator values.
+     * @param market
      */
-    public MobileOrderActionBase(Properties prop) {
+    public MobileOrderActionBase(Properties prop, String market) {
         LOGGER.info("Initializing MobileOrderActionBase");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();

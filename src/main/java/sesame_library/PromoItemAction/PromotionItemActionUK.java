@@ -13,10 +13,12 @@ public class PromotionItemActionUK extends PromotionItemActionBase {
 
     /**
      * Constructs a new {@code PromotionItemActionUK} instance.
-     * @param prop the {@link Properties} object containing configuration and locators
+     *
+     * @param prop   the {@link Properties} object containing configuration and locators
+     * @param market
      */
-    public PromotionItemActionUK(Properties prop) {
-        super(prop, "UK");
+    public PromotionItemActionUK(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initialized PromotionItemActionUK for UK market");
     }
 

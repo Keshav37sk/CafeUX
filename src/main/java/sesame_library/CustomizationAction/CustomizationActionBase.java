@@ -34,15 +34,16 @@ public class CustomizationActionBase {
     /**
      * Constructs a customization action instance.
      *
-     * @param prop properties containing locators and environment configuration
+     * @param prop   properties containing locators and environment configuration
+     * @param market
      */
-    public CustomizationActionBase(Properties prop) {
+    public CustomizationActionBase(Properties prop, String market) {
 
         LOGGER.info("Initializing CustomizationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.orderAction = new OrderActionBase(prop);
+        this.orderAction = new OrderActionBase(prop, market);
         this.posActions = new POSActionsBase(prop, "US");
     }
 
@@ -745,6 +746,19 @@ public class CustomizationActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))), "Validate current item " + productName + " is displayed on customization panel header", true, 0);
     }
 
-
+    /**
+     * * - **[BBI-T8988](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T8988/)**
+     * * - **[BBI-T9615](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9615)**
+     * *
+     * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.
+     */
+    public void  validateCustomizationOnScreenForSandwich() {
+        // ToDO: Need to refactor code to validate Make meal button for the product which are eligible for meal and also validate that when we click on Make meal button the product is added as meal in the order.
+        validateCustomizationPanel("No", false, true, true, true);
+        validateCustomizationPanel("Light", true, true, true, true);
+        validateCustomizationPanel("Only", false, true, true, true);
+        validateCustomizationPanel("Add", true, true, true, true);
+        validateCustomizationPanel("Sub", false, true, true, true);
+    }
 }
 

@@ -2,7 +2,6 @@ package sesame_library.CustomizationAction;
 
 import java.util.Properties;
 import org.testng.log4testng.Logger;
-import sesame_library.NavigationAction.NavigationActionUK;
 
 /**
  * UK-specific customization action implementation.
@@ -13,10 +12,11 @@ public class CustomizationActionUK extends CustomizationActionBase {
     /**
      * Constructs UK customization actions.
      *
-     * @param prop properties containing locators and environment configuration
+     * @param prop   properties containing locators and environment configuration
+     * @param market
      */
-    public CustomizationActionUK(Properties prop) {
-        super(prop);
+    public CustomizationActionUK(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing UK Customization Actions");
     }
 }

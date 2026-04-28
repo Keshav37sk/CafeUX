@@ -13,10 +13,12 @@ public class VoidItemActionUK extends VoidItemActionBase {
 
     /**
      * Constructs a new {@code VoidItemActionUK} instance.
-     * @param prop the {@link Properties} object containing configuration and locators
+     *
+     * @param prop   the {@link Properties} object containing configuration and locators
+     * @param market
      */
-    public VoidItemActionUK(Properties prop) {
-        super(prop, "UK");
+    public VoidItemActionUK(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initialized VoidItemActionUK for UK market");
     }
 

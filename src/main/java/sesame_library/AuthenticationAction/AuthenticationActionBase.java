@@ -27,7 +27,7 @@ public class AuthenticationActionBase {
      *
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public AuthenticationActionBase(Properties prop) {
+    public AuthenticationActionBase(Properties prop, String market) {
         LOGGER.info("Initializing AuthenticationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();

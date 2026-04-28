@@ -8,6 +8,7 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
+import sesame_library.CustomizationAction.CustomizationActionBase;
 //import sesame_library.SubProductType;
 
 import java.util.*;
@@ -22,6 +23,7 @@ public class OrderActionBase {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected String productPriceBeforeSelectingChoice;
+    protected CustomizationActionBase customization;
 
     // Track selected products by category to avoid duplicates in random selection
     private Map<String, Set<String>> selectedProductsByCategory = new HashMap<>();
@@ -31,11 +33,12 @@ public class OrderActionBase {
      *
      * @param prop Properties containing configuration and locator values.
      */
-    public OrderActionBase(Properties prop) {
+    public OrderActionBase(Properties prop, String market) {
         LOGGER.info("Initializing OrderActionBase");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
+        customization = new CustomizationActionBase(prop, market);
     }
 
     /**
@@ -340,7 +343,7 @@ public class OrderActionBase {
     /**
      * Helper method to handle drink selection.
      */
-    private void handleDrinkSelection() {
+    public void handleDrinkSelection() {
         // Try to click on Drink label first, then fallback to default button
         if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", "Drink"))).isVisible()) {
             ActionHelper.waitAndClickOptionsTimeout(
@@ -392,7 +395,7 @@ public class OrderActionBase {
     /**
      * Helper method to handle toy selection which includes drink selection.
      */
-    private void handleToyWithDrinkSelection() {
+    public void handleToyWithDrinkSelection() {
         // Try to click on specific "Select Toy" button first, then fallback to default
         if (new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Select Toy"))).isVisible()) {
             ActionHelper.waitAndClickOptionsTimeout(
@@ -1232,6 +1235,39 @@ public class OrderActionBase {
                 "Confirm ChickenMcNuggets is present", true, 0);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Clicked on ChickenMcNuggets",
                 0);
+    }
+
+    /**
+     * * - **[BBI-T8988](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T8988)**
+     * *
+     * Validates the selection of a product from the menu and the corresponding options available for customization.
+     * This test case ensures that when a product is selected, the appropriate options for customization are displayed, including the availability of the "Make Meal" button and the functionality of the customization panel for different customization types (No, Light, Only, Add, Sub).
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct options are displayed for the selected product and that the "Select Channel" button is displayed on the screen.
+     */
+    // Order any Single Sandwich
+    public void orderAnySingleSandwich() {
+        selectSandwichFromMenuCategories();//BBI-T9613
+        selectSandwichBigMac();//BBI-T9614
+    }
+
+    /**
+     * * - **[BBI-T8988](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T8988/)**
+     * * - **[BBI-T9613](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9613)**
+     * *
+     * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.
+     */
+    public void selectSandwichFromMenuCategories() {
+        selectProduct("Sandwiches", "Lunch");
+    }
+
+    /**
+     * * - **[BBI-T8988](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T8988/)**
+     * * - **[BBI-T9614](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9614)**
+     * *
+     * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.
+     */
+    public void selectSandwichBigMac() {
+        selectProduct("Big Mac","1");
     }
 }
 

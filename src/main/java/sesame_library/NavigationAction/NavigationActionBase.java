@@ -2,10 +2,18 @@ package sesame_library.NavigationAction;
 
 import actions.McdLocator;
 import actions.McdPage;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import mcd.core.loggers.LogManager;
+import org.json.JSONObject;
 import org.testng.log4testng.Logger;
+import posOperations.PosConstants;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 import sesame_library.LaunchPageAction.PageLauncherBase;
@@ -13,17 +21,21 @@ import sesame_library.LaunchPageAction.PageLauncherFactory;
 
 import java.util.Properties;
 
+import static org.testng.Assert.assertEquals;
+
 /**
  * Base class for POS Navigation operations.
  * Handles navigation between different POS screens and common interaction patterns.
  */
 public class NavigationActionBase {
     private static final Logger LOGGER = Logger.getLogger(NavigationActionBase.class);
+    private final CommonUtils commonUtils;
+    private final POSActionsBase posActions;
     protected McdPage page;
     protected Properties prop;
-    private final CommonUtils commonUtils;
+    protected String nodeName = "";
+    protected String baseURL = "";
     PageLauncherBase launch;
-    private final POSActionsBase posActions;
 
     /**
      * Constructs a new NavigationActionBase instance.
@@ -37,6 +49,114 @@ public class NavigationActionBase {
         this.commonUtils = new CommonUtils(prop);
         this.posActions = POSActionsFactory.getInstance(prop, market);
         this.launch = PageLauncherFactory.getInstance(prop, market);
+    }
+
+
+    /**
+     * Launches the URL based on the provided node type. Supports FC (Front
+     * Counter), OT (Order Taker), CS (Customer Service), and other node types.
+     *
+     * @param node The node type (FC, OT, CS, MFY1, MFY2, DTP, DTR, FCX, DLV, DLVP, DLVR, ORB)
+     */
+    public void launchURL(String node) {
+        int timeOuts = 60 * 4 * 1000;
+        nodeName = switch (node.toUpperCase()) {
+            case "FC" -> "pos.fcIP";
+            case "OT" -> "pos.otIP";
+            case "CS" -> "pos.csIP";
+            case "MFY1" -> "kvs1";
+            case "MFY2" -> "kvs2";
+            case "DTP" -> "DTP";
+            case "DTR" -> "DTR";
+            case "FCX" -> "kvs.fcxIP";
+            case "DLV" -> "pos.dlvIP";
+            case "DLVP" -> "DLVP";
+            case "DLVR" -> "DLVR";
+            case "ORB" -> "kvs.orbIP";
+            default -> "";
+        };
+        this.baseURL = prop.getProperty(nodeName);
+        LOGGER.info("Launching URL for node: " + node + " at " + baseURL);
+        page.navigate(baseURL);
+        if (baseURL.contains("POS")) {
+            Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
+            mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
+        }
+        if ("fc".equalsIgnoreCase(nodeName) || "ot".equalsIgnoreCase(nodeName) || "cs".equalsIgnoreCase(nodeName)) {
+            closeCashDrawer();
+        }
+
+    }
+
+    public void closeCashDrawer() {
+
+        nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
+        nodeName = nodeName.toLowerCase();
+        LoggerHelper.info("Node Name" + nodeName);
+        PosConstants constantsFC = new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
+        Response CashDrawerState = null;
+
+        for (int i = 1; i <= 3; i++) {
+            if (nodeName.contains("fc")) {
+                CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+                        .post(constantsFC.getCashdrawerCloseUrl());
+            } else if (nodeName.contains("ot")) {
+                PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+                CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+                        .post(constantsOT.getCashdrawerCloseUrl());
+            } else if (nodeName.contains("cs")) {
+                PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+                CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+                        .post(constantsCS.getCashdrawerCloseUrl());
+            } else if (nodeName.contains("dlv")) {
+                PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+                CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+                        .post(constantsDLV.getCashdrawerCloseUrl());
+            }
+            JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
+            if (jn.get("state").equals("opened")) {
+                break;
+            } else {
+                try {
+                    Thread.sleep(2000);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+            }
+        }
+        JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
+        if (!jn.get("state").equals("opened")) {
+            LogManager.logDebug(POSActionsBase.class.getName(), " cashdrawer not open" + jn.get("state"));
+        }
+
+        if (nodeName.contains("fc")) {
+            LogManager.logDebug(POSActionsBase.class.getName(), "FC cashdrawer login status " + jn.get("state"));
+            CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+                    .post(constantsFC.getCashdrawerCloseUrl());
+            JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+            assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+        } else if (nodeName.contains("ot")) {
+            PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+            LogManager.logDebug(POSActionsBase.class.getName(), "OT cashdrawer login status " + jn.get("state"));
+            CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+                    .post(constantsOT.getCashdrawerCloseUrl());
+            JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+            assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+        } else if (nodeName.contains("cs")) {
+            PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+            LogManager.logDebug(POSActionsBase.class.getName(), "CS cashdrawer login status " + jn.get("state"));
+            CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+                    .post(constantsCS.getCashdrawerCloseUrl());
+            JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+            assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+        } else if (nodeName.contains("dlv")) {
+            PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+            LogManager.logDebug(POSActionsBase.class.getName(), "DLV cashdrawer login status " + jn.get("state"));
+            CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+                    .post(constantsDLV.getCashdrawerCloseUrl());
+            JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+            assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+        }
     }
 
     /**
@@ -232,6 +352,46 @@ public class NavigationActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on Main menu button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Side Navigation panel visible after clicking main menu button", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on Order Taking button on side navigation panel");
+    }
+
+    /**
+     * Helper method to validate that the selected lane status is visible on the sales panel header.
+     * Waits for the lane status element to be visible as confirmation of successful lane selection.
+     *
+     * @param laneInfo The lane information to validate in the header (e.g., "Lane 1" or "Lane 2")
+     */
+    private void validateSelectLaneStatusIsVisible(String laneInfo) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.salesPanelHeaderLaneSelectionText", laneInfo))),
+                "Confirm " + laneInfo + " is displayed in sales panel header", true, 1000);
+    }
+
+    /**
+     * * - **[BBI-T9039](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9039)**
+     * *
+     * Validates the order recall functionality on the drive-thru or curbside interface.
+     * This test case ensures that when the order recall button is accessed, the user can view the list of previously placed orders and select an order to have its details reflected on the sales panel.
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct order details are displayed on the sales panel after an order is recalled and that the user can successfully navigate through the order recall process without any issues.
+     */
+
+    public void recallOrder(String node) {
+        launchURL(node);
+        navigateToOrderRecall();
+        //TODO: Add more validations as needed based on the test case requirements
+        //on DT/CS Select Main Menu 3 small line present on the top left corner of the main screen
+        // Expected: Order Recall button should be Displayed and on clicking the Order Recall button user should be able to see the list of orders placed and user should be able to select any order and that order details should get reflected on the sales panel.
+    }
+
+    /**
+     * * - **[BBI-T9050](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9050)**
+     * *
+     * Validates the selection of a lane on the drive-thru or curbside interface and ensures that the selected lane is displayed correctly on the sales panel.
+     * This test case ensures that when a lane is selected, the sales panel reflects the selected lane information accurately, including the lane number and any associated details related to the selected lane.
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct lane options are available for selection and that the sales panel updates accordingly when a lane is selected.
+     */
+    public void validateAndLaneSelection(String laneInfo, String node) {
+        launchURL(node);
+        selectLane(laneInfo);
+        validateSelectLaneStatusIsVisible(laneInfo);
     }
 
 }
