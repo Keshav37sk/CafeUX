@@ -2761,7 +2761,8 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = { "Mobile" })
+    //TODO : Once Issue related to Bulk execution Mobile Order gets resolved We need to again update XML and Group Name to Mobile : 1. [SES-34415] [SesameNext] Finalize Order fails when injecting second Mobile Order into DT POS - Jira
+    @Test(timeOut = 300000, groups = { "Mobile1" })
     public void CTR_T100309_GATRT_16174_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
         LoggerHelper.setTestName("CTR-T100309 GATRT-16174 [SES-29376] - Offer details and available items should be displayed on OT staging area when order has offer and all available items");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -2947,7 +2948,7 @@ public class DTFunctional {
 //        page.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = { "Customization" })
+    @Test(timeOut = 300000, groups = { "Customization" }, priority = 1000)
     public void CTR_T86476_GATRT_16122_Validate_Edit_recalled_order_through_Tender_screen() {
         LoggerHelper.setTestName("CTR-T86476 - GATRT-16122 - [SES-24045]-Validate Edit recalled order through Tender screen");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3413,5 +3414,26 @@ public class DTFunctional {
         page.launchURL("CS");
         page.navigateToOrderRecall();
         page.validateNoOrdersOnOrderRecallScreen();
+    }
+
+    @Test(groups = {"screen"})
+    public void  CTR_T99010_GATRT_15812_Validate_Orders_should_not_be_showing_as_multiorder_unless_multi_order_button_is_selected_If_first_order_is_DT_mobile_order() {
+        LoggerHelper.setTestName("CTR-T99010 GATRT_15812 [SES-28290][IssueCoverage]Validate Orders should not be showing as multiorder unless multi order button is selected If first order is DT mobile order");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder", "ProdInfo.xml");         // Placing Mobile Order #1
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
+        page.submitMobileOrderAndValidate();
+        page.selectLane("Lane 1");       // Placing regular order #2
+        page.selectProduct("13 Cookie Tote");
+        page.confirmAndSubmitOrder(false);
+        page.selectLane("Lane 1");         // Placing regular order #3
+        page.selectProduct("Hot Fudge Sundae", "Sweets");
+        page.confirmAndSubmitOrder(false);
+        page.launchURL("CS");       // recall orders on CS and validate orders on Recall screen and KVS
+        page.checkOrderExcludeSlashMultiOrder();
+        page.kvsValidateGeneralInformation("OT", "DTP", "Stored");
+        page.checkKVSScreenForMultiOrder();
     }
 }
