@@ -44,7 +44,7 @@ public class DTSM_Refactor extends BaseTest {
 		//page.navigateToOrderRecall();
 		screen.selectModifyOrderDTOnOrderRecall();
 		order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
-		voidItem.voidItem("Quarter Pounder with Cheese");
+		order.voidItem("Quarter Pounder with Cheese");
 		payment.continueToPaymentCS();
 		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -103,7 +103,7 @@ public class DTSM_Refactor extends BaseTest {
 		navigate.selectLane("Lane 1");
 		order.selectProduct("Big Mac");
 		order.selectProduct("Coke", "Drinks", "Lunch", "1");
-		voidItem.clickRemoveItemButton();
+		order.clickRemoveItemButton();
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -215,14 +215,14 @@ public class DTSM_Refactor extends BaseTest {
 		order.selectCategory("Sandwiches");
 		order.productQuantity("55");
 		order.selectBigMac();
-		authentication.callManagerAuthentication("authenticationHALOHILO");
-		authentication.callManagerAuthentication("authenticationHALOHILO");
+		navigate.callManagerAuthentication("authenticationHALOHILO");
+		navigate.callManagerAuthentication("authenticationHALOHILO");
 		payment.confirmAndSubmitOrder(false);
       navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
 		payment.selectContinueToPaymentDT();
 		payment.payWithExactCash();
-		authentication.callManagerAuthentication("basicAuthentication");
+		navigate.callManagerAuthentication("basicAuthentication");
 		// page.navigateToOrderTakingDT();
 	}
 
@@ -250,9 +250,9 @@ public class DTSM_Refactor extends BaseTest {
 		order.selectProduct("Big Mac", "Sandwiches");
 		order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
 		screen.clickOrderHeaderMenuButton();
-		promoItem.clickPromoItemsButton();
-		promoItem.selectFirstPromoItemList();
-		promoItem.validatePromoPriceTag();
+		order.clickPromoItemsButton();
+		order.selectFirstPromoItemList();
+        order.validatePromoPriceTag();
 		payment.confirmAndSubmitOrder(false);
       navigate.launchURL("CS");
 		//page.navigateToOrderRecall();

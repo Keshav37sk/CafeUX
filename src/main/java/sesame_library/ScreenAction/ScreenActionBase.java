@@ -16,8 +16,6 @@ import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
-import sesame_library.LaunchPageAction.PageLauncherBase;
-import sesame_library.LaunchPageAction.PageLauncherFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +38,6 @@ public class ScreenActionBase {
     ScreenActionBase screenAction;
     NavigationActionBase navigate;
     private final POSActionsBase posActions;
-    PageLauncherBase launch;
 
     /**
      * Constructs a new {@code ScreenActionBase} instance.
@@ -54,7 +51,6 @@ public class ScreenActionBase {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.posActions = POSActionsFactory.getInstance(prop, market);
-        this.launch = PageLauncherFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
@@ -638,7 +634,7 @@ public class ScreenActionBase {
         for (int i = 0; i < allLocators.size(); i++) {
             ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-            launch.closeCashDrawer();
+            navigate.closeCashDrawer();
             //allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
         }
     }

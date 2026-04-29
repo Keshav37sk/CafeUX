@@ -54,7 +54,7 @@ public class FCSM_Refactor extends BaseTest {
         order.selectCoke();
         order.selectFirstItemFromOrderList();
         order.clickRemoveMealButton();
-        authentication.callManagerAuthentication("authenticationHALOHILO");
+        navigate.callManagerAuthentication("authenticationHALOHILO");
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
@@ -68,7 +68,7 @@ public class FCSM_Refactor extends BaseTest {
         order.selectProduct("Big Mac");
         order.selectProduct("Quarter Pounder with Cheese");
 		order.selectProductFromOrderItemList("Big Mac");
-        voidItem.voidItem("Big Mac");
+        order.voidItem("Big Mac");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
@@ -224,12 +224,12 @@ public class FCSM_Refactor extends BaseTest {
 		order.selectCategory("Sandwiches");
 		order.productQuantity("55");
         order.selectBigMac();
-		authentication.callManagerAuthentication("authenticationHALOHILO");
-		authentication.callManagerAuthentication("authenticationHALOHILO");
+		navigate.callManagerAuthentication("authenticationHALOHILO");
+		navigate.callManagerAuthentication("authenticationHALOHILO");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
-		authentication.callManagerAuthentication("basicAuthentication");
+		navigate.callManagerAuthentication("basicAuthentication");
 		navigate.navigateToOrderTakingFC();
 	}
 
@@ -241,9 +241,9 @@ public class FCSM_Refactor extends BaseTest {
         order.selectProduct("Big Mac", "Sandwiches");
         order.selectProduct("Quarter Pounder with Cheese");
 		screen.clickOrderHeaderMenuButton();
-		promoItem.clickPromoItemsButton();
-		promoItem.selectFirstPromoItemList();
-		promoItem.validatePromoPriceTag();
+		order.clickPromoItemsButton();
+		order.selectFirstPromoItemList();
+		order.validatePromoPriceTag();
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
 		payment.payWithExactCash();

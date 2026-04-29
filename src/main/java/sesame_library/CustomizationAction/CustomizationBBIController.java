@@ -5,8 +5,6 @@ import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.SalesPanelInfo;
-import sesame_library.AuthenticationAction.AuthenticationActionBase;
-import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.OrderAction.OrderActionBase;
@@ -27,11 +25,9 @@ public class CustomizationBBIController {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected PageLauncherBase launch;
     protected OrderActionBase order;
     protected NavigationActionBase navigate;
     protected PaymentActionBase payment;
-    protected AuthenticationActionBase authentication;
     protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
@@ -58,7 +54,6 @@ public class CustomizationBBIController {
         order = new OrderActionBase(prop, market);
         navigate = new NavigationActionBase(prop, market);
         payment = new PaymentActionBase(prop, market);
-        authentication = new AuthenticationActionBase(prop, market);
         customization = new CustomizationActionBase(prop, market);
         promotion = new PromotionActionBase(prop, market);
         mobileOrder = new MobileOrderActionBase(prop, market);
@@ -66,7 +61,6 @@ public class CustomizationBBIController {
     }
 
     /**
-     * * - **[BBI-T8988](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T8988/)**
      * * - **[BBI-T9615](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9615)**
      * *
      * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.

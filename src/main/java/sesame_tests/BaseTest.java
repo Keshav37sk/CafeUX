@@ -7,10 +7,10 @@ import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
-import sesame_library.AuthenticationAction.AuthenticationActionBase;
-import sesame_library.AuthenticationAction.AuthenticationActionFactory;
+import sesame_library.CustomizationAction.CustomizationBBIController;
 import sesame_library.KVSAction.KVSActionBase;
 import sesame_library.KVSAction.KVSActionFactory;
+import sesame_library.KVSAction.KVSBBIController;
 import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationBBIController;
 import sesame_library.NavigationAction.NavigationActionFactory;
@@ -23,16 +23,15 @@ import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
-import sesame_library.PromoItemAction.PromotionItemActionBase;
-import sesame_library.PromoItemAction.PromotionItemActionFactory;
+import sesame_library.PaymentAction.PaymentBBIController;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionFactory;
+import sesame_library.PromotionAction.PromotionBBIController;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
-import sesame_library.VoidItemAction.VoidItemActionBase;
-import sesame_library.VoidItemAction.VoidItemActionFactory;
+import sesame_library.ScreenAction.ScreenBBIController;
 
 import java.util.Properties;
 
@@ -49,16 +48,19 @@ public abstract class BaseTest {
     protected OrderActionBase order;
     protected NavigationActionBase navigate;
     protected PaymentActionBase payment;
-    protected AuthenticationActionBase authentication;
     protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
-    protected VoidItemActionBase voidItem;
-    protected PromotionItemActionBase promoItem;
     protected KVSActionBase kvs;
+    // BBI Controllers
     protected NavigationBBIController NAVIGATE;
     protected OrderBBIController ORDER;
+    protected CustomizationBBIController CUSTOMIZATION;
+    protected KVSBBIController KVS;
+    protected PaymentBBIController PAYMENT;
+    protected PromotionBBIController PROMOTION;
+    protected ScreenBBIController SCREEN;
 
 
     /**
@@ -81,16 +83,18 @@ public abstract class BaseTest {
             order = OrderActionFactory.getInstance(prop, market);
             navigate = NavigationActionFactory.getInstance(prop, market);
             payment = PaymentActionFactory.getInstance(prop, market);
-            authentication = AuthenticationActionFactory.getInstance(prop, market);
             customization = CustomizationActionFactory.getInstance(prop, market);
             promotion = PromotionActionFactory.getInstance(prop, market);
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
             screen = ScreenActionFactory.getInstance(prop, market);
-            voidItem = VoidItemActionFactory.getInstance(prop, market);
-            promoItem = PromotionItemActionFactory.getInstance(prop, market);
             kvs = KVSActionFactory.getInstance(prop, market);
             NAVIGATE = new NavigationBBIController(prop, market);
             ORDER = new OrderBBIController(prop, market);
+            CUSTOMIZATION = new CustomizationBBIController(prop, market);
+            KVS = new KVSBBIController(prop, market);
+            PAYMENT = new PaymentBBIController(prop, market);
+            PROMOTION = new PromotionBBIController(prop, market);
+            SCREEN = new ScreenBBIController(prop, market);
             // Create report with test-specific name
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");

@@ -8,8 +8,12 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
+import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.OrderAction.OrderActionBase;
 import sesame_library.POSActionsBase;
+import sesame_library.PromotionAction.PromotionActionBase;
+import sesame_library.PromotionAction.PromotionActionFactory;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,6 +34,8 @@ public class CustomizationActionBase {
     private final CommonUtils commonUtils;
     private final OrderActionBase orderAction;
     private final POSActionsBase posActions;
+    NavigationActionBase navigate;
+    PromotionActionBase promotion;
 
     /**
      * Constructs a customization action instance.
@@ -45,6 +51,8 @@ public class CustomizationActionBase {
         this.commonUtils = new CommonUtils(prop);
         this.orderAction = new OrderActionBase(prop, "US");
         this.posActions = new POSActionsBase(prop, "US");
+        this.navigate = NavigationActionFactory.getInstance(prop, market);
+        this.promotion = PromotionActionFactory.getInstance(prop, market);
     }
 
     public void selectCustomization(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
@@ -521,7 +529,7 @@ public class CustomizationActionBase {
         LoggerHelper.info("First item customization: " + firstItemCustomization);
 
         // Validate promotion structure
-        posActions.validateMcPickPromotionStructure(promotionName);
+        promotion.validateMcPickPromotionStructure(promotionName);
 
         // Validate each instance of the item using indexed XPath [1], [2], [3], etc.
         String baseLocator = commonUtils.replaceParamValues("sesameUX.promotionItemByName", itemName);
@@ -745,6 +753,5 @@ public class CustomizationActionBase {
     public void validateCurrentItemOnCustomizationPanel(String productName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))), "Validate current item " + productName + " is displayed on customization panel header", true, 0);
     }
-
 }
 

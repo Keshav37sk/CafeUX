@@ -5,9 +5,7 @@ import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.SalesPanelInfo;
-import sesame_library.AuthenticationAction.AuthenticationActionBase;
 import sesame_library.CustomizationAction.CustomizationActionBase;
-import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.OrderAction.OrderActionBase;
@@ -27,11 +25,9 @@ public class PaymentBBIController {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected PageLauncherBase launch;
     protected OrderActionBase order;
     protected NavigationActionBase navigate;
     protected PaymentActionBase payment;
-    protected AuthenticationActionBase authentication;
     protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
@@ -55,15 +51,41 @@ public class PaymentBBIController {
         this.commonUtils = new CommonUtils(prop);
         // Direct instantiation instead of factories
         this.posActions = new POSActionsBase(prop, market);
-        launch = new PageLauncherBase(prop, market);
         order = new OrderActionBase(prop, market);
         navigate = new NavigationActionBase(prop, market);
         payment = new PaymentActionBase(prop, market);
-        authentication = new AuthenticationActionBase(prop, market);
         customization = new CustomizationActionBase(prop, market);
         promotion = new PromotionActionBase(prop, market);
         mobileOrder = new MobileOrderActionBase(prop, market);
         screen = new ScreenActionBase(prop, market);
+    }
+
+
+    /**
+     * * - **[BBI-T9033](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9033)**
+     * * - **[BBI-T9055](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9055)**
+     * <p>
+     * Validates the selection of the "Confirm Order" button on the payment screen and ensures that the order details are correctly reflected on the sales panel.
+     * This test case ensures that when the "Confirm Order" button is selected, the order details, including the items ordered, subtotal, tax, total, and any applicable options (such as "RMH Round Up"),
+     * are accurately displayed on the sales panel
+     * and that the "Submit Order" button is available for the user to finalize the order.
+     */
+    public void validateConfirmAndSubmitOrder() {
+        payment.confirmAndSubmitOrder(true);
+        screen.validateSubmitOrderStatusOnPopup();
+    }
+
+    /**
+     * *
+     * * - **[BBI-T9001](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9001)**
+     * * Validates the process of selecting the "Continue to Payment" option on the front counter home screen.
+     * This test case ensures that when the "Continue to Payment" option is selected, the user is directed to the payment screen and that the appropriate options for payment are displayed.
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct payment options (e.g., Card, Cash) and order actions are displayed on the payment screen.
+     */
+    public void validateAndSelectContinueToPayment() {
+        payment.selectContinueToPaymentDT();
+        //TODO: Add more validations as needed based on the test case requirements
+        // Need to add validation "Payment options (Card, Cash) and Order Actions should be displayed"
     }
 
 }

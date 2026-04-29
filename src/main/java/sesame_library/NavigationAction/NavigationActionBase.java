@@ -174,6 +174,17 @@ public class NavigationActionBase {
     }
 
     /**
+     * Helper method to validate that the selected lane status is visible on the sales panel header.
+     * Waits for the lane status element to be visible as confirmation of successful lane selection.
+     *
+     * @param laneInfo The lane information to validate in the header (e.g., "Lane 1" or "Lane 2")
+     */
+    public void validateSelectLaneStatusIsVisible(String laneInfo) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.salesPanelHeaderLaneSelectionText", laneInfo))),
+                "Confirm " + laneInfo + " is displayed in sales panel header", true, 1000);
+    }
+
+    /**
      * Navigates to Order Recall screen.
      */
     public void navigateToOrderRecall() {
@@ -352,43 +363,130 @@ public class NavigationActionBase {
     }
 
     /**
-     * Helper method to validate that the selected lane status is visible on the sales panel header.
-     * Waits for the lane status element to be visible as confirmation of successful lane selection.
+     * Handles manager authentication by entering the manager number and password.
+     * Depending on the validity of the credentials, it interacts with the appropriate numpad buttons and confirms the authentication.
      *
-     * @param laneInfo The lane information to validate in the header (e.g., "Lane 1" or "Lane 2")
+     * @param UserNameMessage      the message prompting for the manager number
+     * @param passwordMessage      the message prompting for the manager password
+     * @param withValidCredentials a boolean indicating whether to use valid credentials or not
      */
-    public void validateSelectLaneStatusIsVisible(String laneInfo) {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.salesPanelHeaderLaneSelectionText", laneInfo))),
-                "Confirm " + laneInfo + " is displayed in sales panel header", true, 1000);
+    public void managerAuthentication(String UserNameMessage, String passwordMessage, boolean withValidCredentials) {
+        String numpadButton = withValidCredentials
+                ? prop.getProperty("sesameUX.managerAuthNumpad3")
+                : prop.getProperty("sesameUX.managerAuthNumpad1"); // or any invalid number
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", UserNameMessage))),
+                "Manager Number Authorize message", true, 3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(numpadButton)),
+                "Clicked on Numpad button " + (withValidCredentials ? "3 (valid)" : "1 (invalid)"));
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", passwordMessage))),
+                "Manager Password Authorize message", true, 3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(numpadButton)),
+                "Clicked on Numpad button " + (withValidCredentials ? "3 (valid)" : "1 (invalid)"));
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+
     }
 
     /**
-     * * - **[BBI-T9039](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9039)**
-     * *
-     * Validates the order recall functionality on the drive-thru or curbside interface.
-     * This test case ensures that when the order recall button is accessed, the user can view the list of previously placed orders and select an order to have its details reflected on the sales panel.
-     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct order details are displayed on the sales panel after an order is recalled and that the user can successfully navigate through the order recall process without any issues.
+     * Performs manager authentication.5 Verifies that manager login prompts are
+     * visible and enters the manager user and password.
      */
-
-    public void recallOrder(String node) {
-        launchURL(node);
-        navigateToOrderRecall();
-        //TODO: Add more validations as needed based on the test case requirements
-        //on DT/CS Select Main Menu 3 small line present on the top left corner of the main screen
-        // Expected: Order Recall button should be Displayed and on clicking the Order Recall button user should be able to see the list of orders placed and user should be able to select any order and that order details should get reflected on the sales panel.
+    public void managerAuthentication(String idMsg, String pwdMsg) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
+                "User ID Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "User ID Enter");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
+                "Password Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Password Enter");
+        LoggerHelper.info("Clicked on 'Enter' button");
     }
 
     /**
-     * * - **[BBI-T9050](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9050)**
-     * *
-     * Validates the selection of a lane on the drive-thru or curbside interface and ensures that the selected lane is displayed correctly on the sales panel.
-     * This test case ensures that when a lane is selected, the sales panel reflects the selected lane information accurately, including the lane number and any associated details related to the selected lane.
-     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct lane options are available for selection and that the sales panel updates accordingly when a lane is selected.
+     * Handles manager authentication based on the specified functionality.
+     * Depending on the functionality, it retrieves the appropriate messages and prompts for manager credentials.
+     *
+     * @param functionality a string indicating the type of manager authentication to perform
      */
-    public void validateAndLaneSelection(String laneInfo, String node) {
-        launchURL(node);
-        selectLane(laneInfo);
-        validateSelectLaneStatusIsVisible(laneInfo);
+    public void callManagerAuthentication(String functionality) {
+        switch (functionality) {
+            case "basicAuthentication":
+                managerAuthentication("Please enter Manager Number to authorize this operation.", "Please enter Manager Password to authorize this operation.", true);
+                break;
+            case "authenticationHALOHILO":
+                commonUtils.waitForMilliseconds(1000);
+                String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authentication Message");
+
+                managerAuthentication(message, "Please enter Manager Password to authorize this operation.", true);
+                break;
+            case "authenticationPromoItem":
+                commonUtils.waitForMilliseconds(1000);
+                String promoMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthTitle"))), "Manager Authentication Message");
+                managerAuthentication(promoMessage, "Please enter Manager Password to authorize this operation.", true);
+                //click on ok button on promo item manager auth popup
+                //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on OK button on Promo Item Manager Authentication popup");
+                break;
+            case "authenticationPromoOrder":
+                commonUtils.waitForMilliseconds(1000);
+                String promoAuthMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthTitle"))), "Manager Authentication Message");
+                managerAuthentication(promoAuthMessage, "Please enter Manager Password to authorize this operation.", true);
+                break;
+            case "authenticateInvalidCredentials":
+                managerAuthentication("Please enter Manager Number to authorize this operation.", "Please enter Manager Password to authorize this operation.", false);
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid functionality: " + functionality);
+        }
     }
+
+    /**
+     * Enters a number using the on-screen numpad by clicking each digit
+     * sequentially. Each digit is clicked with a 3-second delay between clicks.
+     *
+     * @param number The number to be entered on the numpad as a String (e.g.,
+     *               "123", "50.00")
+     */
+    public void enterNumberOnNumPad(String number) {
+        for (int i = 0; i < number.length(); i++) {
+            char digit = number.charAt(i);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.numPadButtons", String.valueOf(digit)))),
+                    "Table Number '" + digit + "'");
+        }
+    }
+
+    /**
+     * Validate HILO pop up - when quantity is more than quantity limit. Checks if
+     * the high quantity limit message is visible. If visible, performs manager
+     * authentication. Logs the validation process.
+     */
+    public void validateHILO(String msg) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
+                "HILO pop up was displayed : " +msg, true, 2000);
+        // reportAssert(true,"HILO pop up was displayed", page.screenshot());
+        managerAuthentication("sesameUX.mngIdMsg", "sesameUX.managerPwdMsg");
+        LoggerHelper.info("HILO was validated");
+        // reportAssert(true,"HILO was validated", page.screenshot());
+    }
+
+    /**
+     * Validate HALO pop up - when amount is more than amount limit. Checks if the
+     * high amount limit message is visible. If visible, performs manager
+     * authentication. Logs the validation process.
+     */
+    public void validateHALO(String msg) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
+                "HILO pop up was displayed" +msg, true, 3000);
+        // reportAssert(true,"HALO pop up was displayed", page.screenshot());
+        managerAuthentication("sesameUX.mngIdMsg", "sesameUX.managerPwdMsg");
+        LoggerHelper.info("HALO was validated");
+
+        // reportAssert(true,"HALO was validated", page.screenshot());
+    }
+
 }
 

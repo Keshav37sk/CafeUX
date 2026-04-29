@@ -5,7 +5,6 @@ import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.SalesPanelInfo;
-import sesame_library.AuthenticationAction.AuthenticationActionBase;
 import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.OrderAction.OrderActionBase;
@@ -29,7 +28,6 @@ public class NavigationBBIController {
     protected OrderActionBase order;
     protected NavigationActionBase navigate;
     protected PaymentActionBase payment;
-    protected AuthenticationActionBase authentication;
     protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
@@ -56,7 +54,6 @@ public class NavigationBBIController {
         order = new OrderActionBase(prop, market);
         navigate = new NavigationActionBase(prop, market);
         payment = new PaymentActionBase(prop, market);
-        authentication = new AuthenticationActionBase(prop, market);
         customization = new CustomizationActionBase(prop, market);
         promotion = new PromotionActionBase(prop, market);
         mobileOrder = new MobileOrderActionBase(prop, market);
@@ -87,10 +84,10 @@ public class NavigationBBIController {
          * This test case ensures that when a lane is selected, the sales panel reflects the selected lane information accurately, including the lane number and any associated details related to the selected lane.
          * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct lane options are available for selection and that the sales panel updates accordingly when a lane is selected.
          */
-        public void validateAndLaneSelection(String laneInfo, String node) {
+        public void validateAndLaneSelection(String node,String laneInfo) {
             navigate.launchURL(node);
             navigate.selectLane(laneInfo);
             navigate.validateSelectLaneStatusIsVisible(laneInfo);
         }
 
-}
+  }

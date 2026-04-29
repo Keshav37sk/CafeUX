@@ -9,6 +9,8 @@ import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.ReadSalesPanel;
 import posOperations.SalesPanelInfo;
+import sesame_library.ScreenAction.ScreenActionBase;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 import java.util.Objects;
 import java.util.Properties;
@@ -23,6 +25,7 @@ public class PromotionActionBase {
     protected Properties prop;
     protected CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
+    ScreenActionBase screen;
 
     /**
      * Constructs a new PromotionActionBase instance.
@@ -35,6 +38,7 @@ public class PromotionActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
+        this.screen = ScreenActionFactory.getInstance(prop, market);
     }
 
     private String getMealButtonProperty(String mealType) {
@@ -60,13 +64,8 @@ public class PromotionActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountSectionSalesPanel", mealType.equalsIgnoreCase("Crew Meal") ? "Employee Meal" : mealType))), "Confirmed - Meal Type -" + mealType + " is not visible on Sales panel", false, 0);
     }
 
-    public SalesPanelInfo extractSalesPanelData() {
-        ReadSalesPanel panels = new ReadSalesPanel(page, prop);
-        return panels.getMappedSalesPanelData("English");
-    }
-
     public void promotionPriceSalesPanel(String number, String productName) {
-        panelInfo = extractSalesPanelData();
+        panelInfo = screen.extractSalesPanelData();
         String subtotal = String.valueOf(panelInfo.getSubtotal()).replace(".0", "");
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.promotionPriceSalesPanel", number, subtotal))),

@@ -5,7 +5,7 @@ import org.testng.annotations.Test;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
-public class FC_CTR_Flow extends BaseTest {
+public class FCCtrFlow extends BaseTestController {
 
 	String market = "US-PostMVP";
 	@Override
