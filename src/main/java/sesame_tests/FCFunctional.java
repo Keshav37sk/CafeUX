@@ -1446,7 +1446,7 @@ public class FCFunctional {
         page.validateSalesPanelOnceFulfilmentSelected();
         page.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         page.selectContinueToPaymentFC(false);
-        page.validateCardPaymentPopup();
+        page.validateCardPaymentPopup("Decline");
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }

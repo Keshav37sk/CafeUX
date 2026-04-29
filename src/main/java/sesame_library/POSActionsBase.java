@@ -20,6 +20,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import FOEHelperMethods.FOERequestHelper;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -4659,15 +4660,18 @@ public class POSActionsBase {
         }
     }
 
-    public void validateCardPaymentPopup() {
+    public void validateCardPaymentPopup(String message) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
                 "Clicked on Credit/Debit/Gift Card button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
                 "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000); // Pop-up is taking time load and validate and hence added wait
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentModalPopup"))),
-                "Payment modal popup is visible ", true, 50000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cancelPaymentButton"))),
-                "Clicked on Cancel button on payment popup");
+        FOERequestHelper.sendCashlessSwipe(message);
+        if ("decline".equalsIgnoreCase(message)) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentModalPopup"))),
+                    "Payment modal popup is visible ", true, 50000);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cancelPaymentButton"))),
+                    "Clicked on Cancel button on payment popup");
+        }
     }
 
     /*
