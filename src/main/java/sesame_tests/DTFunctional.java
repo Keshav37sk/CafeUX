@@ -3432,7 +3432,7 @@ public class DTFunctional {
     }
 
     @Test(groups = {"Mobile"})
-    public void CTR_T87167_GATRT_15739_Verify_Finalize_Order_Makrs_Order_Completed() {
+    public void CTR_T87167_GATRT_15739_Verify_Finalize_Order_Marks_Order_Completed() {
         LoggerHelper.setTestName("CTR-T87167 - GATRT-15739 : [SES-25946] Verify that tapping Finalize Order in the dialog marks the order as completed.");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
