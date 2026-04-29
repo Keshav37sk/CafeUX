@@ -938,18 +938,12 @@ public class DTFunctional {
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectProduct("Big Mac", "Sandwiches");
-        page.confirmAndSubmitOrder(false);
-        page.selectLane("Lane 1");
         page.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         page.confirmAndSubmitOrder(false);
         page.launchURL("CS");
-        //page.navigateToOrderRecall();
         page.selectModifyOrderDTOnOrderRecall();
         page.navigateToOrderRecallAndValidateMessage("There is an order in progress. You must first store or tender the order.");
-        page.continueToPaymentAndConfirm(false);
-        page.launchURL("CS");
-        //page.navigateToOrderRecall();
-        page.selectContinueToPaymentDT();
+        page.continueToPaymentCS();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
     }
