@@ -57,6 +57,7 @@ public class NavigationActionBase {
      */
     public void launchURL(String node) {
         int timeOuts = 60 * 4 * 1000;
+        LoggerHelper.info("NodeName is ---" + node);
         nodeName = switch (node.toUpperCase()) {
             case "FC" -> "pos.fcIP";
             case "OT" -> "pos.otIP";

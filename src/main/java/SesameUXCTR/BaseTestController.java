@@ -1,4 +1,4 @@
-package sesame_tests;
+package SesameUXCTR;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
@@ -7,6 +7,7 @@ import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.BeforeTest;
 import sesame_library.CustomizationAction.CustomizationBBIController;
 import sesame_library.KVSAction.KVSBBIController;
 import sesame_library.NavigationAction.NavigationBBIController;
@@ -37,7 +38,10 @@ public abstract class BaseTestController {
     protected PaymentBBIController PAYMENT;
     protected PromotionBBIController PROMOTION;
     protected ScreenBBIController SCREEN;
-
+    // Extract commonly used properties for test methods
+    String nodeOT ;
+    String nodeCS;
+    String nodeFC ;
 
     /**
      * Setup environment before test suite execution
@@ -72,6 +76,23 @@ public abstract class BaseTestController {
             e.printStackTrace();
         }
     }
+
+    /**
+     * Loads test data for the test class. Override this in each test class to load specific test data.
+     */
+    protected void loadTestData() {
+        nodeOT = prop.getProperty("data.nodeOT");
+        nodeCS = prop.getProperty("data.nodeCS");
+        nodeFC = prop.getProperty("data.nodeFC");
+        // lane1 assignment removed from base; should be set in test class if needed
+        // Add more common test data here if needed
+    }
+
+    @BeforeTest(alwaysRun = true)
+    public void setupTestData() {
+        loadTestData();
+    }
+
 
     /**
      * Cleanup after each test method

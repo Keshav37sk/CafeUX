@@ -1,11 +1,10 @@
-package sesame_tests;
+package SesameUXCTR;
 
 import helperMethods.LoggerHelper;
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
 
-public class FCCtrFlow extends BaseTestController {
+public class FCCTR extends BaseTestController {
 
 	String market = "US-PostMVP";
 	@Override
@@ -23,6 +22,10 @@ public class FCCtrFlow extends BaseTestController {
         return "FC";  // Change to "FC" if your tests primarily use Front Counter
     }
 
+    @BeforeTest(alwaysRun = true)
+    public void setupTestData() {
+        super.loadTestData();
+    }
 
     @Test(groups = {"Functional"})
     public void CTR_T107600() {
