@@ -3,11 +3,10 @@
 	<listeners>
 		<listener class-name="testNG.RetryListener"></listener>
 	</listeners>
-	<test name="DT Halo Hilo Payment">
+	<test name="DT Payment">
 		<groups>
 			<run>
-				<include name="Halohilo" />
-					<include name="Payment" />
+                <include name="Payment" />
 			</run>
 		</groups>
 		<classes>
