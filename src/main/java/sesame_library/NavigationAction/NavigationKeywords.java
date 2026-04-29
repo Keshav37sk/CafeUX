@@ -20,8 +20,8 @@ import java.util.Properties;
  * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
  * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
  */
-public class NavigationBBIController {
-    private static final Logger LOGGER = Logger.getLogger(NavigationBBIController.class);
+public class NavigationKeywords {
+    private static final Logger LOGGER = Logger.getLogger(NavigationKeywords.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
@@ -44,7 +44,7 @@ public class NavigationBBIController {
      * @param prop   The properties object containing configuration settings for the application.
      * @param market The market identifier to customize actions based on regional requirements.
      */
-    public NavigationBBIController(Properties prop, String market) {
+    public NavigationKeywords(Properties prop, String market) {
         LOGGER.info("Initializing AuthenticationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();

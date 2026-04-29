@@ -35,7 +35,7 @@ public class MobileOrderActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = new POSActionsBase(prop, "US");
+        this.posActions = new POSActionsBase(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 

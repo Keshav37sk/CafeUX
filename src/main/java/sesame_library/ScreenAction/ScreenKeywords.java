@@ -20,8 +20,8 @@ import java.util.Properties;
  * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
  * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
  */
-public class ScreenBBIController {
-    private static final Logger LOGGER = Logger.getLogger(ScreenBBIController.class);
+public class ScreenKeywords {
+    private static final Logger LOGGER = Logger.getLogger(ScreenKeywords.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
@@ -44,7 +44,7 @@ public class ScreenBBIController {
      * @param prop   The properties object containing configuration settings for the application.
      * @param market The market identifier to customize actions based on regional requirements.
      */
-    public ScreenBBIController(Properties prop, String market) {
+    public ScreenKeywords(Properties prop, String market) {
         LOGGER.info("Initializing AuthenticationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();

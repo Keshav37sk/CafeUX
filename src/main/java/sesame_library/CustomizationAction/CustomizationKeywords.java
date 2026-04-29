@@ -1,27 +1,27 @@
-package sesame_library.PaymentAction;
+package sesame_library.CustomizationAction;
 
 import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.SalesPanelInfo;
-import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.OrderAction.OrderActionBase;
 import sesame_library.POSActionsBase;
+import sesame_library.PaymentAction.PaymentActionBase;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.ScreenAction.ScreenActionBase;
 
 import java.util.Properties;
 
 /**
- * The {@code PaymentActionBaseOrchestrator} class serves as the central point for managing and executing various actions related to the McDonald's front counter application.
+ * The {@code CustomizationActionBaseOrchestrator} class serves as the central point for managing and executing various actions related to the McDonald's front counter application.
  * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
  * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
  */
-public class PaymentBBIController {
-    private static final Logger LOGGER = Logger.getLogger(PaymentBBIController.class);
+public class CustomizationKeywords {
+    private static final Logger LOGGER = Logger.getLogger(CustomizationKeywords.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
@@ -44,7 +44,7 @@ public class PaymentBBIController {
      * @param prop   The properties object containing configuration settings for the application.
      * @param market The market identifier to customize actions based on regional requirements.
      */
-    public PaymentBBIController(Properties prop, String market) {
+    public CustomizationKeywords(Properties prop, String market) {
         LOGGER.info("Initializing AuthenticationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
@@ -60,32 +60,18 @@ public class PaymentBBIController {
         screen = new ScreenActionBase(prop, market);
     }
 
-
     /**
-     * * - **[BBI-T9033](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9033)**
-     * * - **[BBI-T9055](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9055)**
-     * <p>
-     * Validates the selection of the "Confirm Order" button on the payment screen and ensures that the order details are correctly reflected on the sales panel.
-     * This test case ensures that when the "Confirm Order" button is selected, the order details, including the items ordered, subtotal, tax, total, and any applicable options (such as "RMH Round Up"),
-     * are accurately displayed on the sales panel
-     * and that the "Submit Order" button is available for the user to finalize the order.
-     */
-    public void validateConfirmAndSubmitOrder() {
-        payment.confirmAndSubmitOrder(true);
-        screen.validateSubmitOrderStatusOnPopup();
-    }
-
-    /**
+     * * - **[BBI-T9615](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9615)**
      * *
-     * * - **[BBI-T9001](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9001)**
-     * * Validates the process of selecting the "Continue to Payment" option on the front counter home screen.
-     * This test case ensures that when the "Continue to Payment" option is selected, the user is directed to the payment screen and that the appropriate options for payment are displayed.
-     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct payment options (e.g., Card, Cash) and order actions are displayed on the payment screen.
+     * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.
      */
-    public void validateAndSelectContinueToPayment() {
-        payment.selectContinueToPaymentDT();
-        //TODO: Add more validations as needed based on the test case requirements
-        // Need to add validation "Payment options (Card, Cash) and Order Actions should be displayed"
+    public void  validateCustomizationOnScreenForSandwich() {
+        // ToDO: Need to refactor code to validate Make meal button for the product which are eligible for meal and also validate that when we click on Make meal button the product is added as meal in the order.
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("Light", true, true, true, true);
+        customization.validateCustomizationPanel("Only", false, true, true, true);
+        customization.validateCustomizationPanel("Add", true, true, true, true);
+        customization.validateCustomizationPanel("Sub", false, true, true, true);
     }
 
 }

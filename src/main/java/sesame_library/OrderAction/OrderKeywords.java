@@ -6,14 +6,14 @@ import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.SalesPanelInfo;
 import sesame_library.CustomizationAction.CustomizationActionBase;
-import sesame_library.CustomizationAction.CustomizationBBIController;
+import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.POSActionsBase;
 import sesame_library.PaymentAction.PaymentActionBase;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.ScreenAction.ScreenActionBase;
-import sesame_library.ScreenAction.ScreenBBIController;
+import sesame_library.ScreenAction.ScreenKeywords;
 
 import java.util.Properties;
 
@@ -22,8 +22,8 @@ import java.util.Properties;
  * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
  * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
  */
-public class OrderBBIController {
-    private static final Logger LOGGER = Logger.getLogger(OrderBBIController.class);
+public class OrderKeywords {
+    private static final Logger LOGGER = Logger.getLogger(OrderKeywords.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
@@ -34,8 +34,8 @@ public class OrderBBIController {
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
-    protected ScreenBBIController screenOrchestrator;
-    protected CustomizationBBIController customizationOrchestrator;
+    protected ScreenKeywords screenOrchestrator;
+    protected CustomizationKeywords customizationOrchestrator;
     SalesPanelInfo panelInfo;
     // Components - initialized once in setupEnv
     POSActionsBase posActions;
@@ -48,7 +48,7 @@ public class OrderBBIController {
      * @param prop   The properties object containing configuration settings for the application.
      * @param market The market identifier to customize actions based on regional requirements.
      */
-    public OrderBBIController(Properties prop, String market) {
+    public OrderKeywords(Properties prop, String market) {
         LOGGER.info("Initializing AuthenticationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
@@ -62,8 +62,8 @@ public class OrderBBIController {
         promotion = new PromotionActionBase(prop, market);
         mobileOrder = new MobileOrderActionBase(prop, market);
         screen = new ScreenActionBase(prop, market);
-        screenOrchestrator = new ScreenBBIController(prop, market);
-        customizationOrchestrator = new CustomizationBBIController(prop, market);
+        screenOrchestrator = new ScreenKeywords(prop, market);
+        customizationOrchestrator = new CustomizationKeywords(prop, market);
     }
 
     /**
