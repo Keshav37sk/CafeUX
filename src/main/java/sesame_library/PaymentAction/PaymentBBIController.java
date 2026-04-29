@@ -1,4 +1,4 @@
-package sesame_library.VoidItemAction;
+package sesame_library.PaymentAction;
 
 import actions.McdPage;
 import helperMethods.CommonUtils;
@@ -12,19 +12,18 @@ import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.OrderAction.OrderActionBase;
 import sesame_library.POSActionsBase;
-import sesame_library.PaymentAction.PaymentActionBase;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.ScreenAction.ScreenActionBase;
 
 import java.util.Properties;
 
 /**
- * The {@code VoidItemActionBaseOrchestrator} class serves as the central point for managing and executing various actions related to the McDonald's front counter application.
+ * The {@code PaymentActionBaseOrchestrator} class serves as the central point for managing and executing various actions related to the McDonald's front counter application.
  * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
  * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
  */
-public class VoidItemActionBaseOrchestrator {
-    private static final Logger LOGGER = Logger.getLogger(VoidItemActionBaseOrchestrator.class);
+public class PaymentBBIController {
+    private static final Logger LOGGER = Logger.getLogger(PaymentBBIController.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
@@ -49,7 +48,7 @@ public class VoidItemActionBaseOrchestrator {
      * @param prop   The properties object containing configuration settings for the application.
      * @param market The market identifier to customize actions based on regional requirements.
      */
-    public VoidItemActionBaseOrchestrator(Properties prop, String market) {
+    public PaymentBBIController(Properties prop, String market) {
         LOGGER.info("Initializing AuthenticationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();

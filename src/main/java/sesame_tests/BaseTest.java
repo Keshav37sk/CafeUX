@@ -11,13 +11,11 @@ import sesame_library.AuthenticationAction.AuthenticationActionBase;
 import sesame_library.AuthenticationAction.AuthenticationActionFactory;
 import sesame_library.KVSAction.KVSActionBase;
 import sesame_library.KVSAction.KVSActionFactory;
-import sesame_library.LaunchPageAction.PageLauncherBase;
-import sesame_library.LaunchPageAction.PageLauncherFactory;
 import sesame_library.NavigationAction.NavigationActionBase;
-import sesame_library.NavigationAction.NavigationActionBaseOrchestrator;
+import sesame_library.NavigationAction.NavigationBBIController;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.OrderAction.OrderActionBase;
-import sesame_library.OrderAction.OrderActionBaseOrchestrator;
+import sesame_library.OrderAction.OrderBBIController;
 import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.PaymentAction.PaymentActionBase;
 import sesame_library.PaymentAction.PaymentActionFactory;
@@ -48,20 +46,19 @@ public abstract class BaseTest {
     protected String market = "US";
 
     // Components - initialized once in setupEnv
-//    protected PageLauncherBase launch;
-//    protected OrderActionBase order;
-//    protected NavigationActionBase navigate;
-//    protected PaymentActionBase payment;
-//    protected AuthenticationActionBase authentication;
-//    protected CustomizationActionBase customization;
-//    protected PromotionActionBase promotion;
-//    protected MobileOrderActionBase mobileOrder;
-//    protected ScreenActionBase screen;
-//    protected VoidItemActionBase voidItem;
-//    protected PromotionItemActionBase promoItem;
-//    protected KVSActionBase kvs;
-    protected NavigationActionBaseOrchestrator NAVIGATE;
-    protected OrderActionBaseOrchestrator ORDER;
+    protected OrderActionBase order;
+    protected NavigationActionBase navigate;
+    protected PaymentActionBase payment;
+    protected AuthenticationActionBase authentication;
+    protected CustomizationActionBase customization;
+    protected PromotionActionBase promotion;
+    protected MobileOrderActionBase mobileOrder;
+    protected ScreenActionBase screen;
+    protected VoidItemActionBase voidItem;
+    protected PromotionItemActionBase promoItem;
+    protected KVSActionBase kvs;
+    protected NavigationBBIController NAVIGATE;
+    protected OrderBBIController ORDER;
 
 
     /**
@@ -81,20 +78,19 @@ public abstract class BaseTest {
             PlaywrightManager.getInstance().startPlaywrightSession();
 
             // Initialize components
-//            launch= PageLauncherFactory.getInstance(prop, market);
-//            order = OrderActionFactory.getInstance(prop, market);
-//            navigate = NavigationActionFactory.getInstance(prop, market);
-//            payment = PaymentActionFactory.getInstance(prop, market);
-//            authentication = AuthenticationActionFactory.getInstance(prop, market);
-//            customization = CustomizationActionFactory.getInstance(prop, market);
-//            promotion = PromotionActionFactory.getInstance(prop, market);
-//            mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
-//            screen = ScreenActionFactory.getInstance(prop, market);
-//            voidItem = VoidItemActionFactory.getInstance(prop, market);
-//            promoItem = PromotionItemActionFactory.getInstance(prop, market);
-//            kvs = KVSActionFactory.getInstance(prop, market);
-            NAVIGATE = new NavigationActionBaseOrchestrator(prop, market);
-            ORDER = new OrderActionBaseOrchestrator(prop, market);
+            order = OrderActionFactory.getInstance(prop, market);
+            navigate = NavigationActionFactory.getInstance(prop, market);
+            payment = PaymentActionFactory.getInstance(prop, market);
+            authentication = AuthenticationActionFactory.getInstance(prop, market);
+            customization = CustomizationActionFactory.getInstance(prop, market);
+            promotion = PromotionActionFactory.getInstance(prop, market);
+            mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
+            screen = ScreenActionFactory.getInstance(prop, market);
+            voidItem = VoidItemActionFactory.getInstance(prop, market);
+            promoItem = PromotionItemActionFactory.getInstance(prop, market);
+            kvs = KVSActionFactory.getInstance(prop, market);
+            NAVIGATE = new NavigationBBIController(prop, market);
+            ORDER = new OrderBBIController(prop, market);
             // Create report with test-specific name
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");

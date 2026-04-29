@@ -16,8 +16,7 @@ import org.testng.log4testng.Logger;
 import posOperations.PosConstants;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
-import sesame_library.LaunchPageAction.PageLauncherBase;
-import sesame_library.LaunchPageAction.PageLauncherFactory;
+
 
 import java.util.Properties;
 
@@ -35,7 +34,6 @@ public class NavigationActionBase {
     protected Properties prop;
     protected String nodeName = "";
     protected String baseURL = "";
-    PageLauncherBase launch;
 
     /**
      * Constructs a new NavigationActionBase instance.
@@ -48,7 +46,6 @@ public class NavigationActionBase {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.posActions = POSActionsFactory.getInstance(prop, market);
-        this.launch = PageLauncherFactory.getInstance(prop, market);
     }
 
 
@@ -192,7 +189,7 @@ public class NavigationActionBase {
     public void navigateToOrderTakingFC() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
-        launch.closeCashDrawer();
+        closeCashDrawer();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
                 "Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
     }

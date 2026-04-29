@@ -27,7 +27,6 @@ public class FC_CTR_Flow extends BaseTest {
     @Test(groups = {"Functional"})
     public void CTR_T107600() {
         LoggerHelper.setTestName("CTR T107600 FC_Validate Updated welcome message in displayed on default order taking screen");
-        //launch.launchURL("FC");
 //        BBI.BBI_T9318_validateFCHomeScreen("FC");
 //        BBI.BBI_T9364_validateWelcomeTextMessageOnOrderTakingScreen();
     }

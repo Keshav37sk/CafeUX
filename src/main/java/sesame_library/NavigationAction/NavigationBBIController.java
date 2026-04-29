@@ -1,15 +1,12 @@
 package sesame_library.NavigationAction;
 
-import actions.McdLocator;
 import actions.McdPage;
-import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.SalesPanelInfo;
 import sesame_library.AuthenticationAction.AuthenticationActionBase;
 import sesame_library.CustomizationAction.CustomizationActionBase;
-import sesame_library.LaunchPageAction.PageLauncherBase;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.OrderAction.OrderActionBase;
 import sesame_library.POSActionsBase;
@@ -24,12 +21,11 @@ import java.util.Properties;
  * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
  * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
  */
-public class NavigationActionBaseOrchestrator {
-    private static final Logger LOGGER = Logger.getLogger(NavigationActionBaseOrchestrator.class);
+public class NavigationBBIController {
+    private static final Logger LOGGER = Logger.getLogger(NavigationBBIController.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected PageLauncherBase launch;
     protected OrderActionBase order;
     protected NavigationActionBase navigate;
     protected PaymentActionBase payment;
@@ -50,14 +46,13 @@ public class NavigationActionBaseOrchestrator {
      * @param prop   The properties object containing configuration settings for the application.
      * @param market The market identifier to customize actions based on regional requirements.
      */
-    public NavigationActionBaseOrchestrator(Properties prop, String market) {
+    public NavigationBBIController(Properties prop, String market) {
         LOGGER.info("Initializing AuthenticationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         // Direct instantiation instead of factories
         this.posActions = new POSActionsBase(prop, market);
-        launch = new PageLauncherBase(prop, market);
         order = new OrderActionBase(prop, market);
         navigate = new NavigationActionBase(prop, market);
         payment = new PaymentActionBase(prop, market);
@@ -78,7 +73,7 @@ public class NavigationActionBaseOrchestrator {
          */
 
         public void recallOrder(String node) {
-            launch.launchURL(node);
+            navigate.launchURL(node);
             navigate.navigateToOrderRecall();
             //TODO: Add more validations as needed based on the test case requirements
             //on DT/CS Select Main Menu 3 small line present on the top left corner of the main screen
