@@ -360,7 +360,7 @@ public class NavigationActionBase {
      *
      * @param laneInfo The lane information to validate in the header (e.g., "Lane 1" or "Lane 2")
      */
-    private void validateSelectLaneStatusIsVisible(String laneInfo) {
+    public void validateSelectLaneStatusIsVisible(String laneInfo) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.salesPanelHeaderLaneSelectionText", laneInfo))),
                 "Confirm " + laneInfo + " is displayed in sales panel header", true, 1000);
     }
@@ -393,6 +393,5 @@ public class NavigationActionBase {
         selectLane(laneInfo);
         validateSelectLaneStatusIsVisible(laneInfo);
     }
-
 }
 
