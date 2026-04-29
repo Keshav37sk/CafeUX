@@ -1884,6 +1884,10 @@ public class POSActionsBase {
      * Select Quantity of product to be entered (e.g., "123")
      */
     public void productQuantity(String number) {
+        //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
+        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+            page.reload();
+        }
         boolean clearinput = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearInput"))), 1000);
         if (clearinput) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearInput"))),
