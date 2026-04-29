@@ -623,7 +623,7 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = {"Halohilo"})
+    @Test(timeOut = 300000, groups = {"Halohilo"}, priority = -1)
     public void CTR_T99169_Validate_system_should_retain_quantity_selected_before_lane_assignment_POS_DT() {
         LoggerHelper.setTestName("CTR-T99169-DT ,GATRT- 15815 Validate system should retain the quantity selected before lane assignment POS DT");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
