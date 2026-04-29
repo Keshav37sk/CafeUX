@@ -11,7 +11,7 @@
         </groups>
 
         <classes>
-            <class name="sesame_tests.DT_CTR_Flow" />
+            <class name="SesameUXCTR.DTCTR" />
         </classes>
     </test>
 </suite>
