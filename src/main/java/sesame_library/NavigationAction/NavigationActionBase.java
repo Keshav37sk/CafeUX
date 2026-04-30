@@ -183,6 +183,7 @@ public class NavigationActionBase {
     public void validateSelectLaneStatusIsVisible(String laneInfo) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.salesPanelHeaderLaneSelectionText", laneInfo))),
                 "Confirm " + laneInfo + " is displayed in sales panel header", true, 1000);
+        LoggerHelper.pass("✓ " + laneInfo + " is displayed in sales panel header, lane selection successful");
     }
 
     /**

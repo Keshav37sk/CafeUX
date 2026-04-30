@@ -4,14 +4,6 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
-import posOperations.SalesPanelInfo;
-import sesame_library.CustomizationAction.CustomizationActionBase;
-import sesame_library.MobileOrderAction.MobileOrderActionBase;
-import sesame_library.NavigationAction.NavigationActionBase;
-import sesame_library.OrderAction.OrderActionBase;
-import sesame_library.POSActionsBase;
-import sesame_library.PaymentAction.PaymentActionBase;
-import sesame_library.ScreenAction.ScreenActionBase;
 
 import java.util.Properties;
 
@@ -25,17 +17,7 @@ public class PromotionKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected OrderActionBase order;
-    protected NavigationActionBase navigate;
-    protected PaymentActionBase payment;
-    protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
-    protected MobileOrderActionBase mobileOrder;
-    protected ScreenActionBase screen;
-    SalesPanelInfo panelInfo;
-    // Components - initialized once in setupEnv
-    POSActionsBase posActions;
-    ;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -50,14 +32,7 @@ public class PromotionKeywords {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         // Direct instantiation instead of factories
-        this.posActions = new POSActionsBase(prop, market);
-        order = new OrderActionBase(prop, market);
-        navigate = new NavigationActionBase(prop, market);
-        payment = new PaymentActionBase(prop, market);
-        customization = new CustomizationActionBase(prop, market);
         promotion = new PromotionActionBase(prop, market);
-        mobileOrder = new MobileOrderActionBase(prop, market);
-        screen = new ScreenActionBase(prop, market);
     }
 
 }

@@ -4,15 +4,7 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
-import posOperations.SalesPanelInfo;
-import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationKeywords;
-import sesame_library.MobileOrderAction.MobileOrderActionBase;
-import sesame_library.NavigationAction.NavigationActionBase;
-import sesame_library.POSActionsBase;
-import sesame_library.PaymentAction.PaymentActionBase;
-import sesame_library.PromotionAction.PromotionActionBase;
-import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenKeywords;
 
 import java.util.Properties;
@@ -28,18 +20,8 @@ public class OrderKeywords {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected OrderActionBase order;
-    protected NavigationActionBase navigate;
-    protected PaymentActionBase payment;
-    protected CustomizationActionBase customization;
-    protected PromotionActionBase promotion;
-    protected MobileOrderActionBase mobileOrder;
-    protected ScreenActionBase screen;
-    protected ScreenKeywords screenOrchestrator;
     protected CustomizationKeywords customizationOrchestrator;
-    SalesPanelInfo panelInfo;
-    // Components - initialized once in setupEnv
-    POSActionsBase posActions;
-    ;
+    protected ScreenKeywords screenOrchestrator;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -53,15 +35,9 @@ public class OrderKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
+
         // Direct instantiation instead of factories
-        this.posActions = new POSActionsBase(prop, market);
         order = new OrderActionBase(prop, market);
-        navigate = new NavigationActionBase(prop, market);
-        payment = new PaymentActionBase(prop, market);
-        customization = new CustomizationActionBase(prop, market);
-        promotion = new PromotionActionBase(prop, market);
-        mobileOrder = new MobileOrderActionBase(prop, market);
-        screen = new ScreenActionBase(prop, market);
         screenOrchestrator = new ScreenKeywords(prop, market);
         customizationOrchestrator = new CustomizationKeywords(prop, market);
     }

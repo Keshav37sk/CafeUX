@@ -6,8 +6,9 @@ import org.testng.annotations.Test;
 
 public class FCCTR extends BaseTestController {
 
-	String market = "US-PostMVP";
-	@Override
+    String market = "US-PostMVP";
+
+    @Override
     protected String getReportName() {
         return "FC CTR Automation";
     }

@@ -4,14 +4,6 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
-import posOperations.SalesPanelInfo;
-import sesame_library.MobileOrderAction.MobileOrderActionBase;
-import sesame_library.NavigationAction.NavigationActionBase;
-import sesame_library.OrderAction.OrderActionBase;
-import sesame_library.POSActionsBase;
-import sesame_library.PaymentAction.PaymentActionBase;
-import sesame_library.PromotionAction.PromotionActionBase;
-import sesame_library.ScreenAction.ScreenActionBase;
 
 import java.util.Properties;
 
@@ -25,17 +17,7 @@ public class CustomizationKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected OrderActionBase order;
-    protected NavigationActionBase navigate;
-    protected PaymentActionBase payment;
     protected CustomizationActionBase customization;
-    protected PromotionActionBase promotion;
-    protected MobileOrderActionBase mobileOrder;
-    protected ScreenActionBase screen;
-    SalesPanelInfo panelInfo;
-    // Components - initialized once in setupEnv
-    POSActionsBase posActions;
-    ;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -49,15 +31,7 @@ public class CustomizationKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        // Direct instantiation instead of factories
-        this.posActions = new POSActionsBase(prop, market);
-        order = new OrderActionBase(prop, market);
-        navigate = new NavigationActionBase(prop, market);
-        payment = new PaymentActionBase(prop, market);
         customization = new CustomizationActionBase(prop, market);
-        promotion = new PromotionActionBase(prop, market);
-        mobileOrder = new MobileOrderActionBase(prop, market);
-        screen = new ScreenActionBase(prop, market);
     }
 
     /**
@@ -65,7 +39,7 @@ public class CustomizationKeywords {
      * *
      * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.
      */
-    public void  validateCustomizationOnScreenForSandwich() {
+    public void validateCustomizationOnScreenForSandwich() {
         // ToDO: Need to refactor code to validate Make meal button for the product which are eligible for meal and also validate that when we click on Make meal button the product is added as meal in the order.
         customization.validateCustomizationPanel("No", false, true, true, true);
         customization.validateCustomizationPanel("Light", true, true, true, true);
