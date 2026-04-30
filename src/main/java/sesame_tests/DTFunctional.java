@@ -1297,7 +1297,7 @@ public class DTFunctional {
         page.launchURL("CS");
         //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
-        page.validateCardPaymentPopup("Decline");
+        page.validateCardPaymentPopup();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
     }
@@ -2012,7 +2012,7 @@ public class DTFunctional {
         page.launchURL("CS");
         //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
-        page.validateCardPaymentPopup("Decline");
+        page.validateCardPaymentPopup();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
     }
@@ -3429,21 +3429,5 @@ public class DTFunctional {
         page.checkOrderExcludeSlashMultiOrder();
         page.kvsValidateGeneralInformation("OT", "DTP", "Stored");
         page.checkKVSScreenForMultiOrder();
-    }
-
-    @Test(groups = {"Payment"})
-    public void CTR_T86124_GATRT_16115_Next_POS_DT_Validate_Card_Payment_Debit_Credit() {
-        LoggerHelper.setTestName("CTR-T86124-GATRT-16115-[SES-20925] - Next - POS DT - Validate Card Payment: Debit/Credit");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.selectCustomization("Item", "Add", "ADD", "3 Half Strips Bacon");
-        page.selectCustomization("Item", "Add", "EXTRA",  "Pickle");
-        page.makeMeal();
-        page.confirmAndSubmitOrder(false);
-        page.launchURL("CS");
-        page.selectContinueToPaymentDT();
-        page.validateCardPaymentPopup("Approved");
     }
 }

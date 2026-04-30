@@ -8,7 +8,8 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
-import sesame_library.LaunchPageAction.PageLauncherBase;
+import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 
 
@@ -20,21 +21,22 @@ public class MobileOrderActionBase {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected POSActionsBase posActions;
-    PageLauncherBase launch;
+    NavigationActionBase navigate;
     String shortCode;
 
     /**
      * Constructs a new MobileOrderActionBase instance.
      *
-     * @param prop Properties containing configuration and locator values.
+     * @param prop   Properties containing configuration and locator values.
+     * @param market
      */
-    public MobileOrderActionBase(Properties prop) {
+    public MobileOrderActionBase(Properties prop, String market) {
         LOGGER.info("Initializing MobileOrderActionBase");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = new POSActionsBase(prop, "US");
-        this.launch = new PageLauncherBase(prop, "US");
+        this.posActions = new POSActionsBase(prop, market);
+        this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
     public void verifyLoyaltyCodeScenarios() {
@@ -203,7 +205,7 @@ public class MobileOrderActionBase {
                 "Confirm Mobile Order Button is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
                 "Clicked on Confirm Mobile Order Button");
-        launch.closeCashDrawer();
+        navigate.closeCashDrawer();
     }
 
     public void submitMobileOrderAndValidate() {

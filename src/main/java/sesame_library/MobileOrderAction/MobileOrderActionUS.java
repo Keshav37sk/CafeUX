@@ -12,10 +12,12 @@ public class MobileOrderActionUS extends MobileOrderActionBase {
     private static final Logger LOGGER = Logger.getLogger(MobileOrderActionUS.class);
     /**
      * Constructs a new {@code MobileOrderActionUS} instance.
-     * @param prop the {@link Properties} object containing configuration and locators
+     *
+     * @param prop   the {@link Properties} object containing configuration and locators
+     * @param market
      */
-    public MobileOrderActionUS(Properties prop) {
-        super(prop);
+    public MobileOrderActionUS(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing US MobileOrder Actions");
     }
 }

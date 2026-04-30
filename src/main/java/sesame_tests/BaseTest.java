@@ -7,15 +7,15 @@ import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
-import sesame_library.AuthenticationAction.AuthenticationActionBase;
-import sesame_library.AuthenticationAction.AuthenticationActionFactory;
+import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSActionBase;
 import sesame_library.KVSAction.KVSActionFactory;
-import sesame_library.LaunchPageAction.PageLauncherBase;
-import sesame_library.LaunchPageAction.PageLauncherFactory;
+import sesame_library.KVSAction.KVSKeywords;
 import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationKeywords;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.OrderAction.OrderActionBase;
+import sesame_library.OrderAction.OrderKeywords;
 import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.PaymentAction.PaymentActionBase;
 import sesame_library.PaymentAction.PaymentActionFactory;
@@ -23,16 +23,15 @@ import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
-import sesame_library.PromoItemAction.PromotionItemActionBase;
-import sesame_library.PromoItemAction.PromotionItemActionFactory;
+import sesame_library.PaymentAction.PaymentKeywords;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionFactory;
+import sesame_library.PromotionAction.PromotionKeywords;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
-import sesame_library.VoidItemAction.VoidItemActionBase;
-import sesame_library.VoidItemAction.VoidItemActionFactory;
+import sesame_library.ScreenAction.ScreenKeywords;
 
 import java.util.Properties;
 
@@ -46,18 +45,22 @@ public abstract class BaseTest {
     protected String market = "US";
 
     // Components - initialized once in setupEnv
-    protected PageLauncherBase launch;
     protected OrderActionBase order;
     protected NavigationActionBase navigate;
     protected PaymentActionBase payment;
-    protected AuthenticationActionBase authentication;
     protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
-    protected VoidItemActionBase voidItem;
-    protected PromotionItemActionBase promoItem;
     protected KVSActionBase kvs;
+    // BBI Controllers
+    protected NavigationKeywords NAVIGATE;
+    protected OrderKeywords ORDER;
+    protected CustomizationKeywords CUSTOMIZATION;
+    protected KVSKeywords KVS;
+    protected PaymentKeywords PAYMENT;
+    protected PromotionKeywords PROMOTION;
+    protected ScreenKeywords SCREEN;
 
 
     /**
@@ -77,18 +80,21 @@ public abstract class BaseTest {
             PlaywrightManager.getInstance().startPlaywrightSession();
 
             // Initialize components
-            launch= PageLauncherFactory.getInstance(prop, market);
             order = OrderActionFactory.getInstance(prop, market);
             navigate = NavigationActionFactory.getInstance(prop, market);
             payment = PaymentActionFactory.getInstance(prop, market);
-            authentication = AuthenticationActionFactory.getInstance(prop, market);
             customization = CustomizationActionFactory.getInstance(prop, market);
             promotion = PromotionActionFactory.getInstance(prop, market);
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
             screen = ScreenActionFactory.getInstance(prop, market);
-            voidItem = VoidItemActionFactory.getInstance(prop, market);
-            promoItem = PromotionItemActionFactory.getInstance(prop, market);
             kvs = KVSActionFactory.getInstance(prop, market);
+            NAVIGATE = new NavigationKeywords(prop, market);
+            ORDER = new OrderKeywords(prop, market);
+            CUSTOMIZATION = new CustomizationKeywords(prop, market);
+            KVS = new KVSKeywords(prop, market);
+            PAYMENT = new PaymentKeywords(prop, market);
+            PROMOTION = new PromotionKeywords(prop, market);
+            SCREEN = new ScreenKeywords(prop, market);
             // Create report with test-specific name
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");

@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="DT Order Functional">
+<suite name="FC Order Sanity">
 	<listeners>
 		<listener class-name="testNG.RetryListener"></listener>
 	</listeners>
-	<test name="DT Payment">
+	<test name="FC Order CTR">
 		<groups>
 			<run>
-                <include name="Payment" />
+				<include name="functional" />
 			</run>
 		</groups>
+
 		<classes>
-			<class name="sesame_tests.DTFunctional" />
+			<class name="SesameUXCTR.FCCTR" />
 		</classes>
 	</test>
 </suite>

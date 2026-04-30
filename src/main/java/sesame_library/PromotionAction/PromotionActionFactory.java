@@ -16,9 +16,9 @@ public class PromotionActionFactory {
      */
     public static PromotionActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new PromotionActionUS(prop);
-            case "UK" -> new PromotionActionUK(prop);
-            default -> new PromotionActionBase(prop);
+            case "US" -> new PromotionActionUS(prop, market);
+            case "UK" -> new PromotionActionUK(prop, market);
+            default -> new PromotionActionBase(prop, market);
         };
     }
 }

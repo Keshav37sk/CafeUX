@@ -138,8 +138,8 @@ public class FOERequestHelper {
         } catch (IOException e) {
             LoggerHelper.error("Failed to send cashless swipe request: " + e.getMessage());
         } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                LoggerHelper.error("Cashless swipe wait interrupted: " + e.getMessage());
+            Thread.currentThread().interrupt();
+            LoggerHelper.error("Cashless swipe wait interrupted: " + e.getMessage());
         }
     }
 

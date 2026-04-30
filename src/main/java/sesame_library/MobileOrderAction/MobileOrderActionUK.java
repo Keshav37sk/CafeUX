@@ -16,8 +16,8 @@ public class MobileOrderActionUK extends MobileOrderActionBase {
      *
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public MobileOrderActionUK(Properties prop) {
-        super(prop);
+    public MobileOrderActionUK(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing UK MobileOrder Actions");
     }
 }

@@ -1,7 +1,6 @@
 package sesame_library.CustomizationAction;
 
 import org.testng.log4testng.Logger;
-import sesame_library.NavigationAction.NavigationActionUS;
 
 import java.util.Properties;
 
@@ -14,10 +13,11 @@ public class CustomizationActionUS extends CustomizationActionBase {
     /**
      * Constructs US customization actions.
      *
-     * @param prop properties containing locators and environment configuration
+     * @param prop   properties containing locators and environment configuration
+     * @param market
      */
-    public CustomizationActionUS(Properties prop) {
-        super(prop);
+    public CustomizationActionUS(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing US Customization Actions");
     }
 }

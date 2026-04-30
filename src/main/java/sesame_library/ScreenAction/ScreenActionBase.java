@@ -16,8 +16,6 @@ import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
-import sesame_library.LaunchPageAction.PageLauncherBase;
-import sesame_library.LaunchPageAction.PageLauncherFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +38,6 @@ public class ScreenActionBase {
     ScreenActionBase screenAction;
     NavigationActionBase navigate;
     private final POSActionsBase posActions;
-    PageLauncherBase launch;
 
     /**
      * Constructs a new {@code ScreenActionBase} instance.
@@ -54,7 +51,6 @@ public class ScreenActionBase {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.posActions = POSActionsFactory.getInstance(prop, market);
-        this.launch = PageLauncherFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
@@ -638,7 +634,7 @@ public class ScreenActionBase {
         for (int i = 0; i < allLocators.size(); i++) {
             ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-            launch.closeCashDrawer();
+            navigate.closeCashDrawer();
             //allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
         }
     }
@@ -951,7 +947,7 @@ public class ScreenActionBase {
             Locator categorySection = page.getByLocator(menuGroupSelector);
 
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(categorySection),
-                    "Confirm " + categoryName + " section is visible", true, 5000);
+                    "Confirm " + categoryName + " section is visible", true, 0);
 
             Locator productButtons = categorySection.locator("[data-cy^='button_product']");
             int productCount = productButtons.count();
@@ -1017,10 +1013,11 @@ public class ScreenActionBase {
      */
     public void validateSubmitOrderStatusOnPopup() {
         if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
-            LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
+            LoggerHelper.pass((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
                     + " is correctly displayed as the submitted order status on the screen after submitting the order");
         } else {
             LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+            LoggerHelper.fail("Submitted order status is not visible on the screen after submitting the order");
         }
     }
 
@@ -1116,6 +1113,16 @@ public class ScreenActionBase {
         // Validate 'No orders in queue' text is displayed
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderSubmittedNoOrdersInQueue"))), "'No orders in queue' text is displayed below the bag icon on the Order Recall screen", true, 0);
     }
+
+    /**
+     * Validates the welcome text message on the default main order taking screen.
+     */
+    public void validateWelcomeTextMessage() {
+        String welcomeMssage = "Welcome to McDonald's. Do you have a mobile code?";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(welcomeMssage)), "Validate Welcome to McDonald's text message is displayed on default main order taking screen and Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
+
+    }
+
 }
 
 
