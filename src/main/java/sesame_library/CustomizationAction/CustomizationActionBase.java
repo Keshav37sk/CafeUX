@@ -8,8 +8,12 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
+import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.OrderAction.OrderActionBase;
 import sesame_library.POSActionsBase;
+import sesame_library.PromotionAction.PromotionActionBase;
+import sesame_library.PromotionAction.PromotionActionFactory;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,20 +34,25 @@ public class CustomizationActionBase {
     private final CommonUtils commonUtils;
     private final OrderActionBase orderAction;
     private final POSActionsBase posActions;
+    NavigationActionBase navigate;
+    PromotionActionBase promotion;
 
     /**
      * Constructs a customization action instance.
      *
-     * @param prop properties containing locators and environment configuration
+     * @param prop   properties containing locators and environment configuration
+     * @param market
      */
-    public CustomizationActionBase(Properties prop) {
+    public CustomizationActionBase(Properties prop, String market) {
 
         LOGGER.info("Initializing CustomizationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.orderAction = new OrderActionBase(prop);
-        this.posActions = new POSActionsBase(prop, "US");
+        this.orderAction = new OrderActionBase(prop, market);
+        this.posActions = new POSActionsBase(prop, market);
+        this.navigate = NavigationActionFactory.getInstance(prop, market);
+        this.promotion = PromotionActionFactory.getInstance(prop, market);
     }
 
     public void selectCustomization(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
@@ -360,17 +369,17 @@ public class CustomizationActionBase {
         // 1. Validate Customization Panel is visible
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))),
                 "Customization Panel is visible", true, 5000);
-        LoggerHelper.info("✓ Customization Panel is visible");
+        LoggerHelper.pass("✓ Customization Panel is visible");
 
         // 2. Validate Tab Group is visible and get count and names
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationTabGroup"))),
                 "Customization Tab Group is visible", true, 3000);
-        LoggerHelper.info("✓ Customization Tab Group is visible");
+        LoggerHelper.pass("✓ Customization Tab Group is visible");
 
         // Validate Reset button is visible
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))),
                 "Reset button is visible", true, 3000);
-        LoggerHelper.info("✓ Reset button is visible");
+        LoggerHelper.pass("✓ Reset button is visible");
 
         // Get all tabs count and names
         Locator allTabsLocator = page.getByLocator(prop.getProperty("sesameUX.customizationAllTabs"));
@@ -488,17 +497,22 @@ public class CustomizationActionBase {
         // 8. Validate Plain, Ask Me, and Well Done buttons are present
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationComments"))),
                 "Customization Comments section is visible", true, 3000);
+        LoggerHelper.pass("✓ Customization Comments section is visible");
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButton"))), "Plain button is visible",
                 validatePlain, 3000);
+        LoggerHelper.pass("✓ Plain button is visible");
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.askMeButton"))), "Ask Me button is visible",
                 validateAskMe, 3000);
+        LoggerHelper.pass("✓ Ask Me button is visible");
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.wellDoneButton"))), "Well Done button is visible",
                 validateWellDone, 3000);
+        LoggerHelper.pass("✓ Well Done button is visible");
 
-        LoggerHelper.info("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
+        LoggerHelper.pass("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
+
     }
 
     /**
@@ -520,7 +534,7 @@ public class CustomizationActionBase {
         LoggerHelper.info("First item customization: " + firstItemCustomization);
 
         // Validate promotion structure
-        posActions.validateMcPickPromotionStructure(promotionName);
+        promotion.validateMcPickPromotionStructure(promotionName);
 
         // Validate each instance of the item using indexed XPath [1], [2], [3], etc.
         String baseLocator = commonUtils.replaceParamValues("sesameUX.promotionItemByName", itemName);
@@ -744,7 +758,5 @@ public class CustomizationActionBase {
     public void validateCurrentItemOnCustomizationPanel(String productName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))), "Validate current item " + productName + " is displayed on customization panel header", true, 0);
     }
-
-
 }
 

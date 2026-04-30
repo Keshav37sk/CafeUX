@@ -14,10 +14,8 @@ import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.log4testng.Logger;
 import posOperations.PosConstants;
-import posOperations.ReadSalesPanel;
 import posOperations.SalesPanelInfo;
-import sesame_library.LaunchPageAction.PageLauncherBase;
-import sesame_library.LaunchPageAction.PageLauncherFactory;
+import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.POSActionsBase;
 
 import java.io.PrintWriter;
@@ -40,7 +38,7 @@ public class KVSActionBase {
     protected String nodeName;
     SalesPanelInfo panelInfo;
     static String firstOrderID;
-    protected PageLauncherBase pageLaunchedBase;
+    protected NavigationActionBase navigate;
     protected POSActionsBase posAction;
 
 
@@ -54,8 +52,8 @@ public class KVSActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.pageLaunchedBase = new PageLauncherBase(prop, market);
         this.posAction = new POSActionsBase(prop, market);
+        navigate = new NavigationActionBase(prop, market);
     }
 
 
@@ -345,7 +343,7 @@ public class KVSActionBase {
      */
     public void kvsValidation(String nodeName, String monitorName, String Status) {
         LoggerHelper.info("[KVSActionBase] Enter kvsValidation | node=" + nodeName + " monitor=" + monitorName + " expectedStatus=" + Status);
-        pageLaunchedBase.launchURL(monitorName);
+        navigate.launchURL(monitorName);
         LoggerHelper.info(" Lunch KVS ---- " + monitorName);
         String kvsID = resolveKvsId(monitorName, nodeName);
         LoggerHelper.info("KVS ID: " + kvsID);
@@ -443,7 +441,7 @@ public class KVSActionBase {
      */
     public void validateMainORB(String monitorName, String expectedState) {
         LoggerHelper.info("[KVSActionBase] Enter validateMainORB | monitor=" + monitorName + " expectedState=" + expectedState);
-        pageLaunchedBase.launchURL(monitorName);
+        navigate.launchURL(monitorName);
 
         int orderNumber = resolveSessionOrderNumber("ORB validation");
         if (orderNumber <= 0) {
