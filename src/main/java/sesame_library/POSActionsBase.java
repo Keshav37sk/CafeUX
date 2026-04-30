@@ -6369,4 +6369,8 @@ public class POSActionsBase {
         LoggerHelper.info("Finalize Order button is still visible after waiting for 60 seconds. Exiting wait.");
         return false;
     }
+
+    public void validateOrderCompletedMessage() {
+        ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCompletedMsg"))), "Validate Order # Completed message should be displayed", 0);
+    }
 }
