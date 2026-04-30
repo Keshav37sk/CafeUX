@@ -947,7 +947,7 @@ public class ScreenActionBase {
             Locator categorySection = page.getByLocator(menuGroupSelector);
 
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(categorySection),
-                    "Confirm " + categoryName + " section is visible", true, 5000);
+                    "Confirm " + categoryName + " section is visible", true, 0);
 
             Locator productButtons = categorySection.locator("[data-cy^='button_product']");
             int productCount = productButtons.count();
@@ -1013,10 +1013,11 @@ public class ScreenActionBase {
      */
     public void validateSubmitOrderStatusOnPopup() {
         if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
-            LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
+            LoggerHelper.pass((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
                     + " is correctly displayed as the submitted order status on the screen after submitting the order");
         } else {
             LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+            LoggerHelper.fail("Submitted order status is not visible on the screen after submitting the order");
         }
     }
 

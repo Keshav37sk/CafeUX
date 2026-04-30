@@ -2,6 +2,7 @@ package sesame_library.PaymentAction;
 
 import actions.McdPage;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.ScreenAction.ScreenActionBase;
@@ -49,8 +50,10 @@ public class PaymentKeywords {
      * and that the "Submit Order" button is available for the user to finalize the order.
      */
     public void validateConfirmAndSubmitOrder() {
+        LoggerHelper.info("Starting test case: BBI-T9033 - Validate Confirm and Submit Order");
         payment.confirmAndSubmitOrder(true);
         screen.validateSubmitOrderStatusOnPopup();
+        LoggerHelper.pass("Test case BBI-T9033 - Validate Confirm and Submit Order passed successfully");
     }
 
     /**

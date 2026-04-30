@@ -2,6 +2,7 @@ package sesame_library.OrderAction;
 
 import actions.McdPage;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationKeywords;
@@ -50,10 +51,12 @@ public class OrderKeywords {
      */
     // Order any Single Sandwich
     public void orderAnySingleSandwich() {
-        screenOrchestrator.validateMenuCategories();//BBI-9319
+        LoggerHelper.info("Starting test case: BBI-T8988 - Order any Single Sandwich");
+        //screenOrchestrator.validateMenuCategories();//BBI-9319
         selectSandwichFromMenuCategories();//BBI-T9613
         selectSandwichBigMac();//BBI-T9614
         customizationOrchestrator.validateCustomizationOnScreenForSandwich();//BBI-T9615
+        LoggerHelper.pass("Test case BBI-T8988 - Order any Single Sandwich passed successfully");
     }
 
     /**

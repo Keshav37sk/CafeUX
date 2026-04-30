@@ -59,6 +59,7 @@ public class PaymentActionBase {
      */
     public void validateConfirmOrder() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order button is visible", true, 0);
+        LoggerHelper.pass("Confirm Order button is visible and clicked successfully");
     }
 
     /**

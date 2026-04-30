@@ -369,17 +369,17 @@ public class CustomizationActionBase {
         // 1. Validate Customization Panel is visible
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))),
                 "Customization Panel is visible", true, 5000);
-        LoggerHelper.info("✓ Customization Panel is visible");
+        LoggerHelper.pass("✓ Customization Panel is visible");
 
         // 2. Validate Tab Group is visible and get count and names
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationTabGroup"))),
                 "Customization Tab Group is visible", true, 3000);
-        LoggerHelper.info("✓ Customization Tab Group is visible");
+        LoggerHelper.pass("✓ Customization Tab Group is visible");
 
         // Validate Reset button is visible
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))),
                 "Reset button is visible", true, 3000);
-        LoggerHelper.info("✓ Reset button is visible");
+        LoggerHelper.pass("✓ Reset button is visible");
 
         // Get all tabs count and names
         Locator allTabsLocator = page.getByLocator(prop.getProperty("sesameUX.customizationAllTabs"));
@@ -497,17 +497,22 @@ public class CustomizationActionBase {
         // 8. Validate Plain, Ask Me, and Well Done buttons are present
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationComments"))),
                 "Customization Comments section is visible", true, 3000);
+        LoggerHelper.pass("✓ Customization Comments section is visible");
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.plainButton"))), "Plain button is visible",
                 validatePlain, 3000);
+        LoggerHelper.pass("✓ Plain button is visible");
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.askMeButton"))), "Ask Me button is visible",
                 validateAskMe, 3000);
+        LoggerHelper.pass("✓ Ask Me button is visible");
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.wellDoneButton"))), "Well Done button is visible",
                 validateWellDone, 3000);
+        LoggerHelper.pass("✓ Well Done button is visible");
 
-        LoggerHelper.info("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
+        LoggerHelper.pass("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
+
     }
 
     /**
