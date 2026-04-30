@@ -14,10 +14,8 @@ import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.log4testng.Logger;
 import posOperations.PosConstants;
-import posOperations.ReadSalesPanel;
 import posOperations.SalesPanelInfo;
-import sesame_library.LaunchPageAction.PageLauncherBase;
-import sesame_library.LaunchPageAction.PageLauncherFactory;
+import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.POSActionsBase;
 
 import java.io.PrintWriter;
@@ -40,7 +38,7 @@ public class KVSActionBase {
     protected String nodeName;
     SalesPanelInfo panelInfo;
     static String firstOrderID;
-    protected PageLauncherBase pageLaunchedBase;
+    protected NavigationActionBase navigate;
     protected POSActionsBase posAction;
 
 
@@ -54,8 +52,8 @@ public class KVSActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.pageLaunchedBase = new PageLauncherBase(prop, market);
         this.posAction = new POSActionsBase(prop, market);
+        navigate = new NavigationActionBase(prop, market);
     }
 
 
@@ -342,7 +340,7 @@ public class KVSActionBase {
      * @param Status      The expected order status to validate on the KVS screen.
      */
     public void kvsValidation(String nodeName, String monitorName, String Status) {
-        pageLaunchedBase.launchURL(monitorName);
+        navigate.launchURL(monitorName);
         LoggerHelper.info(" Lunch KVS ---- " + monitorName);
         String kvsID = resolveKvsId(monitorName, nodeName);
         LoggerHelper.info("KVS ID: " + kvsID);
@@ -441,7 +439,7 @@ public class KVSActionBase {
      * the validation steps and errors if the order is not found.
      */
     public void validateMainORB(String monitorName, String expectedState) {
-        pageLaunchedBase.launchURL(monitorName);
+        navigate.launchURL(monitorName);
         
         // Try to get panelInfo from TestSessionData first (shared from PaymentBase)
         panelInfo = TestSessionData.getInstance().getSalesPanelInfo();

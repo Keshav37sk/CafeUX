@@ -103,4 +103,33 @@ public class LoggerHelper {
         log.warn(msg);
         Reporter.log(msg);
     }
+
+    public static void fail(String msg) {
+        log.error("[FAIL] " + msg);
+        Reporter.log("[FAIL] " + msg);
+        if (test != null) {
+            test.log(Status.FAIL, msg);
+            try {
+                McdPage page = PlaywrightManager.getInstance().getPage();
+                if (page != null) {
+                    String converted = Base64.getEncoder().encodeToString(page.screenshot());
+                    test.addScreenCaptureFromBase64String(converted, msg);
+                } else {
+                    log.warn("Cannot take screenshot - page is null (Playwright session may not be initialized)");
+                }
+            } catch (Exception e) {
+                log.warn("Failed to capture screenshot: " + e.getMessage());
+            }
+        } else {
+            log.warn("Cannot log to ExtentReport - test object is null (setTestName() may not have been called)");
+        }
+    }
+
+    public static void pass(String msg) {
+        log.info("[PASS] " + msg);
+        Reporter.log("[PASS] " + msg);
+        if (test != null) {
+            test.log(Status.PASS, msg);
+        }
+    }
 }

@@ -17,9 +17,9 @@ public class MobileOrderActionFactory {
      */
     public static MobileOrderActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new MobileOrderActionUS(prop);
-            case "UK" -> new MobileOrderActionUK(prop);
-            default -> new MobileOrderActionBase(prop);
+            case "US" -> new MobileOrderActionUS(prop, market);
+            case "UK" -> new MobileOrderActionUK(prop, market);
+            default -> new MobileOrderActionBase(prop, market);
         };
     }
 }

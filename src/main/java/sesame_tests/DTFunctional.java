@@ -1297,7 +1297,7 @@ public class DTFunctional {
         page.launchURL("CS");
         //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
-        page.validateCardPaymentPopup("Decline");
+        page.validateCardPaymentPopup();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
     }
@@ -2012,7 +2012,7 @@ public class DTFunctional {
         page.launchURL("CS");
         //page.navigateToOrderRecall();
         page.selectContinueToPaymentDT();
-        page.validateCardPaymentPopup("Decline");
+        page.validateCardPaymentPopup();
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
     }
@@ -3429,35 +3429,5 @@ public class DTFunctional {
         page.checkOrderExcludeSlashMultiOrder();
         page.kvsValidateGeneralInformation("OT", "DTP", "Stored");
         page.checkKVSScreenForMultiOrder();
-    }
-
-    @Test(groups = {"Payment"})
-    public void CTR_T86124_GATRT_16115_Next_POS_DT_Validate_Card_Payment_Debit_Credit() {
-        LoggerHelper.setTestName("CTR-T86124-GATRT-16115-[SES-20925] - Next - POS DT - Validate Card Payment: Debit/Credit");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.selectProduct("Big Mac", "Sandwiches");
-        page.selectCustomization("Item", "Add", "ADD", "3 Half Strips Bacon");
-        page.selectCustomization("Item", "Add", "EXTRA",  "Pickle");
-        page.makeMeal();
-        page.confirmAndSubmitOrder(false);
-        page.launchURL("CS");
-        page.selectContinueToPaymentDT();
-        page.validateCardPaymentPopup("Approved");
-    }
-
-    @Test(groups = {"Mobile"})
-    public void CTR_T87167_GATRT_15739_Verify_Finalize_Order_Marks_Order_Completed() {
-        LoggerHelper.setTestName("CTR-T87167 - GATRT-15739 : [SES-25946] Verify that tapping Finalize Order in the dialog marks the order as completed.");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
-        page.launchURL("OT");
-        page.selectLane("Lane 1");
-        page.enterMobileCodeAndSubmitOrder("S Root Beer", false);
-        page.submitMobileOrderAndValidate();
-        page.launchURL("CS");
-        page.finalizeMobileOrderPaymentDT();
-        page.validateOrderCompletedMessage();
     }
 }

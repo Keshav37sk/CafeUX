@@ -13,10 +13,12 @@ public class OrderActionUS extends OrderActionBase {
 
     /**
      * Constructs a new {@code OrderActionUS} instance.
-     * @param prop the {@link Properties} object containing configuration and locators
+     *
+     * @param prop   the {@link Properties} object containing configuration and locators
+     * @param market
      */
-    public OrderActionUS(Properties prop) {
-        super(prop);
+    public OrderActionUS(Properties prop, String market) {
+        super(prop, market);
     }
 }
 

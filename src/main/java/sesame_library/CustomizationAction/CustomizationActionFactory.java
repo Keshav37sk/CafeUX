@@ -17,9 +17,9 @@ public class CustomizationActionFactory {
      */
     public static CustomizationActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new CustomizationActionUS(prop);
-            case "UK" -> new CustomizationActionUK(prop);
-            default -> new CustomizationActionBase(prop);
+            case "US" -> new CustomizationActionUS(prop, market);
+            case "UK" -> new CustomizationActionUK(prop, market);
+            default -> new CustomizationActionBase(prop, market);
         };
     }
 }
