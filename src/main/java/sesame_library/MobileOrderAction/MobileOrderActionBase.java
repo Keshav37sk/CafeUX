@@ -398,4 +398,8 @@ public class MobileOrderActionBase {
                 "Confirm Order Button is visible", true, 2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
     }
+
+    public void validateOrderCompletedMessage() {
+        ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCompletedMsg"))), "Validate Order # Completed message should be displayed", 5000);
+    }
 }
