@@ -44,4 +44,14 @@ public class ScreenKeywords {
         screen.validateMenuCategoriesAndSubCategories();
     }
 
+    /**
+     * * - **[BBI-T9381](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9381/testScript)**
+     * *
+     * Validates pop up when "Insert Order" button on the UX POS interface clicked.
+     * This test case ensures that the "Insert Order" button is displayed and functional.
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying the button's visibility, clickability, and the expected behavior after clicking the button.
+     */
+    public void validateModelAfterInsertOrderButtonClicked() {
+        screen.clickOnInsertOrderAndValidateModel();
+    }
 }
