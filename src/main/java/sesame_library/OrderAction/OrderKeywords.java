@@ -52,7 +52,7 @@ public class OrderKeywords {
     // Order any Single Sandwich
     public void orderAnySingleSandwich() {
         LoggerHelper.info("Starting test case: BBI-T8988 - Order any Single Sandwich");
-        //screenOrchestrator.validateMenuCategories();//BBI-9319
+        screenOrchestrator.validateMenuCategories();//BBI-T9319
         selectSandwichFromMenuCategories();//BBI-T9613
         selectSandwichBigMac();//BBI-T9614
         customizationOrchestrator.validateCustomizationOnScreenForSandwich();//BBI-T9615
@@ -66,7 +66,9 @@ public class OrderKeywords {
      * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.
      */
     public void selectSandwichFromMenuCategories() {
+        LoggerHelper.info("Starting test case: BBI-T9613 - Select Sandwich from Menu Categories");
         order.selectCategory(prop.getProperty("data.sandwichesMenu"));
+        LoggerHelper.pass("Test case BBI-T9613 - Select Sandwich from Menu Categories passed successfully");
     }
 
     /**
@@ -75,7 +77,9 @@ public class OrderKeywords {
      * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.
      */
     public void selectSandwichBigMac() {
-        order.selectProduct("Big Mac");
+        LoggerHelper.info("Starting test case: BBI-T9614 - Select Sandwich Big Mac");
+        order.selectProduct(prop.getProperty("data.bigMac"));
+        LoggerHelper.pass("Test case BBI-T9614 - Select Sandwich Big Mac passed successfully");
     }
 
 }

@@ -2,6 +2,7 @@ package sesame_library.ScreenAction;
 
 import actions.McdPage;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 
@@ -41,7 +42,9 @@ public class ScreenKeywords {
      * Validates that clicking on each menu category displays the corresponding sub-categories and products, ensuring that users can navigate through the menu and see the correct items under each category on the POS interface. This method iterates through a predefined list of categories, selects each one, and checks for the visibility of the associated sub-category sections and product buttons to confirm that the menu structure is functioning as expected.
      */
     public void validateMenuCategories() {
+        LoggerHelper.info("Starting test case: BBI-T9319 - Validate Menu Categories and Sub-Categories Display");
         screen.validateMenuCategoriesAndSubCategories();
+        LoggerHelper.pass("Test case BBI-T9319 - Validate Menu Categories and Sub-Categories Display passed successfully");
     }
 
 }

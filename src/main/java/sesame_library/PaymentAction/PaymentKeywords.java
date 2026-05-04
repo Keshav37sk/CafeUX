@@ -64,9 +64,24 @@ public class PaymentKeywords {
      * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct payment options (e.g., Card, Cash) and order actions are displayed on the payment screen.
      */
     public void validateAndSelectContinueToPayment() {
+        LoggerHelper.info("Starting test case: BBI-T9001 - Validate and Select Continue to Payment");
         payment.selectContinueToPaymentDT();
         //TODO: Add more validations as needed based on the test case requirements
         // Need to add validation "Payment options (Card, Cash) and Order Actions should be displayed"
+        LoggerHelper.pass("Test case BBI-T9001 - Validate and Select Continue to Payment passed successfully");
+    }
+
+    /**
+     * *
+     * * - **[BBI-T9015](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9015)**
+     * * Validates the selection of the "Exact Cash" payment option on the payment screen.
+     * This test case ensures that when the "Exact Cash" option is selected, the appropriate process for handling cash payments is initiated and that the user can successfully complete the payment using cash.
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct prompts and options are displayed for cash payments and that the payment is processed correctly.
+     */
+    public void  validateAndTenderWithExactCash() {
+        LoggerHelper.info("Starting test case: BBI-T9015 - Validate and Tender with Exact Cash");
+        payment.payWithExactCash();
+        LoggerHelper.pass("Test case BBI-T9015 - Validate and Tender with Exact Cash passed successfully");
     }
 
 }

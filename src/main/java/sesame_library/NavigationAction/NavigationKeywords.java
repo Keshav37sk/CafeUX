@@ -5,6 +5,9 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
+import sesame_library.ScreenAction.ScreenActionBase;
+import sesame_library.ScreenAction.ScreenActionFactory;
+
 import java.util.Properties;
 
 /**
@@ -18,6 +21,7 @@ public class NavigationKeywords {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected NavigationActionBase navigate;
+    protected ScreenActionBase screen;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -32,6 +36,7 @@ public class NavigationKeywords {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         navigate = new NavigationActionBase(prop, market);
+        screen= new ScreenActionBase(prop, market);
 
     }
 
@@ -44,11 +49,11 @@ public class NavigationKeywords {
      */
 
     public void recallOrder(String node) {
+        LoggerHelper.info("BBI-T9039: Validating order recall functionality");
         navigate.launchURL(node);
         navigate.navigateToOrderRecall();
-        //TODO: Add more validations as needed based on the test case requirements
-        //on DT/CS Select Main Menu 3 small line present on the top left corner of the main screen
-        // Expected: Order Recall button should be Displayed and on clicking the Order Recall button user should be able to see the list of orders placed and user should be able to select any order and that order details should get reflected on the sales panel.
+        screen.orderRecallScreenUIValidation();
+        LoggerHelper.pass("BBI-T9039: Order recall functionality validated successfully");
     }
 
     /**
@@ -63,7 +68,7 @@ public class NavigationKeywords {
         navigate.launchURL(node);
         navigate.selectLane(laneInfo);
         navigate.validateSelectLaneStatusIsVisible(laneInfo);
-        LoggerHelper.info("BBI-T9050: Lane selection and display on sales panel validated successfully");
+        LoggerHelper.pass("BBI-T9050: Lane selection and display on sales panel validated successfully");
     }
 
 }
