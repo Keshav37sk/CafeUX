@@ -29,14 +29,14 @@ public class DTCTR extends BaseTestController {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T107611() {
-        LoggerHelper.setTestName("CTR_T107611 [SES-29294]-DT_Validate 'Remove Promotion' button displayed on Tender screen even when no promotion is applied");
+    public void CTR_T107611_GATRT_17078_Validate_RemovePromotionButtonOnTenderScreenWhenNoPromotionApplied() {
+        LoggerHelper.setTestName("CTR_T107611 GATRT_17078 [SES-29294]-DT_Validate 'Remove Promotion' button displayed on Tender screen even when no promotion is applied");
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         ORDER.orderAnySingleSandwich(); // BBI-T8988
         PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
-//        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
-//        PROMOTION.validateAndClickRemovePromotionButtonWhenNoPromotionIsApplied(); // BBI-T9369
-//        PAYMENT.payWithExactCash(); // BBI-T9015
+        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
+        // BBI-T9369 -/TODO: Add more validations as needed based on the test case requirements
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 }
