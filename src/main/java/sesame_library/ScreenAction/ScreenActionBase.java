@@ -407,6 +407,7 @@ public class ScreenActionBase {
                 "continue payment button is visible", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.vehicleImage"))),
                 "continue payment button is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), "Edit order button is visible on order recall screen", true, 0);
 
     }
 

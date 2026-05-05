@@ -99,13 +99,7 @@ public class PaymentActionBase {
      * Selects the "Exact Cash" payment option during the payment process.
      * Validates that the total amount is zeroed out after selecting the exact cash option.
      */
-    /**
-     * *
-     * * - **[BBI-T9015](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9015)**
-     * * Validates the selection of the "Exact Cash" payment option on the payment screen.
-     * This test case ensures that when the "Exact Cash" option is selected, the appropriate process for handling cash payments is initiated and that the user can successfully complete the payment using cash.
-     * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct prompts and options are displayed for cash payments and that the payment is processed correctly.
-     */
+
     public void payWithExactCash() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
         commonUtils.waitForMilliseconds(3000);

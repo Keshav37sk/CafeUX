@@ -758,5 +758,21 @@ public class CustomizationActionBase {
     public void validateCurrentItemOnCustomizationPanel(String productName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.currentPanelProduct", productName))), "Validate current item " + productName + " is displayed on customization panel header", true, 0);
     }
+
+    public void validateQuantityStepperDisplayed() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))),
+                "✓ Confirm Quantity stepper is displayed for the product", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))),
+                "✓ Confirm Quantity decrease button  is displayed for the product", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))),
+                "✓ Confirm Quantity increase button is displayed for the product", true, 0);
+    }
+
+    public void validatedRemoveItemButtonIsEnabled() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))),
+                "Validate Remove item Button is Enabled on sales panel", true, 0);
+        ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.removeItemButton"), "cursor", "pointer"),
+                "Validate Remove Item button is enabled on sales panel");
+    }
 }
 

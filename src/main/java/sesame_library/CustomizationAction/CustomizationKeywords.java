@@ -2,8 +2,10 @@ package sesame_library.CustomizationAction;
 
 import actions.McdPage;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
+import sesame_library.ScreenAction.ScreenActionBase;
 
 import java.util.Properties;
 
@@ -18,6 +20,7 @@ public class CustomizationKeywords {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected CustomizationActionBase customization;
+    protected ScreenActionBase screen;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -32,6 +35,7 @@ public class CustomizationKeywords {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         customization = new CustomizationActionBase(prop, market);
+        screen = new ScreenActionBase(prop, market);
     }
 
     /**
@@ -40,12 +44,12 @@ public class CustomizationKeywords {
      * Validates the selection of a sandwich from the menu categories and ensures that the appropriate options for customization are displayed for the selected sandwich. This test case focuses on verifying that when a sandwich is selected from the menu categories, the correct options for customization are presented to the user, allowing them to customize their order according to their preferences.
      */
     public void validateCustomizationOnScreenForSandwich() {
-        // ToDO: Need to refactor code to validate Make meal button for the product which are eligible for meal and also validate that when we click on Make meal button the product is added as meal in the order.
-        customization.validateCustomizationPanel("No", false, true, true, true);
-        customization.validateCustomizationPanel("Light", true, true, true, true);
-        customization.validateCustomizationPanel("Only", false, true, true, true);
+        LoggerHelper.info("Starting test case: BBI-T9615 - Validate Customization options on screen for Sandwich");
+        customization.validateQuantityStepperDisplayed();
+        screen. validateMakeMealButtonApplicable(prop.getProperty("data.bigMac"), true);
         customization.validateCustomizationPanel("Add", true, true, true, true);
-        customization.validateCustomizationPanel("Sub", false, true, true, true);
+        customization.validatedRemoveItemButtonIsEnabled();
+        LoggerHelper.pass("Test case BBI-T9615 - Validate Customization options on screen for Sandwich passed successfully");
     }
 
 }
