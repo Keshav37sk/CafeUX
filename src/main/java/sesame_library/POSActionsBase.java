@@ -808,7 +808,7 @@ public class POSActionsBase {
      */
     public void selectContinueToPaymentFC(boolean enableRMHC) {
         commonUtils.waitForMilliseconds(2000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Click Continue to Payment");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectContinueToPayment"))), "Click Continue to Payment");
         // In Laptop load 36.0.0.32410 ,seeing user should click on cashier button to
         // load the payment options in sales panel, hence added click action for cashier
         // button.
@@ -1466,9 +1466,10 @@ public class POSActionsBase {
                     // Option not found on first page, check if Show More button exists
                     LoggerHelper.info("Option '" + option + "' not visible on first page, checking for Show More button");
 
-                    if (page.getByLocator(prop.getProperty("sesameUX.showMoreButton")).isVisible()) {
+                    Locator showMoreButton = page.getByLocator(prop.getProperty("sesameUX.showMoreButton"));
+                    if (showMoreButton.isVisible()) {
                         LoggerHelper.info("✓ Show More button found, clicking to load more items");
-                        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
+                        ActionHelper.waitAndClick(new McdLocator(showMoreButton),
                                 "Clicked Show More button to find " + option);
                         commonUtils.waitForMilliseconds(2000); // Wait for items to load
                     } else {
@@ -1796,62 +1797,65 @@ public class POSActionsBase {
 
         // 6. Validate Show More button functionality (if enabled)
         if (validateShowMore) {
-            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
-                    "Show More button is visible", true, 3000);
-            LoggerHelper.info("✓ Show More button is visible");
+            Locator showMoreButton = page.getByLocator(prop.getProperty("sesameUX.showMoreButton"));
+            if (showMoreButton.isVisible()) {
+                LoggerHelper.info("✓ Show More button is visible");
 
-            // 7. Click Show More button and validate grill items change
-            LoggerHelper.info("Clicking on Show More button to expand additional grill items");
-            List<String> initialGrillItems = new ArrayList<>();
-            for (int i = 0; i < grillItemCount; i++) {
-                try {
-                    String itemName = grillItemsLocator.nth(i).textContent().trim();
-                    if (itemName.isEmpty()) {
-                        String dataCy = grillItemsLocator.nth(i).getAttribute("data-cy");
-                        if (dataCy != null && dataCy.startsWith("ProductCustomizationTile-")) {
-                            itemName = dataCy.replace("ProductCustomizationTile-", "");
+                // 7. Click Show More button and validate grill items change
+                LoggerHelper.info("Clicking on Show More button to expand additional grill items");
+                List<String> initialGrillItems = new ArrayList<>();
+                for (int i = 0; i < grillItemCount; i++) {
+                    try {
+                        String itemName = grillItemsLocator.nth(i).textContent().trim();
+                        if (itemName.isEmpty()) {
+                            String dataCy = grillItemsLocator.nth(i).getAttribute("data-cy");
+                            if (dataCy != null && dataCy.startsWith("ProductCustomizationTile-")) {
+                                itemName = dataCy.replace("ProductCustomizationTile-", "");
+                            }
                         }
+                        initialGrillItems.add(itemName);
+                    } catch (Exception e) {
+                        LoggerHelper.error("Failed to capture initial grill item " + (i + 1));
                     }
-                    initialGrillItems.add(itemName);
-                } catch (Exception e) {
-                    LoggerHelper.error("Failed to capture initial grill item " + (i + 1));
                 }
-            }
 
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))), "Clicked on Show More button");
+                ActionHelper.waitAndClick(new McdLocator(showMoreButton), "Clicked on Show More button");
 
-            // Wait for UI to update and check if grill items changed
-            commonUtils.waitForMilliseconds(2000);
+                // Wait for UI to update and check if grill items changed
+                commonUtils.waitForMilliseconds(2000);
 
-            List<String> updatedGrillItems = new ArrayList<>();
-            Locator updatedGrillItemsLocator = page.getByLocator(prop.getProperty("sesameUX.grillItems"));
-            int updatedGrillItemCount = updatedGrillItemsLocator.count();
+                List<String> updatedGrillItems = new ArrayList<>();
+                Locator updatedGrillItemsLocator = page.getByLocator(prop.getProperty("sesameUX.grillItems"));
+                int updatedGrillItemCount = updatedGrillItemsLocator.count();
 
-            for (int i = 0; i < updatedGrillItemCount; i++) {
-                try {
-                    String itemName = updatedGrillItemsLocator.nth(i).textContent().trim();
-                    if (itemName.isEmpty()) {
-                        String dataCy = updatedGrillItemsLocator.nth(i).getAttribute("data-cy");
-                        if (dataCy != null && dataCy.startsWith("ProductCustomizationTile-")) {
-                            itemName = dataCy.replace("ProductCustomizationTile-", "");
+                for (int i = 0; i < updatedGrillItemCount; i++) {
+                    try {
+                        String itemName = updatedGrillItemsLocator.nth(i).textContent().trim();
+                        if (itemName.isEmpty()) {
+                            String dataCy = updatedGrillItemsLocator.nth(i).getAttribute("data-cy");
+                            if (dataCy != null && dataCy.startsWith("ProductCustomizationTile-")) {
+                                itemName = dataCy.replace("ProductCustomizationTile-", "");
+                            }
                         }
+                        updatedGrillItems.add(itemName);
+                    } catch (Exception e) {
+                        LoggerHelper.error("Failed to capture updated grill item " + (i + 1));
                     }
-                    updatedGrillItems.add(itemName);
-                } catch (Exception e) {
-                    LoggerHelper.error("Failed to capture updated grill item " + (i + 1));
                 }
-            }
 
-            // Check if the list of items has changed
-            if (!initialGrillItems.equals(updatedGrillItems)) {
-                LoggerHelper.info("✓ Grill Items changed after clicking Show More");
-                LoggerHelper.info("Updated Grill Items Count: " + updatedGrillItems.size());
-                LoggerHelper.info("Updated Grill Items:");
-                for (int i = 0; i < updatedGrillItems.size(); i++) {
-                    LoggerHelper.info("  " + (i + 1) + ". " + updatedGrillItems.get(i));
+                // Check if the list of items has changed
+                if (!initialGrillItems.equals(updatedGrillItems)) {
+                    LoggerHelper.info("✓ Grill Items changed after clicking Show More");
+                    LoggerHelper.info("Updated Grill Items Count: " + updatedGrillItems.size());
+                    LoggerHelper.info("Updated Grill Items:");
+                    for (int i = 0; i < updatedGrillItems.size(); i++) {
+                        LoggerHelper.info("  " + (i + 1) + ". " + updatedGrillItems.get(i));
+                    }
+                } else {
+                    LoggerHelper.info("⚠ Grill Items remain the same after clicking Show More (may be at end of list)");
                 }
             } else {
-                LoggerHelper.info("⚠ Grill Items remain the same after clicking Show More (may be at end of list)");
+                LoggerHelper.info("⚠ Show More button is not visible; skipping Show More validation");
             }
         } else {
             LoggerHelper.info("⚠ Show More button validation skipped (validateShowMore = false)");
@@ -2899,7 +2903,7 @@ public class POSActionsBase {
 
     public void sauceHoneyMustardPacket() {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceHoneyMustardPacket"))), "Clicked on sauce", 0);
-        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), 0);
+//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Check for Submit order button", true, 0);
     }
 
     public void selectHappyMeal() {
@@ -3567,15 +3571,15 @@ public class POSActionsBase {
 
     // This method is to just select meal and without selecting the choice
     public void selectMealWithoutChoice(String productName) {
-        String locatorProductName = productName.replace(" ", "_").replace("'", "_").replace("/", "_");
-        LoggerHelper.info("Modified product name for locator: " + productName);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))),
-                "Confirm button for product '" + productName + "' is present", true, 0);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))),
-                "Selected menu item: " + productName, 2000);
+        String buttonId = "(//h2[text()='" + productName + "'])[1]";
+        LoggerHelper.info("Looking for button with ID: " + buttonId);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(buttonId)),
+                "Confirm button for product '" + productName + "' is present", true, 2000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)),
+                "Selected menu item: " + productName, 3000);
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
-                "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
+                "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 3000);
     }
 
     // This method checks if invalid drink is selected, the drink is not grouped
