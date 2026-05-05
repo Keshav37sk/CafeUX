@@ -93,7 +93,7 @@ public class ReadSalesPanel {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		Locator element = page.getByHasTextWithTag("div", prop.getProperty("dt.salePanelOrderNum"));
+		Locator element = page.getByHasTextWithTag("div", prop.getProperty("sesameUX.salePanelOrderNum"));
 		String orderInfo = element.allInnerTexts().get(0);
 		String[] temp = orderInfo.split("\n");
 		if (!orderInfo.contains("Total") || !orderInfo.contains("Submit Order") || temp[0].length() <= 7) {
@@ -103,7 +103,7 @@ public class ReadSalesPanel {
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-			element = page.getByHasTextWithTag("div", prop.getProperty("dt.salePanelOrderNum"));
+			element = page.getByHasTextWithTag("div", prop.getProperty("sesameUX.salePanelOrderNum"));
 			orderInfo = element.allInnerTexts().get(0);
 		}
 

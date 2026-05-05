@@ -15,8 +15,8 @@ public class NavigationActionUK extends NavigationActionBase {
      * Constructs a new {@code NavigationActionUK} instance.
      * @param prop the {@link Properties} object containing configuration and locators
      */
-    public NavigationActionUK(Properties prop) {
-        super(prop);
+    public NavigationActionUK(Properties prop, String market) {
+        super(prop, market);
         LOGGER.info("Initializing UK Navigation Actions");
     }
 }

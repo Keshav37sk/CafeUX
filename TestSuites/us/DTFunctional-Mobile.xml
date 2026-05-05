@@ -6,7 +6,7 @@
 	<test name="DT Mobile Order Injection">
 		<groups>
 			<run>
-				<include name="Mobile" />
+				<include name="Mobile1" />
 			</run>
 		</groups>
 		<classes>
