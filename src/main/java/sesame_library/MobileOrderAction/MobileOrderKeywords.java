@@ -2,6 +2,7 @@ package sesame_library.MobileOrderAction;
 
 import actions.McdPage;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.NavigationAction.NavigationActionBase;
@@ -44,9 +45,11 @@ public class MobileOrderKeywords {
      * Additional validations can be added as needed based on specific test case requirements, such as verifying the button state for different input lengths.
      */
     public void validateEnterButtonDisabledForShortLoyaltyCode() {
+        LoggerHelper.info("Starting : BBI-T9391 - UX POS - Validate Enter button is disabled on entering less than 4 digits of Loyalty code");
         mobileOrderActionBase.clickEnterMobileLoyaltyCodeButton();
         mobileOrderActionBase.enterNumberOnNumPad("123");
         mobileOrderActionBase.validateLoyaltyMobileOrderModel(true, false);
+        LoggerHelper.pass("Completed : BBI-T9391 - UX POS - Validate Enter button is disabled on entering less than 4 digits of Loyalty code passed successfully");
     }
 
     /**
@@ -55,7 +58,9 @@ public class MobileOrderKeywords {
      * Validates the "MyM" button on the UX POS interface. This test case ensures that the "MyM" button is displayed and functions as expected according to the requirements.
      */
     public void validateMyMButtonAndClick() {
+        LoggerHelper.info("Starting : BBI-T9385 - UX POS - Validate MyM button");
         mobileOrderActionBase.clickMyMMenuButton();
         mobileOrderActionBase.validateLoyaltyMobileOrderModel(false, false);
+        LoggerHelper.pass("Completed : BBI-T9385 - UX POS - Validate MyM button");
     }
 }

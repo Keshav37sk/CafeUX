@@ -55,6 +55,20 @@ public class ScreenKeywords {
      * Additional validations can be added as needed based on specific test case requirements, such as verifying the button's visibility, clickability, and the expected behavior after clicking the button.
      */
     public void validateModelAfterInsertOrderButtonClicked() {
+        LoggerHelper.info("Starting : BBI-T9381 - UX POS - Validate Insert Order button");
         screen.clickOnInsertOrderAndValidateModel();
+        LoggerHelper.pass("Completed : BBI-T9381 - UX POS - Validate Insert Order button passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9097](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9097)**
+     * *
+     * Validates the Recall screen on the UX POS interface.
+     * This test case ensures that the Recall screen is displayed correctly and all expected elements and functionalities are present.
+     */
+    public void validateRecallScreen() {
+        LoggerHelper.info("Starting test case: BBI-T9097 - Validate Recall screen");
+        screen.validateRecallOrderScreen();
+        LoggerHelper.pass("Test case BBI-T9097 - Validate Recall screen passed successfully");
     }
 }

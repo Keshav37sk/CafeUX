@@ -1131,6 +1131,9 @@ public class ScreenActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrder"))), "Multi-Order Button is visible", true, 0);
     }
 
+    public void validateRecallOrderScreen() {
+
+    }
 }
 
 
