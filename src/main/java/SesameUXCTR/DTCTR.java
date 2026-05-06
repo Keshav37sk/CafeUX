@@ -49,7 +49,7 @@ public class DTCTR extends BaseTestController {
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         SCREEN.validateRecallScreen(prop.getProperty("data.bigMac")); // BBI-T9097
         SCREEN.validateModelAfterInsertOrderButtonClicked(); // BBI-T9381
-        SCREEN.validateMultiOrderButtonViaInsertOrderPopup();
-
+        SCREEN.validateMultiOrderButtonViaInsertOrderPopup(); // BBI-T9382
+        // TODO: need to add BBI-T9383 once development completed
     }
 }
