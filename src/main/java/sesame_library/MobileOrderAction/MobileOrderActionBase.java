@@ -136,7 +136,7 @@ public class MobileOrderActionBase {
                 "Click on Enter Mobile/Loyalty code button");
     }
 
-    public void validateLoyaltyMobileOrderModel(boolean validateButtonEnabledAfterCodeEntered) {
+    public void validateLoyaltyMobileOrderModel(boolean validateBackSpaceButtonEnabled, boolean validateEnterButtonEnabled) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mcDonaldRewardsHeading"))), "Validate McDonald's Rewards heading displayed", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mcDonaldRewardsSubHeading"))), "Validate Recall a mobile order or enter a loyalty code subheading displayed", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))), "Validate Input Text field to enter loyalty code displayed", true, 0);
@@ -145,11 +145,15 @@ public class MobileOrderActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Validate enter button displayed", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Validate Close(X) icon displayed", true, 0);
 
-        if (validateButtonEnabledAfterCodeEntered) {
+        if(validateBackSpaceButtonEnabled) {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "pointer"), "Validate Backspace button disabled");
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "pointer"), "Validate Enter Button disabled");
         } else {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "auto"), "Validate Backspace button disabled");
+        }
+
+        if(validateEnterButtonEnabled) {
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "pointer"), "Validate Enter Button disabled");
+        } else {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "auto"), "Validate Enter Button disabled");
         }
     }
@@ -397,5 +401,15 @@ public class MobileOrderActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
                 "Confirm Order Button is visible", true, 2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
+    }
+
+    /* Clicks on the MyM button on the sales panel to initiate the MyM Mobile Order Recall and Code Entry process.
+     * It waits for the MyM button to be visible, clicks on it, and logs the action.
+     */
+    public void clickMyMMenuButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                "MyM button is visible on sales panel", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                "Clicked on MyM button on sales panel");
     }
 }

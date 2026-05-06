@@ -3430,4 +3430,21 @@ public class DTFunctional {
         page.kvsValidateGeneralInformation("OT", "DTP", "Stored");
         page.checkKVSScreenForMultiOrder();
     }
+
+    @Test(groups = {"Mobile"})
+    public void CTR_T100464_GATRT_16181_Should_Not_Prompt_Lane_Selection_After_Clicking_Mobile_Loyalty_Button() {
+        LoggerHelper.setTestName("CTR-T100464 - GATRT-16181 : [SES-29321] it should NOT prompt lane selection modal when clicking mobile loyalty buttons while inserting order in DT CS");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("CS");
+        page.clickOnInsertOrder("Standard Order");
+        page.clickMyMMenuButton();
+        page.validateLoyaltyMobileOrderModel(false);
+        page.closeLoyaltyCodePopupFromTenderScreen();
+        page.clickEnterMobileLoyaltyCodeButton();
+        page.validateLoyaltyMobileOrderModel(false);
+        page.closeLoyaltyCodePopupFromTenderScreen();
+        page.selectProduct("Big Mac", "Sandwiches");
+        page.continueToPaymentCS();
+        page.payWithExactCash();
+    }
 }

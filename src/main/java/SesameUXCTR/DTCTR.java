@@ -39,4 +39,17 @@ public class DTCTR extends BaseTestController {
         // BBI-T9369 -/TODO: Add more validations as needed based on the test case requirements
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107688_GATRT_17085_Validate_Screen_When_Deselects_Multi_Order() {
+        LoggerHelper.setTestName("CTR-T107688 - GATRT-17085 : [SES-31567]-DT_To Validate correctly update the screen when deselects Multi-Order");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        SCREEN.validateRecallScreen(prop.getProperty("data.bigMac")); // BBI-T9097
+        SCREEN.validateModelAfterInsertOrderButtonClicked(); // BBI-T9381
+        SCREEN.validateMultiOrderButtonViaInsertOrderPopup(); // BBI-T9382
+        // TODO: need to add BBI-T9383 once development completed
+    }
 }
