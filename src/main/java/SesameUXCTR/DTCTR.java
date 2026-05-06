@@ -41,7 +41,7 @@ public class DTCTR extends BaseTestController {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T107688_GATRT_17085() {
+    public void CTR_T107688_GATRT_17085_Validate_Screen_When_Deselects_Multi_Order() {
         LoggerHelper.setTestName("CTR-T107688 - GATRT-17085 : [SES-31567]-DT_To Validate correctly update the screen when deselects Multi-Order");
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         ORDER.orderAnySingleSandwich(); // BBI-T8988
