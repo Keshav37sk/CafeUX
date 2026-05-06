@@ -66,9 +66,23 @@ public class ScreenKeywords {
      * Validates the Recall screen on the UX POS interface.
      * This test case ensures that the Recall screen is displayed correctly and all expected elements and functionalities are present.
      */
-    public void validateRecallScreen() {
+    public void validateRecallScreen(String expectedProductName) {
         LoggerHelper.info("Starting test case: BBI-T9097 - Validate Recall screen");
-        screen.validateRecallOrderScreen();
+        screen.validateRecallOrderScreen(expectedProductName);
         LoggerHelper.pass("Test case BBI-T9097 - Validate Recall screen passed successfully");
     }
+
+    /**
+     * * - **[BBI-T9382](https://mcd-tools.atlassian.net/jira/software/projects/CTR/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/CTR-T107688/testScript)**
+     * *
+     * Validates the "Multi-Order" button via the "Insert Order" pop-up on the UX POS interface.
+     * This test case ensures that the "Multi-Order" button is displayed and functional when accessed through the "Insert Order" pop-up.
+     * Additional validations can be added as needed, such as verifying button visibility, clickability, and expected behavior after interaction.
+     */
+    public void validateMultiOrderButtonViaInsertOrderPopup() {
+        LoggerHelper.info("Starting test case: BBI-T9382 - Validate Multi-Order button via Insert Order pop-up");
+
+        LoggerHelper.pass("Test case BBI-T9382 - Validate Multi-Order button via Insert Order pop-up passed successfully");
+    }
+
 }

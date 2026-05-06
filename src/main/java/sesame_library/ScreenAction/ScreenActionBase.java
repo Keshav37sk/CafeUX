@@ -1131,8 +1131,12 @@ public class ScreenActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrder"))), "Multi-Order Button is visible", true, 0);
     }
 
-    public void validateRecallOrderScreen() {
-
+    public void validateRecallOrderScreen(String expectedProductName) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallOrderNumber"))), "Validate order Number is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallOrderTotal"))), "Validate order total is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderRecallProductName", expectedProductName))), "Validate POS(" + expectedProductName + ") product name displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallOrderTax"))), "Validate order tax is present", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderButton"))), "Validate insert order button is present", true, 0);
     }
 }
 
