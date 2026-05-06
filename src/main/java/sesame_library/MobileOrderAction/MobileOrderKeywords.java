@@ -20,7 +20,7 @@ import java.util.Properties;
  * expected mobile-order or loyalty behavior.
  */
 public class MobileOrderKeywords {
-    private static final Logger LOGGER = Logger.getLogger(NavigationKeywords.class);
+    private static final Logger LOGGER = Logger.getLogger(MobileOrderKeywords.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
