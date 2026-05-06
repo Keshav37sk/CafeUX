@@ -81,7 +81,8 @@ public class ScreenKeywords {
      */
     public void validateMultiOrderButtonViaInsertOrderPopup() {
         LoggerHelper.info("Starting test case: BBI-T9382 - Validate Multi-Order button via Insert Order pop-up");
-
+        screen.selectOrderTypeFromInsertOrderModel("Multi Order");
+        screen.validateSalesAndCustomizationPanelForMultiOrder();
         LoggerHelper.pass("Test case BBI-T9382 - Validate Multi-Order button via Insert Order pop-up passed successfully");
     }
 
