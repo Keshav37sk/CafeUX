@@ -46,6 +46,7 @@ public class DTCTR extends BaseTestController {
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         ORDER.orderAnySingleSandwich(); // BBI-T8988
         PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         SCREEN.validateRecallScreen(prop.getProperty("data.bigMac")); // BBI-T9097
         SCREEN.validateModelAfterInsertOrderButtonClicked(); // BBI-T9381
         SCREEN.validateMultiOrderButtonViaInsertOrderPopup();
