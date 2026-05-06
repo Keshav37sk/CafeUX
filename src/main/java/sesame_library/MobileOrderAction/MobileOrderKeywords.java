@@ -11,9 +11,13 @@ import sesame_library.NavigationAction.NavigationKeywords;
 import java.util.Properties;
 
 /**
- * The {@code NavigationActionBaseOrchestrator} class serves as the central point for managing and executing various actions related to the McDonald's front counter application.
- * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
- * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
+ * The {@code MobileOrderKeywords} class provides keyword-level actions for McDonald's
+ * mobile order and loyalty validation flows.
+ * It initializes the required page and action helpers, then exposes reusable methods
+ * that execute specific UX POS test scenarios such as opening loyalty entry, validating
+ * loyalty code behavior, and interacting with the MyM button.
+ * Each method maps to a test case and performs the validations needed to confirm the
+ * expected mobile-order or loyalty behavior.
  */
 public class MobileOrderKeywords {
     private static final Logger LOGGER = Logger.getLogger(NavigationKeywords.class);
