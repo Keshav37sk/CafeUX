@@ -7,7 +7,7 @@ import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.ScreenAction.ScreenKeywords;
-
+import sesame_library.CustomizationAction.CustomizationActionBase;
 import java.util.Properties;
 
 /**
@@ -23,6 +23,7 @@ public class OrderKeywords {
     protected OrderActionBase order;
     protected CustomizationKeywords customizationOrchestrator;
     protected ScreenKeywords screenOrchestrator;
+    protected CustomizationActionBase customization;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -41,6 +42,7 @@ public class OrderKeywords {
         order = new OrderActionBase(prop, market);
         screenOrchestrator = new ScreenKeywords(prop, market);
         customizationOrchestrator = new CustomizationKeywords(prop, market);
+        customization = new CustomizationActionBase(prop, market);
     }
 
     /**
@@ -80,6 +82,37 @@ public class OrderKeywords {
         LoggerHelper.info("Starting test case: BBI-T9614 - Select Sandwich Big Mac");
         order.selectProduct(prop.getProperty("data.bigMac"));
         LoggerHelper.pass("Test case BBI-T9614 - Select Sandwich Big Mac passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9023](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9023)**
+     * Validates the selection of a drink product from the menu and the corresponding options available for customization.
+     * This test case ensures that when a drink product is selected, the appropriate options for customization are displayed, including the default size selection and the availability of customization options such as quantity, drink details with image, size options (Small, Medium, Large, Child & Senior), reset button, customize options buttons (No, Light, Only, Add & Sub), ask me button, and remove item option.
+     */
+    // Order any Single Drink
+
+    public void orderAnySingleDrink(String productName,String customizationType, String customizationTypeOnSalesPanel, String customizationOptions) {
+        LoggerHelper.info("Starting test case: BBI-T9023 - Order any Single Drink");
+        order.selectProduct(productName, "Drinks");
+        customization.validateCurrentItemOnCustomizationPanel(productName);
+        customization.validateDrinkCustomizationScreen();
+        customization.selectCustomization("Item",customizationType, customizationTypeOnSalesPanel, customizationOptions);
+        LoggerHelper.pass("Test case BBI-T9023 - Order any Single Drink passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9357](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9357)**
+     * *
+     * Validates the process of changing the size of a drink and ensuring that the updated size is reflected correctly on the sales panel.
+     * This test case ensures that when the size of a drink is changed, the sales panel updates to display the new size along with the corresponding price and any applicable details related to the drink order.
+     */
+
+    public void validateDrinkSizeSelection(String productName, String size, String sizeDisplayedOnSalesPanel, String expectedDrinkWithSize, String customizationType, String customizationLevel, String customizationOption) {
+        LoggerHelper.info("Starting test case: BBI-T9357 - Validate change size selection of a Drink");
+        customization.selectDrinkSizeAndValidateOnSalesPanel(size, sizeDisplayedOnSalesPanel, productName);
+        order.validateDrinkSizeChanged(expectedDrinkWithSize);
+        customization.selectCustomization("Item",customizationType, customizationLevel, customizationOption);
+        LoggerHelper.pass("Starting test case: BBI-T9357 - Validate change size selection of a Drink");
     }
 
 }
