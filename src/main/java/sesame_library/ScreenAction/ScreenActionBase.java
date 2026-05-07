@@ -339,10 +339,8 @@ public class ScreenActionBase {
                     "Validate Eat In Button Enabled on sales panel", true, 0);
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
                     "Validate Take out Button Enabled on sales panel", true, 0);
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.EatInButton"), "cursor", "pointer"),
-                    "Validate Eat In button clickable on sales panel");
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "cursor", "pointer"),
-                    "Validate Take Out button clickable on sales panel");
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterLoyaltyCode"), "cursor", "pointer"),
+                    "Validate Enter Loyalty code button clickable on sales panel");
         }
     }
 
@@ -1119,7 +1117,7 @@ public class ScreenActionBase {
      * Validates the welcome text message on the default main order taking screen.
      */
     public void validateWelcomeTextMessage() {
-        String welcomeMssage = "Welcome to McDonald's. Do you have a mobile code?";
+        String welcomeMssage = "Welcome to McDonald's. Will you be using your app today?";
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(welcomeMssage)), "Validate Welcome to McDonald's text message is displayed on default main order taking screen and Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
 
     }

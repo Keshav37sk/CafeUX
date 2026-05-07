@@ -28,7 +28,12 @@ import java.util.Properties;
  */
 public abstract class BaseTestController {
     protected Properties prop = new Properties();
-    protected String market = "US";
+    protected String market;
+
+    /**
+     * Get market for this test controller. Override in subclasses.
+     */
+    protected abstract String getMarket();
 
     // BBI Controllers
     protected NavigationKeywords NAVIGATE;
@@ -53,6 +58,7 @@ public abstract class BaseTestController {
     @BeforeSuite(alwaysRun = true)
     public void setupEnv() {
         try {
+            market = getMarket();
             prop = PropertiesFactory.loadProperties(market);
             LoggerHelper.info("Loaded properties for market: " + market + " with fallback to global.properties");
 
@@ -84,6 +90,7 @@ public abstract class BaseTestController {
         nodeOT = prop.getProperty("data.nodeOT");
         nodeCS = prop.getProperty("data.nodeCS");
         nodeFC = prop.getProperty("data.nodeFC");
+        LoggerHelper.info("BaseTestController initialized for market: " + market);
         // lane1 assignment removed from base; should be set in test class if needed
         // Add more common test data here if needed
     }

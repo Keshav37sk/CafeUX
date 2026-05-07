@@ -47,7 +47,7 @@ public class CustomizationKeywords {
         LoggerHelper.info("Starting test case: BBI-T9615 - Validate Customization options on screen for Sandwich");
         customization.validateQuantityStepperDisplayed();
         screen. validateMakeMealButtonApplicable(prop.getProperty("data.bigMac"), true);
-        customization.validateCustomizationPanel("Add", true, true, true, true);
+        customization.validateCustomizationPanel("Add", false, true, true, true);
         customization.validatedRemoveItemButtonIsEnabled();
         LoggerHelper.pass("Test case BBI-T9615 - Validate Customization options on screen for Sandwich passed successfully");
     }

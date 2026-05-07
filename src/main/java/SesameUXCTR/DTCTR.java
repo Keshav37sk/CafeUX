@@ -8,6 +8,11 @@ public class DTCTR extends BaseTestController {
     String lane1;
 
     @Override
+    protected String getMarket() {
+        return "US-PostMVP";
+    }
+
+    @Override
     protected String getReportName() {
         return "DT CTR Automation";
     }
