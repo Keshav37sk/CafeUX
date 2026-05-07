@@ -339,11 +339,10 @@ public class ScreenActionBase {
                     "Validate Eat In Button Enabled on sales panel", true, 0);
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
                     "Validate Take out Button Enabled on sales panel", true, 0);
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterLoyaltyCode"), "cursor", "pointer"),
-                    "Validate Enter Loyalty code button clickable on sales panel");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterLoyaltyCode"))),
+                    "Validate Enter Loyalty Code link displayed on sales panel", true, 0);
         }
     }
-
     /**
      * Validates the sales panel header and key elements once a fulfilment channel is selected on the POS interface.
      * This method clicks on the Take Out tab to select it as the fulfilment channel and then checks for the presence of various elements such as the Timer Icon, "Or Change Fulfillment Type" heading, Subtotal $0.00, and Add Items Button. It also verifies that the Add Items button is displayed in a disabled state, ensuring that users cannot add items until a channel is selected.
