@@ -6,7 +6,10 @@ import org.testng.annotations.Test;
 
 public class FCCTR extends BaseTestController {
 
-    String market = "US-PostMVP";
+    @Override
+    protected String getMarket() {
+        return "US-PostMVP";
+    }
 
     @Override
     protected String getReportName() {
@@ -28,10 +31,10 @@ public class FCCTR extends BaseTestController {
         super.loadTestData();
     }
 
-    @Test(groups = {"Functional"})
-    public void CTR_T107600() {
-        LoggerHelper.setTestName("CTR T107600 FC_Validate Updated welcome message in displayed on default order taking screen");
-//        BBI.BBI_T9318_validateFCHomeScreen("FC");
-//        BBI.BBI_T9364_validateWelcomeTextMessageOnOrderTakingScreen();
+    @Test(groups = {"functional"})
+    public void CTR_T107600_GATRT_17061_Validate_UpdatedWelcomeMessageInDisplayedOnDefaultOrderTakingScreen() {
+        LoggerHelper.setTestName("CTR-T107600 GATRT-17061 [SES-31106]-FC_Validate Updated welcome message in displayed on default order taking screen");
+        NAVIGATE.validateFCHomeScreen("FC"); //BBI-T9318
+        SCREEN.validateWelcomeTextMessageOnOrderTakingScreen(); //BBI-T9364
     }
 }

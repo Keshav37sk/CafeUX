@@ -71,4 +71,22 @@ public class NavigationKeywords {
         LoggerHelper.pass("BBI-T9050: Lane selection and display on sales panel validated successfully");
     }
 
+    /**
+     * * - **[BBI-T9318](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9318)**
+     * *
+     * Validates the front counter home screen by checking the presence and functionality of key UI elements.
+     * This includes validating the left side panel, menu categories and subcategories, sales panel, and the display of eat-in and take-out buttons.
+     * Additional validations can be added as needed based on specific test case requirements.
+     */
+    public void validateFCHomeScreen(String node) {
+        LoggerHelper.info("BBI-T9318: Validating front counter home screen");
+        navigate.launchURL(node);
+        screen.validateLeftSidePanel();
+        navigate.launchURL(node);
+        screen.validateMenuCategoriesAndSubCategories();
+        screen.validateSalesPanelOnceFCLaunched();
+        screen.validateEatInAndTakeOutButtonDisplayed();
+        LoggerHelper.pass("BBI-T9318: Front counter home screen validated successfully");
+    }
+
 }

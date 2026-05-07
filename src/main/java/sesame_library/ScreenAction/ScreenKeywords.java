@@ -86,4 +86,16 @@ public class ScreenKeywords {
         LoggerHelper.pass("Test case BBI-T9382 - Validate Multi-Order button via Insert Order pop-up passed successfully");
     }
 
+    /**
+     * * - **[BBI-T9364](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9364/testScript)**
+     * *
+     * Validates the welcome text message displayed on the default main order taking screen.
+     * This test case ensures that when the user accesses the default main order taking screen, the correct welcome message is displayed, which should read: "Welcome to McDonald's. Will you be using your app today?".
+     */
+    public void validateWelcomeTextMessageOnOrderTakingScreen() {
+        LoggerHelper.info("Starting test case: BBI-T9364 - Validate welcome text message on order taking screen");
+        screen.validateWelcomeTextMessage();
+        LoggerHelper.pass("Test case BBI-T9364 - Validate welcome text message on order taking screen passed successfully");
+    }
+
 }
