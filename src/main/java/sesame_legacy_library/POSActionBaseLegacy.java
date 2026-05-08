@@ -667,99 +667,11 @@ public class POSActionBaseLegacy {
         }
     }
 
-    /**
-     * close out all orders in POS and in DT
-     */
     public void cleanUp(String node) {
-        String zeroTotal = "Total: $0.00";
-
-        LoggerHelper.info("Clearing orders from " + node);
-        // TODO: Need to add condition to check tender in URL.
-        // Do exact cash if order is pending on tender screen.
-        if (page.getByLocator(prop.getProperty("sesameUX.cashierButton")).isVisible() && !page.getByLocator(prop.getProperty("sesameUX.tenderStatus")).isVisible()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-        }
-        launchURL(node);
-        // Clearing order from DT
-        if (node.equalsIgnoreCase("OT")) {
-            // Check if it's in the product selection stage
-            if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
-            }
-            // Check if it's in the order confirmation stage
-            if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByText("Submit Order")), 2000)) {
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Order");
-            }
-
-            LoggerHelper.info("Clearing orders from OT");
-            // Clearing the orders in Recall Screen
-            navigateToOrderRecall();
-            List<Locator> allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
-            while (allLocators.size() > 0) {
-                ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-                ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
-                navigateToOrderRecall();
-                allLocators = page.getByLocator(prop.getProperty("dt.continueToPayementButton")).all();
-            }
-        }
-
-        // Clearing order from FC
-        if (node.equalsIgnoreCase("FC")) {
-            commonUtils.waitForMilliseconds(5000); // Launch URL taking time to load the page
-            // to check if TakeOut/EatIn is not selected
-            if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
-                if (page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) {
-                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
-                }
-
-                if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon")).isVisible() || page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
-                    resetFulfilmentChannelIfSelectedAny();
-                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
-                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
-                }
-
-                // if continue to payment button is visible click on it
-                if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), 2000)) {
-                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))), "Continue to Payment");
-                }
-                // Tendering the order with exact cash and clicking on Back button since after
-                // disabling Cash drawer, the page is not returning back to Order Taking screen
-                if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), 5000)) {
-                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.exactCashButton"))), "Clicked on Exact Cash button");
-                    ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 8000);
-                    navigateToOrderTakingFC();
-                }
-            } else {
-                LoggerHelper.info("No existing orders found on " + node);
-            }
-        }
     }
 
-    public void navigateToOrderRecall() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))), "Clicked on order recall button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.orderRecallText"))),
-                "Confirm navigated to Order Recall screen", true, 2000);
     }
 
-    public void navigateToOrderTakingFC() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
-                "Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
-    }
 
-    public void resetFulfilmentChannelIfSelectedAny() {
-        if (!page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) {
-            if (page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon")).isVisible()) {
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))),
-                        "Clicked takeout reset button");
-            } else if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
-                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked Eat In reset button");
-            }
-        }
-    }
 
-}
+

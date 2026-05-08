@@ -23,7 +23,7 @@ public class CTR_T80774_Heracross {
     public void setupEnv() {
         prop = PropertiesFactory.loadProperties(market);
         // Layer legacy-specific locators on top — these keys are absent from us.properties/global.properties
-        try (FileInputStream fis = new FileInputStream("src/main/resources/configProperties/us_legacy.properties.properties")) {
+        try (FileInputStream fis = new FileInputStream("src/main/resources/configProperties/us_legacy.properties")) {
             Properties legacyProps = new Properties();
             legacyProps.load(fis);
             prop.putAll(legacyProps);
