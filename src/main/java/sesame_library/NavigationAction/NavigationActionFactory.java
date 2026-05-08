@@ -16,9 +16,9 @@ public class NavigationActionFactory {
      */
     public static NavigationActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new NavigationActionUS(prop);
-            case "UK" -> new NavigationActionUK(prop);
-            default -> new NavigationActionBase(prop);
+            case "US" -> new NavigationActionUS(prop, market);
+            case "UK" -> new NavigationActionUK(prop, market);
+            default -> new NavigationActionBase(prop, market);
         };
     }
 }

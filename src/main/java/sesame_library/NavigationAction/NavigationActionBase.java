@@ -2,12 +2,25 @@ package sesame_library.NavigationAction;
 
 import actions.McdLocator;
 import actions.McdPage;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import mcd.core.loggers.LogManager;
+import org.json.JSONObject;
 import org.testng.log4testng.Logger;
+import posOperations.PosConstants;
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
+
 
 import java.util.Properties;
+
+import static org.testng.Assert.assertEquals;
 
 /**
  * Base class for POS Navigation operations.
@@ -15,20 +28,133 @@ import java.util.Properties;
  */
 public class NavigationActionBase {
     private static final Logger LOGGER = Logger.getLogger(NavigationActionBase.class);
+    private final CommonUtils commonUtils;
+    private final POSActionsBase posActions;
     protected McdPage page;
     protected Properties prop;
-    private final CommonUtils commonUtils;
+    protected String nodeName = "";
+    protected String baseURL = "";
 
     /**
      * Constructs a new NavigationActionBase instance.
      *
      * @param prop Properties containing configuration and locator values.
      */
-    public NavigationActionBase(Properties prop) {
+    public NavigationActionBase(Properties prop, String market) {
         LOGGER.info("Initializing NavigationAction");
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
+        this.posActions = POSActionsFactory.getInstance(prop, market);
+    }
+
+
+    /**
+     * Launches the URL based on the provided node type. Supports FC (Front
+     * Counter), OT (Order Taker), CS (Customer Service), and other node types.
+     *
+     * @param node The node type (FC, OT, CS, MFY1, MFY2, DTP, DTR, FCX, DLV, DLVP, DLVR, ORB)
+     */
+    public void launchURL(String node) {
+        int timeOuts = 60 * 4 * 1000;
+        LoggerHelper.info("NodeName is ---" + node);
+        nodeName = switch (node.toUpperCase()) {
+            case "FC" -> "pos.fcIP";
+            case "OT" -> "pos.otIP";
+            case "CS" -> "pos.csIP";
+            case "MFY1" -> "kvs1";
+            case "MFY2" -> "kvs2";
+            case "DTP" -> "DTP";
+            case "DTR" -> "DTR";
+            case "FCX" -> "kvs.fcxIP";
+            case "DLV" -> "pos.dlvIP";
+            case "DLVP" -> "DLVP";
+            case "DLVR" -> "DLVR";
+            case "ORB" -> "kvs.orbIP";
+            default -> "";
+        };
+        this.baseURL = prop.getProperty(nodeName);
+        LOGGER.info("Launching URL for node: " + node + " at " + baseURL);
+        page.navigate(baseURL);
+        if (baseURL.contains("POS")) {
+            Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
+            mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
+        }
+        if ("fc".equalsIgnoreCase(nodeName) || "ot".equalsIgnoreCase(nodeName) || "cs".equalsIgnoreCase(nodeName)) {
+            closeCashDrawer();
+        }
+
+    }
+
+    public void closeCashDrawer() {
+
+        nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
+        nodeName = nodeName.toLowerCase();
+        LoggerHelper.info("Node Name" + nodeName);
+        PosConstants constantsFC = new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
+        Response CashDrawerState = null;
+
+        for (int i = 1; i <= 3; i++) {
+            if (nodeName.contains("fc")) {
+                CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+                        .post(constantsFC.getCashdrawerCloseUrl());
+            } else if (nodeName.contains("ot")) {
+                PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+                CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+                        .post(constantsOT.getCashdrawerCloseUrl());
+            } else if (nodeName.contains("cs")) {
+                PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+                CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+                        .post(constantsCS.getCashdrawerCloseUrl());
+            } else if (nodeName.contains("dlv")) {
+                PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+                CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+                        .post(constantsDLV.getCashdrawerCloseUrl());
+            }
+            JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
+            if (jn.get("state").equals("opened")) {
+                break;
+            } else {
+                try {
+                    Thread.sleep(2000);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+            }
+        }
+        JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
+        if (!jn.get("state").equals("opened")) {
+            LogManager.logDebug(POSActionsBase.class.getName(), " cashdrawer not open" + jn.get("state"));
+        }
+
+        if (nodeName.contains("fc")) {
+            LogManager.logDebug(POSActionsBase.class.getName(), "FC cashdrawer login status " + jn.get("state"));
+            CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
+                    .post(constantsFC.getCashdrawerCloseUrl());
+            JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+            assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+        } else if (nodeName.contains("ot")) {
+            PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+            LogManager.logDebug(POSActionsBase.class.getName(), "OT cashdrawer login status " + jn.get("state"));
+            CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
+                    .post(constantsOT.getCashdrawerCloseUrl());
+            JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+            assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+        } else if (nodeName.contains("cs")) {
+            PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+            LogManager.logDebug(POSActionsBase.class.getName(), "CS cashdrawer login status " + jn.get("state"));
+            CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
+                    .post(constantsCS.getCashdrawerCloseUrl());
+            JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+            assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+        } else if (nodeName.contains("dlv")) {
+            PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+            LogManager.logDebug(POSActionsBase.class.getName(), "DLV cashdrawer login status " + jn.get("state"));
+            CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
+                    .post(constantsDLV.getCashdrawerCloseUrl());
+            JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
+            assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
+        }
     }
 
     /**
@@ -39,13 +165,25 @@ public class NavigationActionBase {
     public void selectLane(String laneInfo) {
         validateLaneVisibilityOnOrderTakingScreen();
         if (laneInfo.equalsIgnoreCase("Lane 1")) {
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))),
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
                     "Clicked on lane 1", 3000);
         } else {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.lane2"))),
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))),
                     "Clicked on lane 2");
         }
         validateSelectLaneButtonIsNotVisible();
+    }
+
+    /**
+     * Helper method to validate that the selected lane status is visible on the sales panel header.
+     * Waits for the lane status element to be visible as confirmation of successful lane selection.
+     *
+     * @param laneInfo The lane information to validate in the header (e.g., "Lane 1" or "Lane 2")
+     */
+    public void validateSelectLaneStatusIsVisible(String laneInfo) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.salesPanelHeaderLaneSelectionText", laneInfo))),
+                "Confirm " + laneInfo + " is displayed in sales panel header", true, 1000);
+        LoggerHelper.pass("✓ " + laneInfo + " is displayed in sales panel header, lane selection successful");
     }
 
     /**
@@ -54,7 +192,7 @@ public class NavigationActionBase {
     public void navigateToOrderRecall() {
         clickOnSideNavMenu();
         clickOnOrderRecallButton();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.orderRecallText"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.orderRecall"))),
                 "Confirm navigated to Order Recall screen", true, 2000);
     }
 
@@ -62,9 +200,11 @@ public class NavigationActionBase {
      * Navigates to Order Taking screen from FC (Front Counter).
      */
     public void navigateToOrderTakingFC() {
-        clickOnSideNavMenu();
-        clickOnOrderTakingButton();
-        validateTakeOutButtonVisibilityOnOrderTakingScreen();
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
+        closeCashDrawer();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
+                "Confirm navigated to FC sales panel screen once order is completed in Order Taking screen", true, 0);
     }
 
     /**
@@ -119,7 +259,7 @@ public class NavigationActionBase {
      * Reduces code duplication across navigation methods.
      */
     private void clickOnSideNavMenu() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))),
                 "Clicked on side nav menu");
     }
 
@@ -128,7 +268,7 @@ public class NavigationActionBase {
      * Reduces code duplication in navigation methods.
      */
     private void clickOnOrderRecallButton() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderRecallButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallButton"))),
                 "Clicked on order recall button");
     }
 
@@ -137,7 +277,7 @@ public class NavigationActionBase {
      * Reduces code duplication in navigation methods.
      */
     private void clickOnOrderTakingButton() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))),
                 "Clicked on order taking button");
     }
 
@@ -146,7 +286,7 @@ public class NavigationActionBase {
      * Waits for lane1 selector to be visible as confirmation of Order Taking screen.
      */
     private void validateLaneVisibilityOnOrderTakingScreen() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
                 "As Lane selection button is Visible, Confirmed navigated to Order Taking screen", true, 0);
     }
 
@@ -155,7 +295,7 @@ public class NavigationActionBase {
      * Waits for takeout selector to be visible as confirmation of Order Taking screen.
      */
     private void validateTakeOutButtonVisibilityOnOrderTakingScreen() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("fc.TakeOut"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))),
                 "Confirm navigated to FC sales panel screen as Takeout Button is Visible , once order is completed in Order Taking screen", true, 0);
     }
 
@@ -164,7 +304,7 @@ public class NavigationActionBase {
      * Used after selecting a lane to confirm that the button is no longer displayed.
      */
     private void validateSelectLaneButtonIsNotVisible() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("dt.selectLane"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))),
                 "Confirm Select Lane is not visible", false, 2000);
     }
 
@@ -187,31 +327,167 @@ public class NavigationActionBase {
                 "Clicked on laneNumber : " + laneNumber);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
                 "Clicked on confirm lane selection button", 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.ConfirmSubmitOrder"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Confirm Submit Order button is present", true, 0);
     }
 
     public void clickBackArrowButton() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow Button clicked");
     }
+
     public void clickCloseLaneSelectionPopUpButton() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Validate lane selection popup close button Displayed", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLaneSelectionPopUpBtn"))), "Clicked on close lane selection popup");
     }
 
     public void pagePreferenceValidation() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Confirm side nav menu button",
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Confirm side nav menu button",
                 true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.sideNavMenuButton"))), "Clicked on side nav menu");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))),
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))),
                 "Confirm pagePreferences button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreference"))), "Clicked on pagePreference button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pagePreferences"))), "Clicked on pagePreference button");
     }
 
     public void navigateToDTOrderTakingFromPagePreference() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))),"Clicked on Back Page Preferences button");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("dt.orderTakingButton"))), "Clicked on order taking button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backNavPagePreferences"))), "Clicked on Back Page Preferences button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm navigated to Order Taking screen", true, 0);
+    }
+
+    public void mainMenuBackButtonFunctionality() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))),
+                "Quantity selector is visible", true, 1000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantitySelector"))), "Clicked on quantity selector");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on Main menu button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Side Navigation panel visible after clicking main menu button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on Order Taking button on side navigation panel");
+    }
+
+    /**
+     * Handles manager authentication by entering the manager number and password.
+     * Depending on the validity of the credentials, it interacts with the appropriate numpad buttons and confirms the authentication.
+     *
+     * @param UserNameMessage      the message prompting for the manager number
+     * @param passwordMessage      the message prompting for the manager password
+     * @param withValidCredentials a boolean indicating whether to use valid credentials or not
+     */
+    public void managerAuthentication(String UserNameMessage, String passwordMessage, boolean withValidCredentials) {
+        String numpadButton = withValidCredentials
+                ? prop.getProperty("sesameUX.managerAuthNumpad3")
+                : prop.getProperty("sesameUX.managerAuthNumpad1"); // or any invalid number
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", UserNameMessage))),
+                "Manager Number Authorize message", true, 3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(numpadButton)),
+                "Clicked on Numpad button " + (withValidCredentials ? "3 (valid)" : "1 (invalid)"));
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", passwordMessage))),
+                "Manager Password Authorize message", true, 3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(numpadButton)),
+                "Clicked on Numpad button " + (withValidCredentials ? "3 (valid)" : "1 (invalid)"));
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Clicked on Numpad button Enter");
+
+    }
+
+    /**
+     * Performs manager authentication.5 Verifies that manager login prompts are
+     * visible and enters the manager user and password.
+     */
+    public void managerAuthentication(String idMsg, String pwdMsg) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
+                "User ID Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "User ID Enter");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))),
+                "Password Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Password Enter");
+        LoggerHelper.info("Clicked on 'Enter' button");
+    }
+
+    /**
+     * Handles manager authentication based on the specified functionality.
+     * Depending on the functionality, it retrieves the appropriate messages and prompts for manager credentials.
+     *
+     * @param functionality a string indicating the type of manager authentication to perform
+     */
+    public void callManagerAuthentication(String functionality) {
+        switch (functionality) {
+            case "basicAuthentication":
+                managerAuthentication("Please enter Manager Number to authorize this operation.", "Please enter Manager Password to authorize this operation.", true);
+                break;
+            case "authenticationHALOHILO":
+                commonUtils.waitForMilliseconds(1000);
+                String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mngIdMsg"))), "Manager Authentication Message");
+
+                managerAuthentication(message, "Please enter Manager Password to authorize this operation.", true);
+                break;
+            case "authenticationPromoItem":
+                commonUtils.waitForMilliseconds(1000);
+                String promoMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthTitle"))), "Manager Authentication Message");
+                managerAuthentication(promoMessage, "Please enter Manager Password to authorize this operation.", true);
+                //click on ok button on promo item manager auth popup
+                //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on OK button on Promo Item Manager Authentication popup");
+                break;
+            case "authenticationPromoOrder":
+                commonUtils.waitForMilliseconds(1000);
+                String promoAuthMessage = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthTitle"))), "Manager Authentication Message");
+                managerAuthentication(promoAuthMessage, "Please enter Manager Password to authorize this operation.", true);
+                break;
+            case "authenticateInvalidCredentials":
+                managerAuthentication("Please enter Manager Number to authorize this operation.", "Please enter Manager Password to authorize this operation.", false);
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid functionality: " + functionality);
+        }
+    }
+
+    /**
+     * Enters a number using the on-screen numpad by clicking each digit
+     * sequentially. Each digit is clicked with a 3-second delay between clicks.
+     *
+     * @param number The number to be entered on the numpad as a String (e.g.,
+     *               "123", "50.00")
+     */
+    public void enterNumberOnNumPad(String number) {
+        for (int i = 0; i < number.length(); i++) {
+            char digit = number.charAt(i);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.numPadButtons", String.valueOf(digit)))),
+                    "Table Number '" + digit + "'");
+        }
+    }
+
+    /**
+     * Validate HILO pop up - when quantity is more than quantity limit. Checks if
+     * the high quantity limit message is visible. If visible, performs manager
+     * authentication. Logs the validation process.
+     */
+    public void validateHILO(String msg) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
+                "HILO pop up was displayed : " +msg, true, 2000);
+        // reportAssert(true,"HILO pop up was displayed", page.screenshot());
+        managerAuthentication("sesameUX.mngIdMsg", "sesameUX.managerPwdMsg");
+        LoggerHelper.info("HILO was validated");
+        // reportAssert(true,"HILO was validated", page.screenshot());
+    }
+
+    /**
+     * Validate HALO pop up - when amount is more than amount limit. Checks if the
+     * high amount limit message is visible. If visible, performs manager
+     * authentication. Logs the validation process.
+     */
+    public void validateHALO(String msg) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(
+                        commonUtils.replaceParamValues("sesameUX.managerAuthTitleMSG", msg))),
+                "HILO pop up was displayed" +msg, true, 3000);
+        // reportAssert(true,"HALO pop up was displayed", page.screenshot());
+        managerAuthentication("sesameUX.mngIdMsg", "sesameUX.managerPwdMsg");
+        LoggerHelper.info("HALO was validated");
+
+        // reportAssert(true,"HALO was validated", page.screenshot());
     }
 
 }

@@ -1,0 +1,101 @@
+package sesame_library.ScreenAction;
+
+import actions.McdPage;
+import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
+import helperMethods.PlaywrightManager;
+import org.testng.log4testng.Logger;
+
+import java.util.Properties;
+
+/**
+ * The {@code ScreenActionBaseOrchestrator} class serves as the central point for managing and executing various actions related to the McDonald's front counter application.
+ * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
+ * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
+ */
+public class ScreenKeywords {
+    private static final Logger LOGGER = Logger.getLogger(ScreenKeywords.class);
+    protected McdPage page;
+    protected Properties prop;
+    protected CommonUtils commonUtils;
+    protected ScreenActionBase screen;
+
+    /**
+     * Constructor to initialize the orchestrator with necessary properties and market information.
+     * It sets up the required components for executing various actions related to the McDonald's front counter application.
+     *
+     * @param prop   The properties object containing configuration settings for the application.
+     * @param market The market identifier to customize actions based on regional requirements.
+     */
+    public ScreenKeywords(Properties prop, String market) {
+        LOGGER.info("Initializing AuthenticationAction");
+        this.prop = prop;
+        this.page = PlaywrightManager.getInstance().getPage();
+        this.commonUtils = new CommonUtils(prop);
+        // Direct instantiation instead of factories
+        screen = new ScreenActionBase(prop, market);
+    }
+
+    /**
+     * * Test Case: BBI-T9319 - Validate Menu Categories and Sub-Categories Display
+     * * - **[BBI-T9319](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9319/)**
+     * Validates that clicking on each menu category displays the corresponding sub-categories and products, ensuring that users can navigate through the menu and see the correct items under each category on the POS interface. This method iterates through a predefined list of categories, selects each one, and checks for the visibility of the associated sub-category sections and product buttons to confirm that the menu structure is functioning as expected.
+     */
+    public void validateMenuCategories() {
+        LoggerHelper.info("Starting test case: BBI-T9319 - Validate Menu Categories and Sub-Categories Display");
+        screen.validateMenuCategoriesAndSubCategories();
+        LoggerHelper.pass("Test case BBI-T9319 - Validate Menu Categories and Sub-Categories Display passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9381](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9381/testScript)**
+     * *
+     * Validates pop up when "Insert Order" button on the UX POS interface clicked.
+     * This test case ensures that the "Insert Order" button is displayed and functional.
+     * Additional validations can be added as needed based on specific test case requirements, such as verifying the button's visibility, clickability, and the expected behavior after clicking the button.
+     */
+    public void validateModelAfterInsertOrderButtonClicked() {
+        LoggerHelper.info("Starting : BBI-T9381 - UX POS - Validate Insert Order button");
+        screen.clickOnInsertOrderAndValidateModel();
+        LoggerHelper.pass("Completed : BBI-T9381 - UX POS - Validate Insert Order button passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9097](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9097)**
+     * *
+     * Validates the Recall screen on the UX POS interface.
+     * This test case ensures that the Recall screen is displayed correctly and all expected elements and functionalities are present.
+     */
+    public void validateRecallScreen(String expectedProductName) {
+        LoggerHelper.info("Starting test case: BBI-T9097 - Validate Recall screen");
+        screen.validateRecallOrderScreen(expectedProductName);
+        LoggerHelper.pass("Test case BBI-T9097 - Validate Recall screen passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9382](https://mcd-tools.atlassian.net/jira/software/projects/CTR/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/CTR-T107688/testScript)**
+     * *
+     * Validates the "Multi-Order" button via the "Insert Order" pop-up on the UX POS interface.
+     * This test case ensures that the "Multi-Order" button is displayed and functional when accessed through the "Insert Order" pop-up.
+     * Additional validations can be added as needed, such as verifying button visibility, clickability, and expected behavior after interaction.
+     */
+    public void validateMultiOrderButtonViaInsertOrderPopup() {
+        LoggerHelper.info("Starting test case: BBI-T9382 - Validate Multi-Order button via Insert Order pop-up");
+        screen.selectOrderTypeFromInsertOrderModel("Multi Order");
+        screen.validateSalesAndCustomizationPanelForMultiOrder();
+        LoggerHelper.pass("Test case BBI-T9382 - Validate Multi-Order button via Insert Order pop-up passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9364](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9364/testScript)**
+     * *
+     * Validates the welcome text message displayed on the default main order taking screen.
+     * This test case ensures that when the user accesses the default main order taking screen, the correct welcome message is displayed, which should read: "Welcome to McDonald's. Will you be using your app today?".
+     */
+    public void validateWelcomeTextMessageOnOrderTakingScreen() {
+        LoggerHelper.info("Starting test case: BBI-T9364 - Validate welcome text message on order taking screen");
+        screen.validateWelcomeTextMessage();
+        LoggerHelper.pass("Test case BBI-T9364 - Validate welcome text message on order taking screen passed successfully");
+    }
+
+}

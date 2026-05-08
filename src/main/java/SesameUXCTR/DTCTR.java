@@ -1,0 +1,60 @@
+package SesameUXCTR;
+
+import helperMethods.LoggerHelper;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+public class DTCTR extends BaseTestController {
+    String lane1;
+
+    @Override
+    protected String getMarket() {
+        return "US-PostMVP";
+    }
+
+    @Override
+    protected String getReportName() {
+        return "DT CTR Automation";
+    }
+
+    @Override
+    protected String getReportFileName() {
+        return "DT CTR Automation";
+    }
+
+    @Override
+    protected String getCleanupMode() {
+        return "OT";
+    }// Change to "FC" if your tests primarily use Front Counter}
+
+    @BeforeTest(alwaysRun = true)
+    public void setupTestData() {
+        super.loadTestData();
+        lane1 = prop.getProperty("data.lane1");// just for reference have added it at test level to check
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107611_GATRT_17078_Validate_RemovePromotionButtonOnTenderScreenWhenNoPromotionApplied() {
+        LoggerHelper.setTestName("CTR_T107611 GATRT_17078 [SES-29294]-DT_Validate 'Remove Promotion' button displayed on Tender screen even when no promotion is applied");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
+        // BBI-T9369 -/TODO: Add more validations as needed based on the test case requirements
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107688_GATRT_17085_Validate_Screen_When_Deselects_Multi_Order() {
+        LoggerHelper.setTestName("CTR-T107688 - GATRT-17085 : [SES-31567]-DT_To Validate correctly update the screen when deselects Multi-Order");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        SCREEN.validateRecallScreen(prop.getProperty("data.bigMac")); // BBI-T9097
+        SCREEN.validateModelAfterInsertOrderButtonClicked(); // BBI-T9381
+        SCREEN.validateMultiOrderButtonViaInsertOrderPopup(); // BBI-T9382
+        // TODO: need to add BBI-T9383 once development completed
+    }
+}

@@ -14,6 +14,8 @@ import org.apache.commons.text.StringEscapeUtils;
 import org.xml.sax.InputSource;
 
 public class FOERequestHelper {
+    private static final String CASHLESS_SWIPE_URL = "http://localhost:8814/cashless/swipe";
+
     /**
      * Sends a FOE request to the local server with the specified method and encoded data.
      * @param FOEMethod   The FOE method to be called.
@@ -76,6 +78,88 @@ public class FOERequestHelper {
             }
         }
 
+    }
+
+    /**
+     * Sends a cashless swipe response with only Approved or Decline as valid values.
+     * @param message Approved or Decline (case-insensitive).
+     */
+    public static void sendCashlessSwipe(String message) {
+        if (message == null) {
+            LoggerHelper.error("Message cannot be null. Use Approved or Decline.");
+            return;
+        }
+
+        String normalizedMessage = message.trim();
+        if ("approved".equalsIgnoreCase(normalizedMessage)) {
+            normalizedMessage = "Approved";
+        } else if ("decline".equalsIgnoreCase(normalizedMessage)) {
+            normalizedMessage = "Decline";
+        } else {
+            LoggerHelper.error("Invalid message. Use Approved or Decline.");
+            return;
+        }
+
+        try {
+            String requestBody = "{\"Message\":\"" + normalizedMessage + "\"}";
+
+            HttpURLConnection connection = (HttpURLConnection) new URL(CASHLESS_SWIPE_URL).openConnection();
+            connection.setRequestMethod("POST");
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+
+            try (OutputStream os = connection.getOutputStream()) {
+                os.write(requestBody.getBytes(StandardCharsets.UTF_8));
+            }
+
+            int responseCode = connection.getResponseCode();
+            String responseBody = readHttpResponse(connection, responseCode);
+            LoggerHelper.info("Cashless swipe response code: " + responseCode);
+            LoggerHelper.info("Cashless swipe response body: " + responseBody);
+
+            if (responseBody.toLowerCase().contains("no active transaction")) {
+                LoggerHelper.info("No active transaction yet. Retrying cashless swipe once...");
+                Thread.sleep(500);
+
+                HttpURLConnection retryConnection = (HttpURLConnection) new URL(CASHLESS_SWIPE_URL).openConnection();
+                retryConnection.setRequestMethod("POST");
+                retryConnection.setRequestProperty("Content-Type", "application/json");
+                retryConnection.setDoOutput(true);
+
+                try (OutputStream os = retryConnection.getOutputStream()) {
+                    os.write(requestBody.getBytes(StandardCharsets.UTF_8));
+                }
+
+                int retryResponseCode = retryConnection.getResponseCode();
+                String retryResponseBody = readHttpResponse(retryConnection, retryResponseCode);
+                LoggerHelper.info("Cashless swipe retry response code: " + retryResponseCode);
+                LoggerHelper.info("Cashless swipe retry response body: " + retryResponseBody);
+            }
+        } catch (IOException e) {
+            LoggerHelper.error("Failed to send cashless swipe request: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            LoggerHelper.error("Cashless swipe wait interrupted: " + e.getMessage());
+        }
+    }
+
+    private static String readHttpResponse(HttpURLConnection connection, int responseCode) throws IOException {
+        InputStream responseStream = responseCode >= 200 && responseCode < 300
+                ? connection.getInputStream()
+                : connection.getErrorStream();
+
+        if (responseStream == null) {
+            return "";
+        }
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(responseStream, StandardCharsets.UTF_8))) {
+            StringBuilder response = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                response.append(line).append("\n");
+            }
+            return response.toString().trim();
+        }
     }
 
     /**

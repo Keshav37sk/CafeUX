@@ -16,9 +16,9 @@ public class PaymentActionFactory {
      */
     public static PaymentActionBase getInstance(Properties prop, String market) {
         return switch (market.toUpperCase()) {
-            case "US" -> new PaymentActionUS(prop);
-            case "UK" -> new PaymentActionUK(prop);
-            default -> new PaymentActionBase(prop);
+            case "US" -> new PaymentActionUS(prop, market);
+            case "UK" -> new PaymentActionUK(prop, market);
+            default -> new PaymentActionBase(prop, market);
         };
     }
 }

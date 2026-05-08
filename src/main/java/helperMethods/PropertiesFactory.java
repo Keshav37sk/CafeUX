@@ -1,5 +1,6 @@
 package helperMethods;
 
+import java.io.File;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -30,15 +31,28 @@ public class PropertiesFactory {
      * @throws RuntimeException if either properties file cannot be read
      */
     public static Properties loadProperties(String market) {
+        return loadPropertiesFromFile(CONFIG_BASE_PATH + market.toLowerCase() + ".properties");
+    }
+
+    /**
+     * Loads a merged {@link Properties} object for the given override file.
+     * The returned object first checks the provided file for a key; if absent,
+     * it falls back to {@code global.properties}.
+     *
+     * @param propertiesFilePath the explicit override properties file path
+     * @return a {@link Properties} instance with override-aware fallback behaviour
+     */
+    public static Properties loadPropertiesFromFile(String propertiesFilePath) {
         Properties globalProps = loadFile(GLOBAL_FILE);
-        Properties localeProps = tryLoadFile(CONFIG_BASE_PATH + market.toLowerCase() + ".properties");
+        Properties localeProps = tryLoadFile(propertiesFilePath);
+        String overrideFileName = new File(propertiesFilePath).getName();
 
         // Log duplicates within each file
         logDuplicatesInProperties(globalProps, "global.properties");
-        logDuplicatesInProperties(localeProps, market.toLowerCase() + ".properties");
+        logDuplicatesInProperties(localeProps, overrideFileName);
 
         // Log duplicates between locale and global (case-insensitive)
-        logDuplicatesBetweenProperties(localeProps, market.toLowerCase() + ".properties", globalProps, "global.properties");
+        logDuplicatesBetweenProperties(localeProps, overrideFileName, globalProps, "global.properties");
 
         // Build a merged view: locale values shadow global values.
         return new MergedProperties(localeProps, globalProps);
