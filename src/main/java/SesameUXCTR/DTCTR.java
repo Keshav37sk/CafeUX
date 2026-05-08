@@ -57,4 +57,16 @@ public class DTCTR extends BaseTestController {
         SCREEN.validateMultiOrderButtonViaInsertOrderPopup(); // BBI-T9382
         // TODO: need to add BBI-T9383 once development completed
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107598_GATRT_17058_validate_DrinkSizeChangeAndCustomizationOnOrder() {
+        LoggerHelper.setTestName("CTR_T107598 GATRT_17058 [SES-29302]-DT_To validate change drink size and customization get applied to order");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.orderAnySingleDrink(prop.getProperty("data.coke"), prop.getProperty("data.light"), prop.getProperty("data.LIGHT"), prop.getProperty("data.ice")); // BBI-T9023
+        ORDER.validateDrinkSizeSelection(prop.getProperty("data.coke"), prop.getProperty("data.large"), prop.getProperty("data.large"), prop.getProperty("data.largeCoke"),prop.getProperty("data.add"), prop.getProperty("data.ADD"), prop.getProperty("data.lemon")); //BBI-T9357
+        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
 }
