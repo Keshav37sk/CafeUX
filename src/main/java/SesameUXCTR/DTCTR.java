@@ -46,7 +46,7 @@ public class DTCTR extends BaseTestController {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T107618_GATRT_17084_Validate_RemovePromotionButtonOnTenderScreenWhenNoPromotionApplied() {
+    public void CTR_T107618_GATRT_17084_Validate_RemovePromotionButtonOnTenderScreenWhenPromotionApplied() {
         LoggerHelper.setTestName("CTR-T107618 GATRT_17084 [SES-29294]-DT_Validate 'Remove Promotion' button displayed on Tender screen after applying promotion");
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         ORDER.applyPromotionalDealsAndSelectSandwichBigMac(); // BBI-T9085

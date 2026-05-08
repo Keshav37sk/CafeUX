@@ -45,12 +45,12 @@ public class PromotionKeywords {
     public void validateSalesPanelWhenPromotionApplied() {
         LoggerHelper.info("Starting test case: BBI-T8994 - validating SalesPanel When Promotion Applied");
         promotion.validateMcPickPromotionStructure("McPick 2 for $5");
-        LoggerHelper.pass("Test case BBI-T8944 - validation of sales Panel when promotion applied passed successfully");
+        LoggerHelper.pass("Test case BBI-T8994 - validation of sales Panel when promotion applied passed successfully");
 
     }
 
     /**
-     * * - **[BBI-T9369](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9318)**
+     * * - **[BBI-T9369](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9369)**
      * *
      * Validates the functionality of the "Remove Promotion" button on the cashier/tender screen when there is no promotion applied to the order.
      * This test case ensures that when there is no promotion applied to the order, the "Remove Promotion" button is either not displayed or, if it is displayed, that clicking on it does not perform any action and does not cause any errors or issues in the order processing flow, as there is no promotion to remove from the order. Additional validations can be added as needed based on specific test case requirements, such as verifying that the order details and sales panel remain unchanged when the "Remove Promotion

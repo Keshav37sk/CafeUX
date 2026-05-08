@@ -88,7 +88,7 @@ public class OrderKeywords {
      */
     public void applyPromotionalDealsAndSelectSandwichBigMac() {
         LoggerHelper.info("Starting test case: BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac");
-        order.selectProduct(prop.getProperty("data.bigMac"),prop.getProperty("data.sandwichesMenu"),"2");
+        order.selectProduct(prop.getProperty("data.bigMac"),prop.getProperty("data.sandwichesMenu"),"Lunch","2");
         LoggerHelper.pass("Test case BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac passed successfully");
     }
 
