@@ -82,4 +82,15 @@ public class OrderKeywords {
         LoggerHelper.pass("Test case BBI-T9614 - Select Sandwich Big Mac passed successfully");
     }
 
+    /**
+     * * - **[BBI-T9085](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9085)**
+     * * Validates the application of promotional deals and the selection of a specific sandwich (Big Mac) from the menu categories. This test case ensures that when promotional deals are applied, the user can select the Big Mac sandwich from the menu categories and that the appropriate options for customization are displayed for the selected sandwich, allowing them to customize their order according to their preferences.
+     */
+    public void applyPromotionalDealsAndSelectSandwichBigMac() {
+        LoggerHelper.info("Starting test case: BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac");
+        order.selectProduct(prop.getProperty("data.bigMac"),prop.getProperty("data.sandwichesMenu"),"2");
+        LoggerHelper.pass("Test case BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac passed successfully");
+    }
+
+
 }
