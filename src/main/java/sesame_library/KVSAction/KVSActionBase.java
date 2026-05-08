@@ -15,7 +15,7 @@ import org.testng.Assert;
 import org.testng.log4testng.Logger;
 import posOperations.PosConstants;
 import posOperations.SalesPanelInfo;
-import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 
 import java.io.PrintWriter;
@@ -38,7 +38,7 @@ public class KVSActionBase {
     protected String nodeName;
     SalesPanelInfo panelInfo;
     static String firstOrderID;
-    protected NavigationActionBase navigate;
+    protected helperMethods.interfaces.INavigationAction navigate;
     protected POSActionsBase posAction;
 
 
@@ -53,7 +53,7 @@ public class KVSActionBase {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.posAction = new POSActionsBase(prop, market);
-        navigate = new NavigationActionBase(prop, market);
+        navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
 

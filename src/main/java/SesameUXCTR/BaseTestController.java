@@ -4,10 +4,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.*;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSKeywords;
 import sesame_library.NavigationAction.NavigationKeywords;
@@ -79,6 +76,7 @@ public abstract class BaseTestController {
             page.closeCashDrawer("cs");
             LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
+            System.err.println("ERROR in setupEnv() for market=" + market + ": " + e.getMessage());
             e.printStackTrace();
         }
     }

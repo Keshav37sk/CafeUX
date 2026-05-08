@@ -7,9 +7,9 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationActionBase;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
@@ -21,13 +21,13 @@ import java.util.*;
  * Base class for Order Action operations.
  * Handles product selection and order-related actions independently.
  */
-public class OrderActionBase {
+public class OrderActionBase implements IOrderAction {
     private static final Logger LOGGER = Logger.getLogger(OrderActionBase.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected String productPriceBeforeSelectingChoice;
-    NavigationActionBase navigate;
+    helperMethods.interfaces.INavigationAction navigate;
     PromotionActionBase promotion;
 
     // Track selected products by category to avoid duplicates in random selection

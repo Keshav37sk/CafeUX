@@ -38,7 +38,7 @@ public class MobileOrderKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        mobileOrderActionBase = new MobileOrderActionBase(prop, market);
+        mobileOrderActionBase = MobileOrderActionFactory.getInstance(prop, market);
     }
 
     /**

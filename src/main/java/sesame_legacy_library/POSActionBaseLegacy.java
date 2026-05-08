@@ -25,7 +25,6 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import posOperations.*;
-import sesame_library.POSActionsBase;
 
 import static org.testng.Assert.assertEquals;
 

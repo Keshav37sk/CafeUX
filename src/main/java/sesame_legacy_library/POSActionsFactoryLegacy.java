@@ -1,6 +1,5 @@
 package sesame_legacy_library;
 
-import sesame_library.POSActionsBase;
 
 import java.util.Properties;
 

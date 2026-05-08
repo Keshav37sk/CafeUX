@@ -4,6 +4,7 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.ScreenAction.ScreenKeywords;
@@ -20,7 +21,7 @@ public class OrderKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected OrderActionBase order;
+    protected IOrderAction order;
     protected CustomizationKeywords customizationOrchestrator;
     protected ScreenKeywords screenOrchestrator;
 
@@ -37,8 +38,8 @@ public class OrderKeywords {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
 
-        // Direct instantiation instead of factories
-        order = new OrderActionBase(prop, market);
+        // Route to correct action class via factory (handles legacy vs sesame automatically)
+        order = OrderActionFactory.getInstance(prop, market);
         screenOrchestrator = new ScreenKeywords(prop, market);
         customizationOrchestrator = new CustomizationKeywords(prop, market);
     }
