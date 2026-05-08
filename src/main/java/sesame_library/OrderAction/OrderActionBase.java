@@ -1136,13 +1136,11 @@ public class OrderActionBase {
                 "Confirm Choose Your Drink Message is present", true, 0);
     }
 
-    public void selectHappyMealDrink(String drinkName) {
-        ActionHelper.waitAndClickOptionsTimeout(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectChoiceOptionText", "Choose your drink"))),
-                "Clicked on Select Missing drink button", 0);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectBottled"))), "Clicked on Bottled button", 0);
+   public void selectHappyMealDrink(String drinkName, String drinkType) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))),
                 "Clicked on happy meal drink : " + drinkName);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
+                "Clicked on happy meal drinkType : " + drinkType);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Confirm Submit Order button is present", true, 0);
     }
@@ -1521,6 +1519,13 @@ public class OrderActionBase {
         LoggerHelper.info("✓ $0 item popup Message is: " + message);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))), "Clicked on OK button on $0 item popup to confirm");
     }
+
+    public void missingItemAlertForHappyMeal() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.happyMealAlertMsg"))),
+                "Choice option required alert is displayed", true, 0);
+    }
+
+
 }
 
 

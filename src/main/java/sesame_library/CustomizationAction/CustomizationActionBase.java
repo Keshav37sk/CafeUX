@@ -774,5 +774,18 @@ public class CustomizationActionBase {
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.removeItemButton"), "cursor", "pointer"),
                 "Validate Remove Item button is enabled on sales panel");
     }
+
+    public void validateCustomizationScreenForHappyMealToy() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealToy", "Disneyland Toy"))), "Validate current item " + "Disneyland Toy" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealToy", "Toddler Toy"))), "Validate current item " + "Toddler Toy" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealToy", "Surprise Toy"))), "Validate current item " + "Surprise Toy" + " is displayed on customization panel header", true, 0);
+    }
+
+    public void validateCustomizationScreenForHappyMealDrink(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkChoices", "Coke"))), "Validate current item " + "Coke" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkChoices", "Sprite"))), "Validate current item " + "Sprite" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkChoices", "Root Beer"))), "Validate current item " + "Root Beer" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkChoices", "Fanta Orange"))), "Validate current item " + "Fanta Orange" + " is displayed on customization panel header", true, 0);
+    }
 }
 
