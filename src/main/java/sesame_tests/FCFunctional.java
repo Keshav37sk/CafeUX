@@ -1956,4 +1956,21 @@ public class FCFunctional {
         page.payWithExactCash();
         page.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"PlacingOrder"})
+    public void CTR_T86851_GATRT_15631_Verify_Invalid_Drink_For_Lunch_Value_Meal_Charged_Separately() {
+        LoggerHelper.setTestName("CTR-T86851-GATRT-15631-[SES-22530][AC#1] - Next - Verify that an invalid drink choice for a Lunch Value Meal is charged separately");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("FC");
+        page.selectMealWithoutChoice("Big Mac Meal");
+        page.selectCategory("Drinks");
+        page.selectPremiumRoastCoffee();
+        page.validateDrinkIsChargedSeparately();
+        page.selectProductFromOrderItemList("Big Mac");
+        page.selectValidDrinkForMeal("Coke");
+        page.selectTakeout();
+        page.selectContinueToPaymentFC(false);
+        page.payWithExactCash();
+        page.navigateToOrderTakingFC();
+    }
 }

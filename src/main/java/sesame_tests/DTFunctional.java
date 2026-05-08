@@ -3449,23 +3449,6 @@ public class DTFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"PlacingOrder"})
-    public void CTR_T86851_GATRT_15631_Verify_Invalid_Drink_For_Lunch_Value_Meal_Charged_Separately() {
-        LoggerHelper.setTestName("CTR-T86851-GATRT-15631-[SES-22530][AC#1] - Next - Verify that an invalid drink choice for a Lunch Value Meal is charged separately");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-        page.launchURL("FC");
-        page.selectMealWithoutChoice("Big Mac Meal");
-        page.selectCategory("Drinks");
-        page.selectPremiumRoastCoffee();
-        page.validateDrinkIsChargedSeparately();
-        page.selectProductFromOrderItemList("Big Mac");
-        page.selectValidDrinkForMeal("Coke");
-        page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
-        page.payWithExactCash();
-        page.navigateToOrderTakingFC();
-    }
-
-    @Test(timeOut = 300000, groups = {"PlacingOrder"})
     public void CTR_T86830_GATRT_15622_Validate_Happy_Meal_Drink_Choices_Display_Extra_Small_By_Default() {
         LoggerHelper.setTestName("CTR-T86830-GATRT-15622-[SES-24533][AC#1&2] - Next - Validate Happy meal drink choices should display the Extra small drinks by default");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
@@ -3477,8 +3460,9 @@ public class DTFunctional {
         page.selectHappyMealFountainDrink("Coke");
         page.validateDrinksChoicesDisplayed();
         page.selectTakeout();
-        page.selectContinueToPaymentFC(false);
+        page.confirmAndSubmitOrder(false);
+        page.launchURL("CS");
+        page.selectContinueToPaymentDT();
         page.payWithExactCash();
-        page.navigateToOrderTakingFC();
     }
 }
