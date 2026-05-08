@@ -112,7 +112,7 @@ public class OrderKeywords {
         customization.selectDrinkSizeAndValidateOnSalesPanel(size, sizeDisplayedOnSalesPanel, productName);
         order.validateDrinkSizeChanged(expectedDrinkWithSize);
         customization.selectCustomization("Item",customizationType, customizationLevel, customizationOption);
-        LoggerHelper.pass("Starting test case: BBI-T9357 - Validate change size selection of a Drink");
+        LoggerHelper.pass("Test case: BBI-T9357 - Validate change size selection of a Drink passed successfully");
     }
 
 }

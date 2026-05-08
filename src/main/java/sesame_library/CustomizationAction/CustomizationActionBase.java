@@ -793,9 +793,9 @@ public class CustomizationActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
     }
 
-    public void validateCustmizationOptionsOnCustomizationPanel(){
+    public void validateCustomizationOptionsOnCustomizationPanel(){
         // Get all available Options using the reusable method
-        List<Locator> sizeElements = ActionHelper.getAllElements(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.allAvailableCustomizationOptions"))),
+        List<Locator> sizeElements = ActionHelper.getAllElements(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationAllTabs"))),
                 "Available Customization Options on customization panel");
 
         String defaultSelectedOption = ActionHelper.getSelectedElementText(sizeElements, "aria-selected", "Customization options");
@@ -815,14 +815,13 @@ public class CustomizationActionBase {
         } else {
             LoggerHelper.info("⚠ Warning: No default Option is currently selected");
         }
-        LoggerHelper.pass("✓ Customize options buttons : No, Light, Only, Add & Sub is visible");
     }
 
     public void validateDrinkCustomizationScreen() {
         validateQuantityStepperDisplayed();
         validateSizesOnCustomizationPanel();
         validateResetButtonOnCustomizationPanel();
-        validateCustmizationOptionsOnCustomizationPanel();
+        validateCustomizationOptionsOnCustomizationPanel();
         validateAskMeButtonOnCustomizationPanel();
         validatedRemoveItemButtonIsEnabled();
     }
