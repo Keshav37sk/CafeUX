@@ -3450,17 +3450,36 @@ public class DTFunctional {
 
     @Test(timeOut = 300000, groups = {"PlacingOrder"})
     public void CTR_T86830_GATRT_15622_Validate_Happy_Meal_Drink_Choices_Display_Extra_Small_By_Default() {
-        LoggerHelper.setTestName("CTR-T86830-GATRT-15622-[SES-24533][AC#1&2] - Next - Validate Happy meal drink choices should display the Extra small drinks by default");
+        LoggerHelper.setTestName("CTR-T86830 GATRT-15622 [SES-24533] - Validate Happy Meal Coke is Extra Small size and complete order with toy selection");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
         page.selectHappyMeal();
         page.selectHamburgerHappyMeal();
         page.selectToyButton();
-        page.selectHappyMealFountainDrink("Coke");
-        page.validateDrinksChoicesDisplayed();
-        page.selectTakeout();
+        page.selectHappyMealDrink("Coke", "fountain");
+        page.validateOrderLineItems(List.of("Extra Small Coke"));
         page.confirmAndSubmitOrder(false);
+        page.launchURL("CS");
+        page.selectContinueToPaymentDT();
+        page.payWithExactCash();
+    }
+
+    @Test(timeOut = 300000, groups = {"Promo"})
+    public void CTR_T87039_GATRT_15684_Verify_Cart_Group_Layout_Matches_Design_In_Light_And_Dark_Modes() {
+        LoggerHelper.setTestName("CTR-T87039 GATRT-15684 [SES-25790] - Ensure that the Cart Group layout matches the design in both Light and Dark modes");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.selectProduct("Big Mac");
+        page.selectProduct("Big Mac");
+        page.confirmAndSubmitOrder(false);
+        page.validateMcPickPromotionStructure("McPick 2 for $5");
+        page.validateDarkTheme();
+        page.navigateToDTOrderTakingFromPagePreference();
+        page.validateMcPickPromotionStructure("McPick 2 for $5");
+        page.navigateToPagePreferences();
+        page.defaultTheme();
         page.launchURL("CS");
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
