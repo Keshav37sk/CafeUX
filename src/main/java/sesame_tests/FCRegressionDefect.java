@@ -19,7 +19,7 @@ public class FCRegressionDefect extends BaseTest {
         return "FC";
     }
 
-    // ToDo: dummy code for reference purpose need to remove once development get started
+    // TODO: Dummy code for reference purposes; remove once development starts.
     @Test(groups = {"FCRegressionDefect"})
     public void CTR_T1234_GATRT_1234_TakeoutOrder() {
         LoggerHelper.setTestName("CTR-T1234 GATRT-1234 FC - Take out Order");
