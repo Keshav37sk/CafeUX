@@ -20,8 +20,10 @@ public class LoggerHelper {
 //	String FILE_PATH = "src/main/resources/configProperties/us.properties";
 	static String path = "test-output/ExtentReport.html";
 	public static Logger log = LoggerFactory.getLogger(LoggerHelper.class);
-	// Removed static initialization - page will be retrieved dynamically to avoid NPE
-	// static McdPage page = PlaywrightManager.getInstance().getPage();
+	//static McdPage page = PlaywrightManager.getInstance().getPage();
+    private static McdPage getActivePage() {
+        return PlaywrightManager.getInstance().getPage();
+    }
 	static ExtentReports extent;
 	static ExtentTest test;
 

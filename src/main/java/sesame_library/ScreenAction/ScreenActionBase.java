@@ -36,7 +36,7 @@ public class ScreenActionBase {
     private final CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
     ScreenActionBase screenAction;
-    NavigationActionBase navigate;
+    helperMethods.interfaces.INavigationAction navigate;
     private final POSActionsBase posActions;
 
     /**

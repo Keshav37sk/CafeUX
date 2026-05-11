@@ -4,6 +4,7 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.INavigationAction;
 import org.testng.log4testng.Logger;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
@@ -20,7 +21,7 @@ public class NavigationKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected NavigationActionBase navigate;
+    protected INavigationAction navigate;
     protected ScreenActionBase screen;
 
     /**
@@ -35,8 +36,8 @@ public class NavigationKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        navigate = new NavigationActionBase(prop, market);
-        screen= new ScreenActionBase(prop, market);
+        navigate = NavigationActionFactory.getInstance(prop, market);
+        screen = ScreenActionFactory.getInstance(prop, market);
 
     }
 

@@ -1,0 +1,188 @@
+package helperMethods.interfaces;
+
+import java.util.List;
+
+/**
+ * Interface defining the contract for Order Action operations.
+ * Both sesame_library and sesame_legacy_library implement this independently,
+ * ensuring zero coupling between the two libraries.
+ */
+public interface IOrderAction {
+
+    void selectProduct(String productName);
+
+    void selectProductWithoutSubProductORChoices(String productName);
+
+    void selectProduct(String productName, String menuCategory, String dayPart, String quantity, String size);
+
+    void selectProduct(String productName, String menuCategory);
+
+    void selectProduct(String productName, String menuCategory, String dayPart);
+
+    void selectProduct(String productName, String menuCategory, String dayPart, String quantity);
+
+    void selectCategory(String category);
+
+    void selectDaypart(String daypart);
+
+    void productQuantity(String number);
+
+    void selectSize(String size);
+
+    void selectSubProductORChoices();
+
+    void handleDrinkSelection();
+
+    void handleToyWithDrinkSelection();
+
+    void validateErrorIconBasedOnCookieCount();
+
+    void validateSuccessIconAfterCookieSelection();
+
+    String selectRandomProduct(String menuCategory, String dayPart, String quantity, String size);
+
+    String selectRandomProduct(String menuCategory);
+
+    String selectRandomProduct(String menuCategory, String dayPart);
+
+    String selectRandomProduct(String menuCategory, String dayPart, String quantity);
+
+    void validateProductOutage();
+
+    void selectPromoProductFromSalesPanel(String text);
+
+    void completeMissingMealItems(String drink);
+
+    void clearSelectedChoice();
+
+    void removeMealItemFromChoice(String productName);
+
+    void validateCategoryVisible(String category, boolean isVisible);
+
+    void clickRemoveDrinkButton();
+
+    void selectFriesSize(String size);
+
+    void validateContinueToPaymentButtonDisplayedAndTableTagNotVisible();
+
+    void selectDrinkCategory(String categoryName);
+
+    void selectDrinkForMeal(String drinkName);
+
+    void validateDefaultSizeSelected();
+
+    void selectCafeDrinkSize(String size);
+
+    void validateDrinkSizeChanged(String expectedDrinkWithSize);
+
+    void orderProgressPopUpMSG();
+
+    void clearHappyMealSelection();
+
+    void validateLaneSelectionPopupNotDisplayed();
+
+    void validateOrderTakingScreenWithProduct(String productName);
+
+    void validateItemNotAddedAsMeal(String productName);
+
+    void validateDrinkSelectionPanelDisplayed();
+
+    void clickMakeAMeal();
+
+    void selectDrinkOption();
+
+    void selectDrinkToCustomize(String drinkName);
+
+    void selectSideChoice(String productName);
+
+    void selectNoSauceOption();
+
+    void removeHoneyMustardSauceAndValidate();
+
+    void selectDrinkRemainderAlert();
+
+    void select10pcNuggetsMeal();
+
+    void selectDrink();
+
+    void selectValidDrinkForMeal(String drink);
+
+    void validateUpdatedSizeProductInOrderList();
+
+    void validateDrinkIsChargedSeparately();
+
+    void selectMealWithoutChoice(String productName);
+
+    void missingItemAlert();
+
+    void removeDrink();
+
+    void selectHappyMealDrink(String drinkName);
+
+    void selectChickenMenu();
+
+    void selectChickenNuggetsMenu();
+
+    void sauceHoneyMustardPacket();
+
+    void selectHappyMeal();
+
+    void selectHamburgerHappyMeal();
+
+    void selectToyButton();
+
+    void selectChocolateMilk();
+
+    void selectFirstItemFromOrderList();
+
+    void clickRemoveMealButton();
+
+    void selectProductFromOrderItemList(String productName);
+
+    void clickAddAndSelectButter();
+
+    void clickRemoveItemAndValidateMessage();
+
+    void selectBigMac();
+
+    void selectCoke();
+
+    void selectChickenMcNuggets();
+
+    void clickRemoveItemButton();
+
+    void voidItem(String productName);
+
+    void voidItem(String productName, String quantity);
+
+    void validateSalesPanelWithVoidItems();
+
+    void validateVoidedItemNotDisplayedOnRecall(String productName);
+
+    void promoItem(String text, String quantity);
+
+    void clickPromoItemsButton();
+
+    void selectFirstPromoItemList();
+
+    void validatePromoPriceTag();
+
+    void promotionItemOnSalesPanel(String number, String productName);
+
+    void validateMainMenuButtonWithPromoOrderBtn();
+
+    void validatePromoItemModel(int numberOfItemOnSalesPanel);
+
+    void selectAndValidatePromoItem(String productName);
+
+    void validateSelectedPromoItemOnSalesPanel(String quantity);
+
+    void validatePromoItemNotRemoved();
+
+    void validateInvalidActionPromoPopupAndClickOk();
+
+    void validatePromoItemUnmarkingUpdatesPrice(String number, String productName);
+
+    void validatePromoItemWithZeroPricePopup();
+}
+

@@ -6,6 +6,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.ScreenAction.ScreenActionBase;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 import java.util.Properties;
 
@@ -34,8 +35,8 @@ public class CustomizationKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        customization = new CustomizationActionBase(prop, market);
-        screen = new ScreenActionBase(prop, market);
+        customization = CustomizationActionFactory.getInstance(prop, market);
+        screen = ScreenActionFactory.getInstance(prop, market);
     }
 
     /**

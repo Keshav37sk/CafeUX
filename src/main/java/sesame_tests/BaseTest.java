@@ -10,8 +10,13 @@ import org.testng.annotations.BeforeSuite;
 import sesame_library.KVSAction.KVSActionBase;
 import sesame_library.KVSAction.KVSActionFactory;
 import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.KVSAction.KVSKeywords;
+import helperMethods.interfaces.INavigationAction;
+import helperMethods.interfaces.IOrderAction;
+import sesame_library.NavigationAction.NavigationKeywords;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.OrderAction.OrderActionBase;
+import sesame_library.OrderAction.OrderKeywords;
 import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.PaymentAction.PaymentActionBase;
 import sesame_library.PaymentAction.PaymentActionFactory;
@@ -37,8 +42,8 @@ public abstract class BaseTest {
     protected String market = "US";
 
     // Components - initialized once in setupEnv
-    protected OrderActionBase order;
-    protected NavigationActionBase navigate;
+    protected IOrderAction order;
+    protected INavigationAction navigate;
     protected PaymentActionBase payment;
     protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
