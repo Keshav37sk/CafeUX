@@ -107,5 +107,4 @@ public class PaymentKeywords {
         LoggerHelper.pass("Test case BBI-T9015 - Validate and Tender with Exact Cash passed successfully");
     }
 
-
 }
