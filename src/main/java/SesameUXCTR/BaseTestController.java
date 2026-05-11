@@ -62,6 +62,9 @@ public abstract class BaseTestController {
             // Initialize Playwright
             PlaywrightManager.getInstance().startPlaywrightSession();
 
+            // Create report early so extent is available even if later steps fail
+            LoggerHelper.createReport(getReportName(), getReportFileName());
+
             // Initialize BBI Controllers
             NAVIGATE = new NavigationKeywords(prop, market);
             ORDER = new OrderKeywords(prop, market);
@@ -74,9 +77,7 @@ public abstract class BaseTestController {
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");
             page.closeCashDrawer("cs");
-            LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
-            System.err.println("ERROR in setupEnv() for market=" + market + ": " + e.getMessage());
             e.printStackTrace();
         }
     }
