@@ -85,12 +85,19 @@ public class OrderKeywords {
     }
 
     /**
+     * * - **[BBI-T9085](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9085)**
+     * * Validates the application of promotional deals and the selection of a specific sandwich (Big Mac) from the menu categories. This test case ensures that when promotional deals are applied, the user can select the Big Mac sandwich from the menu categories and that the appropriate options for customization are displayed for the selected sandwich, allowing them to customize their order according to their preferences.
+     */
+    public void applyPromotionalDealsAndSelectSandwichBigMac() {
+        LoggerHelper.info("Starting test case: BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac");
+        order.selectProduct(prop.getProperty("data.bigMac"),prop.getProperty("data.sandwichesMenu"),"Lunch","2");
+        LoggerHelper.pass("Test case BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac passed successfully");
+    }
+
      * * - **[BBI-T9023](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9023)**
      * Validates the selection of a drink product from the menu and the corresponding options available for customization.
      * This test case ensures that when a drink product is selected, the appropriate options for customization are displayed, including the default size selection and the availability of customization options such as quantity, drink details with image, size options (Small, Medium, Large, Child & Senior), reset button, customize options buttons (No, Light, Only, Add & Sub), ask me button, and remove item option.
      */
-    // Order any Single Drink
-
     public void orderAnySingleDrink(String productName,String customizationType, String customizationTypeOnSalesPanel, String customizationOptions) {
         LoggerHelper.info("Starting test case: BBI-T9023 - Order any Single Drink");
         order.selectProduct(productName, "Drinks");

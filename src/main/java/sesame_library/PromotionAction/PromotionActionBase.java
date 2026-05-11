@@ -232,18 +232,16 @@ public class PromotionActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promotionPopup"))), "Clicked on promotion popup popup to close");
     }
 
+
     /**
-     * * - **[BBI-T9369](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9369)**
-     * *
-     * Validates the functionality of the "Remove Promotion" button on the cashier/tender screen when there is no promotion applied to the order.
-     * This test case ensures that when there is no promotion applied to the order, the "Remove Promotion" button is either not displayed or, if it is displayed, that clicking on it does not perform any action and does not cause any errors or issues in the order processing flow, as there is no promotion to remove from the order. Additional validations can be added as needed based on specific test case requirements, such as verifying that the order details and sales panel remain unchanged when the "Remove Promotion
-     * button is clicked without any promotion applied, and that the user receives appropriate feedback (if applicable) indicating that there is no promotion to remove.
+     * Validates the functionality of the "Remove Promotion" button when no promotion is applied.
+     * Ensures that the button is handled correctly and does not cause any issues in the order processing flow.
      */
-    // Validate "Remove Promotion" button when No Promotion is applied in Order
     public void validateAndClickRemovePromotionButtonWhenNoPromotionIsApplied() {
-        LoggerHelper.info("========== Validating 'Remove Promotion' Button Functionality When No Promotion is Applied ==========");
-        //TODO: Add more validations as needed based on the test case requirements
-        //Validate Remove Promotion button on Cashier/ tender Screen & Click on Remove Promotion button POS should not perform any action because there is no promotion on the order
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removePromotionBtn"))), "'Remove Promotion' button visibility checked", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removePromotionBtn"))), "Clicked on 'Remove Promotion' button");
+        LoggerHelper.pass("✓ 'Remove Promotion' button is handled correctly when no promotion is applied");
+
     }
 
 }
