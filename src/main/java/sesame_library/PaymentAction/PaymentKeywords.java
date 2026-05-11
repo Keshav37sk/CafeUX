@@ -91,8 +91,10 @@ public class PaymentKeywords {
      * Select Channel should be replaced with "Continue to Payment" enabled button
      */
     public void validateTakeOutButtonSelection() {
+        LoggerHelper.info("Starting test case: BBI-T9000 - Validate Take Out Button Selection");
         payment.selectTakeout();
         payment.validateTakeOutFulfillmentChannelSelection();
+        LoggerHelper.pass("Test case BBI-T9000 - Validate Take Out Button Selection passed successfully");
     }
 
 }
