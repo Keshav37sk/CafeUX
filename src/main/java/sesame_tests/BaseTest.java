@@ -7,14 +7,15 @@ import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
-import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSActionBase;
 import sesame_library.KVSAction.KVSActionFactory;
+import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.KVSAction.KVSKeywords;
 import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IOrderAction;
 import sesame_library.NavigationAction.NavigationKeywords;
 import sesame_library.NavigationAction.NavigationActionFactory;
+import sesame_library.OrderAction.OrderActionBase;
 import sesame_library.OrderAction.OrderKeywords;
 import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.PaymentAction.PaymentActionBase;
@@ -23,16 +24,12 @@ import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
-import sesame_library.PaymentAction.PaymentKeywords;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionFactory;
-import sesame_library.PromotionAction.PromotionKeywords;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
-import sesame_library.ScreenAction.ScreenKeywords;
-
 import java.util.Properties;
 
 
@@ -53,14 +50,6 @@ public abstract class BaseTest {
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
     protected KVSActionBase kvs;
-    // BBI Controllers
-    protected NavigationKeywords NAVIGATE;
-    protected OrderKeywords ORDER;
-    protected CustomizationKeywords CUSTOMIZATION;
-    protected KVSKeywords KVS;
-    protected PaymentKeywords PAYMENT;
-    protected PromotionKeywords PROMOTION;
-    protected ScreenKeywords SCREEN;
 
 
     /**
@@ -88,6 +77,7 @@ public abstract class BaseTest {
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
             screen = ScreenActionFactory.getInstance(prop, market);
             kvs = KVSActionFactory.getInstance(prop, market);
+
             // Create report with test-specific name
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");
