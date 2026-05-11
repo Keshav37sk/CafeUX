@@ -16,18 +16,12 @@ public class FCRegressionDefect extends BaseTest {
 
     @Override
     protected String getCleanupMode() {
-        return "OT";
-    }// Change to "FC" if your tests primarily use Front Counter}
+        return "FC";
+    }
 
+    // ToDo: dummy code for reference purpose need to remove once development get started
     @Test(groups = {"FCRegressionDefect"})
-    public void CTR_T100222_GATRT_15333_DT_PlaceOrderWithOTCS() {
-        LoggerHelper.setTestName("CTR-T100222 GATRT-15333 DT - Place Order with OT/CS");
-      navigate.launchURL("OT");
-        navigate.selectLane("Lane 1");
-        order.selectProduct("Big Mac");
-        payment.confirmAndSubmitOrder(false);
-      navigate.launchURL("CS");
-        payment.selectContinueToPaymentDT();
-        payment.payWithExactCash();
+    public void CTR_T1234_GATRT_1234_TakeoutOrder() {
+        LoggerHelper.setTestName("CTR-T1234 GATRT-1234 FC - Take out Order");
     }
 }

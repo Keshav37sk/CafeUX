@@ -3,7 +3,7 @@
     <listeners>
         <listener class-name="testNG.RetryListener"></listener>
     </listeners>
-    <test name="DT Regression">
+    <test name="DT Regression Defect">
         <groups>
             <run>
                 <include name="DTRegressionDefect" />

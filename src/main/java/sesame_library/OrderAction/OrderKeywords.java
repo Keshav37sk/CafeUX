@@ -94,7 +94,7 @@ public class OrderKeywords {
         LoggerHelper.pass("Test case BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac passed successfully");
     }
 
-     * * - **[BBI-T9023](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9023)**
+     /* * - **[BBI-T9023](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9023)**
      * Validates the selection of a drink product from the menu and the corresponding options available for customization.
      * This test case ensures that when a drink product is selected, the appropriate options for customization are displayed, including the default size selection and the availability of customization options such as quantity, drink details with image, size options (Small, Medium, Large, Child & Senior), reset button, customize options buttons (No, Light, Only, Add & Sub), ask me button, and remove item option.
      */
