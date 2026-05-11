@@ -57,6 +57,20 @@ public class PaymentKeywords {
     }
 
     /**
+     * - **[BBI-T9000](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9000)**
+     * Validates the selection of the "Take Out" button on the order screen.
+     * This test case ensures that when the "Take Out" button is selected, the appropriate fulfillment channel is chosen
+     * and that the order is correctly configured for take-out service.
+     * The validation confirms that the take-out option is properly displayed and selectable, and that the system
+     * correctly processes the take-out fulfillment channel selection.
+     */
+    public void validateTakeOutButton() {
+        LoggerHelper.info("Starting test case: BBI-T9000 - Validate Take Out button");
+        payment.selectTakeout();
+        payment.validateTakeOutFulfillmentChannelSelection();
+        LoggerHelper.pass("Test case BBI-T9000 -  Validate Take Out button passed successfully");
+    }
+    /**
      * *
      * * - **[BBI-T9001](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9001)**
      * * Validates the process of selecting the "Continue to Payment" option on the front counter home screen.

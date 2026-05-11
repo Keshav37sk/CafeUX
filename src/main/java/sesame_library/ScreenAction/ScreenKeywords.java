@@ -98,4 +98,20 @@ public class ScreenKeywords {
         LoggerHelper.pass("Test case BBI-T9364 - Validate welcome text message on order taking screen passed successfully");
     }
 
+    /**
+     * - **[BBI-T9749](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9749/testScript)**
+     * <p>
+     * Validates that RMH (Ronald McDonald House) donation options are displayed instead of RMHC Round Up buttons and pop-up.
+     * This test case ensures that the appropriate RMH donation buttons (such as "RMH Round Up", "RMH $1 Donate", "RMH $2 Donate", etc.)
+     * are properly displayed in the order action section, and that the RMH donation pop-up is shown when expected.
+     * The validation confirms that the system correctly presents RMH donation options to users during the order process,
+     * allowing them to support Ronald McDonald House Charities with their purchase.
+     */
+    public void ValidateRMHDisplayInsteadOfRMHCRoundUpButtonsAndPopUp(){
+        LoggerHelper.info("Starting test case: BBI-T9749 -  Validate RMH Display instead of RMHC Round Up");
+        screen.validateRMHPopUp();
+        screen.validateRMHButtonsInOrderAction();
+        LoggerHelper.pass("Test case BBI-T9749 -  Validate RMH Display instead of RMHC Round Up passed successfully");
+    }
+
 }
