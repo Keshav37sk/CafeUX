@@ -19,7 +19,7 @@ public class DTRegressionDefect extends BaseTest {
         return "OT";
     }
 
-    // ToDo: dummy code for reference purpose need to remove once development get started
+    // TODO: Dummy code for reference purposes; remove once development starts.
     @Test(groups = {"DTRegressionDefect"})
     public void CTR_T1234_GATRT_1234_DT_PlaceOrderWithOTCS() {
         LoggerHelper.setTestName("CTR-T1234 GATRT-1234 DT - Place Order with OT/CS");
