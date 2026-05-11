@@ -93,7 +93,6 @@ public class OrderKeywords {
      * Validates the complete Happy Meal ordering process including product selection, missing choice validations,
      * toy selection, and drink selection. This test ensures that Happy Meal ordering flow works correctly with
      */
-
     public void validateHappyMealOrder() {
         order.selectHappyMeal();
         order.selectHamburgerHappyMeal();
@@ -101,7 +100,7 @@ public class OrderKeywords {
         order.selectToyButton();
         customization.validateCustomizationScreenForHappyMealToy();
         customization.validateCustomizationScreenForHappyMealDrink();
-        order.selectHappyMealDrink("Coke", "fountain");
+        order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
     }
 
     }
