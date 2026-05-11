@@ -41,7 +41,21 @@ public class DTCTR extends BaseTestController {
         PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
-        // BBI-T9369 -/TODO: Add more validations as needed based on the test case requirements
+        PROMOTION.validateAndClickRemovePromotionButton(); // BBI-T9369
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107618_GATRT_17084_Validate_RemovePromotionButtonOnTenderScreenWhenPromotionApplied() {
+        LoggerHelper.setTestName("CTR-T107618 GATRT_17084 [SES-29294]-DT_Validate 'Remove Promotion' button displayed on Tender screen after applying promotion");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.applyPromotionalDealsAndSelectSandwichBigMac(); // BBI-T9085
+        PROMOTION.validateSalesPanelWhenPromotionApplied(); // BBI-T8994
+        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
+        // TODO: Need to add validation BBI-T9363 Validate "Remove Promotion" button when promotion is applied in Order
+        // TODO: Need to add validation BBI-T9621 Validate Sales Panel when Promotion is removed via Tender screen
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
@@ -56,5 +70,17 @@ public class DTCTR extends BaseTestController {
         SCREEN.validateModelAfterInsertOrderButtonClicked(); // BBI-T9381
         SCREEN.validateMultiOrderButtonViaInsertOrderPopup(); // BBI-T9382
         // TODO: need to add BBI-T9383 once development completed
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107598_GATRT_17058_validate_DrinkSizeChangeAndCustomizationOnOrder() {
+        LoggerHelper.setTestName("CTR_T107598 GATRT_17058 [SES-29302]-DT_To validate change drink size and customization get applied to order");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.orderAnySingleDrink(prop.getProperty("data.coke"), prop.getProperty("data.light"), prop.getProperty("data.LIGHT"), prop.getProperty("data.ice")); // BBI-T9023
+        ORDER.validateDrinkSizeSelection(prop.getProperty("data.coke"), prop.getProperty("data.large"), prop.getProperty("data.large"), prop.getProperty("data.largeCoke"),prop.getProperty("data.add"), prop.getProperty("data.ADD"), prop.getProperty("data.lemon")); //BBI-T9357
+        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 }
