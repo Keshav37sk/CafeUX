@@ -1197,7 +1197,7 @@ public class ScreenActionBase {
     public void validateRMHPopUp() {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhDonationPopup"))),
-                "RMH Donation pop-up is displayed", true, 5000);
+                "RMH Donation pop-up is displayed", true, 0);
     }
 }
 

@@ -40,7 +40,7 @@ public class DTCTR extends BaseTestController {
         ORDER.orderAnySingleSandwich(); // BBI-T8988
         PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
-        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PROMOTION.validateAndClickRemovePromotionButton(); // BBI-T9369
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
@@ -53,7 +53,7 @@ public class DTCTR extends BaseTestController {
         PROMOTION.validateSalesPanelWhenPromotionApplied(); // BBI-T8994
         PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
-        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         // TODO: Need to add validation BBI-T9363 Validate "Remove Promotion" button when promotion is applied in Order
         // TODO: Need to add validation BBI-T9621 Validate Sales Panel when Promotion is removed via Tender screen
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
@@ -80,7 +80,7 @@ public class DTCTR extends BaseTestController {
         ORDER.validateDrinkSizeSelection(prop.getProperty("data.coke"), prop.getProperty("data.large"), prop.getProperty("data.large"), prop.getProperty("data.largeCoke"),prop.getProperty("data.add"), prop.getProperty("data.ADD"), prop.getProperty("data.lemon")); //BBI-T9357
         PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
-        PAYMENT.validateAndSelectContinueToPayment(); // BBI-T9001
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 }

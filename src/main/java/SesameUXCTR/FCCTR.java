@@ -44,7 +44,7 @@ public class FCCTR extends BaseTestController {
         NAVIGATE.validateFCHomeScreen("FC"); //BBI-T9318
         ORDER.orderAnySingleSandwich();//BBI-T8988
         PAYMENT.validateTakeOutButton();//BBI-T9000
-        PAYMENT.validateAndSelectContinueToPayment();//BBI-T9001
+        PAYMENT.validateAndSelectContinueToPayment(false);//BBI-T9001
         SCREEN.ValidateRMHDisplayInsteadOfRMHCRoundUpButtonsAndPopUp();//BBI-T9749
         PAYMENT.validateAndTenderWithExactCash();//BBI-T9015
     }
