@@ -88,13 +88,6 @@ public abstract class BaseTest {
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
             screen = ScreenActionFactory.getInstance(prop, market);
             kvs = KVSActionFactory.getInstance(prop, market);
-            NAVIGATE = new NavigationKeywords(prop, market);
-            ORDER = new OrderKeywords(prop, market);
-            CUSTOMIZATION = new CustomizationKeywords(prop, market);
-            KVS = new KVSKeywords(prop, market);
-            PAYMENT = new PaymentKeywords(prop, market);
-            PROMOTION = new PromotionKeywords(prop, market);
-            SCREEN = new ScreenKeywords(prop, market);
             // Create report with test-specific name
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");
