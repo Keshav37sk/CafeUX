@@ -7,9 +7,11 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationActionBase;
+import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
@@ -27,7 +29,7 @@ public class OrderActionBase implements IOrderAction {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected String productPriceBeforeSelectingChoice;
-    helperMethods.interfaces.INavigationAction navigate;
+    INavigationAction navigate;
     PromotionActionBase promotion;
 
     // Track selected products by category to avoid duplicates in random selection
