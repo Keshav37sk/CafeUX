@@ -28,7 +28,12 @@ public class PlaywrightManager {
 
 	@Getter
 	protected McdPage page;
-	private boolean sessionStarted = false;
+    protected McdPage FCpage;
+    protected McdPage DTOTpage;
+    protected McdPage DTCSpage;
+    protected McdPage Orbpage;
+    protected McdPage KVSpage;
+    private boolean sessionStarted = false;
 
 	/**
 	 * Private constructor to enforce singleton pattern.
@@ -76,6 +81,9 @@ public class PlaywrightManager {
 							.build()
 				);
 				page = new McdPage(browserManager.getBrowser());
+                FCpage  = new McdPage(browserManager.getBrowser());
+                KVSpage = new McdPage(browserManager.getBrowser());
+                Orbpage = new McdPage(browserManager.getBrowser());
 				sessionStarted = true;
 				log.info("Playwright session started.");
 			} catch (Exception e) {
@@ -114,4 +122,22 @@ public class PlaywrightManager {
 	public SessionManager getSessionManager() {
 		return this.sessionManager;
 	}
+
+    public McdPage getPageForNode(String node) {
+        if (node == null) return page;
+        switch (node.trim().toUpperCase()) {
+            case "FC":
+                return FCpage;
+            case "DTOT":
+                return DTOTpage;
+            case "DTCS":
+                return DTCSpage;
+            case "ORB":
+                return Orbpage;
+            case "KVS":
+                return KVSpage;
+            default:
+                return page;
+        }
+    }
 }

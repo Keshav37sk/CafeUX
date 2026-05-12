@@ -9,7 +9,6 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.TestSessionData;
 import org.testng.log4testng.Logger;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
@@ -36,7 +35,7 @@ public class PaymentActionBase {
     String totalValueOfOrder;
     ScreenActionBase screenAction;
     POSActionsBase posActions;
-    NavigationActionBase navigate;
+    helperMethods.interfaces.INavigationAction navigate;
 
     /**
      * Constructs a new PaymentActionBase instance.

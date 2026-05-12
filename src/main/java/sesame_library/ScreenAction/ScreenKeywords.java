@@ -32,8 +32,7 @@ public class ScreenKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        // Direct instantiation instead of factories
-        screen = new ScreenActionBase(prop, market);
+        screen = ScreenActionFactory.getInstance(prop, market);
     }
 
     /**

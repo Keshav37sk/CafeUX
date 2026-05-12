@@ -10,7 +10,8 @@ import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.OrderAction.OrderActionBase;
+import helperMethods.interfaces.IOrderAction;
+import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
@@ -32,9 +33,9 @@ public class CustomizationActionBase {
     protected McdPage page;
     protected Properties prop;
     private final CommonUtils commonUtils;
-    private final OrderActionBase orderAction;
+    private final IOrderAction orderAction;
     private final POSActionsBase posActions;
-    NavigationActionBase navigate;
+    helperMethods.interfaces.INavigationAction navigate;
     PromotionActionBase promotion;
 
     /**
@@ -49,7 +50,7 @@ public class CustomizationActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.orderAction = new OrderActionBase(prop, market);
+        this.orderAction = OrderActionFactory.getInstance(prop, market);
         this.posActions = new POSActionsBase(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
         this.promotion = PromotionActionFactory.getInstance(prop, market);

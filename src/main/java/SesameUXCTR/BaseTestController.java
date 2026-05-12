@@ -4,10 +4,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.*;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSKeywords;
 import sesame_library.NavigationAction.NavigationKeywords;
@@ -65,6 +62,9 @@ public abstract class BaseTestController {
             // Initialize Playwright
             PlaywrightManager.getInstance().startPlaywrightSession();
 
+            // Create report early so extent is available even if later steps fail
+            LoggerHelper.createReport(getReportName(), getReportFileName());
+
             // Initialize BBI Controllers
             NAVIGATE = new NavigationKeywords(prop, market);
             ORDER = new OrderKeywords(prop, market);
@@ -77,7 +77,6 @@ public abstract class BaseTestController {
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");
             page.closeCashDrawer("cs");
-            LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
             e.printStackTrace();
         }

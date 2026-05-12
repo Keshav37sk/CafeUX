@@ -32,8 +32,7 @@ public class PromotionKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        // Direct instantiation instead of factories
-        promotion = new PromotionActionBase(prop, market);
+        promotion = PromotionActionFactory.getInstance(prop, market);
     }
 
     /**
