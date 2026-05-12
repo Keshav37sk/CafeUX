@@ -1,6 +1,6 @@
-package sesame_legacy_tests;
+package SesameCTR.SesameLegacyCTR;
 
-import SesameUXCTR.BaseTestController;
+import SesameCTR.BaseTestController;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
@@ -34,8 +34,8 @@ public class SampleLegacyTest extends BaseTestController {
     public void setupTestData() {
         super.loadTestData();
         lane1 = prop.getProperty("pos.fcIP");
-//        nodeOT = prop.getProperty("data.nodeOT");
-//        nodeFC = prop.getProperty("data.nodeFC");
+        nodeOT = prop.getProperty("data.nodeOT");
+        nodeFC = prop.getProperty("data.nodeFC");
     }
 
     // ───────────────────────────────────────────────────────────
@@ -45,13 +45,13 @@ public class SampleLegacyTest extends BaseTestController {
     @Test(groups = {"legacy-sample"})
     public void Legacy_DT_PlaceOrderWithOTCS() {
         LoggerHelper.setTestName("Legacy DT - Place Order with OT/CS [market=US_Legacy]");
-        //NAVIGATE.validateAndLaneSelection(lane1);
+//        NAVIGATE.validateAndLaneSelection(lane1);
         //ORDER.orderAnySingleSandwich();
     }
 
     @Test(groups = {"legacy-sample"})
     public void Legacy_FC_ValidateHomeScreen() {
         LoggerHelper.setTestName("Legacy FC - Validate Home Screen");
-        //NAVIGATE.validateFCHomeScreen(nodeFC);
+        NAVIGATE.validateFCHomeScreen(nodeFC);
     }
 }

@@ -23,7 +23,7 @@ public class DTSmoke {
 		try {
 			prop = PropertiesFactory.loadProperties(market);
 			playwrightManager = PlaywrightManager.getInstance();
-			playwrightManager.startPlaywrightSession();
+			playwrightManager.startPlaywrightSession(market);  // Pass market parameter
 			LoggerHelper.createReport("DT Smoke Automation", "DT-Smoke-Auto");
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");

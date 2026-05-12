@@ -1,4 +1,6 @@
-package SesameUXCTR;
+package SesameCTR.SesameUXCTR;
+
+import SesameCTR.BaseTestController;
 
 import helperMethods.LoggerHelper;
 import org.testng.annotations.BeforeTest;

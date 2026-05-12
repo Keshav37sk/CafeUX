@@ -1,4 +1,4 @@
-package SesameUXCTR;
+package SesameCTR;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
@@ -41,9 +41,9 @@ public abstract class BaseTestController {
     protected PromotionKeywords PROMOTION;
     protected ScreenKeywords SCREEN;
     // Extract commonly used properties for test methods
-    String nodeOT ;
-    String nodeCS;
-    String nodeFC ;
+    protected String nodeOT ;
+    protected String nodeCS;
+    protected String nodeFC ;
 
     /**
      * Setup environment before test suite execution
@@ -59,8 +59,8 @@ public abstract class BaseTestController {
             prop = PropertiesFactory.loadProperties(market);
             LoggerHelper.info("Loaded properties for market: " + market + " with fallback to global.properties");
 
-            // Initialize Playwright
-            PlaywrightManager.getInstance().startPlaywrightSession();
+            // Initialize Playwright with market parameter to determine Legacy vs SesameUX mode
+            PlaywrightManager.getInstance().startPlaywrightSession(market);
 
             // Create report early so extent is available even if later steps fail
             LoggerHelper.createReport(getReportName(), getReportFileName());
