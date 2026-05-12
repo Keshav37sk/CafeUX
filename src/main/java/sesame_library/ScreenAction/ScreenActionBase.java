@@ -1161,9 +1161,9 @@ public class ScreenActionBase {
      */
     public void validateRMHButtonsInOrderAction() {
         // Read preset buttons from properties file - allows configuration per region/setup
-        String presetButtonsConfig = prop.getProperty("sesameUX.presetRHMDiscountAmount");
-        List<String> presetRMHDiscount = Arrays.asList(presetButtonsConfig.split(","));
-        presetRMHDiscount.forEach(amount -> {
+        String presentButtonsConfig = prop.getProperty("sesameUX.presentRHMDiscountAmount");
+        List<String> presentRMHDiscount = Arrays.asList(presentButtonsConfig.split(","));
+        presentRMHDiscount.forEach(amount -> {
             String trimmedAmount = amount.trim();
             String buttonText;
 
