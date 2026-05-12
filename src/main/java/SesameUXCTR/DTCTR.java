@@ -83,4 +83,11 @@ public class DTCTR extends BaseTestController {
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107601_GATRT_17062_Validate_UpdatedWelcomeMessageInDisplayedOnDefaultOrderTakingScreen() {
+        LoggerHelper.setTestName("CTR-T107601 GATRT-17062 [SES-31106]-DT_Validate Updated welcome message in displayed on default order taking screen");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        SCREEN.validateWelcomeTextMessageOnOrderTakingScreen(); //BBI-T9364
+    }
 }
