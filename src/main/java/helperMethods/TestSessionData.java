@@ -15,8 +15,8 @@ public class TestSessionData {
 
     // Keep SalesPanelInfo keyed by extracted order number for parallel-safe reads.
     private final ConcurrentMap<Integer, SalesPanelInfo> salesPanelInfoByOrder = new ConcurrentHashMap<>();
-    private final ThreadLocal<Integer> currentOrderContext = new ThreadLocal<>();
-    private final ThreadLocal<String> currentOrderNumber = new ThreadLocal<>();
+    private final ThreadLocal<Integer> currentOrderNumber = new ThreadLocal<>();
+    private final ThreadLocal<String> currentOrderRawData = new ThreadLocal<>();
     
     /**
      * Private constructor to prevent direct instantiation
@@ -55,8 +55,8 @@ public class TestSessionData {
 
         int orderNumber = salesPanelInfo.getOrderNum();
         salesPanelInfoByOrder.put(orderNumber, salesPanelInfo);
-        currentOrderContext.set(orderNumber);
-        currentOrderNumber.set(String.valueOf(orderNumber));
+        currentOrderNumber.set(orderNumber);
+        currentOrderRawData.set(String.valueOf(orderNumber));
 
         LoggerHelper.info(logPrefix() + "Sales Panel Info stored: Order #" + 
             salesPanelInfo.getOrderNum() + ", Subtotal: $" + 
@@ -78,8 +78,8 @@ public class TestSessionData {
         }
 
         salesPanelInfoByOrder.put(orderNumber, salesPanelInfo);
-        currentOrderContext.set(orderNumber);
-        currentOrderNumber.set(String.valueOf(orderNumber));
+        currentOrderNumber.set(orderNumber);
+        currentOrderRawData.set(String.valueOf(orderNumber));
         LoggerHelper.info(logPrefix() + "Sales Panel Info stored by explicit key: Order #" + orderNumber
                 + ", ActiveOrderEntries=" + salesPanelInfoByOrder.size());
     }
@@ -127,11 +127,11 @@ public class TestSessionData {
      * @param orderNumber The order number to store
      */
     public void setCurrentOrderNumber(String orderNumber) {
-        currentOrderNumber.set(orderNumber);
+        currentOrderRawData.set(orderNumber);
 
         Integer parsedOrderNumber = tryParseOrderNumber(orderNumber);
         if (parsedOrderNumber != null) {
-            currentOrderContext.set(parsedOrderNumber);
+            currentOrderNumber.set(parsedOrderNumber);
         }
 
         LoggerHelper.info(logPrefix() + "Current order number context set to: " + orderNumber);
@@ -143,7 +143,7 @@ public class TestSessionData {
      * @return The stored order number, or null if not set
      */
     public String getCurrentOrderNumber() {
-        String orderNumber = currentOrderNumber.get();
+        String orderNumber = currentOrderRawData.get();
         if (orderNumber == null) {
             LoggerHelper.info(logPrefix() + "Current order number context is empty");
         }
@@ -200,8 +200,8 @@ public class TestSessionData {
                     + ", EntriesBefore=" + beforeClearSize + ", EntriesAfter=" + salesPanelInfoByOrder.size());
         }
 
-        currentOrderContext.remove();
         currentOrderNumber.remove();
+        currentOrderRawData.remove();
     }
 
     /**
@@ -211,8 +211,8 @@ public class TestSessionData {
     public void clearAll() {
         LoggerHelper.info("[TestSessionData] Clearing all order data across threads. EntriesBefore=" + salesPanelInfoByOrder.size());
         salesPanelInfoByOrder.clear();
-        currentOrderContext.remove();
         currentOrderNumber.remove();
+        currentOrderRawData.remove();
         LoggerHelper.info("[TestSessionData] ClearAll complete. EntriesAfter=" + salesPanelInfoByOrder.size());
     }
     
@@ -274,12 +274,12 @@ public class TestSessionData {
     }
 
     private Integer resolveCurrentOrderNumber() {
-        Integer orderNumber = currentOrderContext.get();
+        Integer orderNumber = currentOrderNumber.get();
         if (orderNumber != null) {
             return orderNumber;
         }
 
-        String orderNumberText = currentOrderNumber.get();
+        String orderNumberText = currentOrderRawData.get();
         if (orderNumberText != null) {
             LoggerHelper.info(logPrefix() + "Resolved order context from text value: " + orderNumberText);
         }
