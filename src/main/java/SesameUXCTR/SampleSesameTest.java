@@ -45,7 +45,7 @@ public class SampleSesameTest extends BaseTestController {
         ORDER.orderAnySingleSandwich();
         PAYMENT.validateConfirmAndSubmitOrder();
         NAVIGATE.recallOrder(nodeCS);
-        PAYMENT.validateAndSelectContinueToPayment();
+        PAYMENT.validateAndSelectContinueToPayment(false);
         PAYMENT.validateAndTenderWithExactCash();
     }
 }
