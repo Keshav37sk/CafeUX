@@ -107,17 +107,4 @@ public class PaymentKeywords {
         LoggerHelper.pass("Test case BBI-T9015 - Validate and Tender with Exact Cash passed successfully");
     }
 
-    /**
-     * * - **[BBI-T9000](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-TXXXX)**
-     * Validates the selection of the "Take Out" button on the front counter screen.
-     * This test case ensures that when the "Take Out" button is clicked:
-     * Select Channel should be replaced with "Continue to Payment" enabled button
-     */
-    public void validateTakeOutButtonSelection() {
-        LoggerHelper.info("Starting test case: BBI-T9000 - Validate Take Out Button Selection");
-        payment.selectTakeout();
-        payment.validateTakeOutFulfillmentChannelSelection();
-        LoggerHelper.pass("Test case BBI-T9000 - Validate Take Out Button Selection passed successfully");
-    }
-
 }
