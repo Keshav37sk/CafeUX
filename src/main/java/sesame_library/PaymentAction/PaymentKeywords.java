@@ -1,11 +1,14 @@
 package sesame_library.PaymentAction;
 
+import actions.McdLocator;
 import actions.McdPage;
+import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.ScreenAction.ScreenActionBase;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 import java.util.Properties;
 
@@ -34,9 +37,8 @@ public class PaymentKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        // Direct instantiation instead of factories
-        payment = new PaymentActionBase(prop, market);
-        screen = new ScreenActionBase(prop, market);
+        payment = PaymentActionFactory.getInstance(prop, market);
+        screen = ScreenActionFactory.getInstance(prop, market);
     }
 
 
@@ -57,15 +59,36 @@ public class PaymentKeywords {
     }
 
     /**
+     * - **[BBI-T9000](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9000)**
+     * Validates the selection of the "Take Out" button on the order screen.
+     * This test case ensures that when the "Take Out" button is selected, the appropriate fulfillment channel is chosen
+     * and that the order is correctly configured for take-out service.
+     * The validation confirms that the take-out option is properly displayed and selectable, and that the system
+     * correctly processes the take-out fulfillment channel selection.
+     */
+    public void validateTakeOutButton() {
+        LoggerHelper.info("Starting test case: BBI-T9000 - Validate Take Out button");
+        payment.selectTakeout();
+        payment.validateTakeOutFulfillmentChannelSelection();
+        LoggerHelper.pass("Test case BBI-T9000 -  Validate Take Out button passed successfully");
+    }
+    /**
      * *
      * * - **[BBI-T9001](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9001)**
      * * Validates the process of selecting the "Continue to Payment" option on the front counter home screen.
      * This test case ensures that when the "Continue to Payment" option is selected, the user is directed to the payment screen and that the appropriate options for payment are displayed.
      * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct payment options (e.g., Card, Cash) and order actions are displayed on the payment screen.
      */
-    public void validateAndSelectContinueToPayment() {
+    public void validateAndSelectContinueToPayment(boolean enableRMHC) {
         LoggerHelper.info("Starting test case: BBI-T9001 - Validate and Select Continue to Payment");
-        payment.selectContinueToPaymentDT();
+       String nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
+        nodeName = nodeName.toLowerCase();
+        LoggerHelper.info("Node Name ----" + nodeName);
+        if (nodeName.contains("fc")) {
+            payment.selectContinueToPaymentFC(enableRMHC);
+        } else if (nodeName.contains("ot") || nodeName.contains("cs")|| nodeName.contains("dt")) {
+            payment.selectContinueToPaymentDT();
+        }
         //TODO: Add more validations as needed based on the test case requirements
         // Need to add validation "Payment options (Card, Cash) and Order Actions should be displayed"
         LoggerHelper.pass("Test case BBI-T9001 - Validate and Select Continue to Payment passed successfully");

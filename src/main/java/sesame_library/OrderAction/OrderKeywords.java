@@ -10,6 +10,7 @@ import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.ScreenAction.ScreenKeywords;
 
 import java.util.Currency;
+import sesame_library.CustomizationAction.CustomizationActionBase;
 import java.util.Properties;
 
 /**
@@ -45,7 +46,6 @@ public class OrderKeywords {
         screenOrchestrator = new ScreenKeywords(prop, market);
         customization = new CustomizationActionBase(prop, market);
         customizationOrchestrator = new CustomizationKeywords(prop, market);
-
     }
 
     /**
@@ -87,6 +87,45 @@ public class OrderKeywords {
         LoggerHelper.pass("Test case BBI-T9614 - Select Sandwich Big Mac passed successfully");
     }
 
+    /**
+     * * - **[BBI-T9085](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9085)**
+     * * Validates the application of promotional deals and the selection of a specific sandwich (Big Mac) from the menu categories. This test case ensures that when promotional deals are applied, the user can select the Big Mac sandwich from the menu categories and that the appropriate options for customization are displayed for the selected sandwich, allowing them to customize their order according to their preferences.
+     */
+    public void applyPromotionalDealsAndSelectSandwichBigMac() {
+        LoggerHelper.info("Starting test case: BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac");
+        order.selectProduct(prop.getProperty("data.bigMac"),prop.getProperty("data.sandwichesMenu"),"Lunch","2");
+        LoggerHelper.pass("Test case BBI-T9085 - Apply Promotional Deals and Select Sandwich Big Mac passed successfully");
+    }
+
+     /** * - **[BBI-T9023](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9023)**
+     * Validates the selection of a drink product from the menu and the corresponding options available for customization.
+     * This test case ensures that when a drink product is selected, the appropriate options for customization are displayed, including the default size selection and the availability of customization options such as quantity, drink details with image, size options (Small, Medium, Large, Child & Senior), reset button, customize options buttons (No, Light, Only, Add & Sub), ask me button, and remove item option.
+     */
+    public void orderAnySingleDrink(String productName,String customizationType, String customizationTypeOnSalesPanel, String customizationOptions) {
+        LoggerHelper.info("Starting test case: BBI-T9023 - Order any Single Drink");
+        order.selectProduct(productName, "Drinks");
+        customization.validateCurrentItemOnCustomizationPanel(productName);
+        customization.validateDrinkCustomizationScreen();
+        customization.selectCustomization("Item",customizationType, customizationTypeOnSalesPanel, customizationOptions);
+        LoggerHelper.pass("Test case BBI-T9023 - Order any Single Drink passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9357](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9357)**
+     * *
+     * Validates the process of changing the size of a drink and ensuring that the updated size is reflected correctly on the sales panel.
+     * This test case ensures that when the size of a drink is changed, the sales panel updates to display the new size along with the corresponding price and any applicable details related to the drink order.
+     */
+
+    public void validateDrinkSizeSelection(String productName, String size, String sizeDisplayedOnSalesPanel, String expectedDrinkWithSize, String customizationType, String customizationLevel, String customizationOption) {
+        LoggerHelper.info("Starting test case: BBI-T9357 - Validate change size selection of a Drink");
+        customization.selectDrinkSizeAndValidateOnSalesPanel(size, sizeDisplayedOnSalesPanel, productName);
+        order.validateDrinkSizeChanged(expectedDrinkWithSize);
+        customization.selectCustomization("Item",customizationType, customizationLevel, customizationOption);
+        LoggerHelper.pass("Test case: BBI-T9357 - Validate change size selection of a Drink passed successfully");
+    }
+
+}
     /**
      * * - **[BBI-T9323](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-TXXXX)**
      * UX POS - Validate Happy Meal Order

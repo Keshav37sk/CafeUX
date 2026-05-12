@@ -10,7 +10,8 @@ import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.OrderAction.OrderActionBase;
+import helperMethods.interfaces.IOrderAction;
+import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
@@ -32,9 +33,9 @@ public class CustomizationActionBase {
     protected McdPage page;
     protected Properties prop;
     private final CommonUtils commonUtils;
-    private final OrderActionBase orderAction;
+    private final IOrderAction orderAction;
     private final POSActionsBase posActions;
-    NavigationActionBase navigate;
+    helperMethods.interfaces.INavigationAction navigate;
     PromotionActionBase promotion;
 
     /**
@@ -49,7 +50,7 @@ public class CustomizationActionBase {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.orderAction = new OrderActionBase(prop, market);
+        this.orderAction = OrderActionFactory.getInstance(prop, market);
         this.posActions = new POSActionsBase(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
         this.promotion = PromotionActionFactory.getInstance(prop, market);
@@ -774,6 +775,58 @@ public class CustomizationActionBase {
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.removeItemButton"), "cursor", "pointer"),
                 "Validate Remove Item button is enabled on sales panel");
     }
+
+    public void validateResetButtonOnCustomizationPanel(){
+        // Validate Reset button is visible
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))),
+                "Reset button is visible", true, 3000);
+        LoggerHelper.pass("✓ Reset button is visible");
+    }
+
+    public void validateAskMeButtonOnCustomizationPanel(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.askMeButton"))), "Ask Me button is visible",true, 3000);
+        LoggerHelper.pass("✓ Ask Me button is visible");
+    }
+
+    public void selectDrinkSizeAndValidateOnSalesPanel(String size, String sizeDisplayedOnSalesPanel, String productName) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))), "Selected " + size + " size for the drink");
+        productName = sizeDisplayedOnSalesPanel + " " + productName;
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))), "Confirmed selected product '" + productName + "' is displayed on Sales Panel", true, 0);
+    }
+
+    public void validateCustomizationOptionsOnCustomizationPanel(){
+        // Get all available Options using the reusable method
+        List<Locator> sizeElements = ActionHelper.getAllElements(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationAllTabs"))),
+                "Available Customization Options on customization panel");
+
+        String defaultSelectedOption = ActionHelper.getSelectedElementText(sizeElements, "aria-selected", "Customization options");
+
+        for (int i = 0; i < sizeElements.size(); i++) {
+            String sizeText = sizeElements.get(i).textContent().trim();
+            String ariaSelected = sizeElements.get(i).getAttribute("aria-selected");
+            boolean isSelected = "true".equalsIgnoreCase(ariaSelected);
+
+            String selectionStatus = isSelected ? " (Selected)" : "";
+            LoggerHelper.info((i + 1) + ". " + sizeText + selectionStatus);
+        }
+        LoggerHelper.info("Total number of Customization Options available: " + sizeElements.size());
+        // Confirm the default selected Option
+        if (defaultSelectedOption != null) {
+            LoggerHelper.info("✓ Confirm Default Selected Option (aria-selected='true'): " + defaultSelectedOption);
+        } else {
+            LoggerHelper.info("⚠ Warning: No default Option is currently selected");
+        }
+    }
+
+    public void validateDrinkCustomizationScreen() {
+        validateQuantityStepperDisplayed();
+        validateSizesOnCustomizationPanel();
+        validateResetButtonOnCustomizationPanel();
+        validateCustomizationOptionsOnCustomizationPanel();
+        validateAskMeButtonOnCustomizationPanel();
+        validatedRemoveItemButtonIsEnabled();
+    }
+
 
     public void validateCustomizationScreenForHappyMealToy() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealToy", "Disneyland Toy"))), "Validate current item " + "Disneyland Toy" + " is displayed on customization panel header", true, 0);

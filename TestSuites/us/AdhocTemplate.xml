@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Adhoc Test Suite">
+	<listeners>
+		<listener class-name="testNG.RetryListener"></listener>
+	</listeners>
+	<test name="Adhoc Test">
+		<classes>
+			<class name="sesame_tests.DTFunctional">
+				<methods>
+					<include name="CTR_T86476_GATRT_16122_Validate_Edit_recalled_order_through_Tender_screen" />
+				</methods>
+			</class>
+		</classes>
+	</test>
+</suite>

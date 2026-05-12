@@ -6369,4 +6369,11 @@ public class POSActionsBase {
         LoggerHelper.info("Finalize Order button is still visible after waiting for 60 seconds. Exiting wait.");
         return false;
     }
+
+    public void validateCustomizationRetainedInSalesPanel(String customizationType, String customizationOption) {
+        String customizedItemName = customizationType + " " + customizationOption;
+        LoggerHelper.info("Validating customization '" + customizedItemName + "' is retained in Sales Panel");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))), "Condiment '" + customizedItemName + "' is still visible in Sales Panel", true, 0);
+        LoggerHelper.info(customizedItemName + " customization successfully validated as retained in Sales Panel");
+    }
 }
