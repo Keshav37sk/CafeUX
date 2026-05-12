@@ -5,8 +5,11 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
+import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.ScreenAction.ScreenKeywords;
+
+import java.util.Currency;
 import sesame_library.CustomizationAction.CustomizationActionBase;
 import java.util.Properties;
 
@@ -21,9 +24,9 @@ public class OrderKeywords {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected OrderActionBase order;
-    protected CustomizationKeywords customizationOrchestrator;
-    protected ScreenKeywords screenOrchestrator;
     protected CustomizationActionBase customization;
+    protected ScreenKeywords screenOrchestrator;
+    protected CustomizationKeywords customizationOrchestrator;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -41,8 +44,8 @@ public class OrderKeywords {
         // Direct instantiation instead of factories
         order = new OrderActionBase(prop, market);
         screenOrchestrator = new ScreenKeywords(prop, market);
-        customizationOrchestrator = new CustomizationKeywords(prop, market);
         customization = new CustomizationActionBase(prop, market);
+        customizationOrchestrator = new CustomizationKeywords(prop, market);
     }
 
     /**
@@ -123,3 +126,20 @@ public class OrderKeywords {
     }
 
 }
+    /**
+     * * - **[BBI-T9323](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-TXXXX)**
+     * UX POS - Validate Happy Meal Order
+     * Validates the complete Happy Meal ordering process including product selection, missing choice validations,
+     * toy selection, and drink selection. This test ensures that Happy Meal ordering flow works correctly with
+     */
+    public void validateHappyMealOrder() {
+        order.selectHappyMeal();
+        order.selectHamburgerHappyMeal();
+        order.missingItemAlertForHappyMeal();
+        order.selectToyButton();
+        customization.validateCustomizationScreenForHappyMealToy();
+        customization.validateCustomizationScreenForHappyMealDrink();
+        order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
+    }
+
+    }
