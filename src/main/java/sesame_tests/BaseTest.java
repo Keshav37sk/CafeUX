@@ -6,6 +6,7 @@ import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import sesame_library.KVSAction.KVSActionBase;
 import sesame_library.KVSAction.KVSActionFactory;
@@ -89,6 +90,15 @@ public abstract class BaseTest {
     }
 
     /**
+     * Initialize per-test thread context before each method execution.
+     */
+    @BeforeMethod(alwaysRun = true)
+    public void initTestSessionContext() {
+        TestSessionData.getInstance().clear();
+        LoggerHelper.info("TestSessionData context initialized for current test thread");
+    }
+
+    /**
      * Cleanup after each test method
      * - Logs cleanup action
      * - Cleans up order taking state
@@ -114,6 +124,7 @@ public abstract class BaseTest {
      */
     @AfterSuite(alwaysRun = true)
     public void finishSuite() {
+        TestSessionData.getInstance().clearAll();
         LoggerHelper.generateReport();
     }
 
