@@ -1199,6 +1199,10 @@ public class ScreenActionBase {
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhDonationPopup"))),
                 "RMH Donation pop-up is displayed", true, 0);
     }
+
+    public void validateOrderCompletedMessage() {
+        ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCompletedMsg"))), "Validate Order # Completed message should be displayed", 5000);
+    }
 }
 
 
