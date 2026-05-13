@@ -1,5 +1,6 @@
 package sesame_library.PaymentAction;
 
+import FOEHelperMethods.FOERequestHelper;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
@@ -1395,6 +1396,35 @@ public class PaymentActionBase {
             LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
         }
     }
+
+
+    public void validateCardPaymentPopupApproved(String message) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
+                "Clicked on Credit/Debit/Gift Card button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
+                "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
+
+        FOERequestHelper.sendCashlessSwipe(message);
+        LoggerHelper.info("Sent cashless swipe with message: " + message);
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompletePopup"))),
+                "Payment modal popup is visible ", true, 50000);
+        navigate.closeCashDrawer();
+    }
+
+    public void validateCardPaymentPopupDecline(String message) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
+                "Clicked on Credit/Debit/Gift Card button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
+                "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
+
+        FOERequestHelper.sendCashlessSwipe(message);
+        LoggerHelper.info("Sent cashless swipe with message: " + message);
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentModalPopup"))),
+                "Payment modal popup is visible ", true, 50000);
+    }
+
 
     private String resolveButtonLabel(Locator button) {
         String label = button.innerText();
