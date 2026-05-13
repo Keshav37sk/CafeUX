@@ -19,9 +19,18 @@ public class FCRegressionDefect extends BaseTest {
         return "FC";
     }
 
-    // TODO: Dummy code for reference purposes; remove once development starts.
-    @Test(groups = {"FCRegressionDefect"})
-    public void CTR_T1234_GATRT_1234_TakeoutOrder() {
-        LoggerHelper.setTestName("CTR-T1234 GATRT-1234 FC - Take out Order");
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void SES_34931_Validate_Order_Not_Finishing_Without_Complete_Payment() {
+        LoggerHelper.setTestName("GATRT-17742 SES-34931  B34764 Validate orders are not finishing without complete payment when paid less than the total amount");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac Meal");
+        order.selectProduct("Coke");
+        payment.selectTakeout();
+        payment.clickContinueToPaymentButtonFC();
+        payment.clickPresetCashButton("5");
+        payment.validateChangeDuePopupDisplayed(false);
+        payment.validateTenderScreenStillActive();
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
     }
 }

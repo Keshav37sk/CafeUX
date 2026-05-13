@@ -1508,5 +1508,52 @@ public class PaymentActionBase {
         ActionHelper.booleanAssertEquals(failedSections == 0,
                 "Validate Card/Cash/Order Actions sections with labeled buttons");
     }
+
+    /**
+     * Clicks a preset cash dollar button on the tender screen without closing the cash drawer
+     * or assuming the payment is complete. Used for scenarios where the tendered amount
+     * is less than the order total (partial payment).
+     *
+     * @param dollar The dollar amount button to click (e.g., "5", "10", "20")
+     */
+    public void clickPresetCashButton(String dollar) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))),
+                "Confirm $" + dollar + " button is present on tender screen", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))),
+                "Click on $" + dollar + " Button");
+        commonUtils.waitForMilliseconds(3000);
+    }
+
+    public void validateChangeDuePopupDisplayed( boolean isDisplayed){
+        if(isDisplayed){
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.changeDuePopup"))),
+                    "Change Due popup should be visible after payment equal to or exceeding order total", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.changeDueText"))),
+                    "Change Due text should be visible after payment equal to or exceeding order total", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPaymentAndCloseDrawerButton"))),
+                    "Confirm payment and close drawer button should be visible after payment equal to or exceeding order total", true, 0);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeDrawerButton"))),
+                    "Click on Close Drawer button");
+        } else {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.changeDuePopup"))),
+                    "Change Due popup should NOT be visible after partial payment", false, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.changeDueText"))),
+                    "Change Due text should NOT be visible after partial payment", false, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPaymentAndCloseDrawerButton"))),
+                    "Confirm payment and close drawer button should NOT be visible after partial payment", false, 0);
+        }
+    }
+
+    /**
+     * Validates that the tender/cashier screen is still active and the Exact Cash button
+     * remains visible after a partial payment attempt. This confirms the system has not
+     * navigated away from the tender screen due to an incomplete payment.
+     */
+    public void validateTenderScreenStillActive() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))),
+                "Cashier button should still be visible on tender screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),
+                "Exact Cash button should still be visible on tender screen", true, 0);
+    }
 }
 
