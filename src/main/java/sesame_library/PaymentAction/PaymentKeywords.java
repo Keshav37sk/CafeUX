@@ -117,7 +117,7 @@ public class PaymentKeywords {
      * [BBI-T9421](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9421)**
      * UX POS - Validate RMH Round Up When Editing an Order
      * Validates that the RMH (Ronald McDonald House) Round Up donation value on sales panel
-     * the donation amount persists correctly even after order modifications.
+     *
      */
     public void validateRMHCDonationOnSalesPanel(){
         LoggerHelper.info("Starting test case: BBI-T9421 - Validate RMHC Donation on Sales Panel");
@@ -138,7 +138,6 @@ public class PaymentKeywords {
     /**
      * **[BBI-T9042](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9042)
      * UX POS - Validate Modify/Edit Button
-     * Validates the Modify/Edit button functionality on the sales panel. This test ensures that users can access
      * the order modification options through the vertical 3-dots menu and successfully navigate to edit mode.
      */
     public void validateClickOnEditOrderOnTenderMenuScreen(){
