@@ -1,4 +1,4 @@
-package sesame_legacy_tests;
+package SesameCTR.SesameLegacyCTR;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
@@ -17,7 +17,7 @@ import java.util.Properties;
 public class CTR_T80774_Heracross {
     Properties prop;
     PlaywrightManager playwrightManager;
-    String market = "US";
+    String market = "US_Legacy";  // Changed to US_Legacy since this is a legacy test
 
     @BeforeSuite(alwaysRun = true)
     public void setupEnv() {
@@ -31,7 +31,7 @@ public class CTR_T80774_Heracross {
             throw new IllegalStateException("Failed to load legacy properties file.", e);
         }
         playwrightManager = PlaywrightManager.getInstance();
-        playwrightManager.startPlaywrightSession();
+        playwrightManager.startPlaywrightSession(market);  // Pass market parameter
         if (PlaywrightManager.getInstance().getPage() == null) {
             throw new IllegalStateException("Playwright session failed to start — page is null. Check Chromium path and browser configuration.");
         }

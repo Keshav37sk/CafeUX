@@ -72,6 +72,7 @@ public class PaymentKeywords {
         payment.validateTakeOutFulfillmentChannelSelection();
         LoggerHelper.pass("Test case BBI-T9000 -  Validate Take Out button passed successfully");
     }
+
     /**
      * *
      * * - **[BBI-T9001](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9001)**
@@ -81,16 +82,15 @@ public class PaymentKeywords {
      */
     public void validateAndSelectContinueToPayment(boolean enableRMHC) {
         LoggerHelper.info("Starting test case: BBI-T9001 - Validate and Select Continue to Payment");
-       String nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
+        String nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
         nodeName = nodeName.toLowerCase();
         LoggerHelper.info("Node Name ----" + nodeName);
         if (nodeName.contains("fc")) {
             payment.selectContinueToPaymentFC(enableRMHC);
-        } else if (nodeName.contains("ot") || nodeName.contains("cs")|| nodeName.contains("dt")) {
+        } else if (nodeName.contains("ot") || nodeName.contains("cs") || nodeName.contains("dt")) {
             payment.selectContinueToPaymentDT();
         }
-        //TODO: Add more validations as needed based on the test case requirements
-        // Need to add validation "Payment options (Card, Cash) and Order Actions should be displayed"
+        payment.validateSectionsWithButtonsUsingText();
         LoggerHelper.pass("Test case BBI-T9001 - Validate and Select Continue to Payment passed successfully");
     }
 
@@ -101,7 +101,7 @@ public class PaymentKeywords {
      * This test case ensures that when the "Exact Cash" option is selected, the appropriate process for handling cash payments is initiated and that the user can successfully complete the payment using cash.
      * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct prompts and options are displayed for cash payments and that the payment is processed correctly.
      */
-    public void  validateAndTenderWithExactCash() {
+    public void validateAndTenderWithExactCash() {
         LoggerHelper.info("Starting test case: BBI-T9015 - Validate and Tender with Exact Cash");
         payment.payWithExactCash();
         LoggerHelper.pass("Test case BBI-T9015 - Validate and Tender with Exact Cash passed successfully");
