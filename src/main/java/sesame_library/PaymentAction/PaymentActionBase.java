@@ -284,17 +284,28 @@ public class PaymentActionBase {
      * @param enableRMHC a boolean indicating whether to enable RMHC round-up option
      */
     public void confirmAndSubmitOrder(boolean enableRMHC) {
+        clickAndValidateConfirmOrder();
+        if (enableRMHC) {
+            clickOnRMHCRoundUp(true);
+        }
+        clickAndValidateSubmitOrder();
+    }
+
+    public void clickAndValidateConfirmOrder() {
         clickOnConfirmOrder();
         validateConfirmOrder();
-        if (enableRMHC) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Enable RMHC");
-            validateRMHCRoundUpOption();
-        }
+    }
+
+    public void clickOnRMHCRoundUp(boolean enableRMHC){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Enable RMHC");
+        validateRMHCRoundUpOption();
+    }
+
+    public void clickAndValidateSubmitOrder(){
         panelInfo = posActions.extractSalesPanelData();
         clickOnConfirmOrder();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm back to order taking menu", true, 0);
     }
-
     /**
      * Selects the "Continue to Payment" option in the order confirmation step.
      * Handles the necessary interactions to proceed to the payment options.

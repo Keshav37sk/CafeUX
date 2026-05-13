@@ -1199,6 +1199,12 @@ public class ScreenActionBase {
                 new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhDonationPopup"))),
                 "RMH Donation pop-up is displayed", true, 0);
     }
+
+    public void validateRMHRoundUp() {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhRoundUp"))),
+                "RMH Round up is displayed in RMH Donation in Edit Order Section", true, 0);
+    }
 }
 
 
