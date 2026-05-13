@@ -117,7 +117,6 @@ public class PaymentKeywords {
      * [BBI-T9421](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9421)**
      * UX POS - Validate RMH Round Up When Editing an Order
      * Validates that the RMH (Ronald McDonald House) Round Up donation value on sales panel
-     *
      */
     public void validateRMHCDonationOnSalesPanel(){
         LoggerHelper.info("Starting test case: BBI-T9421 - Validate RMHC Donation on Sales Panel");
