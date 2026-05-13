@@ -1,6 +1,5 @@
 package helperMethods.interfaces;
 
-import java.util.List;
 
 /**
  * Interface defining the contract for Order Action operations.
@@ -184,5 +183,13 @@ public interface IOrderAction {
     void validatePromoItemUnmarkingUpdatesPrice(String number, String productName);
 
     void validatePromoItemWithZeroPricePopup();
+
+    default void missingItemAlertForHappyMeal(){
+
+    }
+
+   default void selectHappyMealDrinks(String drinkName, String drinkType){
+
+   }
 }
 

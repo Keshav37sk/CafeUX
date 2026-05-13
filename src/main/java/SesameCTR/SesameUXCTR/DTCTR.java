@@ -1,4 +1,6 @@
-package SesameUXCTR;
+package SesameCTR.SesameUXCTR;
+
+import SesameCTR.BaseTestController;
 
 import helperMethods.LoggerHelper;
 import org.testng.annotations.BeforeTest;
@@ -54,8 +56,8 @@ public class DTCTR extends BaseTestController {
         PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
-        // TODO: Need to add validation BBI-T9363 Validate "Remove Promotion" button when promotion is applied in Order
-        // TODO: Need to add validation BBI-T9621 Validate Sales Panel when Promotion is removed via Tender screen
+        PROMOTION.validateAndClickRemovePromotionButtonWhenPromotionIsApplied();// BBI-T9363
+        PROMOTION.validateSalesPanelWhenPromotionIsRemovedViaTenderScreen(); // BBI-T9621
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
