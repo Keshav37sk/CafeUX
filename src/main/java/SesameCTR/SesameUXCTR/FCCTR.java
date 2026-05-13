@@ -43,6 +43,7 @@ public class FCCTR extends BaseTestController {
 
     @Test(groups = {"functional"})
     public void CTR_T107605_GATRT_17069_Validate_RMHDisplayedInsteadOfRMHCInFC() {
+        runOnlyForPostMvp("CTR_T107605_GATRT_17069_Validate_RMHDisplayedInsteadOfRMHCInFC");
         LoggerHelper.setTestName("CTR-T107605-[SES-31175]-FC_Validate RMH Displayed instead of RMHC in FC");
         NAVIGATE.validateFCHomeScreen("FC"); //BBI-T9318
         ORDER.orderAnySingleSandwich();//BBI-T8988
