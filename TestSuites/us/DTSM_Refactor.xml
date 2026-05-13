@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suite name="DT Order Sanity">
+    <parameter name="market" value="us-postmvp" />
     <listeners>
         <listener class-name="testNG.RetryListener"></listener>
     </listeners>
