@@ -40,7 +40,8 @@ public class DTCTR extends BaseTestController {
         LoggerHelper.setTestName("CTR_T107611 GATRT_17078 [SES-29294]-DT_Validate 'Remove Promotion' button displayed on Tender screen even when no promotion is applied");
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         ORDER.orderAnySingleSandwich(); // BBI-T8988
-        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.validateSubmitOrder(false);// BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PROMOTION.validateAndClickRemovePromotionButton(); // BBI-T9369
@@ -53,7 +54,8 @@ public class DTCTR extends BaseTestController {
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         ORDER.applyPromotionalDealsAndSelectSandwichBigMac(); // BBI-T9085
         PROMOTION.validateSalesPanelWhenPromotionApplied(); // BBI-T8994
-        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.validateSubmitOrder(false);// BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PROMOTION.validateAndClickRemovePromotionButtonWhenPromotionIsApplied();// BBI-T9363
@@ -66,7 +68,8 @@ public class DTCTR extends BaseTestController {
         LoggerHelper.setTestName("CTR-T107688 - GATRT-17085 : [SES-31567]-DT_To Validate correctly update the screen when deselects Multi-Order");
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         ORDER.orderAnySingleSandwich(); // BBI-T8988
-        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.validateSubmitOrder(false);// BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         SCREEN.validateRecallScreen(prop.getProperty("data.bigMac")); // BBI-T9097
         SCREEN.validateModelAfterInsertOrderButtonClicked(); // BBI-T9381
@@ -80,7 +83,8 @@ public class DTCTR extends BaseTestController {
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         ORDER.orderAnySingleDrink(prop.getProperty("data.coke"), prop.getProperty("data.light"), prop.getProperty("data.LIGHT"), prop.getProperty("data.ice")); // BBI-T9023
         ORDER.validateDrinkSizeSelection(prop.getProperty("data.coke"), prop.getProperty("data.large"), prop.getProperty("data.large"), prop.getProperty("data.largeCoke"),prop.getProperty("data.add"), prop.getProperty("data.ADD"), prop.getProperty("data.lemon")); //BBI-T9357
-        PAYMENT.validateConfirmAndSubmitOrder(); // BBI-T9033 and BBI-T9055
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.validateSubmitOrder(true);// BBI-T9055
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
@@ -91,5 +95,18 @@ public class DTCTR extends BaseTestController {
         LoggerHelper.setTestName("CTR-T107601 GATRT-17062 [SES-31106]-DT_Validate Updated welcome message in displayed on default order taking screen");
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         SCREEN.validateWelcomeTextMessageOnOrderTakingScreen(); //BBI-T9364
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107604_GATRT_17067_Validate_RMHDisplayedInsteadOfRMHCInTC() {
+        LoggerHelper.setTestName("CTR-T107604-[SES-31175]-DT_Validate RMH Displayed instead of RMHC in FC");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.orderAnySingleSandwich();//BBI-T8988
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        SCREEN.validateRMHCRoundUpButtonIsVisible();//BBI-T9403
+        PAYMENT.validateSubmitOrder(false);// BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 }

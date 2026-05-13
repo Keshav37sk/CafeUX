@@ -41,24 +41,30 @@ public class PaymentKeywords {
         screen = ScreenActionFactory.getInstance(prop, market);
     }
 
-
     /**
      * * - **[BBI-T9033](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9033)**
-     * * - **[BBI-T9055](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9055)**
-     * <p>
-     * Validates the selection of the "Confirm Order" button on the payment screen and ensures that the order details are correctly reflected on the sales panel.
-     * This test case ensures that when the "Confirm Order" button is selected, the order details, including the items ordered, subtotal, tax, total, and any applicable options (such as "RMH Round Up"),
-     * are accurately displayed on the sales panel
-     * and that the "Submit Order" button is available for the user to finalize the order.
-     */
-    public void validateConfirmAndSubmitOrder() {
-        LoggerHelper.info("Starting test case: BBI-T9033 - Validate Confirm and Submit Order");
-        payment.confirmAndSubmitOrder(true);
-        screen.validateSubmitOrderStatusOnPopup();
-        LoggerHelper.pass("Test case BBI-T9033 - Validate Confirm and Submit Order passed successfully");
+      Validates the selection of the "Confirm Order" button on the payment screen and ensures that the order details are correctly reflected on the sales panel.
+    **/
+     public void validateConfirmOrder() {
+         LoggerHelper.info("Starting test case: BBI-T9033 - Validate Confirm Order");
+         payment.clickOnConfirmOrder();
+         LoggerHelper.pass("Test case BBI-T9033 - Validate Confirm Order passed successfully");
+
     }
 
-    /**
+     /**[BBI-T9055](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9055)**
+         Validates the selection of the "Submit Order" button on the payment screen and ensures that the order is successfully submitted with or without the "RMH Round Up" option.
+      * */
+     public void validateSubmitOrder(boolean enableRMHC) {
+         LoggerHelper.info("Starting test case: BBI-T9055 - Validate Submit Order");
+         payment.clickOnRMHCRoundUp(enableRMHC);
+         payment.clickAndValidateSubmitOrder();
+         LoggerHelper.pass("Test case BBI-T9055 - Validate Submit Order passed successfully");
+
+     }
+
+
+     /**
      * - **[BBI-T9000](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9000)**
      * Validates the selection of the "Take Out" button on the order screen.
      * This test case ensures that when the "Take Out" button is selected, the appropriate fulfillment channel is chosen
