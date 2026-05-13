@@ -38,7 +38,7 @@ public class FCCTR extends BaseTestController {
     public void CTR_T107600_GATRT_17061_Validate_UpdatedWelcomeMessageInDisplayedOnDefaultOrderTakingScreen() {
         LoggerHelper.setTestName("CTR-T107600 GATRT-17061 [SES-31106]-FC_Validate Updated welcome message in displayed on default order taking screen");
         NAVIGATE.validateFCHomeScreen("FC"); //BBI-T9318
-//        SCREEN.validateWelcomeTextMessageOnOrderTakingScreen(); //BBI-T9364
+        SCREEN.validateWelcomeTextMessageOnOrderTakingScreen(); //BBI-T9364
     }
 
     @Test(groups = {"functional"})
