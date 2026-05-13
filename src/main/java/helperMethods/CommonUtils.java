@@ -245,6 +245,8 @@ public class CommonUtils {
 	 * @return APIResponse the response from the GET request to the constructed URL
 	 */
 	public APIResponse getApiUrl(String baseUrl, String serviceId) {
+		// Note: Using no-arg version here since this is for API requests only, not browser automation
+		// Will default to SesameUX mode (1 browser) if session not already started
 		PlaywrightManager.getInstance().startPlaywrightSession();
 		Playwright playwright = PlaywrightManager.getInstance().getSessionManager().getSession();
 		APIRequestContext context = playwright.request().newContext();

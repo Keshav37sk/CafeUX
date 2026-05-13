@@ -8,6 +8,8 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IOrderAction;
+import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.ScreenAction.ScreenKeywords;
@@ -23,14 +25,14 @@ import sesame_library.ScreenAction.ScreenKeywords;
  * expected under different scenarios.
  */
 public class OrderKeywords {
-	private static final Logger LOGGER = Logger.getLogger(OrderKeywords.class);
-	protected McdPage page;
-	protected Properties prop;
-	protected CommonUtils commonUtils;
-	protected OrderActionBase order;
-	protected CustomizationActionBase customization;
-	protected ScreenKeywords screenOrchestrator;
-	protected CustomizationKeywords customizationOrchestrator;
+    private static final Logger LOGGER = Logger.getLogger(OrderKeywords.class);
+    protected McdPage page;
+    protected Properties prop;
+    protected CommonUtils commonUtils;
+    protected IOrderAction order;
+    protected CustomizationKeywords customizationOrchestrator;
+    protected ScreenKeywords screenOrchestrator;
+    protected CustomizationActionBase customization;
 
 	/**
 	 * Constructor to initialize the orchestrator with necessary properties and
@@ -48,12 +50,12 @@ public class OrderKeywords {
 		this.page = PlaywrightManager.getInstance().getPage();
 		this.commonUtils = new CommonUtils(prop);
 
-		// Direct instantiation instead of factories
-		order = new OrderActionBase(prop, market);
-		screenOrchestrator = new ScreenKeywords(prop, market);
-		customization = new CustomizationActionBase(prop, market);
-		customizationOrchestrator = new CustomizationKeywords(prop, market);
-	}
+        // Route to correct action class via factory (handles legacy vs sesame automatically)
+        order = OrderActionFactory.getInstance(prop, market);
+        screenOrchestrator = new ScreenKeywords(prop, market);
+        customizationOrchestrator = new CustomizationKeywords(prop, market);
+        customization = new CustomizationActionBase(prop, market);
+    }
 
 	/**
 	 * * -

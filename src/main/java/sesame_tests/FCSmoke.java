@@ -24,7 +24,7 @@ public class FCSmoke {
 		try {
 			prop = PropertiesFactory.loadProperties(market);
 			playwrightManager = PlaywrightManager.getInstance();
-			playwrightManager.startPlaywrightSession();
+			playwrightManager.startPlaywrightSession(market);  // Pass market parameter
 			LoggerHelper.createReport("FC Smoke Automation", "FC-Smoke-Auto");
 			ExecutionParameters.aiLocatorHandling = false;
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);

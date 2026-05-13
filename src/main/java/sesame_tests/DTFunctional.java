@@ -25,7 +25,7 @@ public class DTFunctional {
         try {
             prop = PropertiesFactory.loadProperties(market);
             playwrightManager = PlaywrightManager.getInstance();
-            playwrightManager.startPlaywrightSession();
+            playwrightManager.startPlaywrightSession(market);  // Pass market parameter
             LoggerHelper.createReport("DT Functional Automation", "DT-Func-Auto");
             ExecutionParameters.aiLocatorHandling = false;
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);

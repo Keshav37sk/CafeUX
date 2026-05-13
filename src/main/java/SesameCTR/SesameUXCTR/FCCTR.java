@@ -1,8 +1,11 @@
-package SesameUXCTR;
+package SesameCTR.SesameUXCTR;
 
+import SesameCTR.BaseTestController;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
+
+
 
 public class FCCTR extends BaseTestController {
 
