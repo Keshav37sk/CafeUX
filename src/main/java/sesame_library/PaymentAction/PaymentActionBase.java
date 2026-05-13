@@ -1406,6 +1406,7 @@ public class PaymentActionBase {
 
         FOERequestHelper.sendCashlessSwipe(message);
         LoggerHelper.info("Sent cashless swipe with message: " + message);
+        handleGiftCardPopups();
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompletePopup"))),
                 "Payment modal popup is visible ", true, 50000);
@@ -1507,6 +1508,29 @@ public class PaymentActionBase {
 
         ActionHelper.booleanAssertEquals(failedSections == 0,
                 "Validate Card/Cash/Order Actions sections with labeled buttons");
+    }
+
+    public void clickCreditDebitGiftCardButton() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
+                "Clicked on Credit/Debit/Gift Card button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
+                "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
+    }
+
+    public void handleGiftCardPopups() {
+        commonUtils.waitForMilliseconds(3000);
+        if (page.getByLocator(prop.getProperty("sesameUx.giftCardsActivatePopupMsg")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on gift card pop up ok button");
+        }
+
+        commonUtils.waitForMilliseconds(3000);
+        if (page.getByLocator(prop.getProperty("sesameUx.giftCardActivatePopupMsg")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on gift card pop up ok button");
+        }
+    }
+
+    public void giftCardApprove(String nodeName) {
+        FOERequestHelper.sendGiftCardApprovedRequest(nodeName);
     }
 }
 

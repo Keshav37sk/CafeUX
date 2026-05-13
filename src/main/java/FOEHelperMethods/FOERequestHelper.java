@@ -14,7 +14,7 @@ import org.apache.commons.text.StringEscapeUtils;
 import org.xml.sax.InputSource;
 
 public class FOERequestHelper {
-    private static final String CASHLESS_SWIPE_URL = "http://localhost:8814/cashless/swipe";
+    private static String CASHLESS_SWIPE_URL = "http://localhost:8814/cashless/swipe";
 
     /**
      * Sends a FOE request to the local server with the specified method and encoded data.
@@ -227,9 +227,13 @@ public class FOERequestHelper {
         }
     }
 
-    public static void sendGiftCardApprovedRequest() {
+    public static void sendGiftCardApprovedRequest(String nodeName) {
         String requestBody = "{\"Message\" : \"Approved\",\n \"Cardtype\": \"giftcard\"}";
         try {
+            if (nodeName.equals("FC")) {
+                CASHLESS_SWIPE_URL = "http://localhost:8801/cashless/swipe";
+            }
+
             HttpURLConnection connection = (HttpURLConnection) new URL(CASHLESS_SWIPE_URL).openConnection();
             connection.setRequestMethod("POST");
             connection.setRequestProperty("Content-Type", "application/json");
