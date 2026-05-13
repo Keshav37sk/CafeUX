@@ -37,18 +37,45 @@ public class FCCTR extends BaseTestController {
     @Test(groups = {"functional"})
     public void CTR_T107600_GATRT_17061_Validate_UpdatedWelcomeMessageInDisplayedOnDefaultOrderTakingScreen() {
         LoggerHelper.setTestName("CTR-T107600 GATRT-17061 [SES-31106]-FC_Validate Updated welcome message in displayed on default order taking screen");
-        NAVIGATE.validateFCHomeScreen("FC"); //BBI-T9318
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
         SCREEN.validateWelcomeTextMessageOnOrderTakingScreen(); //BBI-T9364
     }
 
     @Test(groups = {"functional"})
     public void CTR_T107605_GATRT_17069_Validate_RMHDisplayedInsteadOfRMHCInFC() {
         LoggerHelper.setTestName("CTR-T107605-[SES-31175]-FC_Validate RMH Displayed instead of RMHC in FC");
-        NAVIGATE.validateFCHomeScreen("FC"); //BBI-T9318
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
         ORDER.orderAnySingleSandwich();//BBI-T8988
         PAYMENT.validateTakeOutButton();//BBI-T9000
         PAYMENT.validateAndSelectContinueToPayment(false);//BBI-T9001
         SCREEN.ValidateRMHDisplayInsteadOfRMHCRoundUpButtonsAndPopUp();//BBI-T9749
         PAYMENT.validateAndTenderWithExactCash();//BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107609_GATRT_17073_Validate_RemovePromotionButtonOnTenderScreenWhenNoPromotionApplied() {
+        LoggerHelper.setTestName("CTR_T107609 GATRT_17073 [SES-29294]-FC_Validate 'Remove Promotion' button displayed on Tender screen even when no promotion is applied");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PROMOTION.validateAndClickRemovePromotionButton(); // BBI-T9369
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validateCustomerReceipt(); // BBI-T8982
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107610_GATRT_17076_Validate_RemovePromotionButtonOnTenderScreenWhenPromotionApplied() {
+        LoggerHelper.setTestName("CTR-T107610 GATRT_17076 [SES-29294]-FC_Validate 'Remove Promotion' button displayed on Tender screen after applying promotion");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.applyPromotionalDealsAndSelectSandwichBigMac(); // BBI-T9085
+        PROMOTION.validateSalesPanelWhenPromotionApplied(); // BBI-T8994
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PROMOTION.validateAndClickRemovePromotionButtonWhenPromotionIsApplied();// BBI-T9363
+        //TODO: BBI-T9002
+        PROMOTION.validateSalesPanelWhenPromotionIsRemovedViaTenderScreen(); // BBI-T9621
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validateCustomerReceipt(); // BBI-T8982
     }
 }
