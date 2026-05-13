@@ -114,7 +114,8 @@ public class PaymentKeywords {
     }
 
     /**
-     * [BBI-T9421](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9421)**
+     * *
+     * * - **[BBI-T9421](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9421)**
      * UX POS - Validate RMH Round Up When Editing an Order
      * Validates that the RMH (Ronald McDonald House) Round Up donation value on sales panel
      */
@@ -123,6 +124,7 @@ public class PaymentKeywords {
         payment.validateRMHCDonationOnSalesPanel();
         LoggerHelper.pass("Test case BBI-T9421 - Validate RMHC Donation on Sales Panel passed successfully");
     }
+
     /**
      * Validates the "Continue to Payment" functionality on the Curbside (CS) order screen.
      * This method ensures that when the "Continue to Payment" option is selected on a curbside order,
