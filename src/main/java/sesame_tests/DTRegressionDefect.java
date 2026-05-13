@@ -19,9 +19,30 @@ public class DTRegressionDefect extends BaseTest {
         return "OT";
     }
 
-    // TODO: Dummy code for reference purposes; remove once development starts.
+
     @Test(groups = {"DTRegressionDefect"})
-    public void CTR_T1234_GATRT_1234_DT_PlaceOrderWithOTCS() {
-        LoggerHelper.setTestName("CTR-T1234 GATRT-1234 DT - Place Order with OT/CS");
+    public void CTR_T86124_GATRT_17702_DT_ValidateCardPayment() {
+        LoggerHelper.setTestName("CTR-T86124 GATRT-17702 [SES-20925] - Next - POS DT - Validate Card Payment: Debit/Credit");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.validateCardPaymentPopupApproved("Approved");
+    }
+
+    @Test(groups = {"DTRegressionDefect"})
+    public void CTR_T86986_GATRT_17696_DT_ValidateNoTaxCardPayment() {
+        LoggerHelper.setTestName("CTR-T86986 GATRT-17696 -[SES-24887][AC#3][DT Order]-Validate No Tax with cashless payment flow");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.clickOnNoTax();
+        payment.validateCardPaymentPopupApproved("Approved");
+
     }
 }
