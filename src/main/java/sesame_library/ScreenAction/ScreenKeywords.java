@@ -120,7 +120,7 @@ public class ScreenKeywords {
      * This test case ensures that the customer receipt information is displayed correctly on the UX POS interface, including details such as order summary, itemized list of products, prices, taxes, and total amount.
      * The validation confirms that the receipt information is accurate and presented in a clear and organized manner for customers to review after completing their order.
      */
-    public void  validateCustomerReceipt() {
+    public void validateCustomerReceipt() {
         LoggerHelper.info("Starting test case: BBI-T8982 - Validate Customer Receipt Information");
         screen.printerPopup("No");
         screen.validatePreviousOrderInfo();
