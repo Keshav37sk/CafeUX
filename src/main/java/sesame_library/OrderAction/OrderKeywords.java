@@ -8,6 +8,8 @@ import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.ScreenAction.ScreenKeywords;
+
+import java.util.Currency;
 import sesame_library.CustomizationAction.CustomizationActionBase;
 import java.util.Properties;
 
@@ -122,6 +124,22 @@ public class OrderKeywords {
         order.validateDrinkSizeChanged(expectedDrinkWithSize);
         customization.selectCustomization("Item",customizationType, customizationLevel, customizationOption);
         LoggerHelper.pass("Test case: BBI-T9357 - Validate change size selection of a Drink passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9323](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-TXXXX)**
+     * UX POS - Validate Happy Meal Order
+     * Validates the complete Happy Meal ordering process including product selection, missing choice validations,
+     * toy selection, and drink selection. This test ensures that Happy Meal ordering flow works correctly with
+     */
+    public void validateHappyMealOrder() {
+        order.selectHappyMeal();
+        order.selectHamburgerHappyMeal();
+        order.missingItemAlertForHappyMeal();
+        order.selectToyButton();
+        customization.validateCustomizationScreenForHappyMealToy();
+        customization.validateCustomizationScreenForHappyMealDrink();
+        order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
     }
 
 }

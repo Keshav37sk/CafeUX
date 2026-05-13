@@ -301,6 +301,7 @@ public class PaymentActionBase {
      * @param enableRMHC a boolean indicating whether to enable RMHC round-up option
      */
     public void selectContinueToPaymentFC(boolean enableRMHC) {
+        LoggerHelper.info("[PaymentActionBase] Enter selectContinueToPaymentFC | enableRMHC=" + enableRMHC);
         clickOnConfirmOrder();
         // In Laptop load 36.0.0.32410 ,seeing user should click on cashier button to
         // load the payment options in sales panel, hence added click action for cashier
@@ -323,14 +324,18 @@ public class PaymentActionBase {
         }
         panelInfo = posActions.extractSalesPanelData();
         LoggerHelper.info("Sales Panel Info after extracting data: " + panelInfo.getOrderNum() + ", " + panelInfo.getSubtotal() + ", " + panelInfo.getTax() + ", " + panelInfo.getTotal());
-        
-        // Store panelInfo in TestSessionData for access from other classes (e.g., KVS validation)
-        TestSessionData.getInstance().setSalesPanelInfo(panelInfo);
-        
+
+        // Store panelInfo under extracted order number for parallel-safe cross-action access.
+        TestSessionData.getInstance().setSalesPanelInfo(panelInfo.getOrderNum(), panelInfo);
+        TestSessionData.getInstance().setCurrentOrderNumber(String.valueOf(panelInfo.getOrderNum()));
+        LoggerHelper.info("[REPORT_CONFIRMATION][PAYMENT][STORE->TestSessionData] OrderNumber=" + panelInfo.getOrderNum());
+        LoggerHelper.info("[PaymentActionBase] TestSessionData updated from FC flow | order=" + panelInfo.getOrderNum());
+
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Exact cash button is present", true,
                 0);
+        LoggerHelper.info("[PaymentActionBase] Exit selectContinueToPaymentFC | order=" + panelInfo.getOrderNum());
     }
-    
+
 
     /**
      * Payment with exact cash
@@ -355,7 +360,7 @@ public class PaymentActionBase {
         commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
             page.reload();
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         }
@@ -778,7 +783,7 @@ public class PaymentActionBase {
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "background-color", "rgb(41, 41, 41)"),
                 "Validate Take out button highlighted on sales panel");
         //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
             page.reload();
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         }
@@ -1389,6 +1394,89 @@ public class PaymentActionBase {
         } else {
             LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
         }
+    }
+
+    private String resolveButtonLabel(Locator button) {
+        String label = button.innerText();
+        if (label != null && !label.trim().isEmpty()) {
+            return label.trim();
+        }
+
+        String[] attributes = {"aria-label", "title", "value"};
+        for (String attribute : attributes) {
+            String attributeValue = button.getAttribute(attribute);
+            if (attributeValue != null && !attributeValue.trim().isEmpty()) {
+                return attributeValue.trim();
+            }
+        }
+
+        return "";
+    }
+
+    public void validateSectionsWithButtonsUsingText() {
+        String[] sections = {"Card", "Cash", "Order Actions"};
+
+        int validatedSections = 0;
+        int totalButtonsValidated = 0;
+        int totalMissingLabels = 0;
+        int failedSections = 0;
+
+        for (String sectionName : sections) {
+            LoggerHelper.info("Validating section: " + sectionName);
+
+            Locator sectionHeader = page.getByLocator("xpath=//*[normalize-space(text())='" + sectionName + "']");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(sectionHeader),
+                    "Confirm '" + sectionName + "' section header is visible", true, 0);
+
+            Locator sectionContainer = sectionHeader.locator("xpath=ancestor::div[1]");
+            if (sectionContainer.count() == 0) {
+                sectionContainer = sectionHeader.locator("xpath=ancestor::div[1]");
+            }
+
+            Locator buttons = sectionContainer.locator("span");
+            int buttonCount = buttons.count();
+
+            LoggerHelper.info("Section '" + sectionName + "' contains " + buttonCount + " button(s)");
+            if (buttonCount == 0) {
+                failedSections++;
+                LoggerHelper.error("Section '" + sectionName + "' has no buttons");
+                continue;
+            }
+
+            int missingLabelCountInSection = 0;
+            for (int i = 0; i < buttonCount; i++) {
+                Locator button = buttons.nth(i);
+                String label = resolveButtonLabel(button);
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(button),
+                        "Button :- ' " + label + " '  Present Under Section '" + sectionName + "' is visible", true, 0);
+
+                if (label.isEmpty()) {
+                    missingLabelCountInSection++;
+                    totalMissingLabels++;
+                    LoggerHelper.error("Button [" + (i + 1) + "] Under Section : '" + sectionName + "' has no visible/accessibility label");
+                } else {
+                    LoggerHelper.info("Button [" + (i + 1) + "] Under Section : '" + sectionName + "' label : '" + label + "'");
+                }
+            }
+
+            if (missingLabelCountInSection == 0) {
+                LoggerHelper.pass("Section '" + sectionName + "' validated successfully with " + buttonCount + " labeled button(s)");
+            } else {
+                failedSections++;
+                LoggerHelper.fail("Section '" + sectionName + "' has " + missingLabelCountInSection + " unlabeled button(s)");
+            }
+
+            validatedSections++;
+            totalButtonsValidated += buttonCount;
+        }
+
+        LoggerHelper.info("Sections validation summary -> validatedSections=" + validatedSections
+                + ", totalButtonsValidated=" + totalButtonsValidated
+                + ", unlabeledButtons=" + totalMissingLabels
+                + ", failedSections=" + failedSections);
+
+        ActionHelper.booleanAssertEquals(failedSections == 0,
+                "Validate Card/Cash/Order Actions sections with labeled buttons");
     }
 }
 

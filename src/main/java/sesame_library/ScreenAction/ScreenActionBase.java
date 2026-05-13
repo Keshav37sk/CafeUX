@@ -17,10 +17,7 @@ import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Properties;
+import java.util.*;
 
 import static org.testng.Assert.assertEquals;
 
@@ -1152,6 +1149,55 @@ public class ScreenActionBase {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelSubtotalZero"))), "Validate Subtotal $0.00 displayed on sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))), "Confirm Tax Amount should be $0.00", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), "Confirm total zero amount is visible on sales panel", true, 0);
+    }
+
+    /**
+     * Validates RMH (Ronald McDonald House) donation buttons in the order action section.
+     *
+     * For Round Up: validates "RMH Round Up" button
+     * For dollar amounts: validates "RMH $1 Donate", "RMH $2 Donate", "RMH $3 Donate", etc.
+     *
+     * Uses the rmhButtonsOrderSection xpath from properties file.
+     */
+    public void validateRMHButtonsInOrderAction() {
+        // Read preset buttons from properties file - allows configuration per region/setup
+        String presentButtonsConfig = prop.getProperty("sesameUX.presentRHMDiscountAmount");
+        List<String> presentRMHDiscount = Arrays.asList(presentButtonsConfig.split(","));
+        presentRMHDiscount.forEach(amount -> {
+            String trimmedAmount = amount.trim();
+            String buttonText;
+
+            // Check if the amount is "Round Up" (case-insensitive)
+            if (trimmedAmount.equalsIgnoreCase("Round Up") || trimmedAmount.equalsIgnoreCase("RoundUp")) {
+                buttonText = "RMH Round Up";
+            }
+            // Check if it's a numeric dollar amount (with or without $ symbol)
+            else if (trimmedAmount.matches("\\$?\\d+")) {
+                // Remove $ if present and get the numeric value
+                String numericAmount = trimmedAmount.replace("$", "");
+                buttonText = "RMH $" + numericAmount + " Donate";
+            }
+            // Fallback for any other format
+            else {
+                buttonText = trimmedAmount;
+                LoggerHelper.warning("Unknown RMH button format: " + trimmedAmount + ", using as-is");
+            }
+
+            LoggerHelper.info("Validating RMH button with text: '" + buttonText + "'");
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.rmhButtonsOrderSection", buttonText))),
+                    "RMH button '" + buttonText + "' is visible",
+                    true,
+                    5000
+            );
+            LoggerHelper.pass("✓ RMH button '" + buttonText + "' is visible and ready for selection");
+        });
+    }
+
+    public void validateRMHPopUp() {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhDonationPopup"))),
+                "RMH Donation pop-up is displayed", true, 0);
     }
 }
 

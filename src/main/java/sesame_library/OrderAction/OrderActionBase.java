@@ -7,9 +7,11 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationActionBase;
+import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
@@ -27,7 +29,7 @@ public class OrderActionBase implements IOrderAction {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected String productPriceBeforeSelectingChoice;
-    helperMethods.interfaces.INavigationAction navigate;
+    INavigationAction navigate;
     PromotionActionBase promotion;
 
     // Track selected products by category to avoid duplicates in random selection
@@ -1147,6 +1149,15 @@ public class OrderActionBase implements IOrderAction {
                 "Confirm Submit Order button is present", true, 0);
     }
 
+   public void selectHappyMealDrinks(String drinkName, String drinkType) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))),
+                "Clicked on happy meal drink : " + drinkName);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
+                "Clicked on happy meal drinkType : " + drinkType);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
+                "Confirm Submit Order button is present", true, 0);
+    }
+
     public void selectChickenMenu() {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenMenu"))), "Clicked on chicken Menu", 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.chickenNuggetsMenu"))),
@@ -1521,6 +1532,13 @@ public class OrderActionBase implements IOrderAction {
         LoggerHelper.info("✓ $0 item popup Message is: " + message);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton"))), "Clicked on OK button on $0 item popup to confirm");
     }
+
+    public void missingItemAlertForHappyMeal() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.happyMealAlertMsg"))),
+                "Choice option required alert is displayed", true, 0);
+    }
+
+
 }
 
 
