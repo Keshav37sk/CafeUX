@@ -55,7 +55,7 @@ public class DTCashlessTestcases extends BaseTest {
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
-        payment.validateCardPaymentPopupApproved("Approved", "CS",false);
+        payment.validateCardPaymentPopupApproved("Approved", "CS",true);
 
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");

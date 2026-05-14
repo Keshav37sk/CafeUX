@@ -20,7 +20,7 @@ public class FCCashlessTestcases extends BaseTest {
     }
 
     @Test(groups = {"Cashless", "Smoke"})
-    public void CTR_T111394_GATRT_17708_ValidatedCloseDrawerPopupNotDisplayedAfterPartialPayment() {
+    public void CTR_T111394_GATRT_17708_ValidateCloseDrawerPopupNotDisplayedAfterPartialPayment() {
         LoggerHelper.setTestName("CTR-T111394 GATRT-17708 [SES-34111] - Validate close drawer popup should not be displayed after partial payment");
         navigate.launchURL("FC");
         order.selectProduct("Big Mac", "Sandwiches");

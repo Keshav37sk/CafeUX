@@ -1597,36 +1597,34 @@ public class PaymentActionBase {
         FOERequestHelper.sendGiftCardApprovedRequest(nodeName);
     }
 
+    private PosConstants getPosConstantsForNode(String nodeName) {
+        String normalizedNodeName = nodeName == null ? "" : nodeName.toLowerCase();
+        if (normalizedNodeName.contains("fc")) {
+            return new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
+        } else if (normalizedNodeName.contains("ot")) {
+            return new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+        } else if (normalizedNodeName.contains("cs")) {
+            return new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+        } else if (normalizedNodeName.contains("dlv")) {
+            return new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+        }
+        throw new IllegalArgumentException("Unsupported node name: " + nodeName);
+    }
+
     public String getCashDrawerState() {
 
         // Get node name (fc, ot, cs)
-        String nodeName = ActionHelper.getText(
-                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))),
-                "Node name locator"
-        ).toLowerCase();
+        String nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator").toLowerCase();
 
-        PosConstants constants;
+        PosConstants constants = getPosConstantsForNode(nodeName);
 
-        // Select POS based on node
-        if (nodeName.contains("fc")) {
-            constants = new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
-        } else if (nodeName.contains("ot")) {
-            constants = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
-        } else if (nodeName.contains("cs")) {
-            constants = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
-        } else {
-            constants = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
-        }
-
-        // Hit API
         Response drawerStateResponse = RestAssured.given()
                 .header("Content-Type", "application/json")
-                .body(constants.getCashdrawerClosePayload())
-                .post(constants.getCashdrawerCloseUrl());
+                .get(constants.getCashdrawerStatusUrl());
 
-        // Extract only the state
         JSONObject json = new JSONObject(drawerStateResponse.getBody().print());
-        return json.getString("state");   // <-- Only return "opened" or "closed"
+        return json.getString("state");   // returns "opened" or "closed"
+
     }
 
     public void validatePartialPaymentBehavior() {
@@ -1641,9 +1639,9 @@ public class PaymentActionBase {
         McdLocator orderCompletedPopup = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")));
 
         if (orderCompletedPopup.isVisible()) {
-            LoggerHelper.error("✗ Order Completed popup is visible — order got completed even after partial payment");
+            LoggerHelper.error("Order Completed popup is visible — order got completed even after partial payment");
         } else {
-            LoggerHelper.info("✓ Order Completed popup is NOT visible — order did NOT complete after partial payment");
+            LoggerHelper.info("Order Completed popup is NOT visible — order did NOT complete after partial payment");
         }
         ActionHelper.booleanAssertEquals(
                 !orderCompletedPopup.isVisible(),

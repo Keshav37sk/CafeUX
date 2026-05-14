@@ -85,7 +85,7 @@ public class FOERequestHelper {
      * @param message Approved or Decline (case-insensitive).
      */
     public static void sendCashlessSwipe(String message,String nodeName) {
-        if (nodeName.equals("FC")) {
+        if ("FC".equalsIgnoreCase(nodeName)) {
             CASHLESS_SWIPE_URL = "http://localhost:8801/cashless/swipe";
         }
 
