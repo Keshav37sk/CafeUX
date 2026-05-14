@@ -1417,7 +1417,7 @@ public class PaymentActionBase {
 
         FOERequestHelper.sendCashlessSwipe(message);
         LoggerHelper.info("Sent cashless swipe with message: " + message);
-        handleGiftCardPopups();
+        //handleGiftCardPopups();
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompletePopup"))),
                 "Payment modal popup is visible ", true, 50000);
