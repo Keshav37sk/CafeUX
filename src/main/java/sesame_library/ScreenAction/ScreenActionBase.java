@@ -211,7 +211,7 @@ public class ScreenActionBase {
      */
     public String getPreviousOrderInfo() {
         McdLocator previousOrderInfoLocator = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderInfo")));
-        ActionHelper.waitForSpecifiedVisibility(previousOrderInfoLocator, "Previous Order Info section is visible", true, 5000);
+        ActionHelper.waitForSpecifiedVisibility(previousOrderInfoLocator, "Previous Order Info section is visible", true, 1000);
         ActionHelper.waitAndClick(previousOrderInfoLocator, "Clicked on Previous Order Info section to expand details");
         Locator orderContent = previousOrderInfoLocator.getLocator();
         List<String> allTexts = orderContent.allInnerTexts();
@@ -1200,9 +1200,15 @@ public class ScreenActionBase {
                 "RMH Donation pop-up is displayed", true, 0);
     }
 
-     /* This method handles the printer error popup that may appear on the POS interface when there is an issue with printing. It checks if the printer error popup message is visible, and if so, it logs that the popup is displayed. Based on the provided option ("Yes" or "No"), it clicks the corresponding button on the popup to either retry printing or cancel printing. If an invalid option is provided, it logs a warning message and takes no action. If the printer error popup is not displayed, it logs that no action is needed.
-     *
-     * @param option A string indicating the user's choice for handling the printer error popup. Expected values are "Yes" to retry printing or "No" to cancel printing.
+    public void validateRMHRoundUp() {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhRoundUp"))),
+                "RMH Round up is displayed in RMH Donation in Edit Order Section", true, 0);
+    }
+
+    /**
+     * Handles the printer error popup by clicking "Yes" to retry printing or "No" to cancel, based on the provided option.
+     * @param option A string indicating the action to take when the printer error popup is displayed. Expected values are "Yes" to retry printing or "No" to cancel printing.
      */
     public void printerPopup(String option) {
         commonUtils.waitForMilliseconds(2000); // Wait for 2 seconds to allow the printer error popup to appear if there is an issue with printing

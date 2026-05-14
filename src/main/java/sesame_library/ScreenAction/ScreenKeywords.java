@@ -112,6 +112,17 @@ public class ScreenKeywords {
         screen.validateRMHButtonsInOrderAction();
         LoggerHelper.pass("Test case BBI-T9749 -  Validate RMH Display instead of RMHC Round Up passed successfully");
     }
+    /**
+     *   * - **[BBI-T9403](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9403/testScript)**
+     * * Validates the functionality of the RMH Round Up button on the payment screen.
+     * This test case ensures that when the RMH Round Up button is selected, the appropriate RMH donation options are displayed, and that the system correctly processes the RMH Round Up selection during the payment process.
+     */
+    public void validateRMHCRoundUpButtonIsVisible(){
+        LoggerHelper.info("Starting test case: BBI-T9403 -  Validate RMH Display instead of RMHC Round Up");
+        screen.validateRMHRoundUp();
+        LoggerHelper.pass("Test case BBI-T9403 -  Validate RMH Display instead of RMHC Round Up passed successfully");
+    }
+
 
     /**
      * - **[BBI-T8982](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T8982/testScript)**
@@ -120,7 +131,7 @@ public class ScreenKeywords {
      * This test case ensures that the customer receipt information is displayed correctly on the UX POS interface, including details such as order summary, itemized list of products, prices, taxes, and total amount.
      * The validation confirms that the receipt information is accurate and presented in a clear and organized manner for customers to review after completing their order.
      */
-    public void  validateCustomerReceipt() {
+    public void validateCustomerReceipt() {
         LoggerHelper.info("Starting test case: BBI-T8982 - Validate Customer Receipt Information");
         screen.printerPopup("No");
         screen.validatePreviousOrderInfo();

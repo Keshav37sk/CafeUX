@@ -8,6 +8,8 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import sesame_library.KVSAction.KVSActionBase;
 import sesame_library.KVSAction.KVSActionFactory;
 import sesame_library.NavigationAction.NavigationActionBase;
@@ -61,8 +63,11 @@ public abstract class BaseTest {
      * - Creates extent report
      */
     @BeforeSuite(alwaysRun = true)
-    public void setupEnv() {
+    @Parameters({ "market" })
+    public void setupEnv(@Optional("US") String market) {
         try {
+            LoggerHelper.info("Setting up environment for market"+market);
+            this.market = market;
             prop = PropertiesFactory.loadProperties(market);
             LoggerHelper.info("Loaded properties for market: " + market + " with fallback to global.properties");
 

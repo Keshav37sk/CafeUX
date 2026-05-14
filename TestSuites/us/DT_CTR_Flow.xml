@@ -11,7 +11,7 @@
         </groups>
 
         <classes>
-            <class name="SesameUXCTR.DTCTR" />
+            <class name="SesameCTR.SesameUXCTR.DTCTR" />
         </classes>
     </test>
 </suite>
