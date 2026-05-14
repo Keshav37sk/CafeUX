@@ -155,7 +155,7 @@ public class PaymentKeywords {
      * Clicks on "RMH Round Up" button
      * Validates "Ronald McDonald House Donation" item is added to sales panel
      */
-    public void addRMHCRoundUpAndValidate(boolean enableRMHC) {
+    public void addRMHRoundUpAndValidate(boolean enableRMHC) {
         LoggerHelper.info("Starting test case: BBI-T8995 - Add RMH Round Up");
         payment.clickOnRMHCRoundUp(enableRMHC);
         payment.validateRMHCDonationOnSalesPanel();
@@ -167,14 +167,14 @@ public class PaymentKeywords {
      * UX POS - Select "RMH Round Up" on the Sales panel (Quantity Stepper not Visible)
      * Validates that the Quantity Stepper is not visible for RMH Round Up donation item on sales panel
      * The test performs the following validations:
-     * Selects the RMHC donation item on the sales panel
+     * Selects the RMH donation item on the sales panel
      * Validates that the Quantity Stepper is NOT visible
      * Submit the order to complete the flow (BBI-T9055)
      */
-    public void validateRMHCQuantityStepperNotVisible(){
-        LoggerHelper.info("Starting test case: BBI-T9422 - Validate RMHC Quantity Stepper Not Visible");
+    public void validateRMHQuantityStepperNotVisible(){
+        LoggerHelper.info("Starting test case: BBI-T9422 - Validate RMH Quantity Stepper Not Visible");
         payment.validateRMHCQuantityStepperNotVisible();
         payment.clickAndValidateSubmitOrder(); // BBI-T9055
-        LoggerHelper.pass("Test case BBI-T9422 - Validate RMHC Quantity Stepper Not Visible passed successfully");
+        LoggerHelper.pass("Test case BBI-T9422 - Validate RMH Quantity Stepper Not Visible passed successfully");
     }
 }

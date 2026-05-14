@@ -147,8 +147,8 @@ public class DTCTR extends BaseTestController {
         NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
         CUSTOMIZATION.validateOrderSandwichForDTOTFlow(); //BBI-T9447
         PAYMENT.validateConfirmOrder(); // BBI-T9033
-        PAYMENT.addRMHCRoundUpAndValidate(true); //BBI-T8995
-        PAYMENT.validateRMHCQuantityStepperNotVisible(); //BBI-T9422
+        PAYMENT.addRMHRoundUpAndValidate(true); //BBI-T8995
+        PAYMENT.validateRMHQuantityStepperNotVisible(); //BBI-T9422
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         PAYMENT.validateAndSelectContinueToPayment(true); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
