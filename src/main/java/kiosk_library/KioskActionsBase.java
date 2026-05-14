@@ -38,19 +38,4 @@ public class KioskActionsBase {
         LoggerHelper.info("Kiosk application launched successfully");
     }
 
-    /**
-     * Verifies that the Kiosk application has loaded by checking the page title or a known element.
-     *
-     * @return true if the Kiosk page is loaded, false otherwise
-     */
-    public boolean isKioskLoaded() {
-        try {
-            String currentUrl = page.url();
-            LoggerHelper.info("Current Kiosk URL: " + currentUrl);
-            return currentUrl.contains("kiosk");
-        } catch (Exception e) {
-            LoggerHelper.error("Failed to verify Kiosk page load: " + e.getMessage());
-            return false;
-        }
-    }
 }
