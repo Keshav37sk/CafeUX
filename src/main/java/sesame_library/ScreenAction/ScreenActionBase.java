@@ -1209,6 +1209,27 @@ public class ScreenActionBase {
     public void validateOrderCompletedMessage() {
         ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCompletedMsg"))), "Validate Order # Completed message should be displayed", 5000);
     }
+
+    /**
+     * Handles the printer error popup by clicking "Yes" to retry printing or "No" to cancel, based on the provided option.
+     * @param option A string indicating the action to take when the printer error popup is displayed. Expected values are "Yes" to retry printing or "No" to cancel printing.
+     */
+    public void printerPopup(String option) {
+        commonUtils.waitForMilliseconds(2000); // Wait for 2 seconds to allow the printer error popup to appear if there is an issue with printing
+        if (page.getByLocator(prop.getProperty("sasameUX.popUpMsg")).isVisible()) {
+            LoggerHelper.info("Printer error popup is displayed");
+            if (option.equalsIgnoreCase("Yes")) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmYesBtn"))), "Clicked 'Yes' on printer error popup to retry printing");
+            } else if (option.equalsIgnoreCase("No")) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmNoBtn"))), "Clicked 'No' on printer error popup to cancel printing");
+            } else {
+                LoggerHelper.warning("Invalid option provided for printerPopup method: " + option + ". Expected 'Yes' or 'No'. No action taken.");
+            }
+        } else {
+            LoggerHelper.info("Printer error popup is not displayed, no action needed");
+        }
+    }
+
 }
 
 

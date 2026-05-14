@@ -106,7 +106,7 @@ public class PaymentActionBase {
 
     public void payWithExactCash() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-        commonUtils.waitForMilliseconds(3000);
+        commonUtils.waitForMilliseconds(2000);
         navigate.closeCashDrawer();
     }
 

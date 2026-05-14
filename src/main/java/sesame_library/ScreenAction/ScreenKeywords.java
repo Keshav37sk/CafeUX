@@ -124,4 +124,18 @@ public class ScreenKeywords {
     }
 
 
+    /**
+     * - **[BBI-T8982](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T8982/testScript)**
+     * *
+     *  Validate Customer Receipt Information on the UX POS interface.
+     * This test case ensures that the customer receipt information is displayed correctly on the UX POS interface, including details such as order summary, itemized list of products, prices, taxes, and total amount.
+     * The validation confirms that the receipt information is accurate and presented in a clear and organized manner for customers to review after completing their order.
+     */
+    public void validateCustomerReceipt() {
+        LoggerHelper.info("Starting test case: BBI-T8982 - Validate Customer Receipt Information");
+        screen.printerPopup("No");
+        screen.validatePreviousOrderInfo();
+        LoggerHelper.pass("Test case BBI-T8982 - Validate Customer Receipt Information passed successfully");
+    }
+
 }
