@@ -11,46 +11,76 @@ public interface INavigationAction {
 
     void closeCashDrawer();
 
-    void selectLane(String laneInfo);
+    default void selectLane(String laneInfo) {
+        // No-op by default; override in implementations that support lane selection
+    }
 
-    void validateSelectLaneStatusIsVisible(String laneInfo);
+    default void validateSelectLaneStatusIsVisible(String laneInfo) {
+        // No-op by default
+    }
 
-    void navigateToOrderRecall();
+    default void navigateToOrderRecall() {
+        // No-op by default
+    }
 
-    void navigateToOrderTakingFC();
+    default void navigateToOrderTakingFC() {
+        // No-op by default
+    }
 
-    void navigateToOrderTakingDT();
+    default void navigateToOrderTakingDT() {
+        // No-op by default
+    }
 
-    void navigateToPagePreferences();
+    default void navigateToPagePreferences() {
+        // No-op by default
+    }
 
-    void navigateToOrderRecallAndValidateMessage(String expectedMessage);
+    default void navigateToOrderRecallAndValidateMessage(String expectedMessage) {
+        // No-op by default
+    }
 
-    void navigateBackToOrderEditing();
+    default void navigateBackToOrderEditing() {
+        // No-op by default
+    }
 
-    void validateLaneSelectionPopUp();
+    default void validateLaneSelectionPopUp() {
+        // No-op by default
+    }
 
-    void selectLaneFromPopUpWindow(String laneNumber);
+    default void selectLaneFromPopUpWindow(String laneNumber) {
+        // No-op by default
+    }
 
-    void clickBackArrowButton();
+    default void clickBackArrowButton() {
+        // No-op by default
+    }
 
-    void clickCloseLaneSelectionPopUpButton();
+    default void clickCloseLaneSelectionPopUpButton() {
+        // No-op by default
+    }
 
-    void pagePreferenceValidation();
+    default void pagePreferenceValidation() {
+        // No-op by default
+    }
 
-    void navigateToDTOrderTakingFromPagePreference();
+    default void navigateToDTOrderTakingFromPagePreference() {
+        // No-op by default
+    }
 
-    void mainMenuBackButtonFunctionality();
+    default void mainMenuBackButtonFunctionality() {
+        // No-op by default
+    }
 
-    void managerAuthentication(String UserNameMessage, String passwordMessage, boolean withValidCredentials);
+    default void managerAuthentication(String UserNameMessage, String passwordMessage, boolean withValidCredentials){};
 
     void managerAuthentication(String idMsg, String pwdMsg);
 
-    void callManagerAuthentication(String functionality);
+    default void callManagerAuthentication(String functionality){};
 
-    void enterNumberOnNumPad(String number);
+    default void enterNumberOnNumPad(String number){};
 
-    void validateHILO(String msg);
+    default void validateHILO(String msg){};
 
-    void validateHALO(String msg);
+    default void validateHALO(String msg){};
 }
 

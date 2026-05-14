@@ -75,7 +75,7 @@ public class CTR_T80774_Heracross {
         FCPage.selectProduct("","","QTR_Cheese", "", "");
         FCPage.selectProduct("Drink","","_Milk","","");
         FCPage.selectProduct("McCafe","","MED_ICED","","LIQUID_SUGAR_");
-        FCPage.selectProduct("Dessert_Dessert2","","Choc_Cone","","");
+        FCPage.selectProduct("Dessert_Dessert2","","Vanilla_Cone","","");
         FCPage.validateSalesPaneLAll("1 M Iced Coffee 2.50, 1 M ICf Surcharge 0.12, 1 Choc Cone 0.59, 1 Milk 0.99, 1 Big Mac 8.69, 1 M Sprite, 1 M BV Surcharge 0.32, 1 Big Mac, 1 M Fry, 1 Qtr Cheese 5.49");
         FCPage.selectProduct("McCafe","100","_FRAPPE","","");
         FCPage.handleHiloHalo();

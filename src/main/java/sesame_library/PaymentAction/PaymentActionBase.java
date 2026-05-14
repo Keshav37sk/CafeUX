@@ -4,6 +4,7 @@ import FOEHelperMethods.FOERequestHelper;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
+import helperMethods.interfaces.IScreenAction;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
@@ -27,14 +28,14 @@ import java.util.*;
  * Base class for payment-related actions in the POS system. Provides common methods and utilities for handling payment processes, order confirmation, and related interactions on the sales panel.
  * This class can be extended by market-specific implementations (e.g., PaymentActionUS, PaymentActionUK) to provide additional functionality or override existing methods as needed.
  */
-public class PaymentActionBase {
+public class PaymentActionBase implements helperMethods.interfaces.IPaymentAction {
     private static final Logger LOGGER = Logger.getLogger(PaymentActionBase.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
     String totalValueOfOrder;
-    ScreenActionBase screenAction;
+    IScreenAction screenAction;
     POSActionsBase posActions;
     helperMethods.interfaces.INavigationAction navigate;
 
@@ -1591,4 +1592,6 @@ public class PaymentActionBase {
         FOERequestHelper.sendGiftCardApprovedRequest(nodeName);
     }
 }
+
+
 

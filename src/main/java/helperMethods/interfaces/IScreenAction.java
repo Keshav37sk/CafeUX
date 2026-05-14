@@ -1,0 +1,160 @@
+package helperMethods.interfaces;
+
+import posOperations.RecallOrderInfo;
+import posOperations.SalesPanelInfo;
+
+/**
+ * Interface defining the contract for Screen Action operations.
+ * Both sesame_library and sesame_legacy_library implement this independently,
+ * ensuring zero coupling between the two libraries.
+ */
+public interface IScreenAction {
+
+    SalesPanelInfo extractSalesPanelData();
+
+    RecallOrderInfo extractRecallOrderInfo();
+
+    void validatePOSNodeState(String posNodeName, String posState);
+
+    default void validateDarkTheme() {}
+
+    default void defaultTheme() {}
+
+    default void validateButtonIncrementChoice() {}
+
+    default void validateTenderScreenDisplayed() {}
+
+    default void validateTableTagVisible(String TagID) {}
+
+    default void validateAddItemButtonDisabled() {}
+
+    default void validateHeaderDisplayedWhenNoItemAdded() {}
+
+    String getPreviousOrderInfo();
+
+    default void validatePreviousOrderInfo() {}
+
+    default void clickOnSelectTableTag() {}
+
+    default void validateErrorWhenZeroEnteredOnTableTagSelection() {}
+
+    default void resetFulfilmentChannelIfSelectedAny() {}
+
+    default void validateEatInAndTakeOutButtonDisplayed() {}
+
+    default void validateSelectChannelButton() {}
+
+    default void validateSalesPanelOnceFCLaunched() {}
+
+    default void validateSalesPanelOnceFulfilmentSelected() {}
+
+    default void validatePreviousOrderComponentNotDisplayed() {}
+
+    default void orderRecallScreenUIValidation() {}
+
+    default void selectModifyOrderDTOnOrderRecall() {}
+
+    default void pagePreferenceValidation() {}
+
+    default void validateLeftSidePanel() {}
+
+    default void defaultSideLabel() {}
+
+    default void validateHighContrast() {}
+
+    default void defaultHighContrast() {}
+
+    default void validateLargeText() {}
+
+    default void defaultLargeText() {}
+
+    default void validateSubmitMultiOrderButtonOnSalesPanelFooter() {}
+
+    default void validateMultiOrderSubmissionAlert() {}
+
+    String currentOrderNumber();
+
+    default void checkOrderIncludeSlashMultiOrder() {}
+
+    default void clickOrderHeaderMenuButton() {}
+
+    default void clickEditOrderButton() {}
+
+    default void validatePreselectedQuantityCleared(boolean shouldBeVisible) {}
+
+    default void quantitySelector() {}
+
+    default void validateSmartRemainderAlertFloatingScreen() {}
+
+    default void submitOrderPopupMsg() {}
+
+    default void validateCancelOrderOnRecallOrderPage() {}
+
+    default void removalOfPresetQuantity() {}
+
+    default void clickBackArrowButton() {}
+
+    default void validateMakeMealButtonApplicable(String productName, boolean makeMealApplicable) {}
+
+    default void validateItemRowClickNavigatesToEditPage(String productName) {}
+
+    default void validatePreviousOrderCount(String expectedCount) {}
+
+    default void validatePreviousOrderProductNotDisplayed(String productName) {}
+
+    default void validateLaneSelectionPopupNotDisplayed() {}
+
+    default void validateOrderTakingScreenWithProduct(String productName) {}
+
+    default void validateBreakfastScreenOnselectingLane() {}
+
+    default void expandBagOnOrderRecall() {}
+
+    default void validateItemsOnBagOnOrderRecall(String items) {}
+
+    default void validateBundleReviewPageOfMealHeader(String ProductName) {}
+
+    default void selectCategory(String category) {}
+
+    default void validateMenuCategoriesAndSubCategories() {}
+
+    default void validateOrderDetailsOnRecallScreen(String expectedItems) {}
+
+    default void validateGrayedOutProduct(String productName) {}
+
+    default void selectLaneFromPopUpWindow(String laneNumber) {}
+
+    default void validateSubmitOrderStatusOnPopup() {}
+
+    default void showImagesToggle(boolean enable) {}
+
+    default void validateImagesDisplayedOnProductsGrid(boolean expectedEnabled) {}
+
+    default void selectMultiOrder() {}
+
+    default void clickNumpadBackButton() {}
+
+    default void validateMissingIcon() {}
+
+    default void validateNoOrdersOnOrderRecallScreen() {}
+
+    default void validateWelcomeTextMessage() {}
+
+    default void clickOnInsertOrderAndValidateModel() {}
+
+    default void validateRecallOrderScreen(String expectedProductName) {}
+
+    default void selectOrderTypeFromInsertOrderModel(String orderType) {}
+
+    default void validateSalesAndCustomizationPanelForMultiOrder() {}
+
+    default void validateRMHButtonsInOrderAction() {}
+
+    default void validateRMHPopUp() {}
+
+    default void validateSalesPaneLAll(String expectedLine) {}
+    default void verifySmartReminder() {}
+    void validateRMHRoundUp();
+    void printerPopup(String buttonToClick);
+}
+

@@ -11,7 +11,7 @@ public class DTCTR extends BaseTestController {
 
     @Override
     protected String getMarket() {
-        return "US-PostMVP";
+        return "US";
     }
 
     @Override

@@ -1,7 +1,10 @@
 package sesame_library.PaymentAction;
 
+
+import helperMethods.interfaces.IPaymentAction;
 import actions.McdLocator;
 import actions.McdPage;
+import helperMethods.interfaces.IScreenAction;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
@@ -22,8 +25,8 @@ public class PaymentKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected PaymentActionBase payment;
-    protected ScreenActionBase screen;
+    protected IPaymentAction payment;
+    protected IScreenAction screen;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.

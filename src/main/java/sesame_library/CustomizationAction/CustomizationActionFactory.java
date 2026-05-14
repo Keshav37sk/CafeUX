@@ -11,7 +11,7 @@ import java.util.Properties;
  */
 public class CustomizationActionFactory {
 
-    public static CustomizationActionBase getInstance(Properties prop, String market) {
+    public static helperMethods.interfaces.ICustomizationAction getInstance(Properties prop, String market) {
         if (ComponentRouter.isLegacy(market)) {
             ComponentRegistry.ensureLegacyRegistered();
             return ComponentRegistry.getInstance("LEGACY", ComponentRegistry.CUSTOMIZATION_ACTION, prop, market);
@@ -24,4 +24,5 @@ public class CustomizationActionFactory {
         };
     }
 }
+
 

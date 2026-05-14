@@ -26,11 +26,80 @@ public class OrderActionBaseLegacy implements IOrderAction {
         this.commonUtils = new CommonUtils(prop);
     }
 
-    @Override
-    public void selectProduct(String productName) {
-        String buttonId = "(//h2[text()='" + productName + "'])[1]";
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected: " + productName, 3000);
-        selectSubProductORChoices();
+    public void mealSelection(String menu, String size, String product, String drink) {
+        if (menu == null || menu.trim().isEmpty()) {
+            throw new IllegalArgumentException("Menu must not be null or empty.");
+        }
+        if (size == null || size.trim().isEmpty()) {
+            throw new IllegalArgumentException("Size must not be null or empty.");
+        }
+        if (product == null || product.trim().isEmpty()) {
+            throw new IllegalArgumentException("Product must not be null or empty.");
+        }
+        if (drink == null || drink.trim().isEmpty()) {
+            throw new IllegalArgumentException("Drink must not be null or empty.");
+        }
+
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu.trim()))), "Select Menu");
+        LoggerHelper.info("Menu selected: " + menu);
+        commonUtils.waitForMilliseconds(1000);
+
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.size", size.trim()))), "Select Meal Size");
+        LoggerHelper.info("Meal size selected: " + size);
+
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.product", product.trim()))), "Select item");
+        LoggerHelper.info("Product selected: " + product);
+
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.drink", drink.trim()))), "Select Drink");
+        LoggerHelper.info("Meal selected successfully with drink: " + drink);
+    }
+
+    public void clearChoiceSelected(String choice) {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.clearChoice"))), "Clear Choice", 3000);
+        LoggerHelper.info("Clicked on Clear Choice for: " + choice);
+    }
+
+    public void drinkSelection(String drink) {
+        if (drink == null || drink.trim().isEmpty()) {
+            throw new IllegalArgumentException("Drink must not be null or empty.");
+        }
+
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.drink", drink.trim()))), "Selected drink: " + drink, 3000);
+        commonUtils.waitForMilliseconds(500);
+        LoggerHelper.info("Drink selected successfully: " + drink);
+    }
+
+    public void productSelection(String menu, String quantity, String product, String choiceQty, String choice) {
+        commonUtils.waitForMilliseconds(500);
+        if (menu != null && !menu.trim().isEmpty()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu))), "Select Menu");
+            LoggerHelper.info("Menu selected");
+        }
+
+        if (quantity != null && !quantity.trim().isEmpty()) {
+            for (char digit : quantity.toCharArray()) {
+                commonUtils.waitForMilliseconds(1000);
+                String d = String.valueOf(digit);
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.quantity", d))), "Quantity button: " + d);
+                LoggerHelper.info("Clicked quantity digit: " + d);
+            }
+        }
+        commonUtils.waitForMilliseconds(500);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.product", product))), "Select item");
+        LoggerHelper.info("Product selected successfully");
+
+        if (choiceQty != null && !choiceQty.trim().isEmpty()) {
+            for (char digit : choiceQty.toCharArray()) {
+                String d = String.valueOf(digit);
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.quantity", d))), "Choice Qty button: " + d);
+                LoggerHelper.info("Clicked choiceQty digit: " + d);
+            }
+        }
+
+        if (choice != null && !choice.trim().isEmpty()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.choice", choice))), "Select Choice");
+            LoggerHelper.info("Choice selected successfully");
+        }
     }
 
     @Override
@@ -39,29 +108,6 @@ public class OrderActionBaseLegacy implements IOrderAction {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected: " + productName, 3000);
     }
 
-    @Override
-    public void selectProduct(String productName, String menuCategory, String dayPart, String quantity, String size) {
-        if (dayPart != null) selectDaypart(dayPart);
-        if (menuCategory != null) selectCategory(menuCategory);
-        if (quantity != null) productQuantity(quantity);
-        if (size != null) selectSize(size);
-        selectProduct(productName);
-    }
-
-    @Override
-    public void selectProduct(String productName, String menuCategory) {
-        selectProduct(productName, menuCategory, null, null, null);
-    }
-
-    @Override
-    public void selectProduct(String productName, String menuCategory, String dayPart) {
-        selectProduct(productName, menuCategory, dayPart, null, null);
-    }
-
-    @Override
-    public void selectProduct(String productName, String menuCategory, String dayPart, String quantity) {
-        selectProduct(productName, menuCategory, dayPart, quantity, null);
-    }
 
     @Override
     public void selectCategory(String category) {

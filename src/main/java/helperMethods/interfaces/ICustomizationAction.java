@@ -1,0 +1,65 @@
+package helperMethods.interfaces;
+
+/**
+ * Interface defining the contract for Customization Action operations.
+ * Both sesame_library and sesame_legacy_library implement this independently.
+ */
+public interface ICustomizationAction {
+
+    default void selectCustomization(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {}
+
+    default void incrementStepperValidationCustomization(String customizationItem, String customizationType, String expectedNewQty) {}
+
+    default void decrementStepperValidationCustomization(String customizationItem, String customizationType) {}
+
+    default void validateCustomizationPanel(String tabPanel, boolean validateShowMore, boolean validatePlain, boolean validateAskMe, boolean validateWellDone) {}
+
+    default void validateMcPickPromotionWithCustomization(String promotionName, String firstItemCustomization, String itemName, int itemCount) {}
+
+    default void clickButtonAndValidateCustomization(String buttonName, String customizedItemName) {}
+
+    default void selectProductFromCustomizationPanel(String productName) {}
+
+    default void validateSizesOnCustomizationPanel() {}
+
+    default void selectCustomizationWithQuantity(String customizationType, String customizationTypeOnSalesPanel, String quantity, String customizationOption) {}
+
+    default void verifyDrinkNotVisibleInDefaultCustomization() {}
+
+    default void navigateToCustomizationSceen(String product) {}
+
+    default void validateDefaultCustomizations(String productName) {}
+
+    default void selectPlainCustomization() {}
+
+    default void togglePlainCustomization() {}
+
+    default void validateCustomizationRemoved(String customizationType) {}
+
+    default void selectAddButtonInCustomizationPanel() {}
+
+    default void selectDrinkToCustomize(String drinkName) {}
+
+    default void removeCustomizationAndValidateStepperRemoved(String itemName) {}
+
+    default void validateCurrentItemOnCustomizationPanel(String productName) {}
+
+    default void validateQuantityStepperDisplayed() {}
+
+    default void validatedRemoveItemButtonIsEnabled() {}
+
+    default void validateResetButtonOnCustomizationPanel() {}
+
+    default void validateAskMeButtonOnCustomizationPanel() {}
+
+    default void selectDrinkSizeAndValidateOnSalesPanel(String size, String sizeDisplayedOnSalesPanel, String productName) {}
+
+    default void validateCustomizationOptionsOnCustomizationPanel() {}
+
+    default void validateDrinkCustomizationScreen() {}
+
+    default void validateCustomizationScreenForHappyMealToy() {}
+
+    default void validateCustomizationScreenForHappyMealDrink() {}
+}
+

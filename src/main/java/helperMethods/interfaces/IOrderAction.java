@@ -8,17 +8,19 @@ package helperMethods.interfaces;
  */
 public interface IOrderAction {
 
-    void selectProduct(String productName);
+    default void productSelection(String menu, String quantity, String product, String choiceQty, String choice){};
+
+    default void productSelection(String menu){};
 
     void selectProductWithoutSubProductORChoices(String productName);
 
-    void selectProduct(String productName, String menuCategory, String dayPart, String quantity, String size);
+    default void selectProduct(String productName, String menuCategory, String dayPart, String quantity, String size){};
 
-    void selectProduct(String productName, String menuCategory);
+    default void selectProduct(String productName, String menuCategory){};
 
-    void selectProduct(String productName, String menuCategory, String dayPart);
+    default void selectProduct(String productName, String menuCategory, String dayPart){};
 
-    void selectProduct(String productName, String menuCategory, String dayPart, String quantity);
+    default void selectProduct(String productName, String menuCategory, String dayPart, String quantity){};
 
     void selectCategory(String category);
 
@@ -191,5 +193,13 @@ public interface IOrderAction {
    default void selectHappyMealDrinks(String drinkName, String drinkType){
 
    }
+   default void clearChoiceSelected(String choice){
+
+   }
+
+    default void mealSelection(String menu, String size, String product, String drink){};
+    default void drinkSelection(String drink){};
+
+    default void selectProduct(String property){};
 }
 

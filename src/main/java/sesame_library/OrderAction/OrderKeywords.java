@@ -1,5 +1,7 @@
 package sesame_library.OrderAction;
 
+
+import helperMethods.interfaces.ICustomizationAction;
 import java.util.Properties;
 
 import org.testng.log4testng.Logger;
@@ -9,7 +11,6 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.IOrderAction;
-import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.ScreenAction.ScreenKeywords;
@@ -32,7 +33,7 @@ public class OrderKeywords {
     protected IOrderAction order;
     protected CustomizationKeywords customizationOrchestrator;
     protected ScreenKeywords screenOrchestrator;
-    protected CustomizationActionBase customization;
+    protected ICustomizationAction customization;
 
 	/**
 	 * Constructor to initialize the orchestrator with necessary properties and
@@ -108,7 +109,7 @@ public class OrderKeywords {
 	 */
 	public void selectSandwichBigMac() {
 		LoggerHelper.info("Starting test case: BBI-T9614 - Select Sandwich Big Mac");
-		order.selectProduct(prop.getProperty("data.bigMac"));
+		order.productSelection(prop.getProperty("data.bigMac"));
 		LoggerHelper.pass("Test case BBI-T9614 - Select Sandwich Big Mac passed successfully");
 	}
 
@@ -190,3 +191,4 @@ public class OrderKeywords {
 		order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
 	}
 }
+

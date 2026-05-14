@@ -28,7 +28,7 @@ public class FCSM_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T100431 GATRT-15354 FC - Take out Order");
         navigate.launchURL("FC");
         payment.selectTakeout();
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
@@ -39,14 +39,14 @@ public class FCSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100224 GATRT-15335 FC - Modify/change order After Total");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         navigate.launchURL("FC");
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
         order.clickMakeAMeal();
         order.selectCoke();
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         screen.clickOrderHeaderMenuButton();
         screen.clickEditOrderButton();
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
         order.clickMakeAMeal();
         order.selectCoke();
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
@@ -65,8 +65,8 @@ public class FCSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100448 GATRT-15359 FC - Void item");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         navigate.launchURL("FC");
-        order.selectProduct("Big Mac");
-        order.selectProduct("Quarter Pounder with Cheese");
+        order.productSelection("Big Mac");
+        order.productSelection("Quarter Pounder with Cheese");
 		order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         payment.selectTakeout();
@@ -80,7 +80,7 @@ public class FCSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100278 GATRT-15347 No Tax OrderAction");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("FC");
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.clickOnNoTax();
@@ -108,7 +108,7 @@ public class FCSM_Refactor extends BaseTest {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("FC");
 		payment.selectTakeout();
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
         order.clickMakeAMeal();
         order.selectCoke();
         payment.selectContinueToPaymentFC(false);
@@ -122,7 +122,7 @@ public class FCSM_Refactor extends BaseTest {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("FC");
 		payment.selectTakeout();
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
         payment.selectContinueToPaymentFC(true);
 		payment.payWithExactCash();
 		navigate.navigateToOrderTakingFC();
@@ -133,7 +133,7 @@ public class FCSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100221 GATRT-15332 FC - Eat in with Table service");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("FC");
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
 		payment.eatInOrder("10");
 		payment.payWithCashAmount();
 		//page.extractSalesPanelData();
@@ -144,7 +144,7 @@ public class FCSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100436 GATRT-15355 FC - Eat in Order without Table service");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("FC");
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
 		payment.eatInWithoutTableService();
 		payment.payWithCashAmount();
 		//page.extractSalesPanelData();
@@ -239,7 +239,7 @@ public class FCSM_Refactor extends BaseTest {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("FC");
         order.selectProduct("Big Mac", "Sandwiches");
-        order.selectProduct("Quarter Pounder with Cheese");
+        order.productSelection("Quarter Pounder with Cheese");
 		screen.clickOrderHeaderMenuButton();
 		order.clickPromoItemsButton();
 		order.selectFirstPromoItemList();
@@ -277,7 +277,7 @@ public class FCSM_Refactor extends BaseTest {
 		payment.payWithExactCash();
 		navigate.navigateToOrderTakingFC();
 		// Custom amount discount
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
 		payment.addAmountOrPercentDiscount("Cash_Custom", "50");
@@ -292,7 +292,7 @@ public class FCSM_Refactor extends BaseTest {
 		// First order with 10% discount
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("FC");
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
 		payment.addAmountOrPercentDiscount("Percent_10");
@@ -300,7 +300,7 @@ public class FCSM_Refactor extends BaseTest {
 		payment.payWithExactCash();
 		navigate.navigateToOrderTakingFC();
 		// Second order with custom percent discount
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
 		payment.addAmountOrPercentDiscount("Percent_Custom", "50");
@@ -314,9 +314,9 @@ public class FCSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100266 GATRT-15342 FC - Order lunch/dinner items with and without customizations");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("FC");
-        order.selectProduct("Big Mac");
+        order.productSelection("Big Mac");
 		customization.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
-        order.selectProduct("Quarter Pounder with Cheese");
+        order.productSelection("Quarter Pounder with Cheese");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
 		payment.payWithCashAmount("1246");

@@ -3,6 +3,7 @@ package sesame_library.ScreenAction;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
+import helperMethods.interfaces.IScreenAction;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
@@ -26,13 +27,13 @@ import static org.testng.Assert.assertEquals;
  * This class provides common methods and utilities for interacting with various screens of the POS interface, such as extracting sales panel data, validating UI elements, and handling user interactions.
  * It serves as a foundation for more specific screen action classes that can extend its functionality for different markets or screen types.
  */
-public class ScreenActionBase {
+public class ScreenActionBase implements helperMethods.interfaces.IScreenAction {
     private static final Logger LOGGER = Logger.getLogger(ScreenActionBase.class);
     protected McdPage page;
     protected Properties prop;
     private final CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
-    ScreenActionBase screenAction;
+    IScreenAction screenAction;
     helperMethods.interfaces.INavigationAction navigate;
     private final POSActionsBase posActions;
 
@@ -1231,5 +1232,6 @@ public class ScreenActionBase {
     }
 
 }
+
 
 

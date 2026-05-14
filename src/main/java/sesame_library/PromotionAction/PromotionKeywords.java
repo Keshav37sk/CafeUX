@@ -1,5 +1,7 @@
 package sesame_library.PromotionAction;
 
+
+import helperMethods.interfaces.IPromotionAction;
 import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
@@ -18,7 +20,7 @@ public class PromotionKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected PromotionActionBase promotion;
+    protected IPromotionAction promotion;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -86,3 +88,4 @@ public class PromotionKeywords {
         LoggerHelper.pass("Test case BBI-T9621 - Validate Sales Panel When Promotion Is Removed Via Tender Screen passed successfully");
     }
 }
+

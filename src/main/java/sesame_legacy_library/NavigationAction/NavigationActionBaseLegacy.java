@@ -2,6 +2,8 @@ package sesame_legacy_library.NavigationAction;
 
 import actions.McdLocator;
 import actions.McdPage;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
@@ -39,13 +41,122 @@ public class NavigationActionBaseLegacy implements INavigationAction {
             case "FC" -> "pos.fcIP";
             case "OT" -> "pos.otIP";
             case "CS" -> "pos.csIP";
+            case "MFY1" -> "kvs1";
+            case "MFY2" -> "kvs2";
+            case "DTP" -> "DTP";
+            case "DTR" -> "DTR";
+            case "FCX" -> "kvs.fcxIP";
+            case "DLV" -> "pos.dlvIP";
+            case "DLVP" -> "DLVP";
+            case "DLVR" -> "DLVR";
+            case "ORB" -> "kvs.orbIP";
             default -> "";
         };
-        nodeName = node.toLowerCase();
+        nodeName = nodeKey;
         this.baseURL = prop.getProperty(nodeKey);
-        LoggerHelper.info("Navigating to " + node + " at " + baseURL);
-        page.navigate(baseURL);
+
+        // Resolve the correct page for this node; fall back to default page if not found
+        if (page == null) {
+            page = PlaywrightManager.getInstance().getPageForNode(node);
+        }
+        if (page == null) {
+            page = PlaywrightManager.getInstance().getPage();
+        }
+        if (page == null) {
+            throw new IllegalStateException("Playwright page is null for node: " + node + ". Ensure PlaywrightManager.startPlaywrightSession() was called.");
+        }
+
+        if (baseURL == null || baseURL.trim().isEmpty()) {
+            throw new IllegalStateException("No URL configured for node: " + node + " (property key: " + nodeKey + ")");
+        }
+
+        if (baseURL.toUpperCase().contains("FC") && page.getByLocator(prop.getProperty("pos.Change")).isVisible() || page.getByLocator(prop.getProperty("pos.cashierLoginInfo")).isVisible()
+        ) {
+            //timeOuts = 60 * 6 * 1000;
+            LoggerHelper.info("POS screen is already loaded, skipping navigation and login for node: " + node);
+        } else {
+            page.navigate(baseURL);
+        }
+        // POS nodes: wait for loader to disappear then log in
+        if (baseURL.toUpperCase().contains("POS")) {
+            Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
+            mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
+            loginUser(node);
+        }
+        // Non-POS nodes (KVS, ORB, etc.) just navigate — no login needed
+    }
+
+    public void loginUser(String nodeName) {
         commonUtils.waitForMilliseconds(2000);
+        McdLocator cashierLoginInfo = new McdLocator(page.getByLocator(prop.getProperty("pos.cashierLoginInfo")));
+
+        if (!ActionHelper.checkForElementVisibility(cashierLoginInfo, 3000)) {
+            LoggerHelper.info("Cashier Login Info is not visible.");
+            return;
+        }
+
+        String cashierLoginInfoText = ActionHelper.getText(cashierLoginInfo, "cashier Login Info");
+        if (cashierLoginInfoText == null || cashierLoginInfoText.trim().isEmpty()) {
+            LoggerHelper.info("Cashier Login Info text is blank. Continuing with login flow.");
+            gotoManagerMenu();
+            if (nodeName.toUpperCase().contains("FC") || nodeName.toUpperCase().contains("DLV")) {
+                loginCashier("", true);
+            } else {
+                String loginType = (nodeName.toUpperCase().contains("OT") ? "ot.loginType" : (nodeName.toUpperCase().contains("CS") ? "cs.loginType" : ""));
+                loginCashier(loginType, false);
+            }
+            return;
+        }
+        closeCashDrawer();
+        LoggerHelper.info("User has already logged in");
+    }
+
+    public void gotoManagerMenu() {
+        commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerButton"))), "Click on Manager Menu Button");
+        managerAuthentication("pos.managerIDMsg", "pos.managerPwdMsg");
+    }
+
+    @Override
+    public void managerAuthentication(String idMsg, String pwdMsg) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))), "User ID Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.returnID("enter"))), "User ID Enter");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))), "Password Numpad 3");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.returnID("enter"))), "Password Enter");
+        LoggerHelper.info("Clicked on 'Enter' button");
+    }
+
+    public void selectExactCash() {
+        commonUtils.waitForMilliseconds(2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))), "ExactCash Performed");
+        LoggerHelper.info("Clicked on Exact Cash button.");
+    }
+
+    public void loginCashier(String loginTypeProperty, boolean isFrontCounter) {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.cashierBtn"))), "Log In Cashier Button", 3000);
+        LoggerHelper.info("Clicked on 'Log In Cashier' button");
+        if (!isFrontCounter && loginTypeProperty.length() > 0) {
+            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("pos.registerPopUpMsg"))), "Register type selection popup not visible");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(loginTypeProperty))), "Register Type Selection");
+        } else {
+            LoggerHelper.info("Cashier Login Prompt Not Visible");
+        }
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))), "Numpad 3 Button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.returnID("enter"))), "Enter Button");
+        LoggerHelper.info("Clicked on 'Enter' button");
+        if (isFrontCounter || ("cs.loginType".equals(loginTypeProperty) && loginTypeProperty.length() > 0)) {
+            commonUtils.waitForMilliseconds(3000);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))), "Numpad Enter");
+            LoggerHelper.info("Clicked on 'Numpad Enter' button");
+        }
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.cashierConfirmYes"))), "Yes Button");
+        LoggerHelper.info("Clicked on 'Yes' button");
+        commonUtils.waitForMilliseconds(1000);
+        if (!isFrontCounter) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.backButton"))), "Back Button");
+            LoggerHelper.info("Clicked on 'Back' button");
+        }
     }
 
     @Override
@@ -72,146 +183,25 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         }
     }
 
-    @Override
-    public void selectLane(String laneInfo) {
-        LoggerHelper.info("Selecting lane: " + laneInfo);
-        // Legacy lane selection logic using legacy locators
-        String locator = laneInfo.equals("Lane 1") ? "sesameUX.lane1" : "sesameUX.lane2";
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(locator))), "Selected " + laneInfo);
-    }
-
-    @Override
-    public void validateSelectLaneStatusIsVisible(String laneInfo) {
-        LoggerHelper.info("Validating lane status visible for: " + laneInfo);
-        // Legacy validation
-    }
-
-    @Override
-    public void navigateToOrderRecall() {
-        LoggerHelper.info("Navigating to Order Recall (Legacy)");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Side Nav Menu");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallButton"))), "Order Recall");
-    }
-
-    @Override
-    public void navigateToOrderTakingFC() {
-        LoggerHelper.info("Navigating to Order Taking FC (Legacy)");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Side Nav Menu");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Order Taking");
-    }
-
-    @Override
-    public void navigateToOrderTakingDT() {
-        LoggerHelper.info("Navigating to Order Taking DT (Legacy)");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Side Nav Menu");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Order Taking");
-    }
-
-    @Override
-    public void navigateToPagePreferences() {
-        LoggerHelper.info("Navigating to Page Preferences (Legacy)");
-    }
-
-    @Override
-    public void navigateToOrderRecallAndValidateMessage(String expectedMessage) {
-        navigateToOrderRecall();
-        LoggerHelper.info("Validating message: " + expectedMessage);
-    }
-
-    @Override
-    public void navigateBackToOrderEditing() {
-        LoggerHelper.info("Navigating back to Order Editing (Legacy)");
-    }
-
-    @Override
-    public void validateLaneSelectionPopUp() {
-        LoggerHelper.info("Validating Lane Selection Pop Up (Legacy)");
-    }
-
-    @Override
-    public void selectLaneFromPopUpWindow(String laneNumber) {
-        LoggerHelper.info("Selecting lane from popup: " + laneNumber);
-    }
-
-    @Override
-    public void clickBackArrowButton() {
-        LoggerHelper.info("Clicking Back Arrow (Legacy)");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.backButton"))), "Back Arrow");
-    }
-
-    @Override
-    public void clickCloseLaneSelectionPopUpButton() {
-        LoggerHelper.info("Closing Lane Selection Pop Up (Legacy)");
-    }
-
-    @Override
-    public void pagePreferenceValidation() {
-        LoggerHelper.info("Page Preference Validation (Legacy)");
-    }
-
-    @Override
-    public void navigateToDTOrderTakingFromPagePreference() {
-        LoggerHelper.info("Navigate to DT Order Taking from Page Preference (Legacy)");
-    }
-
-    @Override
-    public void mainMenuBackButtonFunctionality() {
-        LoggerHelper.info("Main Menu Back Button (Legacy)");
-    }
-
-    @Override
-    public void managerAuthentication(String UserNameMessage, String passwordMessage, boolean withValidCredentials) {
-        String numpadButton = withValidCredentials
-                ? prop.getProperty("sesameUX.managerAuthNumpad3")
-                : prop.getProperty("sesameUX.managerAuthNumpad1");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(numpadButton)), "Numpad button");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Enter");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(numpadButton)), "Numpad button");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Enter");
-    }
-
-    @Override
-    public void managerAuthentication(String idMsg, String pwdMsg) {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Numpad 3");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Enter");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthNumpad3"))), "Numpad 3");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerAuthEnterBtn"))), "Enter");
-    }
-
-    @Override
-    public void callManagerAuthentication(String functionality) {
-        switch (functionality) {
-            case "basicAuthentication":
-                managerAuthentication("Please enter Manager Number to authorize this operation.",
-                        "Please enter Manager Password to authorize this operation.", true);
-                break;
-            case "authenticationHALOHILO":
-                commonUtils.waitForMilliseconds(1000);
-                managerAuthentication("", "Please enter Manager Password to authorize this operation.", true);
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid functionality: " + functionality);
+    public void skimPopup() {
+        String popupMsgLocator = prop.getProperty("pos.popUpMsg");
+        String skimOkLocator = prop.getProperty("pos.skimPopup");
+        if (popupMsgLocator == null || popupMsgLocator.trim().isEmpty() || skimOkLocator == null || skimOkLocator.trim().isEmpty()) {
+            LoggerHelper.info("Skim popup locators are not configured. Skipping skim popup handling.");
+            return;
         }
-    }
-
-    @Override
-    public void enterNumberOnNumPad(String number) {
-        for (int i = 0; i < number.length(); i++) {
-            char digit = number.charAt(i);
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(
-                    commonUtils.replaceParamValues("sesameUX.numPadButtons", String.valueOf(digit)))), "Numpad " + digit);
+        McdLocator skimOkButton = new McdLocator(page.getByLocator(skimOkLocator));
+        boolean skimVisible = ActionHelper.checkForElementVisibility(skimOkButton, 3000);
+        if (!skimVisible) {
+            LoggerHelper.info("Skim popup is not visible. Continuing test flow.");
+            return;
         }
+        String skimPopupText = ActionHelper.getText(new McdLocator(page.getByLocator(popupMsgLocator)), "Skim Popup");
+        LoggerHelper.info("Skim popup displayed : " + skimPopupText);
+        ActionHelper.waitAndClickOptionsTimeout(skimOkButton, "Skim OK Popup", 3000);
+        LoggerHelper.info("Clicked on Skim Ok Popup");
+
     }
 
-    @Override
-    public void validateHILO(String msg) {
-        managerAuthentication("", "");
-        LoggerHelper.info("HILO validated (Legacy)");
-    }
 
-    @Override
-    public void validateHALO(String msg) {
-        managerAuthentication("", "");
-        LoggerHelper.info("HALO validated (Legacy)");
-    }
 }
