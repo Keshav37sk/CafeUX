@@ -72,7 +72,7 @@ public class CustomizationKeywords {
     */
     public void validateOrderSandwichForDTOTFlow() {
         LoggerHelper.info("Starting test case: BBI-T9447 - Validate Order Sandwich for DT OT Flow");
-        order.selectProduct(prop.getProperty("data.QuarterPounder"));
+        order.selectProduct(prop.getProperty("data.quarterPounder"));
         customization.validateQuantityStepperDisplayed();
         customization.validateCustomizationPanel("No", false, true, true, true);
         customization.validateCustomizationPanel("Light", false, true, true, true);
