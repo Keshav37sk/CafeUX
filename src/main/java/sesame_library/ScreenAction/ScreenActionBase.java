@@ -1200,6 +1200,12 @@ public class ScreenActionBase {
                 "RMH Donation pop-up is displayed", true, 0);
     }
 
+    public void validateRMHRoundUp() {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhRoundUp"))),
+                "RMH Round up is displayed in RMH Donation in Edit Order Section", true, 0);
+    }
+
     public void validateOrderCompletedMessage() {
         ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCompletedMsg"))), "Validate Order # Completed message should be displayed", 5000);
     }

@@ -4,7 +4,9 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
+import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
 
@@ -22,6 +24,7 @@ public class CustomizationKeywords {
     protected CommonUtils commonUtils;
     protected CustomizationActionBase customization;
     protected ScreenActionBase screen;
+    protected IOrderAction order;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -37,6 +40,7 @@ public class CustomizationKeywords {
         this.commonUtils = new CommonUtils(prop);
         customization = CustomizationActionFactory.getInstance(prop, market);
         screen = ScreenActionFactory.getInstance(prop, market);
+        order = OrderActionFactory.getInstance(prop, market);
     }
 
     /**
@@ -51,6 +55,31 @@ public class CustomizationKeywords {
         customization.validateCustomizationPanel("Add", false, true, true, true);
         customization.validatedRemoveItemButtonIsEnabled();
         LoggerHelper.pass("Test case BBI-T9615 - Validate Customization options on screen for Sandwich passed successfully");
+    }
+
+    /**
+    * * - **[BBI-T9447](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9447)**
+    * *
+    * UX POS - Order Sandwich for DT OT Flow
+    * Validates the complete sandwich ordering flow for Drive-Thru (DT) Order Taker (OT) mode.
+    * This test ensures that when a sandwich is selected from the menu category, the customization screen
+    * All required elements and the item appears correctly on the sales panel.
+    *  The customize screen should have the following buttons on screen:
+    *    - Quantity Stepper with "+" and "-" button
+    *    - No, Light, Only, Add & Sub buttons (customization tabs)
+    *    - Plain, Ask Me & Well Done buttons (customization comments)
+    *    - Remove Meal button
+    */
+    public void validateOrderSandwichForDTOTFlow() {
+        LoggerHelper.info("Starting test case: BBI-T9447 - Validate Order Sandwich for DT OT Flow");
+        order.selectProduct(prop.getProperty("data.bigMac"));
+        customization.validateQuantityStepperDisplayed();
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("Light", false, true, true, true);
+        customization.validateCustomizationPanel("Only", false, true, true, true);
+        customization.validateCustomizationPanel("Add", false, true, true, true);
+        customization.validateCustomizationPanel("Sub", false, true, true, true);
+        LoggerHelper.pass("Test case BBI-T9447 - Validate Order Sandwich for DT OT Flow passed successfully");
     }
 
 }

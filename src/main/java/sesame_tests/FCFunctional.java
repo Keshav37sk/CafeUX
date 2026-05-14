@@ -4,10 +4,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
 import mcd.mobile.config.ExecutionParameters;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.Test;
+import org.testng.annotations.*;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
@@ -19,8 +16,10 @@ public class FCFunctional {
     String market = "US";
 
     @BeforeSuite(alwaysRun = true)
-    public void setupEnv() {
+    @Parameters({ "market" })
+    public void setupEnv(@Optional("US") String market) {
         try {
+            LoggerHelper.info("Setting up environment for market"+market);
             prop = PropertiesFactory.loadProperties(market);
             playwrightManager = PlaywrightManager.getInstance();
             playwrightManager.startPlaywrightSession(market);  // Pass market parameter

@@ -5,6 +5,7 @@ import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
 import org.testng.annotations.*;
+import org.testng.SkipException;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSKeywords;
 import sesame_library.NavigationAction.NavigationKeywords;
@@ -32,6 +33,9 @@ public abstract class BaseTestController {
      */
     protected abstract String getMarket();
 
+    // XML parameter marker used to decide whether to fall back to getMarket().
+    private static final String DEFAULT_MARKET_PLACEHOLDER = "__DEFAULT_MARKET__";
+
     // BBI Controllers
     protected NavigationKeywords NAVIGATE;
     protected OrderKeywords ORDER;
@@ -53,10 +57,19 @@ public abstract class BaseTestController {
      * - Creates extent report
      */
     @BeforeSuite(alwaysRun = true)
-    public void setupEnv() {
+    @Parameters({"market"})
+    public void setupEnv(@Optional(DEFAULT_MARKET_PLACEHOLDER) String marketParam) {
         try {
-            market = getMarket();
-            prop = PropertiesFactory.loadProperties(market);
+            // Priority: XML parameter -> subclass market -> US
+            if (marketParam != null && !DEFAULT_MARKET_PLACEHOLDER.equals(marketParam) && !marketParam.trim().isEmpty()) {
+                market = marketParam;
+            } else {
+                market = getMarket();
+            }
+            if (market == null || market.trim().isEmpty()) {
+                market = "US";
+            }
+             prop = PropertiesFactory.loadProperties(market);
             LoggerHelper.info("Loaded properties for market: " + market + " with fallback to global.properties");
 
             // Initialize Playwright with market parameter to determine Legacy vs SesameUX mode
@@ -154,5 +167,19 @@ public abstract class BaseTestController {
      */
     protected String getCleanupMode() {
         return "OT";
+    }
+
+    /**
+     * Skip current test when active market is not PostMVP.
+     * Can be used by any subclass test that is valid only in PostMVP.
+     *
+     * @param testName test identifier shown in skip message
+     */
+    protected void runOnlyForPostMvp(String testName) {
+        String activeMarket = market == null ? "" : market;
+        if (!activeMarket.toLowerCase().contains("postmvp")) {
+            throw new SkipException("Skipping " + testName
+                    + " because active market is not PostMVP. Active market: " + activeMarket);
+        }
     }
 }

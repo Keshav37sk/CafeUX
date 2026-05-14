@@ -41,24 +41,30 @@ public class PaymentKeywords {
         screen = ScreenActionFactory.getInstance(prop, market);
     }
 
-
     /**
      * * - **[BBI-T9033](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9033)**
-     * * - **[BBI-T9055](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9055)**
-     * <p>
-     * Validates the selection of the "Confirm Order" button on the payment screen and ensures that the order details are correctly reflected on the sales panel.
-     * This test case ensures that when the "Confirm Order" button is selected, the order details, including the items ordered, subtotal, tax, total, and any applicable options (such as "RMH Round Up"),
-     * are accurately displayed on the sales panel
-     * and that the "Submit Order" button is available for the user to finalize the order.
-     */
-    public void validateConfirmAndSubmitOrder() {
-        LoggerHelper.info("Starting test case: BBI-T9033 - Validate Confirm and Submit Order");
-        payment.confirmAndSubmitOrder(true);
-        screen.validateSubmitOrderStatusOnPopup();
-        LoggerHelper.pass("Test case BBI-T9033 - Validate Confirm and Submit Order passed successfully");
+      Validates the selection of the "Confirm Order" button on the payment screen and ensures that the order details are correctly reflected on the sales panel.
+    **/
+     public void validateConfirmOrder() {
+         LoggerHelper.info("Starting test case: BBI-T9033 - Validate Confirm Order");
+         payment.clickOnConfirmOrder();
+         LoggerHelper.pass("Test case BBI-T9033 - Validate Confirm Order passed successfully");
+
     }
 
-    /**
+     /**[BBI-T9055](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9055)**
+         Validates the selection of the "Submit Order" button on the payment screen and ensures that the order is successfully submitted with or without the "RMH Round Up" option.
+      * */
+     public void validateSubmitOrder(boolean enableRMHC) {
+         LoggerHelper.info("Starting test case: BBI-T9055 - Validate Submit Order");
+         payment.clickOnRMHCRoundUp(enableRMHC);
+         payment.clickAndValidateSubmitOrder();
+         LoggerHelper.pass("Test case BBI-T9055 - Validate Submit Order passed successfully");
+
+     }
+
+
+     /**
      * - **[BBI-T9000](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9000)**
      * Validates the selection of the "Take Out" button on the order screen.
      * This test case ensures that when the "Take Out" button is selected, the appropriate fulfillment channel is chosen
@@ -107,4 +113,38 @@ public class PaymentKeywords {
         LoggerHelper.pass("Test case BBI-T9015 - Validate and Tender with Exact Cash passed successfully");
     }
 
+    /**
+     * *
+     * * - **[BBI-T9421](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9421)**
+     * UX POS - Validate RMH Round Up When Editing an Order
+     * Validates that the RMH (Ronald McDonald House) Round Up donation value on sales panel
+     */
+    public void validateRMHCDonationOnSalesPanel(){
+        LoggerHelper.info("Starting test case: BBI-T9421 - Validate RMHC Donation on Sales Panel");
+        payment.validateRMHCDonationOnSalesPanel();
+        LoggerHelper.pass("Test case BBI-T9421 - Validate RMHC Donation on Sales Panel passed successfully");
+    }
+
+    /**
+     * Validates the "Continue to Payment" functionality on the Curbside (CS) order screen.
+     * This method ensures that when the "Continue to Payment" option is selected on a curbside order,
+     * the user is properly directed to the payment screen with the appropriate payment options displayed.
+     */
+    public void continueToPaymentOnCS(){
+        LoggerHelper.info("Starting Continue to Payment on Curbside (CS)");
+        payment.continueToPaymentCS();
+        LoggerHelper.pass("Continue to Payment on Curbside (CS) completed successfully");
+    }
+
+    /**
+     * **[BBI-T9042](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9042)
+     * UX POS - Validate Modify/Edit Button
+     * the order modification options through the vertical 3-dots menu and successfully navigate to edit mode.
+     */
+    public void validateClickOnEditOrderOnTenderMenuScreen(){
+        LoggerHelper.info("Starting test case: BBI-T9042 - Validate Click on Edit Order on Tender Menu Screen");
+        screen.clickOrderHeaderMenuButton();
+        screen.clickEditOrderButton();
+        LoggerHelper.pass("Test case BBI-T9042 - Validate Click on Edit Order on Tender Menu Screen passed successfully");
+    }
 }
