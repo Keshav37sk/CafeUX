@@ -29,7 +29,7 @@ public class DTCashlessTestcases extends BaseTest {
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
-        payment.validateCardPaymentPopupApproved("Approved");
+        payment.validateCardPaymentPopupApproved("Approved","CS",false);
     }
 
     @Test(groups = {"Cashless", "Smoke"})
@@ -42,7 +42,7 @@ public class DTCashlessTestcases extends BaseTest {
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
         payment.clickOnNoTax();
-        payment.validateCardPaymentPopupApproved("Approved");
+        payment.validateCardPaymentPopupApproved("Approved","CS",false);
 
     }
 
@@ -55,7 +55,7 @@ public class DTCashlessTestcases extends BaseTest {
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
-        payment.validateCardPaymentPopupApproved("Approved");
+        payment.validateCardPaymentPopupApproved("Approved", "CS",false);
 
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
