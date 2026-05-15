@@ -79,4 +79,14 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
         SCREEN.validateCustomerReceipt(); // BBI-T8982
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107603_GATRT_17066_Validate_LoadingMessageForPaymentInProgressFC() {
+        LoggerHelper.setTestName("CTR-T107603- [SES-29454]-FC_Validates loading message for Payment in progress");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich();//BBI-T8988
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false);//BBI-T9001
+        PAYMENT.validatesLoadingMessagesForPaymentInProgressAfterClickingOnExactCash();//BBI-T9015
+    }
 }

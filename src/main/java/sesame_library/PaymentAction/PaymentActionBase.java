@@ -106,6 +106,26 @@ public class PaymentActionBase {
         navigate.closeCashDrawer();
     }
 
+    public void validateAlertsAfterExactCash(){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+        validateAlertMessagesAfterClickingOnExactCash();
+        commonUtils.waitForMilliseconds(2000);
+        navigate.closeCashDrawer();
+    }
+
+    public void validateAlertMessagesAfterClickingOnExactCash(){
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentLoadingAlertMessage"))), "Confirm payment Loading Alert is Visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noChangeDueAlertMessage"))), "Confirm No Change Message on Popup is Visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPaymentAndCloseDrawerMessage"))), "Confirm  Payment and Close Drawer message is visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashDrawerOpenAlertMessage"))), "Confirm Cash Drawer is Open Alert is visible", false,
+                0);
+
+    }
+
     public void validateRMHCRoundUpOption() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC is pressed", false,
                 0);
