@@ -91,7 +91,7 @@ public class FCCashlessTestcases extends BaseTest {
     }
 
     @Test(groups = {"Cashless", "Smoke"})
-    public void CTR_T87502_GATRT_17699_Validate_Partial_Payment_Though_Gift_Card_Eat_In() {
+    public void CTR_T87502_GATRT_17699_Validate_Partial_Payment_Through_Gift_Card_Eat_In() {
         LoggerHelper.setTestName("CTR-T87502 - GATRT-17699 : [SES-24367][AC#1,AC#2,Ac#3][FC Gift Card] Validate partial payment flow through gift card -Eat IN");
         navigate.launchURL("FC");
         payment.selectTakeout();
