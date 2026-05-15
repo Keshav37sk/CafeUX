@@ -84,7 +84,11 @@ public class FOERequestHelper {
      * Sends a cashless swipe response with only Approved or Decline as valid values.
      * @param message Approved or Decline (case-insensitive).
      */
-    public static void sendCashlessSwipe(String message) {
+    public static void sendCashlessSwipe(String message,String nodeName) {
+        if ("FC".equalsIgnoreCase(nodeName)) {
+            CASHLESS_SWIPE_URL = "http://localhost:8801/cashless/swipe";
+        }
+
         if (message == null) {
             LoggerHelper.error("Message cannot be null. Use Approved or Decline.");
             return;

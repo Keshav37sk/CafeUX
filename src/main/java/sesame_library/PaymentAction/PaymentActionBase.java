@@ -16,6 +16,10 @@ import sesame_library.POSActionsFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import posOperations.SalesPanelInfo;
 import sesame_library.ScreenAction.ScreenActionFactory;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import org.json.JSONObject;
+import posOperations.PosConstants;
 
 
 import java.math.BigDecimal;
@@ -1409,28 +1413,28 @@ public class PaymentActionBase {
     }
 
 
-    public void validateCardPaymentPopupApproved(String message) {
+    public void validateCardPaymentPopupApproved(String message, String nodeName, boolean isCheckGiftCard) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
                 "Clicked on Credit/Debit/Gift Card button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
                 "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
 
-        FOERequestHelper.sendCashlessSwipe(message);
+        FOERequestHelper.sendCashlessSwipe(message , nodeName);
         LoggerHelper.info("Sent cashless swipe with message: " + message);
-        handleGiftCardPopups();
+        handleGiftCardPopups(isCheckGiftCard);
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompletePopup"))),
                 "Payment modal popup is visible ", true, 50000);
         navigate.closeCashDrawer();
     }
 
-    public void validateCardPaymentPopupDecline(String message) {
+    public void validateCardPaymentPopupDecline(String message, String nodeName) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
                 "Clicked on Credit/Debit/Gift Card button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
                 "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
 
-        FOERequestHelper.sendCashlessSwipe(message);
+        FOERequestHelper.sendCashlessSwipe(message,nodeName);
         LoggerHelper.info("Sent cashless swipe with message: " + message);
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentModalPopup"))),
@@ -1575,20 +1579,74 @@ public class PaymentActionBase {
                 "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
     }
 
-    public void handleGiftCardPopups() {
-        commonUtils.waitForMilliseconds(3000);
-        if (page.getByLocator(prop.getProperty("sesameUx.giftCardsActivatePopupMsg")).isVisible()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on gift card pop up ok button");
-        }
+    public void handleGiftCardPopups(boolean isCheckGiftCard) {
+       if(isCheckGiftCard){
+           commonUtils.waitForMilliseconds(3000);
+           if (page.getByLocator(prop.getProperty("sesameUx.giftCardsActivatePopupMsg")).isVisible()) {
+               ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on gift card pop up ok button");
+           }
 
-        commonUtils.waitForMilliseconds(3000);
-        if (page.getByLocator(prop.getProperty("sesameUx.giftCardActivatePopupMsg")).isVisible()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on gift card pop up ok button");
-        }
+           commonUtils.waitForMilliseconds(3000);
+           if (page.getByLocator(prop.getProperty("sesameUx.giftCardActivatePopupMsg")).isVisible()) {
+               ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on gift card pop up ok button");
+           }
+       }
     }
 
     public void giftCardApprove(String nodeName) {
         FOERequestHelper.sendGiftCardApprovedRequest(nodeName);
+    }
+
+    private PosConstants getPosConstantsForNode(String nodeName) {
+        String normalizedNodeName = nodeName == null ? "" : nodeName.toLowerCase();
+        if (normalizedNodeName.contains("fc")) {
+            return new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
+        } else if (normalizedNodeName.contains("ot")) {
+            return new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+        } else if (normalizedNodeName.contains("cs")) {
+            return new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+        } else if (normalizedNodeName.contains("dlv")) {
+            return new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+        }
+        throw new IllegalArgumentException("Unsupported node name: " + nodeName);
+    }
+
+    public String getCashDrawerState() {
+
+        // Get node name (fc, ot, cs)
+        String nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator").toLowerCase();
+
+        PosConstants constants = getPosConstantsForNode(nodeName);
+
+        Response drawerStateResponse = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .get(constants.getCashdrawerStatusUrl());
+
+        JSONObject json = new JSONObject(drawerStateResponse.getBody().print());
+        return json.getString("state");   // returns "opened" or "closed"
+
+    }
+
+    public void validatePartialPaymentBehavior() {
+
+        String drawerState = getCashDrawerState();
+        LoggerHelper.info("Drawer State after partial payment: " + drawerState);
+
+
+        ActionHelper.booleanAssertEquals(!"opened".equalsIgnoreCase(drawerState), "Close drawer popup should not appear after partial payment"
+        );
+
+        McdLocator orderCompletedPopup = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")));
+
+        if (orderCompletedPopup.isVisible()) {
+            LoggerHelper.error("Order Completed popup is visible — order got completed even after partial payment");
+        } else {
+            LoggerHelper.info("Order Completed popup is NOT visible — order did NOT complete after partial payment");
+        }
+        ActionHelper.booleanAssertEquals(
+                !orderCompletedPopup.isVisible(),
+                "Validate Order should not get completed as only partial payment is done"
+        );
     }
 
     public void validateRMHCQuantityStepperNotVisible() {
