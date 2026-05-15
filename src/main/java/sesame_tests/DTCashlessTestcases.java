@@ -67,4 +67,16 @@ public class DTCashlessTestcases extends BaseTest {
         payment.giftCardApprove("CS");
         screen.validateOrderCompletedMessage();
     }
+
+    @Test(groups = {"Cashless"})
+    public void CTR_T86943_GATRT_17704_CashlessPaymentScenario1() {
+        LoggerHelper.setTestName("CTR-T86943 GATRT-17704 M2.5 Cashless payment - Scenario 1");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectBigMacMealWithQuantity(20);
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.validateCardPaymentPopupApproved("Approved", "CS",false);
+    }
 }

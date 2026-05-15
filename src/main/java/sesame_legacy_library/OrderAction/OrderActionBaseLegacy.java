@@ -328,5 +328,8 @@ public class OrderActionBaseLegacy implements IOrderAction {
 
     @Override
     public void validatePromoItemWithZeroPricePopup() { /* Legacy stub */ }
+
+    @Override
+    public void selectBigMacMealWithQuantity(int quantity){}
 }
 

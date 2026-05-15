@@ -191,5 +191,7 @@ public interface IOrderAction {
    default void selectHappyMealDrinks(String drinkName, String drinkType){
 
    }
+
+    void selectBigMacMealWithQuantity(int quantity);
 }
 
