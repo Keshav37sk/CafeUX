@@ -26,7 +26,7 @@ public class DTSM_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T100222 GATRT-15333 DT - Place Order with OT/CS");
       navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.productSelection("Big Mac");
+        order.selectProduct("Big Mac");
         payment.confirmAndSubmitOrder(false);
       navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -38,7 +38,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100442 GATRT-15357 DT - Modify/change order After Total");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -55,7 +55,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100508 GATRT-15369 Ordering and RMHC RoundUP");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -69,7 +69,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100445 GATRT-15358 DT - Make/Change Meal");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		order.clickMakeAMeal();
 		order.selectCoke();
 		payment.confirmAndSubmitOrder(false);
@@ -101,7 +101,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100272 GATRT-15345 DT - Voiding");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		order.selectProduct("Coke", "Drinks", "Lunch", "1");
 		order.clickRemoveItemButton();
 		payment.confirmAndSubmitOrder(false);
@@ -118,7 +118,7 @@ public class DTSM_Refactor extends BaseTest {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
         navigate.selectLane("Lane 1");
 		screen.selectMultiOrder();
@@ -135,8 +135,8 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100475 GATRT-15364 NoTax OrderAction");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -151,7 +151,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100280 GATRT-15348 DT - Recall on DT Order from Register 13 (Image Recall/Recall)");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -195,7 +195,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100490 GATRT-15368 Remove Item and Atleast 1 Item Message Validation");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
        order.clickRemoveItemAndValidateMessage();
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
@@ -231,7 +231,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100483 GATRT-15469 Coupon Validation - DT");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -268,7 +268,7 @@ public class DTSM_Refactor extends BaseTest {
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
       navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -281,7 +281,7 @@ public class DTSM_Refactor extends BaseTest {
 
 		// Second order with custom percent discount
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -298,7 +298,7 @@ public class DTSM_Refactor extends BaseTest {
 		// First order with 10% discount
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");;
 		//page.navigateToOrderRecall();
@@ -311,7 +311,7 @@ public class DTSM_Refactor extends BaseTest {
 
 		// Second order with custom percent discount
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");;
 		//page.navigateToOrderRecall();
@@ -327,7 +327,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100468 GATRT-15362 DT - Order lunch/dinner items with and without customizations");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.productSelection("Big Mac");
+		order.selectProduct("Big Mac");
 		customization.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
 		order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
 		payment.confirmAndSubmitOrder(true);
