@@ -93,6 +93,7 @@ public class CustomizationKeywords {
         LoggerHelper.info("Starting Test Case: BBI-T9446 - Validate Quantity Stepper after Increasing Quantity");
         customization.validateQuantityStepperDisplayed();
         customization.clickQuantityStepper(prop.getProperty("data.quarterPounder"), prop.getProperty("data.stepperTypeIncrement"), prop.getProperty("data.expectedQuantity"));
+        customization.validateProductCountUpdated(prop.getProperty("data.quarterPounder"), prop.getProperty("data.expectedQuantity"));
         LoggerHelper.pass("Test Case BBI-T9446 - Validate Quantity Stepper after Increasing Quantity: PASSED ");
     }
 

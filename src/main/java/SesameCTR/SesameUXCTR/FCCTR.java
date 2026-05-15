@@ -92,7 +92,7 @@ public class FCCTR extends BaseTestController {
     }
 
     @Test(groups = {"functional"})
-    public void CTR_T107614_GATRT_17080_Validate_Productremainsselectedevenafterincreasingquantityandcustomization() {
+    public void CTR_T107614_GATRT_17080_Validate_ProductRemainSelectedEvenAfterIncreasingQuantityAndCustomization() {
         LoggerHelper.setTestName("CTR-T107614 GATRT_17080 [SES-30890]-FC_Validate Product remains selected even after increasing quantity and customization");
         NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
         ORDER.orderAnySingleSandwich(); // BBI-T8988

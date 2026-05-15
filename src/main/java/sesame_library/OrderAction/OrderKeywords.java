@@ -9,11 +9,8 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.IOrderAction;
-import org.testng.log4testng.Logger;
 import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationKeywords;
-import sesame_library.ScreenAction.ScreenActionBase;
-import sesame_library.ScreenAction.ScreenActionFactory;
 import sesame_library.ScreenAction.ScreenKeywords;
 
 /**
@@ -35,7 +32,6 @@ public class OrderKeywords {
     protected CustomizationKeywords customizationOrchestrator;
     protected ScreenKeywords screenOrchestrator;
     protected CustomizationActionBase customization;
-	protected ScreenActionBase screen;
 
 	/**
 	 * Constructor to initialize the orchestrator with necessary properties and
@@ -58,8 +54,6 @@ public class OrderKeywords {
         screenOrchestrator = new ScreenKeywords(prop, market);
         customizationOrchestrator = new CustomizationKeywords(prop, market);
         customization = new CustomizationActionBase(prop, market);
-//		screen = new ScreenKeywords(prop, market);
-
     }
 
 	/**
@@ -205,4 +199,5 @@ public class OrderKeywords {
 		order.selectProduct(prop.getProperty("data.cheeseBurger"));
 		LoggerHelper.pass("Select Sandwich cheeseBurger passed successfully");
 	}
+
 }
