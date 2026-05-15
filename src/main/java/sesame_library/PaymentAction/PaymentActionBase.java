@@ -99,15 +99,35 @@ public class PaymentActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id");
     }
 
+    public void clickOnExactCashButton(){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+    }
+
     /**
      * Selects the "Exact Cash" payment option during the payment process.
      * Validates that the total amount is zeroed out after selecting the exact cash option.
      */
-
     public void payWithExactCash() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+        clickOnExactCashButton();
         commonUtils.waitForMilliseconds(2000);
         navigate.closeCashDrawer();
+    }
+
+    public void validateAlertsAfterExactCash(){
+        validateAlertMessagesAfterClickingOnExactCash();
+        navigate.closeCashDrawer();
+    }
+
+    public void validateAlertMessagesAfterClickingOnExactCash(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentLoadingAlertMessage"))), "Confirm payment Loading Alert is Visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noChangeDueAlertMessage"))), "Confirm No Change Message on Popup is Visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPaymentAndCloseDrawerMessage"))), "Confirm  Payment and Close Drawer message is visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashDrawerOpenAlertMessage"))), "Confirm Cash Drawer is Open Alert is visible", false,
+                0);
+
     }
 
     public void validateRMHCRoundUpOption() {
@@ -1379,7 +1399,7 @@ public class PaymentActionBase {
                     0);
         }
 
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+        clickOnExactCashButton();
         navigate.closeCashDrawer();
 //		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
     }
