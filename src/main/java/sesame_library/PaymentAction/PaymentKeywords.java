@@ -114,6 +114,18 @@ public class PaymentKeywords {
     }
 
     /**
+     *      **[BBI-T9401](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9401)**
+     *      * Validates the loading message displayed during the payment process when a payment is in progress.
+     *      * This test case ensures that when a payment is being processed, an appropriate loading message is displayed to the user, indicating that the payment is in progress and that they should wait
+     */
+    public void validatesLoadingMessagesForPaymentInProgressAfterClickingOnExactCash(){
+        LoggerHelper.info("Starting test case: BBI-T9401 -  Validates loading message for Payment in progress");
+        payment.clickOnExactCashButton();
+        payment.validateAlertsAfterExactCash();
+        LoggerHelper.pass("Test case BBI-T9401 -  Validates loading message for Payment in progress passed successfully");
+    }
+
+    /**
      * *
      * * - **[BBI-T9421](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9421)**
      * UX POS - Validate RMH Round Up When Editing an Order

@@ -1538,7 +1538,21 @@ public class OrderActionBase implements IOrderAction {
                 "Choice option required alert is displayed", true, 0);
     }
 
+    public void selectBigMacMealWithQuantity(int quantity) {
+        LoggerHelper.info("Setting quantity to: " + quantity);
+        productQuantity(String.valueOf(quantity));
 
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMacMeal"))), "Clicked on Big Mac Meal");
+        navigate.callManagerAuthentication("authenticationHALOHILO");
+        navigate.callManagerAuthentication("authenticationHALOHILO");
+
+        for (int i = 1; i <= quantity; i++) {
+            LoggerHelper.info("Selecting Big Mac Meal count: " + i);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink for meal count: " + i);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Selected Coke for meal count: " + i);
+        }
+        LoggerHelper.info("Successfully selected " + quantity + " Big Mac Meals.");
+    }
 }
 
 

@@ -79,6 +79,17 @@ public class FCCashlessTestcases extends BaseTest {
         screen.validateOrderCompletedMessage();
     }
 
+    @Test(groups = {"Cashless"})
+    public void CTR_T86943_GATRT_17704_CashlessPaymentScenario1() {
+        LoggerHelper.setTestName("CTR-T86943 GATRT-17704 M2.5 Cashless payment - Scenario 1");
+        navigate.launchURL("FC");
+        payment.selectTakeout();
+        order.selectBigMacMealWithQuantity(20);
+        payment.selectContinueToPaymentFC(false);
+        payment.validateCardPaymentPopupApproved("Approved", "FC",false);
+        navigate.navigateToOrderTakingFC();
+    }
+
     @Test(groups = {"Cashless", "Smoke"})
     public void CTR_T87502_GATRT_17699_Validate_Partial_Payment_Though_Gift_Card_Eat_In() {
         LoggerHelper.setTestName("CTR-T87502 - GATRT-17699 : [SES-24367][AC#1,AC#2,Ac#3][FC Gift Card] Validate partial payment flow through gift card -Eat IN");
