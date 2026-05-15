@@ -1,13 +1,11 @@
-package SesameUXCTR;
+package SesameCTR;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.*;
+import org.testng.SkipException;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSKeywords;
 import sesame_library.NavigationAction.NavigationKeywords;
@@ -28,7 +26,15 @@ import java.util.Properties;
  */
 public abstract class BaseTestController {
     protected Properties prop = new Properties();
-    protected String market = "US";
+    protected String market;
+
+    /**
+     * Get market for this test controller. Override in subclasses.
+     */
+    protected abstract String getMarket();
+
+    // XML parameter marker used to decide whether to fall back to getMarket().
+    private static final String DEFAULT_MARKET_PLACEHOLDER = "__DEFAULT_MARKET__";
 
     // BBI Controllers
     protected NavigationKeywords NAVIGATE;
@@ -39,9 +45,9 @@ public abstract class BaseTestController {
     protected PromotionKeywords PROMOTION;
     protected ScreenKeywords SCREEN;
     // Extract commonly used properties for test methods
-    String nodeOT ;
-    String nodeCS;
-    String nodeFC ;
+    protected String nodeOT ;
+    protected String nodeCS;
+    protected String nodeFC ;
 
     /**
      * Setup environment before test suite execution
@@ -51,13 +57,26 @@ public abstract class BaseTestController {
      * - Creates extent report
      */
     @BeforeSuite(alwaysRun = true)
-    public void setupEnv() {
+    @Parameters({"market"})
+    public void setupEnv(@Optional(DEFAULT_MARKET_PLACEHOLDER) String marketParam) {
         try {
-            prop = PropertiesFactory.loadProperties(market);
+            // Priority: XML parameter -> subclass market -> US
+            if (marketParam != null && !DEFAULT_MARKET_PLACEHOLDER.equals(marketParam) && !marketParam.trim().isEmpty()) {
+                market = marketParam;
+            } else {
+                market = getMarket();
+            }
+            if (market == null || market.trim().isEmpty()) {
+                market = "US";
+            }
+             prop = PropertiesFactory.loadProperties(market);
             LoggerHelper.info("Loaded properties for market: " + market + " with fallback to global.properties");
 
-            // Initialize Playwright
-            PlaywrightManager.getInstance().startPlaywrightSession();
+            // Initialize Playwright with market parameter to determine Legacy vs SesameUX mode
+            PlaywrightManager.getInstance().startPlaywrightSession(market);
+
+            // Create report early so extent is available even if later steps fail
+            LoggerHelper.createReport(getReportName(), getReportFileName());
 
             // Initialize BBI Controllers
             NAVIGATE = new NavigationKeywords(prop, market);
@@ -71,7 +90,6 @@ public abstract class BaseTestController {
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");
             page.closeCashDrawer("cs");
-            LoggerHelper.createReport(getReportName(), getReportFileName());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -84,6 +102,7 @@ public abstract class BaseTestController {
         nodeOT = prop.getProperty("data.nodeOT");
         nodeCS = prop.getProperty("data.nodeCS");
         nodeFC = prop.getProperty("data.nodeFC");
+        LoggerHelper.info("BaseTestController initialized for market: " + market);
         // lane1 assignment removed from base; should be set in test class if needed
         // Add more common test data here if needed
     }
@@ -148,5 +167,19 @@ public abstract class BaseTestController {
      */
     protected String getCleanupMode() {
         return "OT";
+    }
+
+    /**
+     * Skip current test when active market is not PostMVP.
+     * Can be used by any subclass test that is valid only in PostMVP.
+     *
+     * @param testName test identifier shown in skip message
+     */
+    protected void runOnlyForPostMvp(String testName) {
+        String activeMarket = market == null ? "" : market;
+        if (!activeMarket.toLowerCase().contains("postmvp")) {
+            throw new SkipException("Skipping " + testName
+                    + " because active market is not PostMVP. Active market: " + activeMarket);
+        }
     }
 }

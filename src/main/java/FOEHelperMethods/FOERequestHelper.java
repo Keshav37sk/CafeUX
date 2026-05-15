@@ -14,7 +14,7 @@ import org.apache.commons.text.StringEscapeUtils;
 import org.xml.sax.InputSource;
 
 public class FOERequestHelper {
-    private static final String CASHLESS_SWIPE_URL = "http://localhost:8814/cashless/swipe";
+    private static String CASHLESS_SWIPE_URL = "http://localhost:8814/cashless/swipe";
 
     /**
      * Sends a FOE request to the local server with the specified method and encoded data.
@@ -84,7 +84,11 @@ public class FOERequestHelper {
      * Sends a cashless swipe response with only Approved or Decline as valid values.
      * @param message Approved or Decline (case-insensitive).
      */
-    public static void sendCashlessSwipe(String message) {
+    public static void sendCashlessSwipe(String message,String nodeName) {
+        if ("FC".equalsIgnoreCase(nodeName)) {
+            CASHLESS_SWIPE_URL = "http://localhost:8801/cashless/swipe";
+        }
+
         if (message == null) {
             LoggerHelper.error("Message cannot be null. Use Approved or Decline.");
             return;
@@ -224,6 +228,53 @@ public class FOERequestHelper {
                 response.append(line).append("\n");
             }
             return response.toString().trim();
+        }
+    }
+
+    public static void sendGiftCardApprovedRequest(String nodeName) {
+        String requestBody = "{\"Message\" : \"Approved\",\n \"Cardtype\": \"giftcard\"}";
+        try {
+            if (nodeName.equals("FC")) {
+                CASHLESS_SWIPE_URL = "http://localhost:8801/cashless/swipe";
+            }
+
+            HttpURLConnection connection = (HttpURLConnection) new URL(CASHLESS_SWIPE_URL).openConnection();
+            connection.setRequestMethod("POST");
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+
+            try (OutputStream os = connection.getOutputStream()) {
+                os.write(requestBody.getBytes(StandardCharsets.UTF_8));
+            }
+
+            int responseCode = connection.getResponseCode();
+            String responseBody = readHttpResponse(connection, responseCode);
+            LoggerHelper.info("Giftcard swipe response code: " + responseCode);
+            LoggerHelper.info("Giftcard swipe response body: " + responseBody);
+
+            if (responseBody.toLowerCase().contains("no active transaction")) {
+                LoggerHelper.info("No active transaction yet. Retrying giftcard swipe once...");
+                Thread.sleep(500);
+
+                HttpURLConnection retryConnection = (HttpURLConnection) new URL(CASHLESS_SWIPE_URL).openConnection();
+                retryConnection.setRequestMethod("POST");
+                retryConnection.setRequestProperty("Content-Type", "application/json");
+                retryConnection.setDoOutput(true);
+
+                try (OutputStream os = retryConnection.getOutputStream()) {
+                    os.write(requestBody.getBytes(StandardCharsets.UTF_8));
+                }
+
+                int retryResponseCode = retryConnection.getResponseCode();
+                String retryResponseBody = readHttpResponse(retryConnection, retryResponseCode);
+                LoggerHelper.info("Giftcard swipe retry response code: " + retryResponseCode);
+                LoggerHelper.info("Giftcard swipe retry response body: " + retryResponseBody);
+            }
+        } catch (IOException e) {
+            LoggerHelper.error("Failed to send giftcard swipe request: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            LoggerHelper.error("Giftcard swipe wait interrupted: " + e.getMessage());
         }
     }
 }

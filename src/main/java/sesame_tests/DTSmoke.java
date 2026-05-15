@@ -5,6 +5,8 @@ import java.util.Properties;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import helperMethods.LoggerHelper;
@@ -19,11 +21,14 @@ public class DTSmoke {
 	String market = "US";
 
 	@BeforeSuite(groups = { "smoke" })
-	public void setupEnv() {
+	@Parameters({ "market" })
+	public void setupEnv(@Optional("US") String market) {
 		try {
+			LoggerHelper.info("Setting up environment for market"+market);
+			this.market = market;
 			prop = PropertiesFactory.loadProperties(market);
 			playwrightManager = PlaywrightManager.getInstance();
-			playwrightManager.startPlaywrightSession();
+			playwrightManager.startPlaywrightSession(market);  // Pass market parameter
 			LoggerHelper.createReport("DT Smoke Automation", "DT-Smoke-Auto");
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");
@@ -465,3 +470,4 @@ public class DTSmoke {
 		// page.navigateToOrderTakingDT();
 	}
 }
+

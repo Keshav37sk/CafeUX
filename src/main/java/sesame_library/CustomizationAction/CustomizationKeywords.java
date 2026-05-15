@@ -4,8 +4,11 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
+import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 import java.util.Properties;
 
@@ -21,6 +24,7 @@ public class CustomizationKeywords {
     protected CommonUtils commonUtils;
     protected CustomizationActionBase customization;
     protected ScreenActionBase screen;
+    protected IOrderAction order;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -34,8 +38,9 @@ public class CustomizationKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        customization = new CustomizationActionBase(prop, market);
-        screen = new ScreenActionBase(prop, market);
+        customization = CustomizationActionFactory.getInstance(prop, market);
+        screen = ScreenActionFactory.getInstance(prop, market);
+        order = OrderActionFactory.getInstance(prop, market);
     }
 
     /**
@@ -47,9 +52,73 @@ public class CustomizationKeywords {
         LoggerHelper.info("Starting test case: BBI-T9615 - Validate Customization options on screen for Sandwich");
         customization.validateQuantityStepperDisplayed();
         screen. validateMakeMealButtonApplicable(prop.getProperty("data.bigMac"), true);
-        customization.validateCustomizationPanel("Add", true, true, true, true);
+        customization.validateCustomizationPanel("Add", false, true, true, true);
         customization.validatedRemoveItemButtonIsEnabled();
         LoggerHelper.pass("Test case BBI-T9615 - Validate Customization options on screen for Sandwich passed successfully");
     }
 
+    /**
+    * * - **[BBI-T9447](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9447)**
+    * *
+    * UX POS - Order Sandwich for DT OT Flow
+    * Validates the complete sandwich ordering flow for Drive-Thru (DT) Order Taker (OT) mode.
+    * This test ensures that when a sandwich is selected from the menu category, the customization screen
+    * All required elements and the item appears correctly on the sales panel.
+    *  The customize screen should have the following buttons on screen:
+    *    - Quantity Stepper with "+" and "-" button
+    *    - No, Light, Only, Add & Sub buttons (customization tabs)
+    *    - Plain, Ask Me & Well Done buttons (customization comments)
+    *    - Remove Meal button
+    */
+    public void validateOrderSandwichForDTOTFlow() {
+        LoggerHelper.info("Starting test case: BBI-T9447 - Validate Order Sandwich for DT OT Flow");
+        order.selectProduct(prop.getProperty("data.quarterPounder"));
+        customization.validateQuantityStepperDisplayed();
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("Light", false, true, true, true);
+        customization.validateCustomizationPanel("Only", false, true, true, true);
+        customization.validateCustomizationPanel("Add", false, true, true, true);
+        customization.validateCustomizationPanel("Sub", false, true, true, true);
+        LoggerHelper.pass("Test case BBI-T9447 - Validate Order Sandwich for DT OT Flow passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9446](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9446)**
+     * Test Case Name: UX POS - Validate Quantity Stepper after Increasing Quantity
+     * Validates that the quantity stepper control functions correctly after increasing the product
+     * quantity. This test ensures that when a user increases the quantity using the increment (+) button,
+     * the updated quantity is accurately reflected on both the customization panel and the Sales Panel.
+     */
+    public void validateQuantityStepperForRMHRoundUp(){
+        LoggerHelper.info("Starting Test Case: BBI-T9446 - Validate Quantity Stepper after Increasing Quantity");
+        customization.validateQuantityStepperDisplayed();
+        customization.clickQuantityStepper(prop.getProperty("data.quarterPounder"), prop.getProperty("data.stepperTypeIncrement"), prop.getProperty("data.expectedQuantity"));
+        customization.validateProductCountUpdated(prop.getProperty("data.quarterPounder"), prop.getProperty("data.expectedQuantity"));
+        LoggerHelper.pass("Test Case BBI-T9446 - Validate Quantity Stepper after Increasing Quantity: PASSED ");
+    }
+
+    /**
+     * * - **[BBI-T9461](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9461)**
+     * Test Case Name: UX POS - Validate the Product Remains Selected Even After Increasing Quantity & Customization
+     * Validates that when a sandwich product is selected and its quantity is increased using the
+     * quantity stepper, and then customization options are applied, the product remains selected
+     * in the Sales Panel after quantity changes or customization modifications
+     * Increase the quantity of the Sandwich by clicking on (+) of quantity stepper
+     * Validate Sandwich remains selected on Sales Panel
+     * On Customization screen, click on "Light"
+     * Select a condiment (Mustard)
+     * Validate Selected Sandwich remains selected on Sales Panel
+     * Sandwich should be added in the order and it should be displayed with number of quantity on Sales panel
+     * Sandwich should remain selected on the Sales panel
+     * "Light" is highlighted on the customization screen
+     * Customization should apply to the second product. "LIGHT Mustard" is displayed below the product on Sales Panel
+     */
+    public void increaseQuantityAndCustomizeSecondSandwich() {
+        LoggerHelper.info("Starting Test Case: BBI-T9461 - Validate Product Remains Selected After Increasing Quantity & Customization");
+        customization.validateQuantityStepperDisplayed();
+        customization.clickQuantityStepper(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.stepperTypeIncrement"), prop.getProperty("data.expectedQuantity"));
+        customization.validateProductCountUpdated(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.expectedQuantity"));
+        customization.selectCustomization("Item", "Light", "LIGHT", "Mustard");
+        LoggerHelper.pass("Test Case BBI-T9461 - Validate Product Remains Selected After Increasing Quantity & Customization: PASSED");
+    }
 }

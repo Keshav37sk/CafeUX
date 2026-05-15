@@ -32,8 +32,7 @@ public class ScreenKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        // Direct instantiation instead of factories
-        screen = new ScreenActionBase(prop, market);
+        screen = ScreenActionFactory.getInstance(prop, market);
     }
 
     /**
@@ -55,6 +54,88 @@ public class ScreenKeywords {
      * Additional validations can be added as needed based on specific test case requirements, such as verifying the button's visibility, clickability, and the expected behavior after clicking the button.
      */
     public void validateModelAfterInsertOrderButtonClicked() {
+        LoggerHelper.info("Starting : BBI-T9381 - UX POS - Validate Insert Order button");
         screen.clickOnInsertOrderAndValidateModel();
+        LoggerHelper.pass("Completed : BBI-T9381 - UX POS - Validate Insert Order button passed successfully");
     }
+
+    /**
+     * * - **[BBI-T9097](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9097)**
+     * *
+     * Validates the Recall screen on the UX POS interface.
+     * This test case ensures that the Recall screen is displayed correctly and all expected elements and functionalities are present.
+     */
+    public void validateRecallScreen(String expectedProductName) {
+        LoggerHelper.info("Starting test case: BBI-T9097 - Validate Recall screen");
+        screen.validateRecallOrderScreen(expectedProductName);
+        LoggerHelper.pass("Test case BBI-T9097 - Validate Recall screen passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9382](https://mcd-tools.atlassian.net/jira/software/projects/CTR/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/CTR-T107688/testScript)**
+     * *
+     * Validates the "Multi-Order" button via the "Insert Order" pop-up on the UX POS interface.
+     * This test case ensures that the "Multi-Order" button is displayed and functional when accessed through the "Insert Order" pop-up.
+     * Additional validations can be added as needed, such as verifying button visibility, clickability, and expected behavior after interaction.
+     */
+    public void validateMultiOrderButtonViaInsertOrderPopup() {
+        LoggerHelper.info("Starting test case: BBI-T9382 - Validate Multi-Order button via Insert Order pop-up");
+        screen.selectOrderTypeFromInsertOrderModel("Multi Order");
+        screen.validateSalesAndCustomizationPanelForMultiOrder();
+        LoggerHelper.pass("Test case BBI-T9382 - Validate Multi-Order button via Insert Order pop-up passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9364](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9364/testScript)**
+     * *
+     * Validates the welcome text message displayed on the default main order taking screen.
+     * This test case ensures that when the user accesses the default main order taking screen, the correct welcome message is displayed, which should read: "Welcome to McDonald's. Will you be using your app today?".
+     */
+    public void validateWelcomeTextMessageOnOrderTakingScreen() {
+        LoggerHelper.info("Starting test case: BBI-T9364 - Validate welcome text message on order taking screen");
+        screen.validateWelcomeTextMessage();
+        LoggerHelper.pass("Test case BBI-T9364 - Validate welcome text message on order taking screen passed successfully");
+    }
+
+    /**
+     * - **[BBI-T9749](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9749/testScript)**
+     * <p>
+     * Validates that RMH (Ronald McDonald House) donation options are displayed instead of RMHC Round Up buttons and pop-up.
+     * This test case ensures that the appropriate RMH donation buttons (such as "RMH Round Up", "RMH $1 Donate", "RMH $2 Donate", etc.)
+     * are properly displayed in the order action section, and that the RMH donation pop-up is shown when expected.
+     * The validation confirms that the system correctly presents RMH donation options to users during the order process,
+     * allowing them to support Ronald McDonald House Charities with their purchase.
+     */
+    public void ValidateRMHDisplayInsteadOfRMHCRoundUpButtonsAndPopUp(){
+        LoggerHelper.info("Starting test case: BBI-T9749 -  Validate RMH Display instead of RMHC Round Up");
+        screen.validateRMHPopUp();
+        screen.validateRMHButtonsInOrderAction();
+        LoggerHelper.pass("Test case BBI-T9749 -  Validate RMH Display instead of RMHC Round Up passed successfully");
+    }
+    /**
+     *   * - **[BBI-T9403](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9403/testScript)**
+     * * Validates the functionality of the RMH Round Up button on the payment screen.
+     * This test case ensures that when the RMH Round Up button is selected, the appropriate RMH donation options are displayed, and that the system correctly processes the RMH Round Up selection during the payment process.
+     */
+    public void validateRMHCRoundUpButtonIsVisible(){
+        LoggerHelper.info("Starting test case: BBI-T9403 -  Validate RMH Display instead of RMHC Round Up");
+        screen.validateRMHRoundUp();
+        LoggerHelper.pass("Test case BBI-T9403 -  Validate RMH Display instead of RMHC Round Up passed successfully");
+    }
+
+
+    /**
+     * - **[BBI-T8982](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T8982/testScript)**
+     * *
+     *  Validate Customer Receipt Information on the UX POS interface.
+     * This test case ensures that the customer receipt information is displayed correctly on the UX POS interface, including details such as order summary, itemized list of products, prices, taxes, and total amount.
+     * The validation confirms that the receipt information is accurate and presented in a clear and organized manner for customers to review after completing their order.
+     */
+    public void validateCustomerReceipt() {
+        LoggerHelper.info("Starting test case: BBI-T8982 - Validate Customer Receipt Information");
+        screen.printerPopup("No");
+        screen.validatePreviousOrderInfo();
+        LoggerHelper.pass("Test case BBI-T8982 - Validate Customer Receipt Information passed successfully");
+    }
+
 }

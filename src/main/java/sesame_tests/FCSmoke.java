@@ -2,10 +2,7 @@ package sesame_tests;
 
 import java.util.Properties;
 
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.Test;
+import org.testng.annotations.*;
 
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
@@ -20,11 +17,13 @@ public class FCSmoke {
 	String market = "US";
 
 	@BeforeSuite(groups = { "smoke" })
-	public void setupEnv() {
+	@Parameters({ "market" })
+	public void setupEnv(@Optional("US") String market) {
 		try {
+			LoggerHelper.info("Setting up environment for market"+market);
 			prop = PropertiesFactory.loadProperties(market);
 			playwrightManager = PlaywrightManager.getInstance();
-			playwrightManager.startPlaywrightSession();
+			playwrightManager.startPlaywrightSession(market);  // Pass market parameter
 			LoggerHelper.createReport("FC Smoke Automation", "FC-Smoke-Auto");
 			ExecutionParameters.aiLocatorHandling = false;
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);

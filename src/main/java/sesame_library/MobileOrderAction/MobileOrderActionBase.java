@@ -21,7 +21,7 @@ public class MobileOrderActionBase {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected POSActionsBase posActions;
-    NavigationActionBase navigate;
+    helperMethods.interfaces.INavigationAction navigate;
     String shortCode;
 
     /**

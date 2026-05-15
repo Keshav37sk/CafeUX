@@ -2,6 +2,7 @@ package sesame_library.MobileOrderAction;
 
 import actions.McdPage;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import sesame_library.NavigationAction.NavigationActionBase;
@@ -10,12 +11,16 @@ import sesame_library.NavigationAction.NavigationKeywords;
 import java.util.Properties;
 
 /**
- * The {@code NavigationActionBaseOrchestrator} class serves as the central point for managing and executing various actions related to the McDonald's front counter application.
- * It initializes the necessary components and provides methods to validate different functionalities of the application, such as validating the home screen, ordering a value meal, selecting take-out options, and processing payments.
- * Each method corresponds to specific test cases and includes validations to ensure that the application behaves as expected under different scenarios.
+ * The {@code MobileOrderKeywords} class provides keyword-level actions for McDonald's
+ * mobile order and loyalty validation flows.
+ * It initializes the required page and action helpers, then exposes reusable methods
+ * that execute specific UX POS test scenarios such as opening loyalty entry, validating
+ * loyalty code behavior, and interacting with the MyM button.
+ * Each method maps to a test case and performs the validations needed to confirm the
+ * expected mobile-order or loyalty behavior.
  */
 public class MobileOrderKeywords {
-    private static final Logger LOGGER = Logger.getLogger(NavigationKeywords.class);
+    private static final Logger LOGGER = Logger.getLogger(MobileOrderKeywords.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
@@ -33,7 +38,7 @@ public class MobileOrderKeywords {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        mobileOrderActionBase = new MobileOrderActionBase(prop, market);
+        mobileOrderActionBase = MobileOrderActionFactory.getInstance(prop, market);
     }
 
     /**
@@ -44,9 +49,11 @@ public class MobileOrderKeywords {
      * Additional validations can be added as needed based on specific test case requirements, such as verifying the button state for different input lengths.
      */
     public void validateEnterButtonDisabledForShortLoyaltyCode() {
+        LoggerHelper.info("Starting : BBI-T9391 - UX POS - Validate Enter button is disabled on entering less than 4 digits of Loyalty code");
         mobileOrderActionBase.clickEnterMobileLoyaltyCodeButton();
         mobileOrderActionBase.enterNumberOnNumPad("123");
         mobileOrderActionBase.validateLoyaltyMobileOrderModel(true, false);
+        LoggerHelper.pass("Completed : BBI-T9391 - UX POS - Validate Enter button is disabled on entering less than 4 digits of Loyalty code passed successfully");
     }
 
     /**
@@ -55,7 +62,9 @@ public class MobileOrderKeywords {
      * Validates the "MyM" button on the UX POS interface. This test case ensures that the "MyM" button is displayed and functions as expected according to the requirements.
      */
     public void validateMyMButtonAndClick() {
+        LoggerHelper.info("Starting : BBI-T9385 - UX POS - Validate MyM button");
         mobileOrderActionBase.clickMyMMenuButton();
         mobileOrderActionBase.validateLoyaltyMobileOrderModel(false, false);
+        LoggerHelper.pass("Completed : BBI-T9385 - UX POS - Validate MyM button");
     }
 }

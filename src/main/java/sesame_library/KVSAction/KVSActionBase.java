@@ -15,7 +15,7 @@ import org.testng.Assert;
 import org.testng.log4testng.Logger;
 import posOperations.PosConstants;
 import posOperations.SalesPanelInfo;
-import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 
 import java.io.PrintWriter;
@@ -38,7 +38,7 @@ public class KVSActionBase {
     protected String nodeName;
     SalesPanelInfo panelInfo;
     static String firstOrderID;
-    protected NavigationActionBase navigate;
+    protected helperMethods.interfaces.INavigationAction navigate;
     protected POSActionsBase posAction;
 
 
@@ -53,7 +53,7 @@ public class KVSActionBase {
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.posAction = new POSActionsBase(prop, market);
-        navigate = new NavigationActionBase(prop, market);
+        navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
 
@@ -314,6 +314,7 @@ public class KVSActionBase {
      * @param status      The expected order status to validate
      */
     public void kvsValidateGeneralInformation(String nodeName, String monitorName, String status) {
+        LoggerHelper.info("[KVSActionBase] Enter kvsValidateGeneralInformation | node=" + nodeName + " monitor=" + monitorName + " status=" + status);
         if (("MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName))) {
             kvsValidation(nodeName, monitorName, status);
         } else if ("FCX".equalsIgnoreCase(monitorName)) {
@@ -323,6 +324,7 @@ public class KVSActionBase {
         } else {
             LoggerHelper.error("Monitor name is not matching for KVS validation, please check the monitor name provided: " + monitorName);
         }
+        LoggerHelper.info("[KVSActionBase] Exit kvsValidateGeneralInformation | monitor=" + monitorName);
     }
 
     /**
@@ -340,20 +342,18 @@ public class KVSActionBase {
      * @param Status      The expected order status to validate on the KVS screen.
      */
     public void kvsValidation(String nodeName, String monitorName, String Status) {
+        LoggerHelper.info("[KVSActionBase] Enter kvsValidation | node=" + nodeName + " monitor=" + monitorName + " expectedStatus=" + Status);
         navigate.launchURL(monitorName);
         LoggerHelper.info(" Lunch KVS ---- " + monitorName);
         String kvsID = resolveKvsId(monitorName, nodeName);
         LoggerHelper.info("KVS ID: " + kvsID);
-        // Try to get panelInfo from TestSessionData first (shared from PaymentBase)
-        panelInfo = TestSessionData.getInstance().getSalesPanelInfo();
-        // If not available in TestSessionData, extract fresh data from page
-        if (panelInfo == null) {
-            LoggerHelper.error("panelInfo not found in TestSessionData, extracting fresh data from page");
-        } else {
-            LoggerHelper.info("Retrieved panelInfo from TestSessionData: Order #" + panelInfo.getOrderNum());
+        int orderNumber = resolveSessionOrderNumber("KVS validation");
+        if (orderNumber <= 0) {
+            Assert.fail("Unable to resolve order number for KVS validation from TestSessionData");
+            return;
         }
-        // Apply currentOrderNumber() formatting logic
-        int orderNumber = panelInfo.getOrderNum();
+        LoggerHelper.info("[REPORT_CONFIRMATION][KVS][SOURCE=TestSessionData] OrderNumber=" + orderNumber + " | monitor=" + monitorName);
+
         String orderNum = orderNumber < 10 ? "Order #0" + orderNumber : "Order #" + orderNumber;
         LoggerHelper.info("Current Order Number: " + orderNum);
         String orderID = orderNum.replace("Order #", "").trim();
@@ -371,6 +371,7 @@ public class KVSActionBase {
         McdLocator locatorValidation = new McdLocator(page.getByLocator(prop.getProperty(orderStatus)));
         ActionHelper.checkForElementVisibility(locatorValidation.getLocator());
         LoggerHelper.info("Confirm KVS Order Status is Visible");
+        LoggerHelper.info("[KVSActionBase] Exit kvsValidation | order=" + orderNumber + " monitor=" + monitorName);
     }
 
 
@@ -439,27 +440,20 @@ public class KVSActionBase {
      * the validation steps and errors if the order is not found.
      */
     public void validateMainORB(String monitorName, String expectedState) {
+        LoggerHelper.info("[KVSActionBase] Enter validateMainORB | monitor=" + monitorName + " expectedState=" + expectedState);
         navigate.launchURL(monitorName);
-        
-        // Try to get panelInfo from TestSessionData first (shared from PaymentBase)
-        panelInfo = TestSessionData.getInstance().getSalesPanelInfo();
-        // If not available in TestSessionData, extract fresh data from page
-        if (panelInfo == null) {
-            LoggerHelper.info("panelInfo not found in TestSessionData, extracting fresh data from page");
-            panelInfo = posAction.extractSalesPanelData();
-        } else {
-            LoggerHelper.info("Retrieved panelInfo from TestSessionData for ORB validation: Order #" + panelInfo.getOrderNum());
-        }
-        
-        // Apply currentOrderNumber() formatting logic
-        int orderNumber = panelInfo.getOrderNum();
-        String orderNum = orderNumber < 10 ? "Order #0" + orderNumber : "Order #" + orderNumber;
-        LoggerHelper.info("Validating ORB for Order: " + orderNum);
-        
-        if (orderNum == null || orderNum.isEmpty()) {
+
+        int orderNumber = resolveSessionOrderNumber("ORB validation");
+        if (orderNumber <= 0) {
+            LoggerHelper.error("Unable to resolve order number for ORB validation");
             ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("kvs.orbText"))), "ORB monitor was not loaded properly.");
             return;
         }
+        LoggerHelper.info("[REPORT_CONFIRMATION][ORB][SOURCE=TestSessionData] OrderNumber=" + orderNumber + " | monitor=" + monitorName);
+
+        String orderNum = orderNumber < 10 ? "Order #0" + orderNumber : "Order #" + orderNumber;
+        LoggerHelper.info("Validating ORB for Order: " + orderNum);
+
         String orderID = orderNum.replace("Order #", "").trim();
         expectedState = expectedState.toLowerCase();
         if (expectedState.equals("inprogress")) {
@@ -472,6 +466,25 @@ public class KVSActionBase {
         } else {
             LoggerHelper.error("Invalid expected state provided: " + expectedState);
         }
+        LoggerHelper.info("[KVSActionBase] Exit validateMainORB | order=" + orderNumber + " expectedState=" + expectedState);
+    }
+
+    private int resolveSessionOrderNumber(String context) {
+        LoggerHelper.info("[KVSActionBase] Resolving order number from TestSessionData | context=" + context);
+        int orderNumber = TestSessionData.getInstance().getOrderNumber();
+        if (orderNumber > 0) {
+            LoggerHelper.info("Resolved order number " + orderNumber + " from TestSessionData context for " + context);
+            return orderNumber;
+        }
+
+        panelInfo = TestSessionData.getInstance().getSalesPanelInfo();
+        if (panelInfo != null && panelInfo.getOrderNum() > 0) {
+            LoggerHelper.info("Resolved order number " + panelInfo.getOrderNum() + " from TestSessionData panelInfo for " + context);
+            return panelInfo.getOrderNum();
+        }
+
+        LoggerHelper.error("Order number not available in TestSessionData for " + context);
+        return 0;
     }
 
     /* Validates that when multiple orders are present in the order recall screen, the "Swap" text is displayed for the second order in the recall list to indicate that the user can swap to that order.

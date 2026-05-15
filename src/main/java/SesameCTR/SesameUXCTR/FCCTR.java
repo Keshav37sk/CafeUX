@@ -1,0 +1,104 @@
+package SesameCTR.SesameUXCTR;
+
+import SesameCTR.BaseTestController;
+import helperMethods.LoggerHelper;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+
+
+public class FCCTR extends BaseTestController {
+
+    @Override
+    protected String getMarket() {
+        return "US-PostMVP";
+    }
+
+    @Override
+    protected String getReportName() {
+        return "FC CTR Automation";
+    }
+
+    @Override
+    protected String getReportFileName() {
+        return "FC CTR-Automation";
+    }
+
+    @Override
+    protected String getCleanupMode() {
+        return "FC";  // Change to "FC" if your tests primarily use Front Counter
+    }
+
+    @BeforeTest(alwaysRun = true)
+    public void setupTestData() {
+        super.loadTestData();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107600_GATRT_17061_Validate_UpdatedWelcomeMessageInDisplayedOnDefaultOrderTakingScreen() {
+        LoggerHelper.setTestName("CTR-T107600 GATRT-17061 [SES-31106]-FC_Validate Updated welcome message in displayed on default order taking screen");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        SCREEN.validateWelcomeTextMessageOnOrderTakingScreen(); //BBI-T9364
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107605_GATRT_17069_Validate_RMHDisplayedInsteadOfRMHCInFC() {
+        runOnlyForPostMvp("CTR_T107605_GATRT_17069_Validate_RMHDisplayedInsteadOfRMHCInFC");// Because RMH is for MVP Builds and RMHC for Store build
+        LoggerHelper.setTestName("CTR-T107605-[SES-31175]-FC_Validate RMH Displayed instead of RMHC in FC");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich();//BBI-T8988
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false);//BBI-T9001
+        SCREEN.ValidateRMHDisplayInsteadOfRMHCRoundUpButtonsAndPopUp();//BBI-T9749
+        PAYMENT.validateAndTenderWithExactCash();//BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107609_GATRT_17073_Validate_RemovePromotionButtonOnTenderScreenWhenNoPromotionApplied() {
+        LoggerHelper.setTestName("CTR_T107609 GATRT_17073 [SES-29294]-FC_Validate 'Remove Promotion' button displayed on Tender screen even when no promotion is applied");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PROMOTION.validateAndClickRemovePromotionButton(); // BBI-T9369
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validateCustomerReceipt(); // BBI-T8982
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107610_GATRT_17076_Validate_RemovePromotionButtonOnTenderScreenWhenPromotionApplied() {
+        LoggerHelper.setTestName("CTR-T107610 GATRT_17076 [SES-29294]-FC_Validate 'Remove Promotion' button displayed on Tender screen after applying promotion");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.applyPromotionalDealsAndSelectSandwichBigMac(); // BBI-T9085
+        PROMOTION.validateSalesPanelWhenPromotionApplied(); // BBI-T8994
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PROMOTION.validateAndClickRemovePromotionButtonWhenPromotionIsApplied();// BBI-T9363
+        //TODO: BBI-T9002
+        PROMOTION.validateSalesPanelWhenPromotionIsRemovedViaTenderScreen(); // BBI-T9621
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validateCustomerReceipt(); // BBI-T8982
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107603_GATRT_17066_Validate_LoadingMessageForPaymentInProgressFC() {
+        runOnlyForPostMvp("CTR_T107603_GATRT_17066_Validate_LoadingMessageForPaymentInProgressFC"); // Because Loading Alert is not coming for Store Builds
+        LoggerHelper.setTestName("CTR-T107603-[SES-29454]-FC_Validates loading message for Payment in progress");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich();//BBI-T8988
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false);//BBI-T9001
+        PAYMENT.validatesLoadingMessagesForPaymentInProgressAfterClickingOnExactCash();//BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107614_GATRT_17080_Validate_ProductRemainSelectedEvenAfterIncreasingQuantityAndCustomization() {
+        LoggerHelper.setTestName("CTR-T107614 GATRT_17080 [SES-30890]-FC_Validate Product remains selected even after increasing quantity and customization");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        ORDER.selectSandwichCheeseburger();
+        CUSTOMIZATION.increaseQuantityAndCustomizeSecondSandwich(); //BBI-T9461
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+}

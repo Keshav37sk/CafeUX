@@ -8,6 +8,7 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.INavigationAction;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import mcd.core.loggers.LogManager;
@@ -26,7 +27,7 @@ import static org.testng.Assert.assertEquals;
  * Base class for POS Navigation operations.
  * Handles navigation between different POS screens and common interaction patterns.
  */
-public class NavigationActionBase {
+public class NavigationActionBase implements INavigationAction {
     private static final Logger LOGGER = Logger.getLogger(NavigationActionBase.class);
     private final CommonUtils commonUtils;
     private final POSActionsBase posActions;

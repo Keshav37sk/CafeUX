@@ -28,7 +28,13 @@ public class PlaywrightManager {
 
 	@Getter
 	protected McdPage page;
-	private boolean sessionStarted = false;
+    protected McdPage FCpage;
+    protected McdPage DTOTpage;
+    protected McdPage DTCSpage;
+    protected McdPage Orbpage;
+    protected McdPage KVSpage;
+    private boolean sessionStarted = false;
+    private boolean isLegacyMode = false;
 
 	/**
 	 * Private constructor to enforce singleton pattern.
@@ -52,11 +58,31 @@ public class PlaywrightManager {
 	/**
 	 * Starts a Playwright session if not already started. Initializes the browser
 	 * and McdPage instance. Logs the session start and handles exceptions.
+	 * Defaults to non-legacy mode (only 1 browser).
 	 */
 	public synchronized void startPlaywrightSession() {
+		startPlaywrightSession(null);
+	}
+
+	/**
+	 * Starts a Playwright session with market-specific configuration.
+	 * For Legacy markets (market contains "legacy"), creates 4 browser pages.
+	 * For SesameUX markets, creates only 1 browser page.
+	 *
+	 * @param market The market identifier (e.g., "US_Legacy", "US", etc.)
+	 */
+	public synchronized void startPlaywrightSession(String market) {
 		if (!sessionStarted) {
 			try {
-				log.info("Starting new Playwright session...");
+				// Determine if this is Legacy mode
+				isLegacyMode = market != null && ComponentRouter.isLegacy(market);
+
+				if (isLegacyMode) {
+					log.info("Starting new Playwright session in LEGACY mode (4 browsers)...");
+				} else {
+					log.info("Starting new Playwright session in SESAME UX mode (1 browser)...");
+				}
+
 				sessionManager.createSession();
 				BrowserManager browserManager = new BrowserManager();
 				browserManager.createBrowser(sessionManager.getSession(), BrowserType.CHROMIUM,
@@ -75,9 +101,26 @@ public class PlaywrightManager {
 							))
 							.build()
 				);
+
+				// Always create the main page
 				page = new McdPage(browserManager.getBrowser());
+
+				// Only create additional pages for Legacy mode
+				if (isLegacyMode) {
+					FCpage  = new McdPage(browserManager.getBrowser());
+					KVSpage = new McdPage(browserManager.getBrowser());
+					Orbpage = new McdPage(browserManager.getBrowser());
+					log.info("Created 4 browser pages for Legacy mode");
+				} else {
+					// For SesameUX, set them to null
+					FCpage = null;
+					KVSpage = null;
+					Orbpage = null;
+					log.info("Created 1 browser page for SesameUX mode");
+				}
+
 				sessionStarted = true;
-				log.info("Playwright session started.");
+				log.info("Playwright session started successfully.");
 			} catch (Exception e) {
 				log.error("Failed to start Playwright session: " + e.getMessage(), e);
 				sessionStarted = false;
@@ -114,4 +157,25 @@ public class PlaywrightManager {
 	public SessionManager getSessionManager() {
 		return this.sessionManager;
 	}
+
+    public McdPage getPageForNode(String node) {
+        if (node == null) return page;
+
+        // In Legacy mode, return specific pages for each node
+        // In SesameUX mode, return the main page for all nodes
+        if (!isLegacyMode) {
+            log.debug("SesameUX mode: returning main page for node: " + node);
+            return page;
+        }
+
+        // Legacy mode: return specific page for each node
+        return switch (node.trim().toUpperCase()) {
+            case "FC" -> FCpage != null ? FCpage : page;
+            case "DTOT" -> DTOTpage != null ? DTOTpage : page;
+            case "DTCS" -> DTCSpage != null ? DTCSpage : page;
+            case "ORB" -> Orbpage != null ? Orbpage : page;
+            case "KVS" -> KVSpage != null ? KVSpage : page;
+            default -> page;
+        };
+    }
 }

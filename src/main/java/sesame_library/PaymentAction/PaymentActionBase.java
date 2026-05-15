@@ -1,5 +1,6 @@
 package sesame_library.PaymentAction;
 
+import FOEHelperMethods.FOERequestHelper;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
@@ -9,13 +10,16 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.TestSessionData;
 import org.testng.log4testng.Logger;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 import sesame_library.ScreenAction.ScreenActionBase;
 import posOperations.SalesPanelInfo;
 import sesame_library.ScreenAction.ScreenActionFactory;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import org.json.JSONObject;
+import posOperations.PosConstants;
 
 
 import java.math.BigDecimal;
@@ -36,7 +40,7 @@ public class PaymentActionBase {
     String totalValueOfOrder;
     ScreenActionBase screenAction;
     POSActionsBase posActions;
-    NavigationActionBase navigate;
+    helperMethods.interfaces.INavigationAction navigate;
 
     /**
      * Constructs a new PaymentActionBase instance.
@@ -95,15 +99,35 @@ public class PaymentActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id");
     }
 
+    public void clickOnExactCashButton(){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+    }
+
     /**
      * Selects the "Exact Cash" payment option during the payment process.
      * Validates that the total amount is zeroed out after selecting the exact cash option.
      */
-
     public void payWithExactCash() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-        commonUtils.waitForMilliseconds(3000);
+        clickOnExactCashButton();
+        commonUtils.waitForMilliseconds(2000);
         navigate.closeCashDrawer();
+    }
+
+    public void validateAlertsAfterExactCash(){
+        validateAlertMessagesAfterClickingOnExactCash();
+        navigate.closeCashDrawer();
+    }
+
+    public void validateAlertMessagesAfterClickingOnExactCash(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentLoadingAlertMessage"))), "Confirm payment Loading Alert is Visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noChangeDueAlertMessage"))), "Confirm No Change Message on Popup is Visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPaymentAndCloseDrawerMessage"))), "Confirm  Payment and Close Drawer message is visible", true,
+                0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashDrawerOpenAlertMessage"))), "Confirm Cash Drawer is Open Alert is visible", false,
+                0);
+
     }
 
     public void validateRMHCRoundUpOption() {
@@ -284,17 +308,28 @@ public class PaymentActionBase {
      * @param enableRMHC a boolean indicating whether to enable RMHC round-up option
      */
     public void confirmAndSubmitOrder(boolean enableRMHC) {
+        clickAndValidateConfirmOrder();
+        if (enableRMHC) {
+            clickOnRMHCRoundUp(true);
+        }
+        clickAndValidateSubmitOrder();
+    }
+
+    public void clickAndValidateConfirmOrder() {
         clickOnConfirmOrder();
         validateConfirmOrder();
-        if (enableRMHC) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Enable RMHC");
-            validateRMHCRoundUpOption();
-        }
+    }
+
+    public void clickOnRMHCRoundUp(boolean enableRMHC){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Enable RMHC");
+        validateRMHCRoundUpOption();
+    }
+
+    public void clickAndValidateSubmitOrder(){
         panelInfo = posActions.extractSalesPanelData();
         clickOnConfirmOrder();
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm back to order taking menu", true, 0);
     }
-
     /**
      * Selects the "Continue to Payment" option in the order confirmation step.
      * Handles the necessary interactions to proceed to the payment options.
@@ -302,6 +337,7 @@ public class PaymentActionBase {
      * @param enableRMHC a boolean indicating whether to enable RMHC round-up option
      */
     public void selectContinueToPaymentFC(boolean enableRMHC) {
+        LoggerHelper.info("[PaymentActionBase] Enter selectContinueToPaymentFC | enableRMHC=" + enableRMHC);
         clickOnConfirmOrder();
         // In Laptop load 36.0.0.32410 ,seeing user should click on cashier button to
         // load the payment options in sales panel, hence added click action for cashier
@@ -324,14 +360,18 @@ public class PaymentActionBase {
         }
         panelInfo = posActions.extractSalesPanelData();
         LoggerHelper.info("Sales Panel Info after extracting data: " + panelInfo.getOrderNum() + ", " + panelInfo.getSubtotal() + ", " + panelInfo.getTax() + ", " + panelInfo.getTotal());
-        
-        // Store panelInfo in TestSessionData for access from other classes (e.g., KVS validation)
-        TestSessionData.getInstance().setSalesPanelInfo(panelInfo);
-        
+
+        // Store panelInfo under extracted order number for parallel-safe cross-action access.
+        TestSessionData.getInstance().setSalesPanelInfo(panelInfo.getOrderNum(), panelInfo);
+        TestSessionData.getInstance().setCurrentOrderNumber(String.valueOf(panelInfo.getOrderNum()));
+        LoggerHelper.info("[REPORT_CONFIRMATION][PAYMENT][STORE->TestSessionData] OrderNumber=" + panelInfo.getOrderNum());
+        LoggerHelper.info("[PaymentActionBase] TestSessionData updated from FC flow | order=" + panelInfo.getOrderNum());
+
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Exact cash button is present", true,
                 0);
+        LoggerHelper.info("[PaymentActionBase] Exit selectContinueToPaymentFC | order=" + panelInfo.getOrderNum());
     }
-    
+
 
     /**
      * Payment with exact cash
@@ -356,7 +396,7 @@ public class PaymentActionBase {
         commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
             page.reload();
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         }
@@ -779,7 +819,7 @@ public class PaymentActionBase {
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "background-color", "rgb(41, 41, 41)"),
                 "Validate Take out button highlighted on sales panel");
         //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
             page.reload();
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         }
@@ -1359,7 +1399,7 @@ public class PaymentActionBase {
                     0);
         }
 
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+        clickOnExactCashButton();
         navigate.closeCashDrawer();
 //		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
     }
@@ -1390,6 +1430,268 @@ public class PaymentActionBase {
         } else {
             LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
         }
+    }
+
+
+    public void validateCardPaymentPopupApproved(String message, String nodeName, boolean isCheckGiftCard) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
+                "Clicked on Credit/Debit/Gift Card button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
+                "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
+
+        FOERequestHelper.sendCashlessSwipe(message , nodeName);
+        LoggerHelper.info("Sent cashless swipe with message: " + message);
+        handleGiftCardPopups(isCheckGiftCard);
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompletePopup"))),
+                "Payment modal popup is visible ", true, 0);
+    }
+
+
+    public void validateCardPaymentPopupDecline(String message, String nodeName) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
+                "Clicked on Credit/Debit/Gift Card button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
+                "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
+
+        FOERequestHelper.sendCashlessSwipe(message,nodeName);
+        LoggerHelper.info("Sent cashless swipe with message: " + message);
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentModalPopup"))),
+                "Payment modal popup is visible ", true, 50000);
+    }
+
+
+    private String resolveButtonLabel(Locator button) {
+        String label = button.innerText();
+        if (label != null && !label.trim().isEmpty()) {
+            return label.trim();
+        }
+
+        String[] attributes = {"aria-label", "title", "value"};
+        for (String attribute : attributes) {
+            String attributeValue = button.getAttribute(attribute);
+            if (attributeValue != null && !attributeValue.trim().isEmpty()) {
+                return attributeValue.trim();
+            }
+        }
+
+        return "";
+    }
+
+    public void validateSectionsWithButtonsUsingText() {
+        String[] sections = {"Card", "Cash", "Order Actions"};
+
+        int validatedSections = 0;
+        int totalButtonsValidated = 0;
+        int totalMissingLabels = 0;
+        int failedSections = 0;
+
+        for (String sectionName : sections) {
+            LoggerHelper.info("Validating section: " + sectionName);
+
+            Locator sectionHeader = page.getByLocator("xpath=//*[normalize-space(text())='" + sectionName + "']");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(sectionHeader),
+                    "Confirm '" + sectionName + "' section header is visible", true, 0);
+
+            Locator sectionContainer = sectionHeader.locator("xpath=ancestor::div[1]");
+            if (sectionContainer.count() == 0) {
+                sectionContainer = sectionHeader.locator("xpath=ancestor::div[1]");
+            }
+
+            Locator buttons = sectionContainer.locator("span");
+            int buttonCount = buttons.count();
+
+            LoggerHelper.info("Section '" + sectionName + "' contains " + buttonCount + " button(s)");
+            if (buttonCount == 0) {
+                failedSections++;
+                LoggerHelper.error("Section '" + sectionName + "' has no buttons");
+                continue;
+            }
+
+            int missingLabelCountInSection = 0;
+            for (int i = 0; i < buttonCount; i++) {
+                Locator button = buttons.nth(i);
+                String label = resolveButtonLabel(button);
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(button),
+                        "Button :- ' " + label + " '  Present Under Section '" + sectionName + "' is visible", true, 0);
+
+                if (label.isEmpty()) {
+                    missingLabelCountInSection++;
+                    totalMissingLabels++;
+                    LoggerHelper.error("Button [" + (i + 1) + "] Under Section : '" + sectionName + "' has no visible/accessibility label");
+                } else {
+                    LoggerHelper.info("Button [" + (i + 1) + "] Under Section : '" + sectionName + "' label : '" + label + "'");
+                }
+            }
+
+            if (missingLabelCountInSection == 0) {
+                LoggerHelper.pass("Section '" + sectionName + "' validated successfully with " + buttonCount + " labeled button(s)");
+            } else {
+                failedSections++;
+                LoggerHelper.fail("Section '" + sectionName + "' has " + missingLabelCountInSection + " unlabeled button(s)");
+            }
+
+            validatedSections++;
+            totalButtonsValidated += buttonCount;
+        }
+
+        LoggerHelper.info("Sections validation summary -> validatedSections=" + validatedSections
+                + ", totalButtonsValidated=" + totalButtonsValidated
+                + ", unlabeledButtons=" + totalMissingLabels
+                + ", failedSections=" + failedSections);
+
+        ActionHelper.booleanAssertEquals(failedSections == 0,
+                "Validate Card/Cash/Order Actions sections with labeled buttons");
+    }
+
+    /**
+     * Clicks a preset cash dollar button on the tender screen without closing the cash drawer
+     * or assuming the payment is complete. Used for scenarios where the tendered amount
+     * is less than the order total (partial payment).
+     *
+     * @param dollar The dollar amount button to click (e.g., "5", "10", "20")
+     */
+    public void clickPresetCashButton(String dollar) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))),
+                "Confirm $" + dollar + " button is present on tender screen", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.dollarButton", dollar))),
+                "Click on $" + dollar + " Button");
+        commonUtils.waitForMilliseconds(3000);
+    }
+
+    public void validateChangeDuePopupDisplayed( boolean isDisplayed){
+        if(isDisplayed){
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.changeDuePopup"))),
+                    "Change Due popup should be visible after payment equal to or exceeding order total", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.changeDueText"))),
+                    "Change Due text should be visible after payment equal to or exceeding order total", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPaymentAndCloseDrawerButton"))),
+                    "Confirm payment and close drawer button should be visible after payment equal to or exceeding order total", true, 0);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeDrawerButton"))),
+                    "Click on Close Drawer button");
+        } else {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.changeDuePopup"))),
+                    "Change Due popup should NOT be visible after partial payment", false, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.changeDueText"))),
+                    "Change Due text should NOT be visible after partial payment", false, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPaymentAndCloseDrawerButton"))),
+                    "Confirm payment and close drawer button should NOT be visible after partial payment", false, 0);
+        }
+    }
+
+    /**
+     * Validates that the tender/cashier screen is still active and the Exact Cash button
+     * remains visible after a partial payment attempt. This confirms the system has not
+     * navigated away from the tender screen due to an incomplete payment.
+     */
+    public void validateTenderScreenStillActive() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashierButton"))),
+                "Cashier button should still be visible on tender screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),
+                "Exact Cash button should still be visible on tender screen", true, 0);
+    }
+
+    public void clickCreditDebitGiftCardButton() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
+                "Clicked on Credit/Debit/Gift Card button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentPopup"))),
+                "Credit/Debit/Gift Card payment processing pop-up is opened", true, 30000);
+    }
+
+    public void handleGiftCardPopups(boolean isCheckGiftCard) {
+       if(isCheckGiftCard){
+           commonUtils.waitForMilliseconds(3000);
+           if (page.getByLocator(prop.getProperty("sesameUx.giftCardsActivatePopupMsg")).isVisible()) {
+               ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on gift card pop up ok button");
+           }
+
+           commonUtils.waitForMilliseconds(3000);
+           if (page.getByLocator(prop.getProperty("sesameUx.giftCardActivatePopupMsg")).isVisible()) {
+               ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.okayButton"))), "Clicked on gift card pop up ok button");
+           }
+       }
+    }
+
+    public void giftCardApprove(String nodeName) {
+        FOERequestHelper.sendGiftCardApprovedRequest(nodeName);
+    }
+
+    private PosConstants getPosConstantsForNode(String nodeName) {
+        String normalizedNodeName = nodeName == null ? "" : nodeName.toLowerCase();
+        if (normalizedNodeName.contains("fc")) {
+            return new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
+        } else if (normalizedNodeName.contains("ot")) {
+            return new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
+        } else if (normalizedNodeName.contains("cs")) {
+            return new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
+        } else if (normalizedNodeName.contains("dlv")) {
+            return new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
+        }
+        throw new IllegalArgumentException("Unsupported node name: " + nodeName);
+    }
+
+    public String getCashDrawerState() {
+
+        // Get node name (fc, ot, cs)
+        String nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator").toLowerCase();
+
+        PosConstants constants = getPosConstantsForNode(nodeName);
+
+        Response drawerStateResponse = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .get(constants.getCashdrawerStatusUrl());
+
+        JSONObject json = new JSONObject(drawerStateResponse.getBody().print());
+        return json.getString("state");   // returns "opened" or "closed"
+
+    }
+
+    public void validatePartialPaymentBehavior() {
+
+        String drawerState = getCashDrawerState();
+        LoggerHelper.info("Drawer State after partial payment: " + drawerState);
+
+
+        ActionHelper.booleanAssertEquals(!"opened".equalsIgnoreCase(drawerState), "Close drawer popup should not appear after partial payment"
+        );
+
+        McdLocator orderCompletedPopup = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")));
+
+        if (orderCompletedPopup.isVisible()) {
+            LoggerHelper.error("Order Completed popup is visible — order got completed even after partial payment");
+        } else {
+            LoggerHelper.info("Order Completed popup is NOT visible — order did NOT complete after partial payment");
+        }
+        ActionHelper.booleanAssertEquals(
+                !orderCompletedPopup.isVisible(),
+                "Validate Order should not get completed as only partial payment is done"
+        );
+    }
+
+    public void validateRMHCQuantityStepperNotVisible() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))),
+                "Click on RMH donation on sales panel to select it");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))), "Confirm Quantity Stepper is NOT visible for RMH donation item", false, 0);
+    }
+
+    public void validateCardPaymentCompletion(boolean isAutoDisappearPopup) {
+        if (isAutoDisappearPopup) {
+            commonUtils.waitForMilliseconds(3000);
+            screenAction.validateOrderCompletedMessage();
+        } else {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderClose"))),
+                    "'X' button on Payment complete popup is displayed",true,0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompleteCloseButton"))),
+                    "Close button on Payment complete popup is displayed",true,0);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompleteCloseButton"))),
+                    "Clicked on Close button of payment complete popup");
+            screenAction.validateOrderCompletedMessage();
+        }
+        navigate.closeCashDrawer();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))),
+                "Order Recall screen is displayed",true,0);
+
     }
 }
 

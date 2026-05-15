@@ -18,41 +18,59 @@ import helperMethods.LoggerHelper;
 public class PropertiesFactory {
 
     private static final String CONFIG_BASE_PATH = "src/main/resources/configProperties/";
-    private static final String GLOBAL_FILE = CONFIG_BASE_PATH + "global.properties";
+
+    /**
+     * Determines the correct global properties file based on the market.
+     * <ul>
+     *   <li>{@code US_Legacy} → {@code global_legacy.properties}</li>
+     *   <li>{@code US} → {@code global.properties}</li>
+     * </ul>
+     */
+    private static String getGlobalFile(String market) {
+        if (market != null && market.toLowerCase().contains("legacy")) {
+            return CONFIG_BASE_PATH + "global_legacy.properties";
+        }
+        return CONFIG_BASE_PATH + "global.properties";
+    }
 
     /**
      * Loads a merged {@link Properties} object for the given market.
-     * The returned object first checks the locale file (e.g.
-     * {@code us.properties}) for a key; if absent, it checks
-     * {@code global.properties}.
+     * <ul>
+     *   <li>{@code US} → locale: {@code us.properties}, fallback: {@code global.properties}</li>
+     *   <li>{@code US_Legacy} → locale: {@code us_legacy.properties}, fallback: {@code global_legacy.properties}</li>
+     * </ul>
      *
-     * @param market the market/locale code (e.g. {@code "US"}, {@code "CA"}, {@code "AU"}).
+     * @param market the market/locale code (e.g. {@code "US"}, {@code "US_Legacy"}).
      * @return a {@link Properties} instance with locale-aware fallback behaviour
      * @throws RuntimeException if either properties file cannot be read
      */
     public static Properties loadProperties(String market) {
-        return loadPropertiesFromFile(CONFIG_BASE_PATH + market.toLowerCase() + ".properties");
+        String localeFile = CONFIG_BASE_PATH + market.toLowerCase() + ".properties";
+        String globalFile = getGlobalFile(market);
+        return loadPropertiesFromFile(localeFile, globalFile);
     }
 
     /**
      * Loads a merged {@link Properties} object for the given override file.
      * The returned object first checks the provided file for a key; if absent,
-     * it falls back to {@code global.properties}.
+     * it falls back to the specified global file.
      *
      * @param propertiesFilePath the explicit override properties file path
+     * @param globalFilePath     the global properties file to fall back to
      * @return a {@link Properties} instance with override-aware fallback behaviour
      */
-    public static Properties loadPropertiesFromFile(String propertiesFilePath) {
-        Properties globalProps = loadFile(GLOBAL_FILE);
+    public static Properties loadPropertiesFromFile(String propertiesFilePath, String globalFilePath) {
+        Properties globalProps = loadFile(globalFilePath);
         Properties localeProps = tryLoadFile(propertiesFilePath);
         String overrideFileName = new File(propertiesFilePath).getName();
+        String globalFileName = new File(globalFilePath).getName();
 
         // Log duplicates within each file
-        logDuplicatesInProperties(globalProps, "global.properties");
+        logDuplicatesInProperties(globalProps, globalFileName);
         logDuplicatesInProperties(localeProps, overrideFileName);
 
         // Log duplicates between locale and global (case-insensitive)
-        logDuplicatesBetweenProperties(localeProps, overrideFileName, globalProps, "global.properties");
+        logDuplicatesBetweenProperties(localeProps, overrideFileName, globalProps, globalFileName);
 
         // Build a merged view: locale values shadow global values.
         return new MergedProperties(localeProps, globalProps);

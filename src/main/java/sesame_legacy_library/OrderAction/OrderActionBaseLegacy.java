@@ -1,0 +1,335 @@
+package sesame_legacy_library.OrderAction;
+
+import actions.McdLocator;
+import actions.McdPage;
+import helperMethods.ActionHelper;
+import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
+import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IOrderAction;
+
+import java.util.Properties;
+
+/**
+ * Legacy-specific implementation of IOrderAction.
+ * Fully independent from sesame_library — no inheritance from OrderActionBase.
+ */
+public class OrderActionBaseLegacy implements IOrderAction {
+
+    protected McdPage page;
+    protected Properties prop;
+    protected CommonUtils commonUtils;
+
+    public OrderActionBaseLegacy(Properties prop, String market) {
+        this.prop = prop;
+        this.page = PlaywrightManager.getInstance().getPage();
+        this.commonUtils = new CommonUtils(prop);
+    }
+
+    @Override
+    public void selectProduct(String productName) {
+        String buttonId = "(//h2[text()='" + productName + "'])[1]";
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected: " + productName, 3000);
+        selectSubProductORChoices();
+    }
+
+    @Override
+    public void selectProductWithoutSubProductORChoices(String productName) {
+        String buttonId = "(//h2[text()='" + productName + "'])[1]";
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected: " + productName, 3000);
+    }
+
+    @Override
+    public void selectProduct(String productName, String menuCategory, String dayPart, String quantity, String size) {
+        if (dayPart != null) selectDaypart(dayPart);
+        if (menuCategory != null) selectCategory(menuCategory);
+        if (quantity != null) productQuantity(quantity);
+        if (size != null) selectSize(size);
+        selectProduct(productName);
+    }
+
+    @Override
+    public void selectProduct(String productName, String menuCategory) {
+        selectProduct(productName, menuCategory, null, null, null);
+    }
+
+    @Override
+    public void selectProduct(String productName, String menuCategory, String dayPart) {
+        selectProduct(productName, menuCategory, dayPart, null, null);
+    }
+
+    @Override
+    public void selectProduct(String productName, String menuCategory, String dayPart, String quantity) {
+        selectProduct(productName, menuCategory, dayPart, quantity, null);
+    }
+
+    @Override
+    public void selectCategory(String category) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))), "Category: " + category);
+    }
+
+    @Override
+    public void selectDaypart(String daypart) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.lunch", daypart))), "Daypart: " + daypart);
+    }
+
+    @Override
+    public void productQuantity(String number) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productQty", number))), "Qty: " + number);
+    }
+
+    @Override
+    public void selectSize(String size) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size", size))), "Size: " + size);
+    }
+
+    @Override
+    public void selectSubProductORChoices() { /* Legacy stub */ }
+
+    @Override
+    public void handleDrinkSelection() { /* Legacy stub */ }
+
+    @Override
+    public void handleToyWithDrinkSelection() { /* Legacy stub */ }
+
+    @Override
+    public void validateErrorIconBasedOnCookieCount() { /* Legacy stub */ }
+
+    @Override
+    public void validateSuccessIconAfterCookieSelection() { /* Legacy stub */ }
+
+    @Override
+    public String selectRandomProduct(String menuCategory, String dayPart, String quantity, String size) { return ""; }
+
+    @Override
+    public String selectRandomProduct(String menuCategory) { return ""; }
+
+    @Override
+    public String selectRandomProduct(String menuCategory, String dayPart) { return ""; }
+
+    @Override
+    public String selectRandomProduct(String menuCategory, String dayPart, String quantity) { return ""; }
+
+    @Override
+    public void validateProductOutage() { /* Legacy stub */ }
+
+    @Override
+    public void selectPromoProductFromSalesPanel(String text) { /* Legacy stub */ }
+
+    @Override
+    public void completeMissingMealItems(String drink) { /* Legacy stub */ }
+
+    @Override
+    public void clearSelectedChoice() { /* Legacy stub */ }
+
+    @Override
+    public void removeMealItemFromChoice(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void validateCategoryVisible(String category, boolean isVisible) { /* Legacy stub */ }
+
+    @Override
+    public void clickRemoveDrinkButton() { /* Legacy stub */ }
+
+    @Override
+    public void selectFriesSize(String size) { /* Legacy stub */ }
+
+    @Override
+    public void validateContinueToPaymentButtonDisplayedAndTableTagNotVisible() { /* Legacy stub */ }
+
+    @Override
+    public void selectDrinkCategory(String categoryName) { /* Legacy stub */ }
+
+    @Override
+    public void selectDrinkForMeal(String drinkName) { /* Legacy stub */ }
+
+    @Override
+    public void validateDefaultSizeSelected() { /* Legacy stub */ }
+
+    @Override
+    public void selectCafeDrinkSize(String size) { /* Legacy stub */ }
+
+    @Override
+    public void validateDrinkSizeChanged(String expectedDrinkWithSize) { /* Legacy stub */ }
+
+    @Override
+    public void orderProgressPopUpMSG() { /* Legacy stub */ }
+
+    @Override
+    public void clearHappyMealSelection() { /* Legacy stub */ }
+
+    @Override
+    public void validateLaneSelectionPopupNotDisplayed() { /* Legacy stub */ }
+
+    @Override
+    public void validateOrderTakingScreenWithProduct(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void validateItemNotAddedAsMeal(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void validateDrinkSelectionPanelDisplayed() { /* Legacy stub */ }
+
+    @Override
+    public void clickMakeAMeal() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Make a Meal");
+    }
+
+    @Override
+    public void selectDrinkOption() { /* Legacy stub */ }
+
+    @Override
+    public void selectDrinkToCustomize(String drinkName) { /* Legacy stub */ }
+
+    @Override
+    public void selectSideChoice(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void selectNoSauceOption() { /* Legacy stub */ }
+
+    @Override
+    public void removeHoneyMustardSauceAndValidate() { /* Legacy stub */ }
+
+    @Override
+    public void selectDrinkRemainderAlert() { /* Legacy stub */ }
+
+    @Override
+    public void select10pcNuggetsMeal() { /* Legacy stub */ }
+
+    @Override
+    public void selectDrink() { /* Legacy stub */ }
+
+    @Override
+    public void selectValidDrinkForMeal(String drink) { /* Legacy stub */ }
+
+    @Override
+    public void validateUpdatedSizeProductInOrderList() { /* Legacy stub */ }
+
+    @Override
+    public void validateDrinkIsChargedSeparately() { /* Legacy stub */ }
+
+    @Override
+    public void selectMealWithoutChoice(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void missingItemAlert() { /* Legacy stub */ }
+
+    @Override
+    public void removeDrink() { /* Legacy stub */ }
+
+    @Override
+    public void selectHappyMealDrink(String drinkName) { /* Legacy stub */ }
+
+    @Override
+    public void selectChickenMenu() { /* Legacy stub */ }
+
+    @Override
+    public void selectChickenNuggetsMenu() { /* Legacy stub */ }
+
+    @Override
+    public void sauceHoneyMustardPacket() { /* Legacy stub */ }
+
+    @Override
+    public void selectHappyMeal() { /* Legacy stub */ }
+
+    @Override
+    public void selectHamburgerHappyMeal() { /* Legacy stub */ }
+
+    @Override
+    public void selectToyButton() { /* Legacy stub */ }
+
+    @Override
+    public void selectChocolateMilk() { /* Legacy stub */ }
+
+    @Override
+    public void selectFirstItemFromOrderList() { /* Legacy stub */ }
+
+    @Override
+    public void clickRemoveMealButton() { /* Legacy stub */ }
+
+    @Override
+    public void selectProductFromOrderItemList(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void clickAddAndSelectButter() { /* Legacy stub */ }
+
+    @Override
+    public void clickRemoveItemAndValidateMessage() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Remove Item");
+    }
+
+    @Override
+    public void selectBigMac() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))), "Big Mac");
+    }
+
+    @Override
+    public void selectCoke() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Coke");
+    }
+
+    @Override
+    public void selectChickenMcNuggets() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ChickenMcNuggets"))), "Chicken McNuggets");
+    }
+
+    @Override
+    public void clickRemoveItemButton() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Remove Item");
+    }
+
+    @Override
+    public void voidItem(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void voidItem(String productName, String quantity) { /* Legacy stub */ }
+
+    @Override
+    public void validateSalesPanelWithVoidItems() { /* Legacy stub */ }
+
+    @Override
+    public void validateVoidedItemNotDisplayedOnRecall(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void promoItem(String text, String quantity) { /* Legacy stub */ }
+
+    @Override
+    public void clickPromoItemsButton() { /* Legacy stub */ }
+
+    @Override
+    public void selectFirstPromoItemList() { /* Legacy stub */ }
+
+    @Override
+    public void validatePromoPriceTag() { /* Legacy stub */ }
+
+    @Override
+    public void promotionItemOnSalesPanel(String number, String productName) { /* Legacy stub */ }
+
+    @Override
+    public void validateMainMenuButtonWithPromoOrderBtn() { /* Legacy stub */ }
+
+    @Override
+    public void validatePromoItemModel(int numberOfItemOnSalesPanel) { /* Legacy stub */ }
+
+    @Override
+    public void selectAndValidatePromoItem(String productName) { /* Legacy stub */ }
+
+    @Override
+    public void validateSelectedPromoItemOnSalesPanel(String quantity) { /* Legacy stub */ }
+
+    @Override
+    public void validatePromoItemNotRemoved() { /* Legacy stub */ }
+
+    @Override
+    public void validateInvalidActionPromoPopupAndClickOk() { /* Legacy stub */ }
+
+    @Override
+    public void validatePromoItemUnmarkingUpdatesPrice(String number, String productName) { /* Legacy stub */ }
+
+    @Override
+    public void validatePromoItemWithZeroPricePopup() { /* Legacy stub */ }
+
+    @Override
+    public void selectBigMacMealWithQuantity(int quantity){}
+}
+

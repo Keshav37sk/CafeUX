@@ -6,12 +6,16 @@ import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
-import sesame_library.CustomizationAction.CustomizationKeywords;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import sesame_library.KVSAction.KVSActionBase;
 import sesame_library.KVSAction.KVSActionFactory;
-import sesame_library.KVSAction.KVSKeywords;
 import sesame_library.NavigationAction.NavigationActionBase;
+import sesame_library.KVSAction.KVSKeywords;
+import helperMethods.interfaces.INavigationAction;
+import helperMethods.interfaces.IOrderAction;
 import sesame_library.NavigationAction.NavigationKeywords;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.OrderAction.OrderActionBase;
@@ -23,16 +27,12 @@ import sesame_library.CustomizationAction.CustomizationActionBase;
 import sesame_library.CustomizationAction.CustomizationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
-import sesame_library.PaymentAction.PaymentKeywords;
 import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 import sesame_library.MobileOrderAction.MobileOrderActionBase;
 import sesame_library.MobileOrderAction.MobileOrderActionFactory;
-import sesame_library.PromotionAction.PromotionKeywords;
 import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
-import sesame_library.ScreenAction.ScreenKeywords;
-
 import java.util.Properties;
 
 
@@ -45,22 +45,14 @@ public abstract class BaseTest {
     protected String market = "US";
 
     // Components - initialized once in setupEnv
-    protected OrderActionBase order;
-    protected NavigationActionBase navigate;
+    protected IOrderAction order;
+    protected INavigationAction navigate;
     protected PaymentActionBase payment;
     protected CustomizationActionBase customization;
     protected PromotionActionBase promotion;
     protected MobileOrderActionBase mobileOrder;
     protected ScreenActionBase screen;
     protected KVSActionBase kvs;
-    // BBI Controllers
-    protected NavigationKeywords NAVIGATE;
-    protected OrderKeywords ORDER;
-    protected CustomizationKeywords CUSTOMIZATION;
-    protected KVSKeywords KVS;
-    protected PaymentKeywords PAYMENT;
-    protected PromotionKeywords PROMOTION;
-    protected ScreenKeywords SCREEN;
 
 
     /**
@@ -71,13 +63,16 @@ public abstract class BaseTest {
      * - Creates extent report
      */
     @BeforeSuite(alwaysRun = true)
-    public void setupEnv() {
+    @Parameters({ "market" })
+    public void setupEnv(@Optional("US") String market) {
         try {
+            LoggerHelper.info("Setting up environment for market"+market);
+            this.market = market;
             prop = PropertiesFactory.loadProperties(market);
             LoggerHelper.info("Loaded properties for market: " + market + " with fallback to global.properties");
 
-            // Initialize Playwright
-            PlaywrightManager.getInstance().startPlaywrightSession();
+            // Initialize Playwright with market parameter to determine Legacy vs SesameUX mode
+            PlaywrightManager.getInstance().startPlaywrightSession(market);
 
             // Initialize components
             order = OrderActionFactory.getInstance(prop, market);
@@ -88,13 +83,7 @@ public abstract class BaseTest {
             mobileOrder = MobileOrderActionFactory.getInstance(prop, market);
             screen = ScreenActionFactory.getInstance(prop, market);
             kvs = KVSActionFactory.getInstance(prop, market);
-            NAVIGATE = new NavigationKeywords(prop, market);
-            ORDER = new OrderKeywords(prop, market);
-            CUSTOMIZATION = new CustomizationKeywords(prop, market);
-            KVS = new KVSKeywords(prop, market);
-            PAYMENT = new PaymentKeywords(prop, market);
-            PROMOTION = new PromotionKeywords(prop, market);
-            SCREEN = new ScreenKeywords(prop, market);
+
             // Create report with test-specific name
             POSActionsBase page = POSActionsFactory.getInstance(prop, market);
             page.closeCashDrawer("fc");
@@ -103,6 +92,15 @@ public abstract class BaseTest {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Initialize per-test thread context before each method execution.
+     */
+    @BeforeMethod(alwaysRun = true)
+    public void initTestSessionContext() {
+        TestSessionData.getInstance().clear();
+        LoggerHelper.info("TestSessionData context initialized for current test thread");
     }
 
     /**
@@ -131,6 +129,7 @@ public abstract class BaseTest {
      */
     @AfterSuite(alwaysRun = true)
     public void finishSuite() {
+        TestSessionData.getInstance().clearAll();
         LoggerHelper.generateReport();
     }
 
