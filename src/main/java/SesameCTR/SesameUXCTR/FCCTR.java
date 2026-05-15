@@ -43,7 +43,7 @@ public class FCCTR extends BaseTestController {
 
     @Test(groups = {"functional"})
     public void CTR_T107605_GATRT_17069_Validate_RMHDisplayedInsteadOfRMHCInFC() {
-        runOnlyForPostMvp("CTR_T107605_GATRT_17069_Validate_RMHDisplayedInsteadOfRMHCInFC");
+        runOnlyForPostMvp("CTR_T107605_GATRT_17069_Validate_RMHDisplayedInsteadOfRMHCInFC");// Because RMH is for MVP Builds and RMHC for Store build
         LoggerHelper.setTestName("CTR-T107605-[SES-31175]-FC_Validate RMH Displayed instead of RMHC in FC");
         NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
         ORDER.orderAnySingleSandwich();//BBI-T8988
@@ -82,7 +82,8 @@ public class FCCTR extends BaseTestController {
 
     @Test(groups = {"functional"})
     public void CTR_T107603_GATRT_17066_Validate_LoadingMessageForPaymentInProgressFC() {
-        LoggerHelper.setTestName("CTR-T107603- [SES-29454]-FC_Validates loading message for Payment in progress");
+        runOnlyForPostMvp("CTR_T107603_GATRT_17066_Validate_LoadingMessageForPaymentInProgressFC"); // Because Loading Alert is not coming for Store Builds
+        LoggerHelper.setTestName("CTR-T107603-[SES-29454]-FC_Validates loading message for Payment in progress");
         NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
         ORDER.orderAnySingleSandwich();//BBI-T8988
         PAYMENT.validateTakeOutButton();//BBI-T9000
