@@ -1237,7 +1237,7 @@ public class ScreenActionBase {
         }
     }
 
-    public void ValidatePanelPostGiftCardPartialPayment() {
+    public void validatePanelPostGiftCardPartialPayment() {
         commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUx.cashlessPaymentLabel"))),"Validate Cashless Payment label on sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.cashlessPaymentDeductedAmt", "3.00"))),
