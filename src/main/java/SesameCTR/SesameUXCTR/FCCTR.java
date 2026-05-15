@@ -90,4 +90,15 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateAndSelectContinueToPayment(false);//BBI-T9001
         PAYMENT.validatesLoadingMessagesForPaymentInProgressAfterClickingOnExactCash();//BBI-T9015
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107614_GATRT_17080_Validate_Productremainsselectedevenafterincreasingquantityandcustomization() {
+        LoggerHelper.setTestName("CTR-T107614 GATRT_17080 [SES-30890]-FC_Validate Product remains selected even after increasing quantity and customization");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        ORDER.selectSandwichCheeseburger();
+        CUSTOMIZATION.increaseQuantityAndCustomizeSecondSandwich(); //BBI-T9461
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
 }
