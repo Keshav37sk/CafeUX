@@ -32,7 +32,6 @@ public class FCCashlessTestcases extends BaseTest {
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.validateCardPaymentPopupApproved("Approved","FC",false);
-        navigate.closeCashDrawer();
         navigate.navigateToOrderTakingFC();
     }
 
@@ -45,7 +44,6 @@ public class FCCashlessTestcases extends BaseTest {
         payment.selectContinueToPaymentFC(false);
         payment.clickOnNoTax();
         payment.validateCardPaymentPopupApproved("Approved","FC",false);
-        navigate.closeCashDrawer();
         navigate.navigateToOrderTakingFC();
     }
 
@@ -60,7 +58,6 @@ public class FCCashlessTestcases extends BaseTest {
         payment.validatePartialPaymentBehavior();
         payment.cashierButton();
         payment.validateCardPaymentPopupApproved("Approved", "FC",false);
-        navigate.closeCashDrawer();
         navigate.navigateToOrderTakingFC();
     }
 
