@@ -192,6 +192,8 @@ public interface IOrderAction {
 
    }
 
-    void selectBigMacMealWithQuantity(int quantity);
+    default void selectBigMacMealWithQuantity(int quantity){
+
+    }
 }
 
