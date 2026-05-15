@@ -82,5 +82,7 @@ public interface INavigationAction {
     default void validateHILO(String msg){};
 
     default void validateHALO(String msg){};
+
+    default void skimPopup() {};
 }
 

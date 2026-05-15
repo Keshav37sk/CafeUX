@@ -153,8 +153,13 @@ public interface IScreenAction {
     default void validateRMHPopUp() {}
 
     default void validateSalesPaneLAll(String expectedLine) {}
+
     default void verifySmartReminder() {}
-    void validateRMHRoundUp();
-    void printerPopup(String buttonToClick);
+
+    default void validateRMHRoundUp() {};
+
+    default void printerPopup(String buttonToClick){};
+
+    default void validateOrderCompletedMessage(){};
 }
 

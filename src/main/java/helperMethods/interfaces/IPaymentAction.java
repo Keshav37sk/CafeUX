@@ -158,5 +158,16 @@ public interface IPaymentAction {
 
     default void clickAndValidateSubmitOrder() {}
 
+    default void validateCardPaymentPopupApproved(String approved) {};
+
+    default void clickPresetCashButton(String number) {};
+
+    default void validateChangeDuePopupDisplayed(boolean b) {};
+
+    default void validateTenderScreenStillActive() {};
+
+    default void clickCreditDebitGiftCardButton() {};
+
+    default void giftCardApprove(String cs) {};
 }
 
