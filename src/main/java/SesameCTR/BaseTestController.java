@@ -7,6 +7,7 @@ import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
 import org.testng.annotations.*;
 import org.testng.SkipException;
+import sesame_legacy_library.KVSAction.KVSKeywordsLegacy;
 import sesame_legacy_library.NavigationAction.NavigationKeywordsLegacy;
 import sesame_legacy_library.OrderAction.OrderKeywordsLegacy;
 import sesame_legacy_library.PaymentAction.PaymentKeywordsLegacy;
@@ -53,11 +54,15 @@ public abstract class BaseTestController {
     protected String nodeOT ;
     protected String nodeCS;
     protected String nodeFC ;
+    protected String nodeMFY1 ;
+    protected String nodeFCX;
+    protected String nodeORB;
     //Legacy components
     protected NavigationKeywordsLegacy launch;
     protected OrderKeywordsLegacy order;
     protected ScreenKeywordsLegacy screen;
     protected PaymentKeywordsLegacy payment;
+    protected KVSKeywordsLegacy kvs;
     /**
      * Setup environment before test suite execution
      * - Loads properties
@@ -92,6 +97,7 @@ public abstract class BaseTestController {
             order = new OrderKeywordsLegacy(prop, market);
             screen = new ScreenKeywordsLegacy(prop, market);
             payment = new PaymentKeywordsLegacy(prop, market);
+            kvs = new KVSKeywordsLegacy(prop, market);
 
             // Initialize BBI Controllers
             NAVIGATE = new NavigationKeywords(prop, market);
@@ -116,8 +122,11 @@ public abstract class BaseTestController {
         nodeOT = prop.getProperty("data.nodeOT");
         nodeCS = prop.getProperty("data.nodeCS");
         nodeFC = prop.getProperty("data.nodeFC");
+        nodeMFY1 = prop.getProperty("data.nodeMFY1");
+        nodeFCX = prop.getProperty("data.nodeFCX");
+        nodeORB = prop.getProperty("data.nodeORB");
         LoggerHelper.info("BaseTestController initialized for market: " + market);
-        // lane1 assignment removed from base; should be set in test class if needed
+        // nodeFCX assignment removed from base; should be set in test class if needed
         // Add more common test data here if needed
     }
 

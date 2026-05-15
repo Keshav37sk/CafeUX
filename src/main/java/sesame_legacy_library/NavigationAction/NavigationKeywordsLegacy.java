@@ -34,9 +34,9 @@ public class NavigationKeywordsLegacy {
      * @param node The POS node to launch (e.g. "FC", "OT", "CS", "DLV").
      */
     public void launchPos(String node) {
-        LoggerHelper.info("Launching POS and logging in for node: " + node);
+        LoggerHelper.info("Launching POS with node: " + node);
         navigate.launchURL(node);
-        LoggerHelper.pass("POS launched and login completed for node: " + node);
+        LoggerHelper.pass("POS launched with node: " + node);
     }
 
     public void handleSkimPopup(){

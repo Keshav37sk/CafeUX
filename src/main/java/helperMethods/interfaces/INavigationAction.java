@@ -75,14 +75,14 @@ public interface INavigationAction {
 
     void managerAuthentication(String idMsg, String pwdMsg);
 
-    default void callManagerAuthentication(String functionality){};
+    default void callManagerAuthentication(String functionality){}
 
-    default void enterNumberOnNumPad(String number){};
+    default void enterNumberOnNumPad(String number){}
 
-    default void validateHILO(String msg){};
+    default void validateHILO(String msg){}
 
-    default void validateHALO(String msg){};
+    default void validateHALO(String msg){}
 
-    default void skimPopup() {};
+    default void skimPopup() {}
 }
 

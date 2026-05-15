@@ -41,8 +41,8 @@ public class NavigationActionBaseLegacy implements INavigationAction {
             case "FC" -> "pos.fcIP";
             case "OT" -> "pos.otIP";
             case "CS" -> "pos.csIP";
-            case "MFY1" -> "kvs1";
-            case "MFY2" -> "kvs2";
+            case "MFY1" -> "pos.mfy1IP";
+            case "MFY2" -> "pos.mfy2IP";
             case "DTP" -> "DTP";
             case "DTR" -> "DTR";
             case "FCX" -> "kvs.fcxIP";

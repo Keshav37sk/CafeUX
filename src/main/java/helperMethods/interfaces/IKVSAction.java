@@ -57,5 +57,9 @@ public interface IKVSAction {
     default void checkPendingOrderStatus() {}
 
     default void validateElementVisible(String locatorNameInProp, String description) {}
+
+    default void validateORB(String monitorName, String expectedStatus){}
+
+    default void miniOrbValidation(String monitorName,String status){}
 }
 

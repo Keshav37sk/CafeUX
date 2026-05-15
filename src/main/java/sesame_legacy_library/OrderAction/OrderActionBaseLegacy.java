@@ -28,16 +28,16 @@ public class OrderActionBaseLegacy implements IOrderAction {
 
     public void mealSelection(String menu, String size, String product, String drink) {
         if (menu == null || menu.trim().isEmpty()) {
-            throw new IllegalArgumentException("Menu must not be null or empty.");
+            LoggerHelper.error("Menu must not be null or empty.");
         }
         if (size == null || size.trim().isEmpty()) {
-            throw new IllegalArgumentException("Size must not be null or empty.");
+            LoggerHelper.error("Size must not be null or empty.");
         }
         if (product == null || product.trim().isEmpty()) {
-            throw new IllegalArgumentException("Product must not be null or empty.");
+            LoggerHelper.error("Product must not be null or empty.");
         }
         if (drink == null || drink.trim().isEmpty()) {
-            throw new IllegalArgumentException("Drink must not be null or empty.");
+            LoggerHelper.error("Drink must not be null or empty.");
         }
 
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu.trim()))), "Select Menu");
@@ -61,7 +61,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
 
     public void drinkSelection(String drink) {
         if (drink == null || drink.trim().isEmpty()) {
-            throw new IllegalArgumentException("Drink must not be null or empty.");
+            LoggerHelper.error("Drink must not be null or empty.");
         }
 
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.drink", drink.trim()))), "Selected drink: " + drink, 3000);

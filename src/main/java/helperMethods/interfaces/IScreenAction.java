@@ -156,12 +156,12 @@ public interface IScreenAction {
 
     default void verifySmartReminder() {}
 
-    default void validateRMHRoundUp() {};
+    default void validateRMHRoundUp() {}
 
-    default void printerPopup(String buttonToClick){};
+    default void printerPopup(String buttonToClick){}
 
-    default void validateOrderCompletedMessage(){};
+    default void validateOrderCompletedMessage(){}
 
-    default void validateCreditDebitGiftCardModel() {};
+    default void validateCreditDebitGiftCardModel() {}
 }
 

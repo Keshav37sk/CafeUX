@@ -12,7 +12,7 @@ import org.testng.annotations.Test;
  */
 public class FCCTR extends BaseTestController {
     String nodeFC;
-    String nodeMFY;
+    String nodeMFY1;
     String nodeFCX;
     String nodeORB;
 
@@ -40,7 +40,7 @@ public class FCCTR extends BaseTestController {
     public void setupTestData() {
         super.loadTestData();
         nodeFC = prop.getProperty("data.nodeFC");
-        nodeMFY = prop.getProperty("data.nodeMFY");
+        nodeMFY1 = prop.getProperty("data.nodeMFY1");
         nodeFCX = prop.getProperty("data.nodeFCX");
         nodeORB = prop.getProperty("data.nodeORB");
     }
@@ -49,9 +49,9 @@ public class FCCTR extends BaseTestController {
     public void Legacy_FC_ValidateHomeScreen() {
         LoggerHelper.setTestName("Legacy FC - Validate Home Screen");
         launch.launchPos(nodeFC);
-        launch.launchPos(nodeMFY);
-//        launch.launchPos(nodeFCX);
-//        launch.launchPos(nodeORB);
+        launch.launchPos(nodeMFY1);
+        launch.launchPos(nodeFCX);
+        launch.launchPos(nodeORB);
         order.selectMeal("Lunch_Lunch2", "Medium", "Big_Mac", "Coke");
         screen.validateProductsOnSalesPanel("1 big mac 8.49, 1 m coke, 1 big mac, 1 m fry");
         order.clearChoice("m coke");
@@ -72,12 +72,12 @@ public class FCCTR extends BaseTestController {
         payment.exactCash();
         payment.managerAuth("pos.managerIDMsg", "pos.managerPwdMsg");
         launch.handleSkimPopup();
-//        kvsPage.kvsValidateGeneralInformation("FC", "MFY1", "Paid");
-//        kvsPage.kvsValidateGeneralInformation("FC", "FCX1", "Paid");
-//        orbPage.validateORB("orb", "InProgress");
-//        kvsPage.serveOrder("kvs");
-//        kvsPage.serveOrder("fcx");
-//        kvsPage.miniOrbValidation("MiniOrb");
+        kvs.validateKVSGeneralInformation("FC", "MFY1", "Paid");
+        kvs.validateKVSGeneralInformation("FC", "FCX1", "Paid");
+        kvs.ORBValidation("orb", "InProgress");
+        kvs.serveOrder("kvs");
+        kvs.serveOrder("fcx");
+        kvs.orbMiniValidation("MiniOrb");
 
     }
 }
