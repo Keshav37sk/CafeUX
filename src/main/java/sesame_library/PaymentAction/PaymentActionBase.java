@@ -113,7 +113,6 @@ public class PaymentActionBase {
     }
 
     public void validateAlertMessagesAfterClickingOnExactCash(){
-
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentLoadingAlertMessage"))), "Confirm payment Loading Alert is Visible", true,
                 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noChangeDueAlertMessage"))), "Confirm No Change Message on Popup is Visible", true,
