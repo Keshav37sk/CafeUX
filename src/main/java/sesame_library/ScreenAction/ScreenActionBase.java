@@ -1208,6 +1208,13 @@ public class ScreenActionBase {
 
     public void validateOrderCompletedMessage() {
         ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCompletedMsg"))), "Validate Order # Completed message should be displayed", 5000);
+        commonUtils.waitForMilliseconds(5000);
+    }
+
+    public void validateCreditDebitGiftCardModel() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUx.creditDebitGiftModelHeading"))),"Validate credit debit gift model heading as Credit/Debit/Gift Card", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUx.creditDebitGiftModelPara"))),"Validate credit debit gift model heading as Complete payment on card reader", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUx.creditDebitGiftModelPendingLabel"))),"Validate credit debit gift model heading as Pending...", true, 0);
     }
 
     /**
