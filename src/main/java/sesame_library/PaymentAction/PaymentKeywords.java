@@ -120,6 +120,7 @@ public class PaymentKeywords {
      */
     public void validatesLoadingMessagesForPaymentInProgressAfterClickingOnExactCash(){
         LoggerHelper.info("Starting test case: BBI-T9401 -  Validates loading message for Payment in progress");
+        payment.clickOnExactCashButton();
         payment.validateAlertsAfterExactCash();
         LoggerHelper.pass("Test case BBI-T9401 -  Validates loading message for Payment in progress passed successfully");
     }

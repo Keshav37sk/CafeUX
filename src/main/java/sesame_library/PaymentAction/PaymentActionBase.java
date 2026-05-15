@@ -95,19 +95,21 @@ public class PaymentActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.clearTagId"))), "Clear Tag Id");
     }
 
+    public void clickOnExactCashButton(){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+    }
+
     /**
      * Selects the "Exact Cash" payment option during the payment process.
      * Validates that the total amount is zeroed out after selecting the exact cash option.
      */
-
     public void payWithExactCash() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+        clickOnExactCashButton();
         commonUtils.waitForMilliseconds(2000);
         navigate.closeCashDrawer();
     }
 
     public void validateAlertsAfterExactCash(){
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
         validateAlertMessagesAfterClickingOnExactCash();
         navigate.closeCashDrawer();
     }
@@ -1393,7 +1395,7 @@ public class PaymentActionBase {
                     0);
         }
 
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+        clickOnExactCashButton();
         navigate.closeCashDrawer();
 //		ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 9000);
     }
