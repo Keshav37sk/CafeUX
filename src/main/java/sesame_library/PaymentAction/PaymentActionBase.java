@@ -1444,9 +1444,9 @@ public class PaymentActionBase {
         handleGiftCardPopups(isCheckGiftCard);
 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompletePopup"))),
-                "Payment modal popup is visible ", true, 50000);
-        navigate.closeCashDrawer();
+                "Payment modal popup is visible ", true, 0);
     }
+
 
     public void validateCardPaymentPopupDecline(String message, String nodeName) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.creditDebitGiftCardButton"))),
@@ -1673,6 +1673,25 @@ public class PaymentActionBase {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))),
                 "Click on RMH donation on sales panel to select it");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))), "Confirm Quantity Stepper is NOT visible for RMH donation item", false, 0);
+    }
+
+    public void validateCardPaymentCompletion(boolean isAutoDisappearPopup) {
+        if (isAutoDisappearPopup) {
+            commonUtils.waitForMilliseconds(3000);
+            screenAction.validateOrderCompletedMessage();
+        } else {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderClose"))),
+                    "'X' button on Payment complete popup is displayed",true,0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompleteCloseButton"))),
+                    "Close button on Payment complete popup is displayed",true,0);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompleteCloseButton"))),
+                    "Clicked on Close button of payment complete popup");
+            screenAction.validateOrderCompletedMessage();
+        }
+        navigate.closeCashDrawer();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))),
+                "Order Recall screen is displayed",true,0);
+
     }
 }
 

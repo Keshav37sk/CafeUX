@@ -30,6 +30,7 @@ public class DTCashlessTestcases extends BaseTest {
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
         payment.validateCardPaymentPopupApproved("Approved","CS",false);
+        payment.validateCardPaymentCompletion(true);
     }
 
     @Test(groups = {"Cashless", "Smoke"})
@@ -43,6 +44,7 @@ public class DTCashlessTestcases extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.clickOnNoTax();
         payment.validateCardPaymentPopupApproved("Approved","CS",false);
+        payment.validateCardPaymentCompletion(true);
 
     }
 
@@ -67,4 +69,20 @@ public class DTCashlessTestcases extends BaseTest {
         payment.giftCardApprove("CS");
         screen.validateOrderCompletedMessage();
     }
+
+    @Test(groups = {"Cashless", "Smoke"})
+    public void CTR_T86754_GATRT_17688_DT_PaymentThroughDebitOrCreditCard() {
+        LoggerHelper.setTestName("CTR-T86754 GATRT-17688 [SES-24243][AC#1,#2,#3,#4]- Next - POS DT - Validate successful order payment through debit/credit card");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac");
+        order.selectProduct("Coke", "Drinks", "Lunch", "1");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.validateCardPaymentPopupApproved("Approved","CS",false);
+        payment.validateCardPaymentCompletion(false);
+    }
+
+
 }
