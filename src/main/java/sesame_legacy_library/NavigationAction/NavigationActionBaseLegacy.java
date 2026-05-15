@@ -63,11 +63,11 @@ public class NavigationActionBaseLegacy implements INavigationAction {
             page = PlaywrightManager.getInstance().getPage();
         }
         if (page == null) {
-            throw new IllegalStateException("Playwright page is null for node: " + node + ". Ensure PlaywrightManager.startPlaywrightSession() was called.");
+            LoggerHelper.error("Playwright page is null for node: " + node + ". Ensure PlaywrightManager.startPlaywrightSession() was called.");
         }
 
         if (baseURL == null || baseURL.trim().isEmpty()) {
-            throw new IllegalStateException("No URL configured for node: " + node + " (property key: " + nodeKey + ")");
+            LoggerHelper.error("No URL configured for node: " + node + " (property key: " + nodeKey + ")");
         }
 
         if (baseURL.toUpperCase().contains("FC") && page.getByLocator(prop.getProperty("pos.Change")).isVisible() || page.getByLocator(prop.getProperty("pos.cashierLoginInfo")).isVisible()
@@ -126,11 +126,6 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         LoggerHelper.info("Clicked on 'Enter' button");
     }
 
-    public void selectExactCash() {
-        commonUtils.waitForMilliseconds(2000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))), "ExactCash Performed");
-        LoggerHelper.info("Clicked on Exact Cash button.");
-    }
 
     public void loginCashier(String loginTypeProperty, boolean isFrontCounter) {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.cashierBtn"))), "Log In Cashier Button", 3000);
