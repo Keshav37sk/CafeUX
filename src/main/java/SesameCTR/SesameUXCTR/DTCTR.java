@@ -140,4 +140,18 @@ public class DTCTR extends BaseTestController {
         PAYMENT.continueToPaymentOnCS();
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107791_GATRT_17077_Validate_Quantity_Stepper_is_not_displayed_for_RMHC_donation_lines() {
+        LoggerHelper.setTestName("CTR-T107791 - GATRT-17077 : [SES-31142]-DT-Validate Quantity Stepper is not displayed for RMHC donation lines");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        CUSTOMIZATION.validateOrderSandwichForDTOTFlow(); //BBI-T9447
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.addRMHRoundUpAndValidate(true); //BBI-T8995
+        PAYMENT.validateRMHQuantityStepperNotVisible(); //BBI-T9422
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(true); // BBI-T9001
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
 }

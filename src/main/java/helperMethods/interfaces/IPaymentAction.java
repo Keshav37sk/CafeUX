@@ -158,7 +158,7 @@ public interface IPaymentAction {
 
     default void clickAndValidateSubmitOrder() {}
 
-    default void validateCardPaymentPopupApproved(String approved) {};
+    default void validateCardPaymentPopupApproved(String approved, String nodeName, boolean isCheckGiftCard) {};
 
     default void clickPresetCashButton(String number) {};
 
@@ -169,5 +169,11 @@ public interface IPaymentAction {
     default void clickCreditDebitGiftCardButton() {};
 
     default void giftCardApprove(String cs) {};
+
+    default void validatePartialPaymentBehavior() {};
+
+    default void handleGiftCardPopups(boolean b){};
+
+    default void validateRMHCQuantityStepperNotVisible(){};
 }
 

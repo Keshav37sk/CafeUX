@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Kiosk Smoke Suite">
+    <parameter name="market" value="US" />
+    <listeners>
+        <listener class-name="testNG.RetryListener"></listener>
+    </listeners>
+    <test name="Kiosk Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke" />
+            </run>
+        </groups>
+
+        <classes>
+            <class name="kiosk_tests.KioskSmoke" />
+        </classes>
+    </test>
+</suite>

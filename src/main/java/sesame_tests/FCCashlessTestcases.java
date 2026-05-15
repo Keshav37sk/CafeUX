@@ -31,7 +31,7 @@ public class FCCashlessTestcases extends BaseTest {
         order.voidItem("Big Mac");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-        payment.validateCardPaymentPopupApproved("Approved");
+        payment.validateCardPaymentPopupApproved("Approved","FC",false);
         navigate.navigateToOrderTakingFC();
     }
 
@@ -43,8 +43,39 @@ public class FCCashlessTestcases extends BaseTest {
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.clickOnNoTax();
-        payment.validateCardPaymentPopupApproved("Approved");
+        payment.validateCardPaymentPopupApproved("Approved","FC",false);
         navigate.navigateToOrderTakingFC();
     }
 
+    @Test(groups = {"Cashless", "Smoke"})
+    public void CTR_T111394_GATRT_17708_ValidateCloseDrawerPopupNotDisplayedAfterPartialPayment() {
+        LoggerHelper.setTestName("CTR-T111394 GATRT-17708 [SES-34111] - Validate close drawer popup should not be displayed after partial payment");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.addAmountOrPercentDiscount("Fixed_1");
+        payment.validatePartialPaymentBehavior();
+        payment.cashierButton();
+        payment.validateCardPaymentPopupApproved("Approved", "FC",false);
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"Cashless", "Smoke"})
+    public void CTR_T87504_GATRT_17701_Validate_Partial_Payment_Through_Gift_Card() {
+        LoggerHelper.setTestName("CTR-T87504 - GATRT-17701: [SES-24367][AC#5,AC#4][FC Gift Card] Validate partial payment flow through gift card -Eat IN");
+        navigate.launchURL("FC");
+        payment.selectTakeout();
+        order.selectProduct("Giftcard $10", "Other");
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        payment.handleGiftCardPopups(true);
+
+        order.selectProduct("Big Mac");
+        payment.eatInOrder("10");
+        payment.clickCreditDebitGiftCardButton();
+        screen.validateCreditDebitGiftCardModel();
+        payment.giftCardApprove("FC");
+        screen.validateOrderCompletedMessage();
+    }
 }

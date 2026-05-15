@@ -161,5 +161,7 @@ public interface IScreenAction {
     default void printerPopup(String buttonToClick){};
 
     default void validateOrderCompletedMessage(){};
+
+    default void validateCreditDebitGiftCardModel() {};
 }
 
