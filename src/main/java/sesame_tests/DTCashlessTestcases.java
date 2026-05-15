@@ -33,8 +33,8 @@ public class DTCashlessTestcases extends BaseTest {
     }
 
     @Test(groups = {"Cashless", "Smoke"})
-    public void CTR_T86986_GATRT_17696_DT_ValidateNoTaxCardPayment() {
-        LoggerHelper.setTestName("CTR-T86986 GATRT-17696 -[SES-24887][AC#3][DT Order]-Validate No Tax with cashless payment flow");
+    public void CTR_T86985_GATRT_17695_DT_ValidateNoTaxCardPayment() {
+        LoggerHelper.setTestName("CTR-T86985 GATRT-17695 -[SES-24887][AC#3][DT Order]-Validate No Tax with cashless payment flow");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac");

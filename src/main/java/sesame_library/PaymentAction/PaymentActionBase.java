@@ -102,7 +102,7 @@ public class PaymentActionBase {
 
     public void payWithExactCash() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
-        commonUtils.waitForMilliseconds(3000);
+        commonUtils.waitForMilliseconds(2000);
         navigate.closeCashDrawer();
     }
 
@@ -1589,6 +1589,12 @@ public class PaymentActionBase {
 
     public void giftCardApprove(String nodeName) {
         FOERequestHelper.sendGiftCardApprovedRequest(nodeName);
+    }
+
+    public void validateRMHCQuantityStepperNotVisible() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))),
+                "Click on RMH donation on sales panel to select it");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))), "Confirm Quantity Stepper is NOT visible for RMH donation item", false, 0);
     }
 }
 

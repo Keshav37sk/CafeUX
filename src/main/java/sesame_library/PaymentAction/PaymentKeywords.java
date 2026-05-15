@@ -147,4 +147,34 @@ public class PaymentKeywords {
         screen.clickEditOrderButton();
         LoggerHelper.pass("Test case BBI-T9042 - Validate Click on Edit Order on Tender Menu Screen passed successfully");
     }
+
+    /**
+     * * - **[BBI-T8995](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T8995)**
+     * UX POS - Add RMH Round Up
+     * Validates the complete flow of adding RMH Round Up donation:
+     * Clicks on "RMH Round Up" button
+     * Validates "Ronald McDonald House Donation" item is added to sales panel
+     */
+    public void addRMHRoundUpAndValidate(boolean enableRMHC) {
+        LoggerHelper.info("Starting test case: BBI-T8995 - Add RMH Round Up");
+        payment.clickOnRMHCRoundUp(enableRMHC);
+        payment.validateRMHCDonationOnSalesPanel();
+        LoggerHelper.pass("Test case BBI-T8995 - Add RMH Round Up passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9422](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9422)**
+     * UX POS - Select "RMH Round Up" on the Sales panel (Quantity Stepper not Visible)
+     * Validates that the Quantity Stepper is not visible for RMH Round Up donation item on sales panel
+     * The test performs the following validations:
+     * Selects the RMH donation item on the sales panel
+     * Validates that the Quantity Stepper is NOT visible
+     * Submit the order to complete the flow (BBI-T9055)
+     */
+    public void validateRMHQuantityStepperNotVisible(){
+        LoggerHelper.info("Starting test case: BBI-T9422 - Validate RMH Quantity Stepper Not Visible");
+        payment.validateRMHCQuantityStepperNotVisible();
+        payment.clickAndValidateSubmitOrder(); // BBI-T9055
+        LoggerHelper.pass("Test case BBI-T9422 - Validate RMH Quantity Stepper Not Visible passed successfully");
+    }
 }
