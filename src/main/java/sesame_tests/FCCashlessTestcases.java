@@ -120,4 +120,23 @@ public class FCCashlessTestcases extends BaseTest {
         screen.validatePanelPostGiftCardPartialPayment("3.00");
         payment.payWithExactCash();
     }
+
+    @Test(groups = {"Cashless"})
+    public void CTR_T87503_GATRT_17700_Validate_Full_Payment_Though_Gift_Card_Take_Out() {
+        LoggerHelper.setTestName("CTR-T87503 - GATRT-17700: [SES-24367][AC#5,AC#4][FC Gift Card] Validate full payment flow through gift card -take out");
+        navigate.launchURL("FC");
+        payment.selectTakeout();
+        order.selectProduct("Giftcard $10", "Other");
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        payment.handleGiftCardPopups(true);
+
+        order.selectProduct("Big Mac", "Sandwiches");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.clickCreditDebitGiftCardButton();
+        screen.validateCreditDebitGiftCardModel();
+        payment.giftCardApprove("FC");
+        payment.validateCardPaymentCompletion("FC", false);
+    }
 }

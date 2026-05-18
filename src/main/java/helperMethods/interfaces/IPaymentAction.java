@@ -269,5 +269,7 @@ public interface IPaymentAction {
     default void validateCardPaymentCompletion(boolean value){}
 
     default void giftCardPartialPaymentApprove(String nodeName, String discountAmount) {}
+
+    default void validateCardPaymentCompletion(String nodeName, boolean value){}
 }
 

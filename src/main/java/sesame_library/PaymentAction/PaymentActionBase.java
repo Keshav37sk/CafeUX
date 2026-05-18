@@ -1676,7 +1676,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepper"))), "Confirm Quantity Stepper is NOT visible for RMH donation item", false, 0);
     }
 
-    public void validateCardPaymentCompletion(boolean isAutoDisappearPopup) {
+    public void validateCardPaymentCompletion(String nodeName, boolean isAutoDisappearPopup) {
         if (isAutoDisappearPopup) {
             commonUtils.waitForMilliseconds(3000);
             screenAction.validateOrderCompletedMessage();
@@ -1690,9 +1690,10 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
             screenAction.validateOrderCompletedMessage();
         }
         navigate.closeCashDrawer();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))),
-                "Order Recall screen is displayed",true,0);
-
+        if("CS".equalsIgnoreCase(nodeName)) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallText"))),
+                    "Order Recall screen is displayed", true, 0);
+        }
     }
 
     public void giftCardPartialPaymentApprove(String nodeName, String discountAmount) {
