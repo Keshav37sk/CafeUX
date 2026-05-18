@@ -163,5 +163,7 @@ public interface IScreenAction {
     default void validateOrderCompletedMessage(){}
 
     default void validateCreditDebitGiftCardModel() {}
+
+    default void validatePanelPostGiftCardPartialPayment(String discountedAmount) {}
 }
 

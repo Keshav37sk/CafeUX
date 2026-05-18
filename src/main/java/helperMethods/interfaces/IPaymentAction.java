@@ -267,5 +267,7 @@ public interface IPaymentAction {
     default void validateAlertsAfterExactCash() {
     }
     default void validateCardPaymentCompletion(boolean value){}
+
+    default void giftCardPartialPaymentApprove(String nodeName, String discountAmount) {}
 }
 
