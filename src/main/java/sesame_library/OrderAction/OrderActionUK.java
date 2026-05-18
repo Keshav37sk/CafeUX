@@ -20,16 +20,6 @@ public class OrderActionUK extends OrderActionBase {
     public OrderActionUK(Properties prop, String market) {
         super(prop, market);
     }
-
-    /**
-     * Selects a product for UK market.
-     * Can be overridden to add UK-specific product selection behavior.
-     */
-    @Override
-    public void selectProduct(String productName) {
-        LOGGER.info("Selecting product for UK market: " + productName);
-        super.selectProduct(productName);
-    }
 }
 
 

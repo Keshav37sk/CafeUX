@@ -11,7 +11,7 @@ import java.util.Properties;
  */
 public class KVSActionFactory {
 
-    public static KVSActionBase getInstance(Properties prop, String market) {
+    public static helperMethods.interfaces.IKVSAction getInstance(Properties prop, String market) {
         if (ComponentRouter.isLegacy(market)) {
             ComponentRegistry.ensureLegacyRegistered();
             return ComponentRegistry.getInstance("LEGACY", ComponentRegistry.KVS_ACTION, prop, market);
@@ -24,3 +24,4 @@ public class KVSActionFactory {
         };
     }
 }
+

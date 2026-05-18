@@ -1,5 +1,7 @@
 package sesame_library.OrderAction;
 
+
+import helperMethods.interfaces.ICustomizationAction;
 import java.util.Properties;
 
 import org.testng.log4testng.Logger;
@@ -31,7 +33,7 @@ public class OrderKeywords {
     protected IOrderAction order;
     protected CustomizationKeywords customizationOrchestrator;
     protected ScreenKeywords screenOrchestrator;
-    protected CustomizationActionBase customization;
+    protected ICustomizationAction customization;
 
 	/**
 	 * Constructor to initialize the orchestrator with necessary properties and
@@ -173,20 +175,19 @@ public class OrderKeywords {
 
 	/**
 	 * * -
-	 * **[BBI-T9323](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-TXXXX)**
+	 * **[BBI-T9323](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9323)**
 	 * UX POS - Validate Happy Meal Order Validates the complete Happy Meal ordering
 	 * process including product selection, missing choice validations, toy
 	 * selection, and drink selection. This test ensures that Happy Meal ordering
 	 * flow works correctly with
 	 */
 	public void validateHappyMealOrder() {
-		order.selectHappyMeal();
-		order.selectHamburgerHappyMeal();
+		LoggerHelper.info("Starting test case: BBI-T9323 - Validate Happy Meal Order");
 		order.missingItemAlertForHappyMeal();
-		order.selectToyButton();
 		customization.validateCustomizationScreenForHappyMealToy();
 		customization.validateCustomizationScreenForHappyMealDrink();
 		order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
+		LoggerHelper.pass("Test case BBI-T9323 - Validate Happy Meal Order: PASSED");
 	}
 
 	/**
@@ -200,4 +201,16 @@ public class OrderKeywords {
 		LoggerHelper.pass("Select Sandwich cheeseBurger passed successfully");
 	}
 
+	/**
+	 * UX POS - Select Hamburger Happy Meal from Menu
+	 * Validates the selection of a Hamburger Happy Meal from the menu. This method
+	 * ensures that when a Happy Meal is selected, the system navigates through the
+	 * Happy Meal selection process and successfully selects the Hamburger option as
+	 */
+	public void selectHamburgerHappyMeal(){
+		LoggerHelper.info("Starting: Select Hamburger Happy Meal");
+		order.selectHappyMeal();
+		order.selectHamburgerHappyMeal();
+		LoggerHelper.pass("Select Hamburger Happy Meal: PASSED");
+	}
 }

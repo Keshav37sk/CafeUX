@@ -6,6 +6,11 @@ import org.testng.annotations.Test;
 
 public class DTRegressionDefect extends BaseTest {
     @Override
+    protected String getMarket() {
+        return "US";
+    }
+
+    @Override
     protected String getReportName() {
         return "DT Regression Defect";
     }

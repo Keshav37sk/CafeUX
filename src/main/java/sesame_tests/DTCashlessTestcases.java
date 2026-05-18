@@ -4,6 +4,11 @@ import helperMethods.LoggerHelper;
 import org.testng.annotations.Test;
 
 public class DTCashlessTestcases extends BaseTest {
+
+    @Override
+    protected String getMarket() {
+        return "US";
+    }
     @Override
     protected String getReportName() {
         return "DT Cashless Testcases";
@@ -30,7 +35,7 @@ public class DTCashlessTestcases extends BaseTest {
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
         payment.validateCardPaymentPopupApproved("Approved","CS",false);
-        payment.validateCardPaymentCompletion(true);
+        payment.validateCardPaymentCompletion("CS", true);
     }
 
     @Test(groups = {"Cashless", "Smoke"})
@@ -44,7 +49,7 @@ public class DTCashlessTestcases extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.clickOnNoTax();
         payment.validateCardPaymentPopupApproved("Approved","CS",false);
-        payment.validateCardPaymentCompletion(true);
+        payment.validateCardPaymentCompletion("CS", true);
 
     }
 
@@ -81,7 +86,7 @@ public class DTCashlessTestcases extends BaseTest {
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
         payment.validateCardPaymentPopupApproved("Approved","CS",false);
-        payment.validateCardPaymentCompletion(false);
+        payment.validateCardPaymentCompletion("CS", false);
     }
 
 

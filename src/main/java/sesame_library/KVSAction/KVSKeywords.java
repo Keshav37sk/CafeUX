@@ -1,5 +1,7 @@
 package sesame_library.KVSAction;
 
+
+import helperMethods.interfaces.IKVSAction;
 import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
@@ -17,7 +19,7 @@ public class KVSKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    KVSActionBase kvsAction;
+    IKVSAction kvsAction;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -35,3 +37,4 @@ public class KVSKeywords {
     }
 
 }
+

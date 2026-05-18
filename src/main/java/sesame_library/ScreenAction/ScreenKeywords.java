@@ -1,5 +1,6 @@
 package sesame_library.ScreenAction;
 
+import helperMethods.interfaces.IScreenAction;
 import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
@@ -18,7 +19,7 @@ public class ScreenKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected ScreenActionBase screen;
+    protected IScreenAction screen;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.

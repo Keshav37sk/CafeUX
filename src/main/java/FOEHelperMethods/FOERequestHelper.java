@@ -277,4 +277,51 @@ public class FOERequestHelper {
             LoggerHelper.error("Giftcard swipe wait interrupted: " + e.getMessage());
         }
     }
+
+    public static void sendGiftCardPartialPaymentApprovedRequest(String nodeName, String discountAmount) {
+        String requestBody = "{\"Message\":\"Approved\",\"Cardtype\":\"giftcard\",\"Amount\":\"" + discountAmount + "\"}";
+        try {
+            if ("FC".equalsIgnoreCase(nodeName)) {
+                CASHLESS_SWIPE_URL = "http://localhost:8801/cashless/swipe";
+            }
+
+            HttpURLConnection connection = (HttpURLConnection) new URL(CASHLESS_SWIPE_URL).openConnection();
+            connection.setRequestMethod("POST");
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+
+            try (OutputStream os = connection.getOutputStream()) {
+                os.write(requestBody.getBytes(StandardCharsets.UTF_8));
+            }
+
+            int responseCode = connection.getResponseCode();
+            String responseBody = readHttpResponse(connection, responseCode);
+            LoggerHelper.info("Giftcard partial payment response code: " + responseCode);
+            LoggerHelper.info("Giftcard partial payment response body: " + responseBody);
+
+            if (responseBody.toLowerCase().contains("no active transaction")) {
+                LoggerHelper.info("No active transaction yet. Retrying giftcard partial payment once...");
+                Thread.sleep(500);
+
+                HttpURLConnection retryConnection = (HttpURLConnection) new URL(CASHLESS_SWIPE_URL).openConnection();
+                retryConnection.setRequestMethod("POST");
+                retryConnection.setRequestProperty("Content-Type", "application/json");
+                retryConnection.setDoOutput(true);
+
+                try (OutputStream os = retryConnection.getOutputStream()) {
+                    os.write(requestBody.getBytes(StandardCharsets.UTF_8));
+                }
+
+                int retryResponseCode = retryConnection.getResponseCode();
+                String retryResponseBody = readHttpResponse(retryConnection, retryResponseCode);
+                LoggerHelper.info("Giftcard partial payment retry response code: " + retryResponseCode);
+                LoggerHelper.info("Giftcard partial payment retry response body: " + retryResponseBody);
+            }
+        } catch (IOException e) {
+            LoggerHelper.error("Failed to send giftcard partial payment request: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            LoggerHelper.error("Giftcard partial payment wait interrupted: " + e.getMessage());
+        }
+    }
 }

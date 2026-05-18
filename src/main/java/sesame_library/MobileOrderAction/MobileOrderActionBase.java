@@ -15,7 +15,7 @@ import sesame_library.POSActionsBase;
 
 import java.util.Properties;
 
-public class MobileOrderActionBase {
+public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOrderAction {
     private static final Logger LOGGER = Logger.getLogger(MobileOrderActionBase.class);
     protected McdPage page;
     protected Properties prop;
@@ -413,3 +413,4 @@ public class MobileOrderActionBase {
                 "Clicked on MyM button on sales panel");
     }
 }
+

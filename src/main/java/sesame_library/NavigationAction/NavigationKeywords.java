@@ -5,8 +5,8 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.INavigationAction;
+import helperMethods.interfaces.IScreenAction;
 import org.testng.log4testng.Logger;
-import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
 
 import java.util.Properties;
@@ -22,7 +22,7 @@ public class NavigationKeywords {
     protected Properties prop;
     protected CommonUtils commonUtils;
     protected INavigationAction navigate;
-    protected ScreenActionBase screen;
+    protected IScreenAction screen;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -48,6 +48,10 @@ public class NavigationKeywords {
      * This test case ensures that when the order recall button is accessed, the user can view the list of previously placed orders and select an order to have its details reflected on the sales panel.
      * Additional validations can be added as needed based on specific test case requirements, such as verifying that the correct order details are displayed on the sales panel after an order is recalled and that the user can successfully navigate through the order recall process without any issues.
      */
+
+    public void closeCashDrawer() {
+        navigate.closeCashDrawer();
+    }
 
     public void recallOrder(String node) {
         LoggerHelper.info("BBI-T9039: Validating order recall functionality");

@@ -23,7 +23,7 @@ public class PlaywrightManager {
 	private static final Logger log = LoggerFactory.getLogger(PlaywrightManager.class);
 	private static PlaywrightManager instance;
 	private SessionManager sessionManager;
-//	private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+	//private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 	private String chromiumPath = "C:\\Program Files\\Chromium\\Application\\chrome.exe";
 
 	@Getter
@@ -97,7 +97,7 @@ public class PlaywrightManager {
 								"--disable-infobars",
 								"--no-default-browser-check",
 								"--trace-startup",
-								"--trace-startup-file=session_trace.json"
+								"--trace-startup-file=session_trace.json","--enable-blink-features=HTMLImports"
 							))
 							.build()
 				);

@@ -6,8 +6,10 @@ import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
 public class FCSM_Refactor extends BaseTest {
-
-	String market = "US-PostMVP";
+    @Override
+    protected String getMarket() {
+        return "US-PostMVP";
+    }
 	@Override
     protected String getReportName() {
         return "FC Smoke Automation - Refactored";

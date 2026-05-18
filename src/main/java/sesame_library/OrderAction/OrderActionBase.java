@@ -1,5 +1,7 @@
 package sesame_library.OrderAction;
 
+
+import helperMethods.interfaces.IPromotionAction;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
@@ -10,10 +12,7 @@ import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
-import sesame_library.CustomizationAction.CustomizationActionBase;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 //import sesame_library.SubProductType;
 
@@ -30,7 +29,7 @@ public class OrderActionBase implements IOrderAction {
     protected CommonUtils commonUtils;
     protected String productPriceBeforeSelectingChoice;
     INavigationAction navigate;
-    PromotionActionBase promotion;
+    IPromotionAction promotion;
 
     // Track selected products by category to avoid duplicates in random selection
     private Map<String, Set<String>> selectedProductsByCategory = new HashMap<>();
@@ -1553,7 +1552,10 @@ public class OrderActionBase implements IOrderAction {
         }
         LoggerHelper.info("Successfully selected " + quantity + " Big Mac Meals.");
     }
+
 }
+
+
 
 
 

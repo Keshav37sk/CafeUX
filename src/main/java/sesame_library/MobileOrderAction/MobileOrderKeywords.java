@@ -1,5 +1,7 @@
 package sesame_library.MobileOrderAction;
 
+
+import helperMethods.interfaces.IMobileOrderAction;
 import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
@@ -24,7 +26,7 @@ public class MobileOrderKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected MobileOrderActionBase mobileOrderActionBase;
+    protected IMobileOrderAction mobileOrderActionBase;
 
     /**
      * Constructor to initialize the orchestrator with necessary properties and market information.
@@ -68,3 +70,4 @@ public class MobileOrderKeywords {
         LoggerHelper.pass("Completed : BBI-T9385 - UX POS - Validate MyM button");
     }
 }
+

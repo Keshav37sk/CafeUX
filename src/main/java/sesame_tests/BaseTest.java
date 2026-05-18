@@ -1,5 +1,12 @@
 package sesame_tests;
 
+
+import helperMethods.interfaces.IKVSAction;
+import helperMethods.interfaces.IMobileOrderAction;
+import helperMethods.interfaces.IPromotionAction;
+import helperMethods.interfaces.IPaymentAction;
+import helperMethods.interfaces.ICustomizationAction;
+import helperMethods.interfaces.IScreenAction;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
@@ -42,17 +49,25 @@ import java.util.Properties;
  */
 public abstract class BaseTest {
     protected Properties prop = new Properties();
-    protected String market = "US";
+    protected String market;
+
+    /**
+     * Get market for this test controller. Override in subclasses.
+     */
+    protected abstract String getMarket();
+
+    // XML parameter marker used to decide whether to fall back to getMarket().
+    private static final String DEFAULT_MARKET_PLACEHOLDER = "__DEFAULT_MARKET__";
 
     // Components - initialized once in setupEnv
     protected IOrderAction order;
     protected INavigationAction navigate;
-    protected PaymentActionBase payment;
-    protected CustomizationActionBase customization;
-    protected PromotionActionBase promotion;
-    protected MobileOrderActionBase mobileOrder;
-    protected ScreenActionBase screen;
-    protected KVSActionBase kvs;
+    protected IPaymentAction payment;
+    protected ICustomizationAction customization;
+    protected IPromotionAction promotion;
+    protected IMobileOrderAction mobileOrder;
+    protected IScreenAction screen;
+    protected IKVSAction kvs;
 
 
     /**
@@ -64,8 +79,19 @@ public abstract class BaseTest {
      */
     @BeforeSuite(alwaysRun = true)
     @Parameters({ "market" })
-    public void setupEnv(@Optional("US") String market) {
+    public void setupEnv(@Optional(DEFAULT_MARKET_PLACEHOLDER) String marketParam) {
         try {
+
+            // Priority: XML parameter -> subclass market -> US
+            if (marketParam != null && !DEFAULT_MARKET_PLACEHOLDER.equals(marketParam) && !marketParam.trim().isEmpty()) {
+                market = marketParam;
+            } else {
+                market = getMarket();
+            }
+            if (market == null || market.trim().isEmpty()) {
+                market = "US";
+            }
+
             LoggerHelper.info("Setting up environment for market"+market);
             this.market = market;
             prop = PropertiesFactory.loadProperties(market);
@@ -160,3 +186,6 @@ public abstract class BaseTest {
         return "OT";
     }
 }
+
+
+

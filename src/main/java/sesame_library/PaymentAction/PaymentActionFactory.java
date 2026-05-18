@@ -11,7 +11,7 @@ import java.util.Properties;
  */
 public class PaymentActionFactory {
 
-    public static PaymentActionBase getInstance(Properties prop, String market) {
+    public static helperMethods.interfaces.IPaymentAction getInstance(Properties prop, String market) {
         if (ComponentRouter.isLegacy(market)) {
             ComponentRegistry.ensureLegacyRegistered();
             return ComponentRegistry.getInstance("LEGACY", ComponentRegistry.PAYMENT_ACTION, prop, market);
@@ -24,4 +24,5 @@ public class PaymentActionFactory {
         };
     }
 }
+
 
