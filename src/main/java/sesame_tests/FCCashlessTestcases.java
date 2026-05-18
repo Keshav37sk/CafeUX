@@ -104,7 +104,7 @@ public class FCCashlessTestcases extends BaseTest {
         payment.eatInOrder("10");
         payment.clickCreditDebitGiftCardButton();
         screen.validateCreditDebitGiftCardModel();
-        payment.giftCardPartialPaymentApprove("FC");
+        payment.giftCardPartialPaymentApprove("FC", "3.00");
         /*
           ** TODO: need to add validation once get approval from CTR team on below steps
           *  Verify dynamic feedback bar(message on the bottom of the screen) should be display
@@ -112,7 +112,7 @@ public class FCCashlessTestcases extends BaseTest {
           *         * And the Feedback Bar should display "Gift Card applied. Remaining total: $[amount]"
           *         * And the total discounts are displayed in the total calculation in the Sales Panel
          */
-        screen.ValidatePanelPostGiftCardPartialPayment();
+        screen.validatePanelPostGiftCardPartialPayment("3.00");
         payment.payWithExactCash();
     }
 }

@@ -278,10 +278,10 @@ public class FOERequestHelper {
         }
     }
 
-    public static void sendGiftCardPartialPaymentApprovedRequest(String nodeName) {
-        String requestBody = "{\"Message\":\"Approved\",\"Cardtype\":\"giftcard\",\"Amount\":\"3.00\"}";
+    public static void sendGiftCardPartialPaymentApprovedRequest(String nodeName, String discountAmount) {
+        String requestBody = "{\"Message\":\"Approved\",\"Cardtype\":\"giftcard\",\"Amount\":\"" + discountAmount + "\"}";
         try {
-            if ("FC".equals(nodeName)) {
+            if ("FC".equalsIgnoreCase(nodeName)) {
                 CASHLESS_SWIPE_URL = "http://localhost:8801/cashless/swipe";
             }
 

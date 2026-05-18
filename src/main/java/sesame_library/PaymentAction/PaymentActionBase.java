@@ -1694,8 +1694,8 @@ public class PaymentActionBase {
 
     }
 
-    public void giftCardPartialPaymentApprove(String nodeName) {
-        FOERequestHelper.sendGiftCardPartialPaymentApprovedRequest(nodeName);
+    public void giftCardPartialPaymentApprove(String nodeName, String discountAmount) {
+        FOERequestHelper.sendGiftCardPartialPaymentApprovedRequest(nodeName, discountAmount);
     }
 }
 
