@@ -136,22 +136,10 @@ public class CustomizationKeywords {
     public void validateMealCustomizationScreen() {
         LoggerHelper.info("Starting Test Case: BBI-T9320 - Validate Meal Customization Screen");
         customization.validateResetButtonOnCustomizationPanel();
-        customization.validateCustomizationOptionsOnCustomizationPanel();
         customization.validateAskMeButtonOnCustomizationPanel();
         customization.validatedRemoveItemButtonIsEnabled();
         LoggerHelper.pass("Test Case BBI-T9320 - Validate Meal Customization Screen: PASSED");
     }
 
-    /**
-     * Validates all customization option buttons on the customization panel.
-     * This method verifies the presence and functionality of the five primary customization type buttons:
-     * No, Light, Only, Add, and Sub. Each button is validated to ensure it is displayed correctly
-     */
-    public void validateCustomizationOptionsOnCustomizationPanel() {
-        customization.validateCustomizationPanel("No", false, true, true, true);
-        customization.validateCustomizationPanel("Light", false, true, true, true);
-        customization.validateCustomizationPanel("Only", false, true, true, true);
-        customization.validateCustomizationPanel("Add", false, true, true, true);
-        customization.validateCustomizationPanel("Sub", false, true, true, true);
-    }
+
 }

@@ -175,7 +175,7 @@ public class OrderKeywords {
 
 	/**
 	 * * -
-	 * **[BBI-T9323](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-TXXXX)**
+	 * **[BBI-T9323](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9323)**
 	 * UX POS - Validate Happy Meal Order Validates the complete Happy Meal ordering
 	 * process including product selection, missing choice validations, toy
 	 * selection, and drink selection. This test ensures that Happy Meal ordering
