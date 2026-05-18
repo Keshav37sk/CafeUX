@@ -1,0 +1,25 @@
+package sesame_legacy_library.CustomizationAction;
+
+import actions.McdPage;
+import helperMethods.CommonUtils;
+import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.ICustomizationAction;
+import org.testng.log4testng.Logger;
+
+import java.util.Properties;
+
+public class CustomizationActionBaseLegacy implements ICustomizationAction {
+
+    private static final Logger LOGGER = Logger.getLogger(CustomizationActionBaseLegacy.class);
+    protected McdPage page;
+    protected Properties prop;
+    protected CommonUtils commonUtils;
+
+    public CustomizationActionBaseLegacy(Properties prop, String market) {
+        LOGGER.info("Initializing CustomizationActionBaseLegacy");
+        this.prop = prop;
+        this.page = PlaywrightManager.getInstance().getPage();
+        this.commonUtils = new CommonUtils(prop);
+    }
+}
+

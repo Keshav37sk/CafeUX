@@ -11,7 +11,7 @@ import java.util.Properties;
  */
 public class PromotionActionFactory {
 
-    public static PromotionActionBase getInstance(Properties prop, String market) {
+    public static helperMethods.interfaces.IPromotionAction getInstance(Properties prop, String market) {
         if (ComponentRouter.isLegacy(market)) {
             ComponentRegistry.ensureLegacyRegistered();
             return ComponentRegistry.getInstance("LEGACY", ComponentRegistry.PROMOTION_ACTION, prop, market);
@@ -24,3 +24,4 @@ public class PromotionActionFactory {
         };
     }
 }
+

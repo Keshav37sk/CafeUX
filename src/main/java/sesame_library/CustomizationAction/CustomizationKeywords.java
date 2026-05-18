@@ -1,13 +1,15 @@
 package sesame_library.CustomizationAction;
 
+
+import helperMethods.interfaces.ICustomizationAction;
 import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.IOrderAction;
+import helperMethods.interfaces.IScreenAction;
 import org.testng.log4testng.Logger;
 import sesame_library.OrderAction.OrderActionFactory;
-import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
 
 import java.util.Properties;
@@ -22,8 +24,8 @@ public class CustomizationKeywords {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected CustomizationActionBase customization;
-    protected ScreenActionBase screen;
+    protected ICustomizationAction customization;
+    protected IScreenAction screen;
     protected IOrderAction order;
 
     /**

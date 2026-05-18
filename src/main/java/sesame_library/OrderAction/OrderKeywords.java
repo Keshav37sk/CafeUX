@@ -1,5 +1,7 @@
 package sesame_library.OrderAction;
 
+
+import helperMethods.interfaces.ICustomizationAction;
 import java.util.Properties;
 
 import org.testng.log4testng.Logger;
@@ -31,7 +33,7 @@ public class OrderKeywords {
     protected IOrderAction order;
     protected CustomizationKeywords customizationOrchestrator;
     protected ScreenKeywords screenOrchestrator;
-    protected CustomizationActionBase customization;
+    protected ICustomizationAction customization;
 
 	/**
 	 * Constructor to initialize the orchestrator with necessary properties and

@@ -29,7 +29,7 @@ import java.util.Properties;
  * Base class for KVS (Kitchen Video System) Action operations.
  * Handles KVS display, validation, and order management independently.
  */
-public class KVSActionBase {
+public class KVSActionBase implements helperMethods.interfaces.IKVSAction {
     private static final Logger LOGGER = Logger.getLogger(KVSActionBase.class);
     protected McdPage page;
     protected Properties prop;
@@ -524,3 +524,4 @@ public class KVSActionBase {
         // page.screenshot());
     }
 }
+

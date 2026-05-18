@@ -1,5 +1,7 @@
 package sesame_library.OrderAction;
 
+
+import helperMethods.interfaces.IPromotionAction;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
@@ -10,10 +12,7 @@ import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IOrderAction;
 import org.testng.log4testng.Logger;
-import sesame_library.CustomizationAction.CustomizationActionBase;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 //import sesame_library.SubProductType;
 
@@ -30,7 +29,7 @@ public class OrderActionBase implements IOrderAction {
     protected CommonUtils commonUtils;
     protected String productPriceBeforeSelectingChoice;
     INavigationAction navigate;
-    PromotionActionBase promotion;
+    IPromotionAction promotion;
 
     // Track selected products by category to avoid duplicates in random selection
     private Map<String, Set<String>> selectedProductsByCategory = new HashMap<>();
@@ -55,7 +54,7 @@ public class OrderActionBase implements IOrderAction {
      *
      * @param productName The name of the product to select
      */
-    public void selectProduct(String productName) {
+    public void productSelection(String productName) {
         String buttonId = "(//h2[text()='" + productName + "'])[1]";
         LoggerHelper.info("Looking for button with ID: " + buttonId);
         ActionHelper.waitForSpecifiedVisibility(
@@ -117,7 +116,7 @@ public class OrderActionBase implements IOrderAction {
             selectSize(size);
         }
         // Finally select the product by name
-        selectProduct(productName);
+        productSelection(productName);
     }
 
     /**
@@ -1554,6 +1553,8 @@ public class OrderActionBase implements IOrderAction {
         LoggerHelper.info("Successfully selected " + quantity + " Big Mac Meals.");
     }
 }
+
+
 
 
 

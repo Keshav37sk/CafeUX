@@ -1,5 +1,12 @@
 package sesame_tests;
 
+
+import helperMethods.interfaces.IKVSAction;
+import helperMethods.interfaces.IMobileOrderAction;
+import helperMethods.interfaces.IPromotionAction;
+import helperMethods.interfaces.IPaymentAction;
+import helperMethods.interfaces.ICustomizationAction;
+import helperMethods.interfaces.IScreenAction;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
@@ -47,12 +54,12 @@ public abstract class BaseTest {
     // Components - initialized once in setupEnv
     protected IOrderAction order;
     protected INavigationAction navigate;
-    protected PaymentActionBase payment;
-    protected CustomizationActionBase customization;
-    protected PromotionActionBase promotion;
-    protected MobileOrderActionBase mobileOrder;
-    protected ScreenActionBase screen;
-    protected KVSActionBase kvs;
+    protected IPaymentAction payment;
+    protected ICustomizationAction customization;
+    protected IPromotionAction promotion;
+    protected IMobileOrderAction mobileOrder;
+    protected IScreenAction screen;
+    protected IKVSAction kvs;
 
 
     /**
@@ -160,3 +167,6 @@ public abstract class BaseTest {
         return "OT";
     }
 }
+
+
+

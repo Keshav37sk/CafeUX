@@ -2,6 +2,7 @@ package sesame_library.PromotionAction;
 
 import actions.McdLocator;
 import actions.McdPage;
+import helperMethods.interfaces.IScreenAction;
 import helperMethods.*;
 import org.testng.log4testng.Logger;
 import posOperations.SalesPanelInfo;
@@ -17,14 +18,14 @@ import java.util.Properties;
  * Base class for Promotion Action operations.
  * Handles promotion selection, application, and validation independently.
  */
-public class PromotionActionBase {
+public class PromotionActionBase implements helperMethods.interfaces.IPromotionAction {
     private static final Logger LOGGER = Logger.getLogger(PromotionActionBase.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
     POSActionsBase posActions;
-    ScreenActionBase screen;
+    IScreenAction screen;
 
     /**
      * Constructs a new PromotionActionBase instance.
@@ -279,3 +280,5 @@ public class PromotionActionBase {
         TestSessionData.getInstance().setSalesPanelInfo(panelInfo.getOrderNum(), panelInfo);
     }
 }
+
+
