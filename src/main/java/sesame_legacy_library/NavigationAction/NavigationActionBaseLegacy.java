@@ -83,6 +83,7 @@ public class NavigationActionBaseLegacy implements INavigationAction {
             mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
             loginUser(node);
         }
+        closeCashDrawer();
         // Non-POS nodes (KVS, ORB, etc.) just navigate — no login needed
     }
 
