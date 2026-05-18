@@ -1694,6 +1694,10 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
                 "Order Recall screen is displayed",true,0);
 
     }
+
+    public void giftCardPartialPaymentApprove(String nodeName, String discountAmount) {
+        FOERequestHelper.sendGiftCardPartialPaymentApprovedRequest(nodeName, discountAmount);
+    }
 }
 
 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="DT cashless smoke">
+    <listeners>
+        <listener class-name="testNG.RetryListener"></listener>
+    </listeners>
+    <test name="DT cashless smoke">
+        <groups>
+            <run>
+                <include name="Smoke" />
+            </run>
+        </groups>
+
+        <classes>
+            <class name="sesame_tests.DTCashlessTestcases" />
+        </classes>
+    </test>
+</suite>

@@ -1238,5 +1238,10 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         }
     }
 
+    public void validatePanelPostGiftCardPartialPayment(String discountedAmount) {
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUx.cashlessPaymentLabel"))),"Validate Cashless Payment label on sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.cashlessPaymentDeductedAmt", discountedAmount))), "Validate cashless payment deducted amount $" + discountedAmount,  true, 0);
+    }
 }
 
