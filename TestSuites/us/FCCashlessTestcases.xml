@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="FC cashless testcases">
+    <listeners>
+        <listener class-name="testNG.RetryListener"></listener>
+    </listeners>
+    <test name="FC cashless testcases">
+        <groups>
+            <run>
+                <include name="Cashless" />
+            </run>
+        </groups>
+
+        <classes>
+            <class name="sesame_tests.FCCashlessTestcases" />
+        </classes>
+    </test>
+</suite>
