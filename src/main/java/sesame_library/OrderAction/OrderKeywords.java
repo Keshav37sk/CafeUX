@@ -182,13 +182,12 @@ public class OrderKeywords {
 	 * flow works correctly with
 	 */
 	public void validateHappyMealOrder() {
-		order.selectHappyMeal();
-		order.selectHamburgerHappyMeal();
+		LoggerHelper.info("Starting test case: BBI-T9323 - Validate Happy Meal Order");
 		order.missingItemAlertForHappyMeal();
-		order.selectToyButton();
 		customization.validateCustomizationScreenForHappyMealToy();
 		customization.validateCustomizationScreenForHappyMealDrink();
 		order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
+		LoggerHelper.pass("Test case BBI-T9323 - Validate Happy Meal Order: PASSED");
 	}
 
 	/**
@@ -202,4 +201,16 @@ public class OrderKeywords {
 		LoggerHelper.pass("Select Sandwich cheeseBurger passed successfully");
 	}
 
+	/**
+	 * UX POS - Select Hamburger Happy Meal from Menu
+	 * Validates the selection of a Hamburger Happy Meal from the menu. This method
+	 * ensures that when a Happy Meal is selected, the system navigates through the
+	 * Happy Meal selection process and successfully selects the Hamburger option as
+	 */
+	public void selectHamburgerHappyMeal(){
+		LoggerHelper.info("Starting: Select Hamburger Happy Meal");
+		order.selectHappyMeal();
+		order.selectHamburgerHappyMeal();
+		LoggerHelper.pass("Select Hamburger Happy Meal: PASSED");
+	}
 }
