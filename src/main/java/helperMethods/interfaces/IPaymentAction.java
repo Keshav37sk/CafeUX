@@ -266,6 +266,6 @@ public interface IPaymentAction {
 
     default void validateAlertsAfterExactCash() {
     }
-    default void validateCardPaymentCompletion(boolean value){}
+    default void validateCardPaymentCompletion(String nodeName, boolean value){}
 }
 
