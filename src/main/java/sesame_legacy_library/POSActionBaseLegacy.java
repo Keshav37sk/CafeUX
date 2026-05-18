@@ -667,9 +667,9 @@ public class POSActionBaseLegacy {
     }
 
     public void cleanUp(String node) {
+        LoggerHelper.info("Cleaning up POS session for node: " + node);
     }
-
-    }
+}
 
 
 

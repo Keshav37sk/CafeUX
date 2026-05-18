@@ -26,9 +26,9 @@ public class OrderActionUK extends OrderActionBase {
      * Can be overridden to add UK-specific product selection behavior.
      */
     @Override
-    public void selectProduct(String productName) {
+    public void productSelection(String productName) {
         LOGGER.info("Selecting product for UK market: " + productName);
-        super.selectProduct(productName);
+        super.productSelection(productName);
     }
 }
 

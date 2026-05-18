@@ -1,5 +1,8 @@
 package sesame_library.CustomizationAction;
 
+
+import helperMethods.interfaces.IPromotionAction;
+import helperMethods.interfaces.ICustomizationAction;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
@@ -27,7 +30,7 @@ import java.util.Properties;
  * Extends {@link POSActionsBase} so existing customization methods remain available
  * while allowing market-specific overrides in child classes.
  */
-public class CustomizationActionBase {
+public class CustomizationActionBase implements helperMethods.interfaces.ICustomizationAction {
 
     private static final Logger LOGGER = Logger.getLogger(CustomizationActionBase.class);
     protected McdPage page;
@@ -36,7 +39,7 @@ public class CustomizationActionBase {
     private final IOrderAction orderAction;
     private final POSActionsBase posActions;
     helperMethods.interfaces.INavigationAction navigate;
-    PromotionActionBase promotion;
+    IPromotionAction promotion;
 
     /**
      * Constructs a customization action instance.
@@ -873,5 +876,4 @@ public class CustomizationActionBase {
     }
 
 }
-
 
