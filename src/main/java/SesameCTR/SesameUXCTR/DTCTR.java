@@ -154,4 +154,20 @@ public class DTCTR extends BaseTestController {
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T107794_GATRT_17092_Validate_no_new_RMHC_line_is_created_during_Edit_Order() {
+        LoggerHelper.setTestName("CTR-T107794 - GATRT-17092 : [SES-31142]-DT_Validate no new RMHC line is created during Edit Order");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        CUSTOMIZATION.validateOrderSandwichForDTOTFlow(); //BBI-T9447
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.validateSubmitOrder(true);// BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(true); // BBI-T9001
+        PAYMENT.validateClickOnEditOrderOnTenderMenuScreen(); //BBI-T9042
+        CUSTOMIZATION.validateQuantityStepperForRMHRoundUp(); //BBI-T9446
+        PAYMENT.validateRMHCDonationOnSalesPanel(); //BBI-T9421
+        PAYMENT.continueToPaymentOnCS();
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
 }

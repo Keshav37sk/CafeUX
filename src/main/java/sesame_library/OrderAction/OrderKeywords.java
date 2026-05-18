@@ -109,7 +109,7 @@ public class OrderKeywords {
 	 */
 	public void selectSandwichBigMac() {
 		LoggerHelper.info("Starting test case: BBI-T9614 - Select Sandwich Big Mac");
-		order.productSelection(prop.getProperty("data.bigMac"));
+		order.selectProduct(prop.getProperty("data.bigMac"));
 		LoggerHelper.pass("Test case BBI-T9614 - Select Sandwich Big Mac passed successfully");
 	}
 
@@ -190,5 +190,16 @@ public class OrderKeywords {
 		customization.validateCustomizationScreenForHappyMealDrink();
 		order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
 	}
-}
 
+	/**
+	 * UX POS - Select Cheeseburger Sandwich from Menu
+	 * <p>Validates the selection of a Cheeseburger sandwich from the menu. This method
+	 * ensures that when a Cheeseburger is selected, the product is successfully added
+	 */
+	public void selectSandwichCheeseburger() {
+		LoggerHelper.info("Starting test case: Select Sandwich cheeseBurger");
+		order.selectProduct(prop.getProperty("data.cheeseBurger"));
+		LoggerHelper.pass("Select Sandwich cheeseBurger passed successfully");
+	}
+
+}

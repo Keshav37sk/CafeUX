@@ -1240,5 +1240,3 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
 
 }
 
-
-

@@ -843,8 +843,37 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkChoices", "Root Beer"))), "Validate current item " + "Root Beer" + " is displayed on customization panel header", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkChoices", "Fanta Orange"))), "Validate current item " + "Fanta Orange" + " is displayed on customization panel header", true, 0);
     }
+
+    public void clickQuantityStepper(String product, String stepperType, String expectedNewQty) {
+        String stepperLocatorKey = stepperType.equalsIgnoreCase("increment") ? "sesameUX.increaseQtyBtn" : "sesameUX.decreaseQtyBtn";
+
+        String currentQuantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
+                "Current quantity for product: " + product).trim();
+        int currentQuantity = Integer.parseInt(currentQuantityLocator);
+        int expectedQuantity = Integer.parseInt(expectedNewQty);
+        int steps = Math.abs(expectedQuantity - currentQuantity);
+
+        if (steps == 0) return; // Already at expected quantity
+        for (int i = 0; i < steps; i++) {
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
+                    "Clicked on " + stepperType + " quantity stepper button for product: " + product, 0);
+        }
+    }
+
+    public void validateProductCountUpdated(String product, String expectedQuantity) {
+        //To validate on customize panel
+        String quantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
+                "Current quantity for product: " + product).trim();
+        int actualNewQty = Integer.parseInt(quantityLocator);
+        if (actualNewQty == Integer.parseInt(expectedQuantity)) {
+            LoggerHelper.info("✓ Quantity for product '" + product + "' is correct on Customize panel" + quantityLocator);
+        } else {
+            LoggerHelper.error("✗ Quantity for product '" + product + "' is incorrect on Customize panel. Expected: " + expectedQuantity + ", Actual: " + quantityLocator);
+        }
+        //To verify the updated quantity is reflecting on Sales panel
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.currentProductOnSalesPanel", expectedQuantity, product))),
+                "Updated quantity " + expectedQuantity + " for Product " + product + " on Sales panel", true, 0);
+    }
+
 }
-
-
-
 

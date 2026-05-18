@@ -84,4 +84,43 @@ public class CustomizationKeywords {
         LoggerHelper.pass("Test case BBI-T9447 - Validate Order Sandwich for DT OT Flow passed successfully");
     }
 
+    /**
+     * * - **[BBI-T9446](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9446)**
+     * Test Case Name: UX POS - Validate Quantity Stepper after Increasing Quantity
+     * Validates that the quantity stepper control functions correctly after increasing the product
+     * quantity. This test ensures that when a user increases the quantity using the increment (+) button,
+     * the updated quantity is accurately reflected on both the customization panel and the Sales Panel.
+     */
+    public void validateQuantityStepperForRMHRoundUp(){
+        LoggerHelper.info("Starting Test Case: BBI-T9446 - Validate Quantity Stepper after Increasing Quantity");
+        customization.validateQuantityStepperDisplayed();
+        customization.clickQuantityStepper(prop.getProperty("data.quarterPounder"), prop.getProperty("data.stepperTypeIncrement"), prop.getProperty("data.expectedQuantity"));
+        customization.validateProductCountUpdated(prop.getProperty("data.quarterPounder"), prop.getProperty("data.expectedQuantity"));
+        LoggerHelper.pass("Test Case BBI-T9446 - Validate Quantity Stepper after Increasing Quantity: PASSED ");
+    }
+
+    /**
+     * * - **[BBI-T9461](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9461)**
+     * Test Case Name: UX POS - Validate the Product Remains Selected Even After Increasing Quantity & Customization
+     * Validates that when a sandwich product is selected and its quantity is increased using the
+     * quantity stepper, and then customization options are applied, the product remains selected
+     * in the Sales Panel after quantity changes or customization modifications
+     * Increase the quantity of the Sandwich by clicking on (+) of quantity stepper
+     * Validate Sandwich remains selected on Sales Panel
+     * On Customization screen, click on "Light"
+     * Select a condiment (Mustard)
+     * Validate Selected Sandwich remains selected on Sales Panel
+     * Sandwich should be added in the order and it should be displayed with number of quantity on Sales panel
+     * Sandwich should remain selected on the Sales panel
+     * "Light" is highlighted on the customization screen
+     * Customization should apply to the second product. "LIGHT Mustard" is displayed below the product on Sales Panel
+     */
+    public void increaseQuantityAndCustomizeSecondSandwich() {
+        LoggerHelper.info("Starting Test Case: BBI-T9461 - Validate Product Remains Selected After Increasing Quantity & Customization");
+        customization.validateQuantityStepperDisplayed();
+        customization.clickQuantityStepper(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.stepperTypeIncrement"), prop.getProperty("data.expectedQuantity"));
+        customization.validateProductCountUpdated(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.expectedQuantity"));
+        customization.selectCustomization("Item", "Light", "LIGHT", "Mustard");
+        LoggerHelper.pass("Test Case BBI-T9461 - Validate Product Remains Selected After Increasing Quantity & Customization: PASSED");
+    }
 }
