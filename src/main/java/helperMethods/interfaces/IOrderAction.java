@@ -214,7 +214,8 @@ public interface IOrderAction {
     default void drinkSelection(String drink) {
     }
 
-    default void selectProduct(String property) {
+    default void selectProduct(String productName){
+
     }
 }
 

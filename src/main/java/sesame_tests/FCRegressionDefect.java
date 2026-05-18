@@ -5,6 +5,11 @@ import org.testng.annotations.Test;
 
 public class FCRegressionDefect extends BaseTest {
     @Override
+    protected String getMarket() {
+        return "US";
+    }
+
+    @Override
     protected String getReportName() {
         return "FC Regression Defect";
     }

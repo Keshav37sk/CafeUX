@@ -49,7 +49,15 @@ import java.util.Properties;
  */
 public abstract class BaseTest {
     protected Properties prop = new Properties();
-    protected String market = "US";
+    protected String market;
+
+    /**
+     * Get market for this test controller. Override in subclasses.
+     */
+    protected abstract String getMarket();
+
+    // XML parameter marker used to decide whether to fall back to getMarket().
+    private static final String DEFAULT_MARKET_PLACEHOLDER = "__DEFAULT_MARKET__";
 
     // Components - initialized once in setupEnv
     protected IOrderAction order;
@@ -71,8 +79,19 @@ public abstract class BaseTest {
      */
     @BeforeSuite(alwaysRun = true)
     @Parameters({ "market" })
-    public void setupEnv(@Optional("US") String market) {
+    public void setupEnv(@Optional(DEFAULT_MARKET_PLACEHOLDER) String marketParam) {
         try {
+
+            // Priority: XML parameter -> subclass market -> US
+            if (marketParam != null && !DEFAULT_MARKET_PLACEHOLDER.equals(marketParam) && !marketParam.trim().isEmpty()) {
+                market = marketParam;
+            } else {
+                market = getMarket();
+            }
+            if (market == null || market.trim().isEmpty()) {
+                market = "US";
+            }
+
             LoggerHelper.info("Setting up environment for market"+market);
             this.market = market;
             prop = PropertiesFactory.loadProperties(market);

@@ -4,6 +4,11 @@ import helperMethods.LoggerHelper;
 import org.testng.annotations.Test;
 
 public class DTCashlessTestcases extends BaseTest {
+
+    @Override
+    protected String getMarket() {
+        return "US";
+    }
     @Override
     protected String getReportName() {
         return "DT Cashless Testcases";

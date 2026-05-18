@@ -54,7 +54,7 @@ public class OrderActionBase implements IOrderAction {
      *
      * @param productName The name of the product to select
      */
-    public void productSelection(String productName) {
+    public void selectProduct(String productName) {
         String buttonId = "(//h2[text()='" + productName + "'])[1]";
         LoggerHelper.info("Looking for button with ID: " + buttonId);
         ActionHelper.waitForSpecifiedVisibility(
@@ -116,7 +116,7 @@ public class OrderActionBase implements IOrderAction {
             selectSize(size);
         }
         // Finally select the product by name
-        productSelection(productName);
+        selectProduct(productName);
     }
 
     /**
@@ -1552,6 +1552,7 @@ public class OrderActionBase implements IOrderAction {
         }
         LoggerHelper.info("Successfully selected " + quantity + " Big Mac Meals.");
     }
+
 }
 
 
