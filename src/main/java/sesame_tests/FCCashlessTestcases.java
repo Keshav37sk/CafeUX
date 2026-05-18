@@ -99,7 +99,6 @@ public class FCCashlessTestcases extends BaseTest {
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
         payment.handleGiftCardPopups(true);
-        navigate.closeCashDrawer();
 
         order.selectProduct("Big Mac", "Sandwiches");
         payment.eatInOrder("10");
@@ -115,6 +114,5 @@ public class FCCashlessTestcases extends BaseTest {
          */
         screen.validatePanelPostGiftCardPartialPayment("3.00");
         payment.payWithExactCash();
-        navigate.closeCashDrawer();
     }
 }
