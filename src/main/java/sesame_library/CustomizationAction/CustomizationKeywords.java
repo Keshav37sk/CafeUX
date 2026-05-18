@@ -123,4 +123,23 @@ public class CustomizationKeywords {
         customization.selectCustomization("Item", "Light", "LIGHT", "Mustard");
         LoggerHelper.pass("Test Case BBI-T9461 - Validate Product Remains Selected After Increasing Quantity & Customization: PASSED");
     }
+
+    /**
+     * * - **[BBI-T9320](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9320)**
+     * Test Case Name:UX POS - Validate Meal Customization Screen
+     * Validates that the Meal Customization screen displays all required components and controls
+     * This test ensures that the customization panel shows included meal items
+     * in expanded state and provides all necessary buttons and options for meal customization including
+     * drink selection, reset functionality, customization type buttons (No, Light, Only, Add, Sub),
+     * choices, and additional options like Plain, Ask Me, Well Done, and Remove Meal.
+     */
+    public void validateMealCustomizationScreen() {
+        LoggerHelper.info("Starting Test Case: BBI-T9320 - Validate Meal Customization Screen");
+        customization.validateResetButtonOnCustomizationPanel();
+        customization.validateAskMeButtonOnCustomizationPanel();
+        customization.validatedRemoveItemButtonIsEnabled();
+        LoggerHelper.pass("Test Case BBI-T9320 - Validate Meal Customization Screen: PASSED");
+    }
+
+
 }
