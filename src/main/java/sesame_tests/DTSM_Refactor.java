@@ -7,6 +7,11 @@ import sesame_library.POSActionsFactory;
 
 public class DTSM_Refactor extends BaseTest {
     @Override
+    protected String getMarket() {
+        return "US-PostMVP";
+    }
+
+    @Override
     protected String getReportName() {
         return "DT Smoke Automation - Refactored";
     }

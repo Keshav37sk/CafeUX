@@ -7,6 +7,11 @@ import sesame_library.POSActionsFactory;
 
 public class FCCashlessTestcases extends BaseTest {
     @Override
+    protected String getMarket() {
+        return "US";
+    }
+
+    @Override
     protected String getReportName() {
         return "FC Cashless Testcases";
     }
