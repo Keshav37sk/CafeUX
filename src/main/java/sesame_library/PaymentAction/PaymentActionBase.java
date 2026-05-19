@@ -63,7 +63,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      * Ensures that the button is visible before attempting to click it.
      */
     public void validateConfirmOrder() {
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order button is visible", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order button is visible", true, 1000);
         LoggerHelper.pass("Confirm Order button is visible and clicked successfully");
     }
 
@@ -1714,6 +1714,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
     public void giftCardPartialPaymentApprove(String nodeName, String discountAmount) {
         FOERequestHelper.sendGiftCardPartialPaymentApprovedRequest(nodeName, discountAmount);
     }
+
 }
 
 
