@@ -141,5 +141,18 @@ public class CustomizationKeywords {
         LoggerHelper.pass("Test Case BBI-T9320 - Validate Meal Customization Screen: PASSED");
     }
 
+    /**
+     * * - **[BBI-T9322](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9322)**
+     * Test Case Name: UX POS - Validate "Select Drink" button from Customization panel
+     * Validates that the "Select Drink" button is displayed and functional on the Meal Customization panel.
+     * This test ensures that when a meal is selected, users can navigate to the drink selection
+     * screen from the customization panel and successfully select a drink for their meal.
+     */
+    public void validSelectDrinkButtonFromCustomizationPanel() {
+        LoggerHelper.info("Starting Test Case: BBI-T9322 - Validate Select Drink button from Customization panel");
+        customization.validateMealDrinkCategory();
+        order.selectCoke();
+        LoggerHelper.pass("Test Case BBI-T9322 - Validate Select Drink button from Customization panel: PASSED");
+    }
 
 }
