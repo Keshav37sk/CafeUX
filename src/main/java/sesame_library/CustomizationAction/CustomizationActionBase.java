@@ -880,7 +880,7 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
                 "Reset button is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Clicked Reset button");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationRemoved"))),
-                "All the selected customized items has removed", false, 0);
+                "All the selected customized items have been removed", false, 0);
     }
 
     public void validateMealDrinkCategory() {
