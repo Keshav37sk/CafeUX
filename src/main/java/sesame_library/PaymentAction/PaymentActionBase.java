@@ -101,6 +101,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
     }
 
     public void clickOnExactCashButton(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Exact cash button is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
     }
 
