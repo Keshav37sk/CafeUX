@@ -286,7 +286,7 @@ public class NavigationActionBase implements INavigationAction {
      * Helper method to validate Lane visibility on Order Taking screen.
      * Waits for nodeFCX selector to be visible as confirmation of Order Taking screen.
      */
-    private void validateLaneVisibilityOnOrderTakingScreen() {
+    public void validateLaneVisibilityOnOrderTakingScreen() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
                 "As Lane selection button is Visible, Confirmed navigated to Order Taking screen", true, 0);
     }
