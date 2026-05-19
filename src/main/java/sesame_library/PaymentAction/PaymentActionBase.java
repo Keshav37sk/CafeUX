@@ -417,6 +417,11 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
 
         // Fetch amounts directly from panelInfo before Crew Meal discount
         double subtotalBeforeCrewMeal = panelInfo.getSubtotal();
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         // click on Crew Meal button
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.crewMealBtn"))), "Clicked on Crew Meal Button");
         // perform manager authentication
@@ -463,6 +468,11 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         // Step 1: Fetch amounts BEFORE applying Manager Meal
         LoggerHelper.info("Fetching order values before Manager Meal...");
         double originalSubtotal = panelInfo.getSubtotal();
+
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
 
         // Step 2: Click Manager Meal button
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.managerMealBtn"))), "Clicked on Manager Meal Button");
@@ -1170,6 +1180,10 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxBtn"))), "Clicked on No Tax Button");
         navigate.callManagerAuthentication("basicAuthentication");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))),
@@ -1299,11 +1313,12 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
             SalesPanelInfo salesPanelInfo = posActions.extractSalesPanelData();
             amount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
         }
-        posActions.enterNumberOnNumPad(amount);
+        navigate.enterNumberOnNumPad(amount);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
         navigate.closeCashDrawer();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
-                3000);
+        //In Post-MVP We are directly redirecting to main page
+//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
+//                3000);
 
     }
 
