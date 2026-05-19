@@ -1,8 +1,12 @@
 package SesameCTR.SesameLegacyCTR;
 
 import SesameCTR.BaseTestController;
+import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
+import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 /**
@@ -36,6 +40,19 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         return "FC";
     }
 
+    /**
+     * Extends the parent @BeforeSuite to also preload the packaging-fee catalog
+     * from product-db.xml once for the entire FlexPackaging suite.
+     * All test methods in this class share the cached data — no repeated XML parsing.
+     */
+    @BeforeSuite(alwaysRun = true)
+    @Parameters({"market"})
+    @Override
+    public void setupEnv(@Optional("__DEFAULT_MARKET__") String marketParam) {
+        super.setupEnv(marketParam);
+        CommonUtils.preloadPackagingFeeCatalog();
+    }
+
     @BeforeTest(alwaysRun = true)
     public void setupTestData() {
         super.loadTestData();
@@ -46,11 +63,11 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
     }
 
     @Test(groups = {"legacy-sample"})
-    public void Legacy_FC_ValidateHomeScreen() {
+    public void Flex_Sample_Test() {
         LoggerHelper.setTestName("Legacy FC - Validate Home Screen");
         launch.launchPos(nodeFC);
         order.selectProduct("", "1", "_BIG_MAC", "", "");
-        screen.validateProductsOnSalesPanel("1 Big Mac 6.60, 1 Box BYO -1.00");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "EATIN", "Big Mac", "6.60", "Box BYO");
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();

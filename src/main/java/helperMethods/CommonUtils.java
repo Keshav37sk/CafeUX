@@ -7,6 +7,8 @@ import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Locale;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.Properties;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -42,6 +44,11 @@ public class CommonUtils {
 	String language = "English";
 	PlaywrightManager playwrightManager = PlaywrightManager.getInstance();
 	private static String mobileOrderInjectionPath;
+	private static final Object PACKAGING_FEE_LOCK = new Object();
+	private static volatile Map<String, BigDecimal> packagingFeePriceCache = null;
+	private static volatile Map<String, String> packagingFeePricingMethodCache = null;
+	private static volatile String cachedProductDbPath = null;
+	private static volatile long cachedProductDbLastModified = 0;
 
 	public CommonUtils(Properties prop) {
 		this.prop = prop;
@@ -397,6 +404,201 @@ public class CommonUtils {
 
 	public void setMobileOrderInjectionPath(String path) {
 		mobileOrderInjectionPath = path;
+	}
+
+	public static void preloadPackagingFeeCatalog() {
+		ensurePackagingFeeCatalogLoaded();
+	}
+
+	public BigDecimal getPackagingFeePrice(String packagingType, String tenderType) {
+		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType);
+		if (packagingProductCode == null || packagingProductCode.isEmpty()) {
+			LoggerHelper.error("Packaging product code not configured for packagingType='" + packagingType + "'.");
+			return null;
+		}
+
+		ensurePackagingFeeCatalogLoaded();
+		String key = buildCatalogKey(packagingProductCode, resolvePriceCode(tenderType));
+		BigDecimal price = packagingFeePriceCache.get(key);
+		if (price == null) {
+			LoggerHelper.error("Packaging fee not found in product-db.xml for productCode='" + packagingProductCode
+					+ "', packagingType='" + packagingType + "', tenderType='" + tenderType + "'.");
+			return null;
+		}
+		return price;
+	}
+
+	public boolean isPackagingFeeReduction(String packagingType, String tenderType) {
+		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType);
+		if (packagingProductCode == null || packagingProductCode.isEmpty()) {
+			return false;
+		}
+
+		ensurePackagingFeeCatalogLoaded();
+		String key = buildCatalogKey(packagingProductCode, resolvePriceCode(tenderType));
+		String pricingMethod = packagingFeePricingMethodCache.get(key);
+		if (pricingMethod == null) {
+			return false;
+		}
+
+		return "PARENT_GROSS_PRICE_REDUCTION".equalsIgnoreCase(pricingMethod.trim());
+	}
+
+	private String resolvePackagingProductCodeFromProperties(String packagingType) {
+		if (prop == null || packagingType == null) {
+			return null;
+		}
+
+		String normalized = packagingType.trim().toUpperCase(Locale.ROOT);
+		String key;
+		if (normalized.contains("SINGLE")) {
+			key = "flex.packaging.singleUse.productCode";
+		} else if (normalized.contains("REUSABLE")) {
+			key = "flex.packaging.reusable.productCode";
+		} else if (normalized.contains("BYO") || normalized.contains("BRING") || normalized.contains("OWN BOX")
+				|| normalized.contains("OWNBOX")) {
+			key = "flex.packaging.byo.productCode";
+		} else {
+			return null;
+		}
+
+		String code = prop.getProperty(key);
+		if (code == null || code.trim().isEmpty()) {
+			LoggerHelper.error("Missing property key for packaging code: " + key);
+			return null;
+		}
+		return code.trim();
+	}
+
+	private static void ensurePackagingFeeCatalogLoaded() {
+		synchronized (PACKAGING_FEE_LOCK) {
+			File productDbFile;
+			try {
+				productDbFile = checkFileExists(DEFAULT_PRODUCT_DB_PATH, "PRODUCT_DB_PATH", "product-db.xml");
+			} catch (IOException e) {
+				LoggerHelper.error("Unable to locate product-db.xml: " + e.getMessage());
+				return;
+			}
+
+			if (productDbFile == null || !productDbFile.exists()) {
+				LoggerHelper.error("product-db.xml not found. Set PRODUCT_DB_PATH for dynamic location.");
+				return;
+			}
+
+			long lastModified = productDbFile.lastModified();
+			if (packagingFeePriceCache != null
+					&& productDbFile.getAbsolutePath().equals(cachedProductDbPath)
+					&& lastModified == cachedProductDbLastModified) {
+				return;
+			}
+			parsePackagingFeeCatalog(productDbFile);
+			cachedProductDbPath = productDbFile.getAbsolutePath();
+			cachedProductDbLastModified = lastModified;
+		}
+	}
+
+	private static void parsePackagingFeeCatalog(File productDbFile) {
+		Map<String, BigDecimal> priceMap = new HashMap<>();
+		Map<String, String> pricingMethodMap = new HashMap<>();
+
+		try {
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(productDbFile);
+			doc.getDocumentElement().normalize();
+
+			NodeList productNodes = doc.getElementsByTagName("Product");
+			for (int i = 0; i < productNodes.getLength(); i++) {
+				Node node = productNodes.item(i);
+				if (node.getNodeType() != Node.ELEMENT_NODE) {
+					continue;
+				}
+				Element product = (Element) node;
+				String productCode = getDirectChildText(product, "ProductCode");
+				if (productCode == null || productCode.isEmpty()) {
+					continue;
+				}
+
+				Element priceList = getFirstDirectChildElement(product, "PriceList");
+				if (priceList == null) {
+					continue;
+				}
+
+				String pricingMethod = getDescendantText(priceList, "PricingMethod");
+				if (pricingMethod == null || pricingMethod.isEmpty()) {
+					pricingMethod = getDescendantText(priceList, "pricingmethod");
+				}
+
+				NodeList pricingNodes = priceList.getElementsByTagName("Pricing");
+				for (int j = 0; j < pricingNodes.getLength(); j++) {
+					Node pricingNode = pricingNodes.item(j);
+					if (pricingNode.getNodeType() != Node.ELEMENT_NODE) {
+						continue;
+					}
+					Element pricingElement = (Element) pricingNode;
+					String priceCode = pricingElement.getAttribute("priceCode");
+					if (priceCode == null || priceCode.trim().isEmpty()) {
+						continue;
+					}
+
+					String priceValue = getDirectChildText(pricingElement, "Price");
+					if (priceValue == null || priceValue.isEmpty()) {
+						continue;
+					}
+
+					try {
+						BigDecimal amount = new BigDecimal(priceValue.trim());
+						String key = buildCatalogKey(productCode, priceCode.trim().toUpperCase(Locale.ROOT));
+						priceMap.putIfAbsent(key, amount);
+						if (pricingMethod != null) {
+							pricingMethodMap.putIfAbsent(key, pricingMethod);
+						}
+					} catch (NumberFormatException ignore) {
+					}
+				}
+			}
+
+			LoggerHelper.info("Loaded packaging fee catalog entries: " + priceMap.size());
+		} catch (Exception e) {
+			LoggerHelper.error("Error parsing product-db.xml packaging fee catalog: " + e.getMessage());
+			e.printStackTrace();
+		}
+
+		packagingFeePriceCache = priceMap;
+		packagingFeePricingMethodCache = pricingMethodMap;
+	}
+
+	private static Element getFirstDirectChildElement(Element parent, String tagName) {
+		NodeList childNodes = parent.getChildNodes();
+		for (int i = 0; i < childNodes.getLength(); i++) {
+			Node child = childNodes.item(i);
+			if (child.getNodeType() == Node.ELEMENT_NODE && tagName.equals(((Element) child).getTagName())) {
+				return (Element) child;
+			}
+		}
+		return null;
+	}
+
+	private static String getDirectChildText(Element parent, String tagName) {
+		Element child = getFirstDirectChildElement(parent, tagName);
+		if (child == null) {
+			return null;
+		}
+		String value = child.getTextContent();
+		return value == null ? null : value.trim();
+	}
+
+	private static String getDescendantText(Element element, String tagName) {
+		NodeList nodes = element.getElementsByTagName(tagName);
+		if (nodes.getLength() == 0) {
+			return null;
+		}
+		String value = nodes.item(0).getTextContent();
+		return value == null ? null : value.trim();
+	}
+
+	private static String buildCatalogKey(String productCode, String priceCode) {
+		return productCode + "|" + priceCode;
 	}
 
 	/**

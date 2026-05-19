@@ -81,7 +81,7 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         if (baseURL.toUpperCase().contains("POS")) {
             Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
             mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
-//            loginUser(node);
+           loginUser(node);
         }
 //        closeCashDrawer();
         // Non-POS nodes (KVS, ORB, etc.) just navigate — no login needed
@@ -108,7 +108,7 @@ public class NavigationActionBaseLegacy implements INavigationAction {
             }
             return;
         }
-        closeCashDrawer();
+//        closeCashDrawer();
         LoggerHelper.info("User has already logged in");
     }
 

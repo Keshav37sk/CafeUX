@@ -33,13 +33,21 @@ public class ScreenKeywordsLegacy {
         LoggerHelper.pass("Products on Sales panel validated successfully");
 
     }
-    public void smartReminder() {
-            LoggerHelper.info("Starting: Verify Smart Reminder (Legacy)");
-            screen.verifySmartReminder();
-            LoggerHelper.pass("Smart Reminder verified successfully");
+
+    public void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName) {
+        LoggerHelper.info("Starting: Validate Flex Packaging on Sales panel (Legacy)");
+        screen.validateFlexPackagingSalesPanel(quantity, packagingType, tenderType,
+                productDisplayName, productPrice, packagingDisplayName);
+        LoggerHelper.pass("Flex Packaging validated successfully");
     }
 
-    public void handleReceiptPopup(String yesOrNo){
+    public void smartReminder() {
+        LoggerHelper.info("Starting: Verify Smart Reminder (Legacy)");
+        screen.verifySmartReminder();
+        LoggerHelper.pass("Smart Reminder verified successfully");
+    }
+
+    public void handleReceiptPopup(String yesOrNo) {
         LoggerHelper.info("Starting: Handle Receipt Popup (Legacy)");
         screen.handleReceiptPopup(yesOrNo);
         LoggerHelper.pass("Receipt popup handled successfully");
