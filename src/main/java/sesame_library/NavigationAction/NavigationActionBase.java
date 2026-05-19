@@ -201,6 +201,7 @@ public class NavigationActionBase implements INavigationAction {
      * Navigates to Order Taking screen from FC (Front Counter).
      */
     public void navigateToOrderTakingFC() {
+        closeCashDrawer();
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTakingButton"))), "Clicked on order taking button");
         closeCashDrawer();
