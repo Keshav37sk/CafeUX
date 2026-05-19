@@ -83,7 +83,7 @@ public class NavigationActionBase implements INavigationAction {
             mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
         }
         if ("fc".equalsIgnoreCase(targetNode) || "ot".equalsIgnoreCase(targetNode) || "cs".equalsIgnoreCase(targetNode)) {
-            LOGGER.info("If CashDrawer is open ,User need to Close it");
+            LOGGER.info("If the cash drawer is open, the user needs to close it");
             closeCashDrawer();
         }
 
