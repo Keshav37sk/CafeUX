@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Locale;
 import java.util.Properties;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -32,6 +33,7 @@ public class CommonUtils {
 	private Properties prop;
 	private static final String DEFAULT_STORE_DB_PATH = "C:\\bundles\\sesame-next\\PosData\\store-db.xml";
 	private static final String DEFAULT_NAMES_DB_PATH = "C:\\bundles\\sesame-next\\PosData\\names-db.xml";
+	private static final String DEFAULT_PRODUCT_DB_PATH = "C:\\laptop load\\IE.26.1.1.B27040_Custom\\IE.26.1.1.B27040_Custom\\PosData\\product-db.xml";
 //	private static final String DEFAULT_STORE_DB_PATH = "D:\\NewPos61\\PosData\\store-db.xml";
 //	private static final String DEFAULT_NAMES_DB_PATH = "D:\\NewPos61\\PosData\\names-db.xml";
 	private static final ObjectMapper objectMapper = new ObjectMapper();
@@ -395,6 +397,150 @@ public class CommonUtils {
 
 	public void setMobileOrderInjectionPath(String path) {
 		mobileOrderInjectionPath = path;
+	}
+
+	/**
+	 * Reads product-db.xml and fetches the price for given productCode, tenderType,
+	 * and packagingType (mapped to FamilyGroup).
+	 *
+	 * tenderType mapping:
+	 * - Eatin => priceCode="EATIN"
+	 * - otherwise => priceCode="TAKEOUT"
+	 *
+	 * @param productCode   product code to match
+	 * @param tenderType    Eatin/Takeout (case-insensitive)
+	 * @param packagingType FamilyGroup value (e.g., SingleType)
+	 * @return price as BigDecimal, or null if not found
+	 */
+	public BigDecimal getPackagingFeePrice(String productCode, String tenderType, String packagingType) {
+		try {
+			File productDbFile = checkFileExists(DEFAULT_PRODUCT_DB_PATH, "PRODUCT_DB_PATH", "product-db.xml");
+			if (productDbFile == null || !productDbFile.exists()) {
+				LoggerHelper.error("product-db.xml not found. Set PRODUCT_DB_PATH for dynamic location.");
+				return null;
+			}
+
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(productDbFile);
+			doc.getDocumentElement().normalize();
+
+			String priceCode = resolvePriceCode(tenderType);
+			NodeList allElements = doc.getElementsByTagName("*");
+
+			for (int i = 0; i < allElements.getLength(); i++) {
+				Node node = allElements.item(i);
+				if (node.getNodeType() != Node.ELEMENT_NODE) {
+					continue;
+				}
+
+				Element element = (Element) node;
+				if (!matchesProductCode(element, productCode)) {
+					continue;
+				}
+				if (!matchesFamilyGroup(element, packagingType)) {
+					continue;
+				}
+
+				String priceValue = extractPriceByCode(element, priceCode);
+				if (priceValue != null && !priceValue.isEmpty()) {
+					return new BigDecimal(priceValue.trim());
+				}
+			}
+		} catch (Exception e) {
+			LoggerHelper.error("Error reading product-db.xml for packaging fee: " + e.getMessage());
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	private String resolvePriceCode(String tenderType) {
+		String normalized = tenderType == null ? "" : tenderType.trim().toUpperCase(Locale.ROOT);
+		if ("EATIN".equals(normalized) || "EAT_IN".equals(normalized) || "EAT IN".equals(normalized)) {
+			return "EATIN";
+		}
+		return "TAKEOUT";
+	}
+
+	private boolean matchesProductCode(Element element, String productCode) {
+		if (productCode == null || productCode.trim().isEmpty()) {
+			return false;
+		}
+		String expected = productCode.trim();
+
+		String[] codeAttributes = { "productCode", "ProductCode", "code", "Code" };
+		for (String attr : codeAttributes) {
+			String value = element.getAttribute(attr);
+			if (!value.isEmpty() && expected.equalsIgnoreCase(value.trim())) {
+				return true;
+			}
+		}
+
+		String[] codeTags = { "productCode", "ProductCode", "code", "Code" };
+		for (String tag : codeTags) {
+			NodeList nodes = element.getElementsByTagName(tag);
+			for (int i = 0; i < nodes.getLength(); i++) {
+				String value = nodes.item(i).getTextContent();
+				if (value != null && expected.equalsIgnoreCase(value.trim())) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	private boolean matchesFamilyGroup(Element element, String packagingType) {
+		if (packagingType == null || packagingType.trim().isEmpty()) {
+			return true;
+		}
+		String expected = packagingType.trim();
+
+		String familyAttr = element.getAttribute("FamilyGroup");
+		if (!familyAttr.isEmpty() && expected.equalsIgnoreCase(familyAttr.trim())) {
+			return true;
+		}
+
+		NodeList familyNodes = element.getElementsByTagName("FamilyGroup");
+		for (int i = 0; i < familyNodes.getLength(); i++) {
+			String value = familyNodes.item(i).getTextContent();
+			if (value != null && expected.equalsIgnoreCase(value.trim())) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private String extractPriceByCode(Element element, String priceCode) {
+		NodeList priceTags = element.getElementsByTagName("priceTag");
+		for (int i = 0; i < priceTags.getLength(); i++) {
+			Node priceNode = priceTags.item(i);
+			if (priceNode.getNodeType() != Node.ELEMENT_NODE) {
+				continue;
+			}
+
+			Element priceTag = (Element) priceNode;
+			if (!priceCode.equalsIgnoreCase(priceTag.getAttribute("priceCode"))) {
+				continue;
+			}
+
+			String price = priceTag.getAttribute("price");
+			if (!price.isEmpty()) {
+				return price;
+			}
+
+			String value = priceTag.getAttribute("value");
+			if (!value.isEmpty()) {
+				return value;
+			}
+
+			String text = priceTag.getTextContent();
+			if (text != null && !text.trim().isEmpty()) {
+				return text.trim();
+			}
+		}
+		return null;
 	}
 
 	/**

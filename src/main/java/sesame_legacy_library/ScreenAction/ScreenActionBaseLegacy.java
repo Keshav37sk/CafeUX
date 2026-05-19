@@ -35,6 +35,7 @@ public class ScreenActionBaseLegacy implements helperMethods.interfaces.IScreenA
     public void validateSalesPaneLAll(String expectedLine) {
         commonUtils.waitForMilliseconds(1000);
         String[] expectedItems = expectedLine.split(",");
+        commonUtils.waitForMilliseconds(3000);
         Locator items = page.getByLocator(".order-panel .order-item:not(.void-line)");
         List<String> actualItems = items.allTextContents().stream().map(text -> text.toLowerCase().replaceAll("\\s+", " ") // normalize spaces
                 .replaceAll("/\\w+", "") // remove /md, /lg etc
@@ -61,6 +62,36 @@ public class ScreenActionBaseLegacy implements helperMethods.interfaces.IScreenA
         }
         ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(prop.getProperty("pos.smartReminder"))), prop.getProperty("pos.missingChoiceMsg"), "Smart Reminder message is as expected.");
         LoggerHelper.info("Smart Reminder message is displayed correctly.");
+    }
+
+    public void handleReceiptPopup(String yesOrNo){
+        String receiptPopupMsgLocator = prop.getProperty("pos.receiptPopUpMsg");
+        String yesPopupLocator = prop.getProperty("pos.yesPopup");
+        String noPopupLocator = prop.getProperty("pos.noPopup");
+
+        McdLocator receiptMessage = new McdLocator(page.getByLocator(receiptPopupMsgLocator));
+        boolean isReceiptPopupVisible = ActionHelper.checkForElementVisibility(receiptMessage, 3000);
+        if (!isReceiptPopupVisible) {
+            LoggerHelper.info("Receipt popup is not visible. Continuing test flow.");
+            return;
+        }
+
+        McdLocator yesButton = new McdLocator(page.getByLocator(yesPopupLocator));
+        McdLocator noButton = new McdLocator(page.getByLocator(noPopupLocator));
+        boolean isYesVisible = ActionHelper.checkForElementVisibility(yesButton, 2000);
+        boolean isNoVisible = ActionHelper.checkForElementVisibility(noButton, 2000);
+
+        if (!isYesVisible || !isNoVisible) {
+            LoggerHelper.warning("Receipt popup message is visible, but Yes/No options are not fully available.");
+            return;
+        }
+        if(yesOrNo.equals("yes")){
+            ActionHelper.waitAndClickOptionsTimeout(yesButton, "Receipt popup - Yes", 3000);
+            LoggerHelper.info("Clicked 'Yes' on receipt popup.");
+        }else {
+            ActionHelper.waitAndClickOptionsTimeout(noButton, "Receipt popup - No", 3000);
+            LoggerHelper.info("Clicked 'No' on receipt popup.");
+        }
     }
 
 

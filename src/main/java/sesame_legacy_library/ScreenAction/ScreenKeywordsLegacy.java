@@ -39,6 +39,12 @@ public class ScreenKeywordsLegacy {
             LoggerHelper.pass("Smart Reminder verified successfully");
     }
 
+    public void handleReceiptPopup(String yesOrNo){
+        LoggerHelper.info("Starting: Handle Receipt Popup (Legacy)");
+        screen.handleReceiptPopup(yesOrNo);
+        LoggerHelper.pass("Receipt popup handled successfully");
+    }
+
 
 }
 
