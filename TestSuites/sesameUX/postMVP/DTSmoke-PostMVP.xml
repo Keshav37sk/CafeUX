@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suite name="DT Order Sanity">
-	<parameter name="market" value="us-postmvp" />
-	<listeners>
-		<listener class-name="testNG.RetryListener"></listener>
-	</listeners>
-	<test name="DT Order Smoke">
-		<groups>
-			<run>
-				<include name="smoke" />
-			</run>
-		</groups>
+    <parameter name="market" value="us-postmvp" />
+    <listeners>
+        <listener class-name="testNG.RetryListener"></listener>
+    </listeners>
+    <test name="DT Order Smoke">
+        <groups>
+            <run>
+                <include name="smoke" />
+            </run>
+        </groups>
 
-		<classes>
-			<class name="sesame_tests.DTSmoke" />
-		</classes>
-	</test>
+        <classes>
+            <class name="sesame_tests.DTSM_Refactor" />
+        </classes>
+    </test>
 </suite>

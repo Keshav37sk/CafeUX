@@ -84,5 +84,7 @@ public interface INavigationAction {
     default void validateHALO(String msg){}
 
     default void skimPopup() {}
+
+     default void validateLaneVisibilityOnOrderTakingScreen() {}
 }
 

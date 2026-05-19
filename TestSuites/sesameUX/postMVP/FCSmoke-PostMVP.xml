@@ -12,7 +12,7 @@
 		</groups>
 
 		<classes>
-			<class name="sesame_tests.FCSmoke" />
+			<class name="sesame_tests.FCSM_Refactor" />
 		</classes>
 	</test>
 </suite>
