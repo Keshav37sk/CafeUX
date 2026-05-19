@@ -38,4 +38,31 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void SES_34909_B34588_Validate_No_Change_Due_Popup_Displayed_For_Gift_Card_Exact_Cash_Payment() {
+        LoggerHelper.setTestName("GATRT 17743 SES-34909 [B34588] Validate No Change Due popup is displayed when a gift card order is placed using exact cash");
+        navigate.launchURL("FC");
+        order.selectProduct("Giftcard $5", "Other");
+        payment.selectTakeout();
+        payment.clickContinueToPaymentButtonFC();
+        payment.clickPresetCashButton("10");
+        payment.handleGiftCardPopups(true);
+        navigate.closeCashDrawer();
+        payment.handleGiftCardPopups(true);
+        navigate.navigateToOrderTakingFC();
+        order.selectProduct("Giftcard $5", "Other");
+        payment.selectTakeout();
+        payment.clickContinueToPaymentButtonFC();
+        payment.payWithExactCash();
+        payment.handleGiftCardPopups(true);
+        navigate.closeCashDrawer();
+        payment.handleGiftCardPopups(true);
+        payment.validateChangeDuePopupDisplayed(false);
+        //navigate.navigateToOrderTakingFC();
+
+
+
+
+    }
 }
