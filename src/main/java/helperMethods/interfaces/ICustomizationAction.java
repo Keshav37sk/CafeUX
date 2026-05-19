@@ -65,5 +65,7 @@ public interface ICustomizationAction {
     default void clickQuantityStepper(String property,String property1 ,String property2){}
 
     default void validateProductCountUpdated(String property,String property1){}
+
+    default void clickResetButton() {}
 }
 

@@ -875,5 +875,13 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
                 "Updated quantity " + expectedQuantity + " for Product " + product + " on Sales panel", true, 0);
     }
 
+    public void clickResetButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))),
+                "Reset button is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Clicked Reset button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationRemoved"))),
+                "All the selected customized items has removed", false, 0);
+    }
+
 }
 
