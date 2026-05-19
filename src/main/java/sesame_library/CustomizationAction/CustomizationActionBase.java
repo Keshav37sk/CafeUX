@@ -883,5 +883,11 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
                 "All the selected customized items has removed", false, 0);
     }
 
-}
+    public void validateMealDrinkCategory() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Fountain"))), "Validate current item " + "Fountain" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Café"))), "Validate current item " + "Café" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Bottled"))), "Validate current item " + "Bottled" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Frozen"))), "Validate current item " + "Frozen" + " is displayed on customization panel header", true, 0);
+    }
 
+}

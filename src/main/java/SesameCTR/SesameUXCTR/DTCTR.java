@@ -185,5 +185,18 @@ public class DTCTR extends BaseTestController {
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
-
+    @Test(groups = {"functional"})
+    public void CTR_T107596_GATRT_17055_Meal_items_appear_as_expanded_when_they_show_three_or_fewer_meal_items() {
+        LoggerHelper.setTestName("CTR-T107596 - GATRT-17055 : [SES-24291]-DT_Validate Meal items appear as expanded when they show three or fewer meal items");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.selectSandwichBigMac();
+        CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
+        ORDER.clickMakeAMeal();
+        CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.validateSubmitOrder(false);// BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
 }
