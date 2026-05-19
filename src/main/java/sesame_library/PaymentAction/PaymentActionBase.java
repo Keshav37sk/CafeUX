@@ -413,7 +413,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      * 5. Validates that the subtotal, tax, and total amounts are updated to $0.00 after applying the crew meal discount.
      * 6. Validates that the employee meal amount is displayed as a negative value equal to the original subtotal, indicating a 100% discount.
      */
-    public void clickOnCrewMeal() {
+    public void clickOnCrewMeal(String orderType) {
 
         // Fetch amounts directly from panelInfo before Crew Meal discount
         double subtotalBeforeCrewMeal = panelInfo.getSubtotal();
@@ -424,28 +424,29 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
 
         //Close Drawer
         navigate.closeCashDrawer();
+        if (orderType.equalsIgnoreCase("FC")) {
+            // Click on Previous order
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+                    "Previous Order Section is visible", true, 2000);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on Previous Order Button");
 
-        // Click on Previous order
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
-                "Previous Order Section is visible", true, 2000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on Previous Order Button");
-
-        // Fetch amounts directly from DOM after Crew Meal discount is applied using
-        // ActionHelper.getText
-        String zeroAmount = "$0.00";
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderItemValue", zeroAmount))), "Confirmed Subtotal is $0.00",
-                true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTaxValue", zeroAmount))),
-                "Confirmed Tax Amount should be $0.00", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTotalValue", zeroAmount))),
-                "Confirmed Total Amount should be $0.00", true, 0);
-        // Employee meal validation
-        String employeeMealAmount = String.format("-$%.2f", subtotalBeforeCrewMeal);
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderEmployeeMealValue", employeeMealAmount))),
-                "Confirmed Employee Meal amount is '" + employeeMealAmount + "'", true, 0);
+            // Fetch amounts directly from DOM after Crew Meal discount is applied using
+            // ActionHelper.getText
+            String zeroAmount = "$0.00";
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderItemValue", zeroAmount))), "Confirmed Subtotal is $0.00",
+                    true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTaxValue", zeroAmount))),
+                    "Confirmed Tax Amount should be $0.00", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTotalValue", zeroAmount))),
+                    "Confirmed Total Amount should be $0.00", true, 0);
+            // Employee meal validation
+            String employeeMealAmount = String.format("-$%.2f", subtotalBeforeCrewMeal);
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderEmployeeMealValue", employeeMealAmount))),
+                    "Confirmed Employee Meal amount is '" + employeeMealAmount + "'", true, 0);
+        }
     }
 
     /**

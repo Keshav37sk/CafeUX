@@ -176,7 +176,7 @@ public class FCSM_Refactor extends BaseTest {
         order.selectProduct("Big Mac", "Sandwiches");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-		payment.clickOnCrewMeal();
+		payment.clickOnCrewMeal("FC");
 	}
 
 	@Test(groups = { "smoke" })
