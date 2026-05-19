@@ -61,4 +61,21 @@ public class FCRegressionDefect extends BaseTest {
         payment.validateChangeDuePopupDisplayed(false);
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void SES_34551_Validate_Partial_Payment_Order_Completion() {
+        LoggerHelper.setTestName("GATRT-17748 [SES-34551] B33989 - Validate user should be able to complete the order with partial payment");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac");
+        order.selectProduct("Big Mac");
+        order.selectProduct("Quarter Pounder with Cheese");
+        payment.selectTakeout();
+        payment.clickContinueToPaymentButtonFC();
+        payment.clickPresetCashButton("10");
+        payment.validateChangeDuePopupDisplayed(false);
+        payment.validatePartialPaymentBehavior();
+        payment.validateTenderScreenStillActive();
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }
