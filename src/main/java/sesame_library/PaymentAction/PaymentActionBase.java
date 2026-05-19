@@ -110,7 +110,6 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      * Validates that the total amount is zeroed out after selecting the exact cash option.
      */
     public void payWithExactCash() {
-        commonUtils.waitForMilliseconds(3000);
         clickOnExactCashButton();
         commonUtils.waitForMilliseconds(2000);
         navigate.closeCashDrawer();

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<suite name="FC Placing Order Performance" verbose="1">
-    <suite-files>
-        <suite-file path="FCFunctional-PlacingOrder.xml" />
-        <suite-file path="FCFunctional-PlacingOrder1.xml" />
-    </suite-files>
-</suite>

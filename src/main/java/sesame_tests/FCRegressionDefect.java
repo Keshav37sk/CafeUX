@@ -60,9 +60,5 @@ public class FCRegressionDefect extends BaseTest {
         payment.handleGiftCardPopups(true);
         payment.validateChangeDuePopupDisplayed(false);
         navigate.navigateToOrderTakingFC();
-
-
-
-
     }
 }
