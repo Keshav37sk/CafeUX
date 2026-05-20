@@ -158,7 +158,7 @@ public class FCCashlessTestcases extends BaseTest {
         payment.giftCardPartialPaymentApprove("FC", "3.00");
         /*
          ** TODO: need to add validation once get approval from CTR team on below steps
-         *  Verify dynamic feedback bar(message on the bottom of the screen) should be display
+         *  Verify dynamic feedback bar(message on the bottom of the screen) should be displayed
          *         * Sales Panel should show a Gift Card line item in the order with the value already paid (discounted)
          *         * And the Feedback Bar should display "Gift Card applied. Remaining total: $[amount]"
          *         * And the total discounts are displayed in the total calculation in the Sales Panel
