@@ -443,6 +443,8 @@ public class NavigationActionBase implements INavigationAction {
             default:
                 throw new IllegalArgumentException("Invalid functionality: " + functionality);
         }
+
+        closeCashDrawer();
     }
 
     /**
