@@ -108,7 +108,7 @@ public class DTCashlessTestcases extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.clickCreditDebitGiftCardButton();
         screen.validateCreditDebitGiftCardModel();
-        payment.giftCardPartialPaymentApprove("DT", "3.00");
+        payment.giftCardPartialPaymentApprove("CS", "3.00");
         /*
          ** TODO: need to add validation once get approval from CTR team on below steps
          *  Verify the Sesame UI
