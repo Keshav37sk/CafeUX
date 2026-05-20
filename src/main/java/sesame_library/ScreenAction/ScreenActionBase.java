@@ -1244,24 +1244,13 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.cashlessPaymentDeductedAmt", discountedAmount))), "Validate cashless payment deducted amount $" + discountedAmount,  true, 0);
     }
 
-    /**
-     * Validates that delivery options (UberEats, Just Eat, Glovo) are NOT displayed on the tender screen.
-     * This method checks that these third-party delivery service options are not visible during the payment process,
-     * ensuring that only applicable payment and fulfillment options are presented to the user.
-     */
     public void validateDeliveryOptionsNotDisplayedOnTenderScreen() {
         LoggerHelper.info("Validating that delivery options are NOT displayed on tender screen");
-
-        // Define the delivery options that should NOT be displayed
         String[] deliveryOptions = {"UberEats", "Just Eat", "Glovo"};
-
         for (String option : deliveryOptions) {
-            // Check if the delivery option locator is visible
-            // Replace the property key with actual locator from properties file
             boolean isVisible = page.getByLocator(commonUtils.replaceParamValues("sesameUX.deliveryOption", option)).isVisible();
-
             if (!isVisible) {
-                LoggerHelper.info("✓ " + option + " is NOT displayed on tender screen as expected");
+                    LoggerHelper.info("✓ " + option + " is NOT displayed on tender screen as expected");
             } else {
                 LoggerHelper.error("✗ " + option + " is displayed on tender screen, but should NOT be");
             }
