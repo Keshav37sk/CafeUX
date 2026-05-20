@@ -1553,6 +1553,22 @@ public class OrderActionBase implements IOrderAction {
         LoggerHelper.info("Successfully selected " + quantity + " Big Mac Meals.");
     }
 
+    public void selectTempType(String tempType) {
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.tempType", tempType))),
+                "Clicked on " + tempType + " temp type");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectTempType", tempType))),
+                "Confirmed Flavor selection step is visible after selecting temp type: " + tempType, true, 0);
+    }
+
+    public void selectFlavor(String flavorName) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectFlavor"))), "Select Flavor is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))),
+                "Clicked on flavor option: " + flavorName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectedItemProductOnSalesPanel"))),
+                "Confirmed selected product is displayed on Sales Panel", true, 0);
+    }
+
 }
 
 
