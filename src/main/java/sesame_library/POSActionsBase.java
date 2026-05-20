@@ -1018,6 +1018,8 @@ public class POSActionsBase {
             default:
                 throw new IllegalArgumentException("Invalid functionality: " + functionality);
         }
+
+        closeCashDrawer();
     }
 
     public void clickOrderHeaderMenuButton() {
