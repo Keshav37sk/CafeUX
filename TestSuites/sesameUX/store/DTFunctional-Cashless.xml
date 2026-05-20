@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="DT cashless smoke">
+<suite name="DT cashless testcases">
     <listeners>
         <listener class-name="testNG.RetryListener"></listener>
     </listeners>
-    <test name="DT cashless smoke">
+    <test name="DT cashless testcases">
         <groups>
             <run>
-                <include name="Smoke" />
+                <include name="Cashless" />
             </run>
         </groups>
 

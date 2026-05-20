@@ -406,6 +406,13 @@ public class CommonUtils {
 		mobileOrderInjectionPath = path;
 	}
 
+	/**
+	 * Preloads the packaging fee catalog from product-db.xml into cache.
+	 *
+	 * This method triggers the loading and caching of all packaging fee data from product-db.xml.
+	 * It's useful to call this during test setup to avoid delays during the first packaging
+	 * fee lookup. Subsequent calls will use the cached data unless the file has been modified.
+	 */
 	public static void preloadPackagingFeeCatalog() {
 		ensurePackagingFeeCatalogLoaded();
 	}
@@ -656,6 +663,17 @@ public class CommonUtils {
 		return null;
 	}
 
+	/**
+	 * Resolves the price code from tender type string.
+	 *
+	 * This method normalizes the tender type and maps it to the corresponding price code
+	 * used in product-db.xml:
+	 * - "EATIN", "EAT_IN", or "EAT IN" (case-insensitive) -> "EATIN"
+	 * - All other values -> "TAKEOUT"
+	 *
+	 * @param tenderType the tender type string (e.g., "EatIn", "TakeOut")
+	 * @return "EATIN" or "TAKEOUT"
+	 */
 	private String resolvePriceCode(String tenderType) {
 		String normalized = tenderType == null ? "" : tenderType.trim().toUpperCase(Locale.ROOT);
 		if ("EATIN".equals(normalized) || "EAT_IN".equals(normalized) || "EAT IN".equals(normalized)) {

@@ -213,4 +213,17 @@ public class OrderKeywords {
 		order.selectHamburgerHappyMeal();
 		LoggerHelper.pass("Select Hamburger Happy Meal: PASSED");
 	}
+
+	/**
+	 * UX POS - Click Make A Meal Button
+	 * Validates the functionality of the "Make A Meal" button in the customization panel.
+	 * This method ensures that when a single sandwich item is selected, the "Make A Meal"
+	 * button is available and can be clicked to convert the single item into a meal combo
+	 * which includes side and drink options.
+	 */
+	public void clickMakeAMeal(){
+		LoggerHelper.info("Starting: Click Make A Meal");
+		order.clickMakeAMeal();
+		LoggerHelper.pass("Click Make A Meal: PASSED");
+	}
 }
