@@ -59,7 +59,8 @@ public class NavigationActionBase implements INavigationAction {
     public void launchURL(String node) {
         int timeOuts = 60 * 4 * 1000;
         LoggerHelper.info("NodeName is ---" + node);
-        nodeName = switch (node.toUpperCase()) {
+        String targetNode = node == null ? "" : node.trim();
+        nodeName = switch (targetNode.toUpperCase()) {
             case "FC" -> "pos.fcIP";
             case "OT" -> "pos.otIP";
             case "CS" -> "pos.csIP";
@@ -81,7 +82,8 @@ public class NavigationActionBase implements INavigationAction {
             Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
             mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
         }
-        if ("fc".equalsIgnoreCase(nodeName) || "ot".equalsIgnoreCase(nodeName) || "cs".equalsIgnoreCase(nodeName)) {
+        if ("fc".equalsIgnoreCase(targetNode) || "ot".equalsIgnoreCase(targetNode) || "cs".equalsIgnoreCase(targetNode)) {
+            LOGGER.info("If the cash drawer is open, the user needs to close it");
             closeCashDrawer();
         }
 
@@ -287,7 +289,7 @@ public class NavigationActionBase implements INavigationAction {
      * Helper method to validate Lane visibility on Order Taking screen.
      * Waits for nodeFCX selector to be visible as confirmation of Order Taking screen.
      */
-    private void validateLaneVisibilityOnOrderTakingScreen() {
+    public void validateLaneVisibilityOnOrderTakingScreen() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
                 "As Lane selection button is Visible, Confirmed navigated to Order Taking screen", true, 0);
     }
