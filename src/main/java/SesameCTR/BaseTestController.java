@@ -110,7 +110,9 @@ public abstract class BaseTestController {
             PROMOTION = new PromotionKeywords(prop, market);
             SCREEN = new ScreenKeywords(prop, market);
             // Close cash drawers via NavigationActionBase
-            NAVIGATE.closeCashDrawer();
+            NAVIGATE.closeCashDrawer("fc");
+            NAVIGATE.closeCashDrawer("cs");
+            NAVIGATE.closeCashDrawer("ot");
         } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException("setupEnv failed: " + e.getMessage(), e);
