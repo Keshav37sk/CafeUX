@@ -23,8 +23,8 @@ public class PlaywrightManager {
 	private static final Logger log = LoggerFactory.getLogger(PlaywrightManager.class);
 	private static PlaywrightManager instance;
 	private SessionManager sessionManager;
-	//private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-	private String chromiumPath = "C:\\Program Files\\Chromium\\Application\\chrome.exe";
+	private String chromiumPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+	//private String chromiumPath = "C:\\Program Files\\Chromium\\Application\\chrome.exe";
 
 	@Getter
 	protected McdPage page;
@@ -33,8 +33,19 @@ public class PlaywrightManager {
     protected McdPage DTCSpage;
     protected McdPage Orbpage;
     protected McdPage KVSpage;
+    protected McdPage FcxPage;
+
     private boolean sessionStarted = false;
     private boolean isLegacyMode = false;
+    private String activePosNode = "";
+
+	public String getActivePosNode() {
+		return activePosNode.isEmpty() ? "FC" : activePosNode;
+	}
+
+	public void setActivePosNode(String node) {
+		this.activePosNode = (node == null || node.trim().isEmpty()) ? "FC" : node.trim().toUpperCase();
+	}
 
 	/**
 	 * Private constructor to enforce singleton pattern.
@@ -110,12 +121,14 @@ public class PlaywrightManager {
 					FCpage  = new McdPage(browserManager.getBrowser());
 					KVSpage = new McdPage(browserManager.getBrowser());
 					Orbpage = new McdPage(browserManager.getBrowser());
+                    FcxPage = new McdPage(browserManager.getBrowser());
 					log.info("Created 4 browser pages for Legacy mode");
 				} else {
 					// For SesameUX, set them to null
 					FCpage = null;
 					KVSpage = null;
 					Orbpage = null;
+                    FcxPage = null;
 					log.info("Created 1 browser page for SesameUX mode");
 				}
 
@@ -170,11 +183,12 @@ public class PlaywrightManager {
 
         // Legacy mode: return specific page for each node
         return switch (node.trim().toUpperCase()) {
-            case "FC" -> FCpage != null ? FCpage : page;
+            case "FC", "OT", "CS", "DLV" -> FCpage != null ? FCpage : page;
             case "DTOT" -> DTOTpage != null ? DTOTpage : page;
             case "DTCS" -> DTCSpage != null ? DTCSpage : page;
             case "ORB" -> Orbpage != null ? Orbpage : page;
-            case "KVS" -> KVSpage != null ? KVSpage : page;
+            case "MFY1", "MFY2", "DTP", "DTR", "DLVP", "DLVR", "KVS" -> KVSpage != null ? KVSpage : page;
+            case "FCX", "FCX1", "FCX2" -> FcxPage != null ? FcxPage : page;
             default -> page;
         };
     }

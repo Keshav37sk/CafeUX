@@ -21,7 +21,7 @@ public class PaymentActionBaseLegacy implements IPaymentAction {
     public PaymentActionBaseLegacy(Properties prop, String market) {
         LOGGER.info("Initializing PaymentActionBaseLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 
@@ -32,7 +32,7 @@ public class PaymentActionBaseLegacy implements IPaymentAction {
     }
     @Override
     public void validateHILOHALO() {
-        commonUtils.waitForMilliseconds(5000);
+        commonUtils.waitForMilliseconds(12000);
         String message = null;
         try {
             message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.numpadMsg"))), "Numpad Message");

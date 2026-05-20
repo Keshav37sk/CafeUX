@@ -40,7 +40,7 @@ public class OrderKeywordsLegacy {
     public OrderKeywordsLegacy(Properties prop, String market) {
         LOGGER.info("Initializing AuthenticationAction");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
 
         // Route to correct action class via factory (handles legacy vs sesame automatically)

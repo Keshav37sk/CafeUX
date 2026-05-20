@@ -41,6 +41,7 @@ public class FCCTR extends BaseTestController {
         super.loadTestData();
         nodeFC = prop.getProperty("data.nodeFC");
         nodeMFY1 = prop.getProperty("data.nodeMFY1");
+        nodeMFY2= prop.getProperty("data.nodeMFY2");
         nodeFCX = prop.getProperty("data.nodeFCX");
         nodeORB = prop.getProperty("data.nodeORB");
     }
@@ -49,7 +50,7 @@ public class FCCTR extends BaseTestController {
     public void Legacy_FC_ValidateHomeScreen() {
         LoggerHelper.setTestName("Legacy FC - Validate Home Screen");
         launch.launchPos(nodeFC);
-        launch.launchPos(nodeMFY1);
+        kvs.launchKvsFromSalesPanel();
         launch.launchPos(nodeFCX);
         launch.launchPos(nodeORB);
         order.selectMeal("Lunch_Lunch2", "Medium", "Big_Mac", "Coke");
@@ -76,7 +77,9 @@ public class FCCTR extends BaseTestController {
         kvs.validateKVSGeneralInformation("FC", "FCX1", "Paid");
         kvs.ORBValidation("orb", "InProgress");
         kvs.serveOrder("kvs");
+        //launch.launchPos(nodeFCX);
         kvs.serveOrder("fcx");
+        //launch.launchPos(nodeORB);
         kvs.orbMiniValidation("MiniOrb");
 
     }
