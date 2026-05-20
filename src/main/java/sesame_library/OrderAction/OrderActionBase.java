@@ -1012,7 +1012,7 @@ public class OrderActionBase implements IOrderAction {
 
     public void clickMakeAMeal() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 5000);
     }
 
     public void selectDrinkOption() {
@@ -1551,6 +1551,22 @@ public class OrderActionBase implements IOrderAction {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Selected Coke for meal count: " + i);
         }
         LoggerHelper.info("Successfully selected " + quantity + " Big Mac Meals.");
+    }
+
+    public void selectTempType(String tempType) {
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.tempType", tempType))),
+                "Clicked on " + tempType + " temp type");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectTempType", tempType))),
+                "Confirmed Flavor selection step is visible after selecting temp type: " + tempType, true, 0);
+    }
+
+    public void selectFlavor(String flavorName) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectFlavor"))), "Select Flavor is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.flavorOption", flavorName))),
+                "Clicked on flavor option: " + flavorName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectedItemProductOnSalesPanel"))),
+                "Confirmed selected product is displayed on Sales Panel", true, 0);
     }
 
 }

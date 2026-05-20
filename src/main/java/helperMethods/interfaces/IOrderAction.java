@@ -217,5 +217,9 @@ public interface IOrderAction {
     default void selectProduct(String productName){
 
     }
+
+    default void selectTempType(String tempType) {}
+
+    default void selectFlavor(String flavorName) {}
 }
 
