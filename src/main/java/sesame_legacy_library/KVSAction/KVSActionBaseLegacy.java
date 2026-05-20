@@ -217,7 +217,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
         if (orbPage == null) {
             orbPage = this.page;
         }
-        String orderNum = ActionHelper.getText(new McdLocator(orbPage.getByLocator(prop.getProperty("kvs.orbOrderNumber"))), "Order Number");
+        String orderNum = ActionHelper.getText(new McdLocator(orbPage.getByLocator(prop.getProperty("kvs.orbOrderNumber")).first()), "Order Number");
         LoggerHelper.info("ORB Monitor Order Number: " + orderNum);
 
         if (orderNum == null || orderNum.trim().isEmpty()) {

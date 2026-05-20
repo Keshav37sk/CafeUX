@@ -77,9 +77,7 @@ public class FCCTR extends BaseTestController {
         kvs.validateKVSGeneralInformation("FC", "FCX1", "Paid");
         kvs.ORBValidation("orb", "InProgress");
         kvs.serveOrder("kvs");
-        //launch.launchPos(nodeFCX);
         kvs.serveOrder("fcx");
-        //launch.launchPos(nodeORB);
         kvs.orbMiniValidation("MiniOrb");
 
     }
