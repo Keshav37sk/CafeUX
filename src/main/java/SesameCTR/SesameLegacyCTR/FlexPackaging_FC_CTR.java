@@ -71,9 +71,5 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        launch.launchPos(nodeMFY1);
-        launch.launchPos(nodeFCX);
-
-
     }
 }
