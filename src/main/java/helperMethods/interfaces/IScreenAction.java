@@ -165,5 +165,7 @@ public interface IScreenAction {
     default void validateCreditDebitGiftCardModel() {}
 
     default void validatePanelPostGiftCardPartialPayment(String discountedAmount) {}
+
+    default void validateDeliveryOptionsNotDisplayedOnTenderScreen() {}
 }
 
