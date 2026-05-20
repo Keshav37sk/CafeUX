@@ -81,7 +81,7 @@ public class FCRegressionDefect extends BaseTest {
 
     @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
     public void SES_31811_GATRT_17759_Validate_Tag_ID_Zero_Error_Message_Displayed() {
-        LoggerHelper.setTestName("GATRT-17759 SES-31811 B32056 Validate error message 'Tag ID should be greater than 0 (zero)' is displayed on Sesame UI when entering 0 as Tag ID");
+        LoggerHelper.setTestName("GATRT-17759 SES-31811 B32056 Validate error message 'Tag ID should be greater than 0' is displayed on Sesame UI when entering 0 as Tag ID");
         navigate.launchURL("FC");
         order.selectBigMac();
         payment.selectEatIn();
