@@ -875,5 +875,19 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
                 "Updated quantity " + expectedQuantity + " for Product " + product + " on Sales panel", true, 0);
     }
 
-}
+    public void clickResetButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))),
+                "Reset button is visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Clicked Reset button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationRemoved"))),
+                "All the selected customized items have been removed", false, 0);
+    }
 
+    public void validateMealDrinkCategory() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Fountain"))), "Validate current item " + "Fountain" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Café"))), "Validate current item " + "Café" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Bottled"))), "Validate current item " + "Bottled" + " is displayed on customization panel header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Frozen"))), "Validate current item " + "Frozen" + " is displayed on customization panel header", true, 0);
+    }
+
+}

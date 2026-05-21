@@ -112,4 +112,17 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateTakeOutButton();//BBI-T9000
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
-}
+
+    @Test(groups = {"functional"})
+    public void CTR_T107594_GATRT_17051_Validate_MealItemsAppearAsExpandedWhenTheyShowThreeOrFewerMealItems() {
+        LoggerHelper.setTestName("CTR-T107594 GATRT_17051 [SES-24291]-FC_Validate the Meal items appear as expanded when they show three or fewer meal items");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
+        ORDER.clickMakeAMeal();
+        CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
+    }
