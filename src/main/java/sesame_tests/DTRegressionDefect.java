@@ -43,4 +43,22 @@ public class DTRegressionDefect extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
     }
+
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Customization1"})
+    public void SES_32302_GATRT_17756_Validate_McCafe_customization_and_reset_on_DT() {
+        LoggerHelper.setTestName("GATRT-17756 [SES-32302] [SesameNext][32410] On DT after adding customizations for McCafe products also asking to select the lane again");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectCategory("McCafé");
+        order.selectProductWithoutSubProductORChoices("Latte");
+        order.selectTempType("Hot");
+        order.selectFlavor("Caramel Syrup");
+        customization.selectCustomization("Item", "Add", "ADD", "Sugar");
+        customization.clickResetButton();
+        payment.confirmAndSubmitOrder(true);
+        navigate.launchURL("CS");
+        order.validateLaneSelectionPopupNotDisplayed();
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
 }

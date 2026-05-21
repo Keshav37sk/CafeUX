@@ -66,6 +66,7 @@ public interface ICustomizationAction {
 
     default void validateProductCountUpdated(String property,String property1){}
 
-    default void validateMealDrinkCategory(){};
-}
+    default void clickResetButton() {}
 
+    default void validateMealDrinkCategory() {}
+}

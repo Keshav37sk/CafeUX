@@ -22,7 +22,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
 
     public OrderActionBaseLegacy(Properties prop, String market) {
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 

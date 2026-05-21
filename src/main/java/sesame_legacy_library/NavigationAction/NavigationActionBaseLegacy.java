@@ -30,7 +30,7 @@ public class NavigationActionBaseLegacy implements INavigationAction {
 
     public NavigationActionBaseLegacy(Properties prop, String market) {
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 
@@ -41,11 +41,11 @@ public class NavigationActionBaseLegacy implements INavigationAction {
             case "FC" -> "pos.fcIP";
             case "OT" -> "pos.otIP";
             case "CS" -> "pos.csIP";
-            case "MFY1" -> "pos.mfy1IP";
-            case "MFY2" -> "pos.mfy2IP";
+            case "MFY1" -> "kvs1";
+            case "MFY2" -> "kvs2";
             case "DTP" -> "DTP";
             case "DTR" -> "DTR";
-            case "FCX" -> "kvs.fcxIP";
+            case "FCX" -> "fcx1";
             case "DLV" -> "pos.dlvIP";
             case "DLVP" -> "DLVP";
             case "DLVR" -> "DLVR";
@@ -55,10 +55,8 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         nodeName = nodeKey;
         this.baseURL = prop.getProperty(nodeKey);
 
-        // Resolve the correct page for this node; fall back to default page if not found
-        if (page == null) {
-            page = PlaywrightManager.getInstance().getPageForNode(node);
-        }
+        // Always resolve the correct page for this node
+        page = PlaywrightManager.getInstance().getPageForNode(node);
         if (page == null) {
             page = PlaywrightManager.getInstance().getPage();
         }
@@ -69,11 +67,11 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         if (baseURL == null || baseURL.trim().isEmpty()) {
             LoggerHelper.error("No URL configured for node: " + node + " (property key: " + nodeKey + ")");
         }
-
-        if (baseURL.toUpperCase().contains("FC") && page.getByLocator(prop.getProperty("pos.Change")).isVisible() || page.getByLocator(prop.getProperty("pos.cashierLoginInfo")).isVisible()
-        ) {
-            //timeOuts = 60 * 6 * 1000;
-            LoggerHelper.info("POS screen is already loaded, skipping navigation and login for node: " + node);
+        boolean isPosNode = baseURL != null && baseURL.toUpperCase().contains("POS");
+        if (!isPosNode) {
+            page.navigate(baseURL);
+        } else if (page.getByLocator(prop.getProperty("pos.cashierLoginInfo")).isVisible()) {
+            LoggerHelper.info("POS screen is already loaded, skipping navigation for node: " + node);
         } else {
             page.navigate(baseURL);
         }
@@ -81,9 +79,11 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         if (baseURL.toUpperCase().contains("POS")) {
             Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
             mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
-           loginUser(node);
+            loginUser(node);
         }
-//        closeCashDrawer();
+        // After launching, reset page back to the active POS node so subsequent
+        // POS operations (skimPopup, managerAuth, etc.) target the correct browser
+        page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         // Non-POS nodes (KVS, ORB, etc.) just navigate — no login needed
     }
 
@@ -108,7 +108,7 @@ public class NavigationActionBaseLegacy implements INavigationAction {
             }
             return;
         }
-//        closeCashDrawer();
+        closeCashDrawer();
         LoggerHelper.info("User has already logged in");
     }
 

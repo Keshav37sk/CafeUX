@@ -30,7 +30,7 @@ public class ScreenActionBaseLegacy implements helperMethods.interfaces.IScreenA
     public ScreenActionBaseLegacy(Properties prop, String market) {
         LOGGER.info("Initializing ScreenActionBaseLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 

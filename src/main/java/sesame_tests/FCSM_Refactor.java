@@ -279,7 +279,7 @@ public class FCSM_Refactor extends BaseTest {
         order.selectProduct("Big Mac");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-		payment.addAmountOrPercentDiscount("Percent_10");
+		payment.addAmountOrPercentDiscount("percent-10");
 		payment.cashierButton();
 		payment.payWithExactCash();
 		navigate.navigateToOrderTakingFC();
@@ -287,7 +287,7 @@ public class FCSM_Refactor extends BaseTest {
         order.selectProduct("Big Mac");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-		payment.addAmountOrPercentDiscount("Percent_Custom", "50");
+		payment.addAmountOrPercentDiscount("percent-custom", "50");
 		payment.cashierButton();
 		payment.payWithExactCash();
 		navigate.navigateToOrderTakingFC();

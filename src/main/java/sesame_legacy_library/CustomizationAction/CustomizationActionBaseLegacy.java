@@ -18,7 +18,7 @@ public class CustomizationActionBaseLegacy implements ICustomizationAction {
     public CustomizationActionBaseLegacy(Properties prop, String market) {
         LOGGER.info("Initializing CustomizationActionBaseLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 }

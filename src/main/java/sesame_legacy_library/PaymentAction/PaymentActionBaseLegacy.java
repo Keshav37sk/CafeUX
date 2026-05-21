@@ -21,7 +21,7 @@ public class PaymentActionBaseLegacy implements IPaymentAction {
     public PaymentActionBaseLegacy(Properties prop, String market) {
         LOGGER.info("Initializing PaymentActionBaseLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 
@@ -32,10 +32,17 @@ public class PaymentActionBaseLegacy implements IPaymentAction {
     }
     @Override
     public void validateHILOHALO() {
-        commonUtils.waitForMilliseconds(5000);
+        // Re-resolve page to ensure we're on the correct POS browser
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         String message = null;
         try {
-            message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.numpadMsg"))), "Numpad Message");
+            commonUtils.waitForMilliseconds(5000);
+            McdLocator numpadMsg = new McdLocator(page.getByLocator(prop.getProperty("pos.numpadMsg")));
+            if (!ActionHelper.checkForElementVisibility(numpadMsg, 15000)) {
+                LoggerHelper.info("HILO/HALO pop up not displayed - numpad not visible after 15s");
+                return;
+            }
+            message = ActionHelper.getText(numpadMsg, "Numpad Message");
             LoggerHelper.info("HILO/HALO message displayed: " + message);
         } catch (Exception e) {
             LoggerHelper.info("HILO/HALO pop up not displayed - no numpad message found");
