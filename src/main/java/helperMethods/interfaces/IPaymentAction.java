@@ -60,7 +60,7 @@ public interface IPaymentAction {
     default void selectTakeout() {
     }
 
-    default void clickOnCrewMeal() {
+    default void clickOnCrewMeal(String orderType) {
     }
 
     default void clickOnManagerMeal() {
