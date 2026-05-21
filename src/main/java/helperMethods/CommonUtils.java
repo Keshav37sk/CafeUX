@@ -53,9 +53,8 @@ public class CommonUtils {
 
 	/**
 	 * Gets the store-db.xml file path from properties.
-	 * Falls back to default path if property is not set.
 	 *
-	 * @return the store-db.xml file path
+	 * @return the store-db.xml file path from properties, or null if not configured
 	 */
 	private static String getStoreDbPath() {
 		if (staticProp != null) {
@@ -64,14 +63,14 @@ public class CommonUtils {
 				return path.trim();
 			}
 		}
-		return "C:\\bundles\\sesame-next\\PosData\\store-db.xml";
+		LoggerHelper.error("pos.data.storedb.path property is not configured in properties file");
+		return null;
 	}
 
 	/**
 	 * Gets the names-db.xml file path from properties.
-	 * Falls back to default path if property is not set.
 	 *
-	 * @return the names-db.xml file path
+	 * @return the names-db.xml file path from properties, or null if not configured
 	 */
 	private static String getNamesDbPath() {
 		if (staticProp != null) {
@@ -80,14 +79,14 @@ public class CommonUtils {
 				return path.trim();
 			}
 		}
-		return "C:\\bundles\\sesame-next\\PosData\\names-db.xml";
+		LoggerHelper.error("pos.data.namesdb.path property is not configured in properties file");
+		return null;
 	}
 
 	/**
 	 * Gets the product-db.xml file path from properties.
-	 * Falls back to default path if property is not set.
 	 *
-	 * @return the product-db.xml file path
+	 * @return the product-db.xml file path from properties, or null if not configured
 	 */
 	private static String getProductDbPath() {
 		if (staticProp != null) {
@@ -96,7 +95,8 @@ public class CommonUtils {
 				return path.trim();
 			}
 		}
-		return "C:\\laptop load\\IE.26.1.1.B27040_Custom\\IE.26.1.1.B27040_Custom\\PosData\\product-db.xml";
+		LoggerHelper.error("pos.data.productdb.path property is not configured in properties file");
+		return null;
 	}
 
 	public String returnID(String input) {
