@@ -18,7 +18,7 @@ public class MobileOrderActionBaseLegacy implements IMobileOrderAction {
     public MobileOrderActionBaseLegacy(Properties prop, String market) {
         LOGGER.info("Initializing MobileOrderActionBaseLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 }

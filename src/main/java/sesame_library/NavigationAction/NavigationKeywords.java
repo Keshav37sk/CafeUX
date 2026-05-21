@@ -52,6 +52,10 @@ public class NavigationKeywords {
     public void closeCashDrawer() {
         navigate.closeCashDrawer();
     }
+    public void closeCashDrawer(String node) {
+        LoggerHelper.info("Validating cash drawer close functionality");
+        navigate.closeCashDrawer(node);
+    }
 
     public void recallOrder(String node) {
         LoggerHelper.info("BBI-T9039: Validating order recall functionality");

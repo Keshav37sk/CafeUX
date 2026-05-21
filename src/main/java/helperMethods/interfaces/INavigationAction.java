@@ -11,6 +11,8 @@ public interface INavigationAction {
 
     void closeCashDrawer();
 
+    default void closeCashDrawer(String node){}
+
     default void selectLane(String laneInfo) {
         // No-op by default; override in implementations that support lane selection
     }
