@@ -81,4 +81,25 @@ public class DTRegressionDefect extends BaseTest {
         payment.payWithExactCash();
     }
 
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Grill"})
+    public void SES_28031_GATRT_17765_Validate_CustomizationGrillIngredientsDisplayed() {
+        LoggerHelper.setTestName("GATRT-17765 SES-28031 SES-24425 Validate customization/grill ingredients are fully displayed for items on DTOT");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac", "Sandwiches");
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("Light", true, true, true, true);
+        customization.validateCustomizationPanel("Only", false, true, true, true);
+        customization.validateCustomizationPanel("Add", true, true, true, true);
+        customization.validateCustomizationPanel("Sub", false, true, true, true);
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("Light", true, true, true, true);
+        customization.validateCustomizationPanel("Add", true, true, true, true);
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
+
 }
