@@ -158,10 +158,10 @@ public class ScreenActionBaseLegacy implements IScreenAction {
             LoggerHelper.warning("Receipt popup message is visible, but Yes/No options are not fully available.");
             return;
         }
-        if (yesOrNo.equals("yes")) {
+        if (yesOrNo.equalsIgnoreCase("yes")) {
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.yesPopup"))), "Receipt popup - Yes", 0);
             LoggerHelper.info("Clicked 'Yes' on receipt popup.");
-        } else {
+        } else if(yesOrNo.equalsIgnoreCase("no")){
             ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.noPopup"))), "Receipt popup - Yes", 0);
             LoggerHelper.info("Clicked 'No' on receipt popup.");
         }
