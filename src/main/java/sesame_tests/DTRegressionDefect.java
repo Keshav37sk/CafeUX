@@ -61,4 +61,24 @@ public class DTRegressionDefect extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
     }
+
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "PlacingOrder"})
+    public void SES_31560_GATRT_17764_Validate_QuantityIndicatorClearedAfterLaneSelection() {
+        LoggerHelper.setTestName("GATRT-17764 SES-31560 B32056 Validate quantity indicator is removed after items are selected before lane selection on DTOT");
+        navigate.launchURL("OT");
+        order.productQuantity("3");
+        order.selectBigMac();
+        navigate.validateLaneSelectionPopUp();
+        navigate.selectLaneFromPopUpWindow("Lane1");
+        order.selectProductFromOrderItemList("Big Mac");
+        screen.validatePreselectedQuantityCleared(false);
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        customization.validateProductCountUpdated("Quarter Pounder with Cheese", "1");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
+
 }
