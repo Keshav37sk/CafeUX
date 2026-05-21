@@ -93,7 +93,7 @@ public class FCRegressionDefect extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
-    @Test(groups = { "FCRegressionDefect", "Screen"})
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
     public void CTR_T86956_GATRT_17710_Front_Counter_Eat_In_And_Table_Tag_Scenario1() {
         LoggerHelper.setTestName("CTR-T86956_GATRT-17710_Front Counter Eat In & Table Tag - Scenario 1");
         navigate.launchURL("FC");
