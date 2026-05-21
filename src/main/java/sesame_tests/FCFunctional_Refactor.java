@@ -951,7 +951,7 @@ public class FCFunctional_Refactor extends BaseTest {
         order.selectProduct("Big Mac");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-        payment.clickOnCrewMeal();
+        payment.clickOnCrewMeal("FC");
         navigate.navigateToOrderTakingFC();
     }
 
@@ -962,7 +962,7 @@ public class FCFunctional_Refactor extends BaseTest {
         order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-        payment.clickOnCrewMeal();
+        payment.clickOnCrewMeal("FC");
         screen.validateAdditionalDiscountNotAppliedWithCrewMeal("percent-10");
         navigate.navigateToOrderTakingFC();
     }
@@ -1227,7 +1227,7 @@ public class FCFunctional_Refactor extends BaseTest {
         order.selectBigMac();
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-        payment.clickOnCrewMeal();
+        payment.clickOnCrewMeal("FC");
         navigate.navigateToOrderTakingFC();
         payment.validatePreviousOrderDiscountInfo("Employee Meal");
     }
@@ -1651,7 +1651,7 @@ public class FCFunctional_Refactor extends BaseTest {
         payment.validateGiftCertificateSelected("PD $1 Gift Certif.", "-$1.00");
         payment.validateOrderTotalValueUpdated();
         screen.extractSalesPanelData();
-        payment.clickOnCrewMeal();
+        payment.clickOnCrewMeal("FC");
         navigate.navigateToOrderTakingFC();
     }
 
