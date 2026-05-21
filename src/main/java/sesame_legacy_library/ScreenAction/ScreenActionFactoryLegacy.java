@@ -1,5 +1,7 @@
 package sesame_legacy_library.ScreenAction;
 
+import helperMethods.ComponentRouter;
+
 import java.util.Properties;
 
 /**
@@ -8,7 +10,12 @@ import java.util.Properties;
 public class ScreenActionFactoryLegacy {
 
     public static ScreenActionBaseLegacy getInstance(Properties prop, String market) {
-        return new ScreenActionUSLegacy(prop, market);
+        String baseMarket = ComponentRouter.getBaseMarket(market);
+        return switch (baseMarket) {
+            case "US" -> new ScreenActionUSLegacy(prop, market);
+            case "IRELAND", "IE" -> new sesame_legacy_library.ScreenAction.ScreenActionIrelandLegacy(prop, market);
+            default -> new ScreenActionBaseLegacy(prop, market);
+        };
     }
 }
 

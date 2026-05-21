@@ -201,5 +201,9 @@ public interface IScreenAction {
     default void validateDaypartDisplayed(String daypart) {}
 
     default void discountConfirmationAlert(String amount) {}
+
+    default void receiptPopup(String yesOrNo) {}
+
+    default void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName) {}
 }
 

@@ -13,6 +13,7 @@ public class OrderActionFactoryLegacy {
         String baseMarket = ComponentRouter.getBaseMarket(market);
         return switch (baseMarket) {
             case "US" -> new OrderActionUSLegacy(prop, market);
+            case "IRELAND", "IE" -> new OrderActionIrelandLegacy(prop, market);
             default -> new OrderActionBaseLegacy(prop, market);
         };
     }
