@@ -221,5 +221,19 @@ public interface IOrderAction {
     default void selectTempType(String tempType) {}
 
     default void selectFlavor(String flavorName) {}
+
+    default void getProductPriceAfterDrinkSelectionAndValidate() {}
+
+    default void selectPremiumRoastCoffee() {}
+
+    default void makeMeal() {}
+
+    default void selectDrinkSize(String size) {}
+
+    default void incrementChoice(String Sauce) {}
+
+    default void decrementChoice(String Sauce) {}
+
+    default void selectQuarterPounderWithCheese() {}
 }
 

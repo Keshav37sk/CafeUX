@@ -88,5 +88,12 @@ public interface INavigationAction {
     default void skimPopup() {}
 
      default void validateLaneVisibilityOnOrderTakingScreen() {}
+
+    default void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {}
+
+    default void clickOnPreviousOrder() {}
+
+    default void LoyaltyCode() {}
+
 }
 
