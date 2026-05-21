@@ -417,6 +417,21 @@ public class CommonUtils {
 		ensurePackagingFeeCatalogLoaded();
 	}
 
+	/**
+	 * Retrieves the packaging fee price for a specific packaging type and tender type.
+	 * 
+	 * This method looks up the packaging fee from the product-db.xml catalog cache.
+	 * It resolves the packaging product code from properties, ensures the catalog is loaded,
+	 * and retrieves the price based on the packaging type and tender type combination.
+	 * 
+	 * @param packagingType The type of packaging (e.g., "SINGLE_USE", "REUSABLE", "BYO").
+	 *                      This value is used to determine which product code to look up
+	 *                      from the properties file.
+	 * @param tenderType    The tender type that determines the price code (e.g., "EATIN", "TAKEOUT").
+	 *                      Values like "EAT_IN" or "EAT IN" are normalized to "EATIN".
+	 * @return The packaging fee price as a BigDecimal, or null if the packaging product code
+	 *         is not configured or the price is not found in product-db.xml.
+	 */
 	public BigDecimal getPackagingFeePrice(String packagingType, String tenderType) {
 		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType);
 		if (packagingProductCode == null || packagingProductCode.isEmpty()) {
@@ -435,6 +450,18 @@ public class CommonUtils {
 		return price;
 	}
 
+	/**
+	 * Determines whether a packaging fee is configured as a price reduction.
+	 * This method checks if the pricing method for a given packaging type and tender type
+	 * is set to "PARENT_GROSS_PRICE_REDUCTION" in the product-db.xml catalog. This indicates
+	 * that the packaging fee should be subtracted from the parent item's gross price rather
+	 * than added as a surcharge.
+	 * 
+	 * @param packagingType The type of packaging (e.g., "SINGLE_USE", "REUSABLE", "BYO").
+	 * @param tenderType    The tender type that determines the price code (e.g., "EATIN", "TAKEOUT").
+	 * @return true if the packaging fee uses PARENT_GROSS_PRICE_REDUCTION pricing method,
+	 *         false otherwise (including when product code is not configured or pricing method not found).
+	 */
 	public boolean isPackagingFeeReduction(String packagingType, String tenderType) {
 		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType);
 		if (packagingProductCode == null || packagingProductCode.isEmpty()) {
@@ -451,6 +478,22 @@ public class CommonUtils {
 		return "PARENT_GROSS_PRICE_REDUCTION".equalsIgnoreCase(pricingMethod.trim());
 	}
 
+	/**
+	 * Resolves the packaging product code from properties based on the packaging type.
+	 * This method normalizes the packaging type input and maps it to the corresponding
+	 * property key to retrieve the product code. The mapping is as follows:
+	 * - Packaging types containing "SINGLE" → flex.packaging.singleUse.productCode
+	 * - Packaging types containing "REUSABLE" → flex.packaging.reusable.productCode
+	 * - Packaging types containing "BYO", "BRING", "OWN BOX", or "OWNBOX" → flex.packaging.byo.productCode
+	 * 
+	 * @param packagingType The type of packaging to resolve. Input is normalized to uppercase
+	 *                      and checked against known packaging type keywords.
+	 * @return The product code from properties as a trimmed string, or null if:
+	 *         - prop is null
+	 *         - packagingType is null
+	 *         - packagingType doesn't match any known patterns
+	 *         - the property key is not found or is empty
+	 */
 	private String resolvePackagingProductCodeFromProperties(String packagingType) {
 		if (prop == null || packagingType == null) {
 			return null;
@@ -477,6 +520,20 @@ public class CommonUtils {
 		return code.trim();
 	}
 
+	/**
+	 * Ensures the packaging fee catalog is loaded from product-db.xml into cache.
+	 * This method implements a thread-safe, lazy-loading mechanism with file modification tracking.
+	 * It performs the following operations:
+	 * 1. Locates product-db.xml using the default path or PRODUCT_DB_PATH environment variable
+	 * 2. Checks if the catalog is already cached and if the file has been modified since last load
+	 * 3. If cache is stale or empty, parses the product-db.xml file to rebuild the cache
+	 * 4. Caches the file path and last modified timestamp for future comparison
+	 * 
+	 * The method uses synchronized locking to ensure thread safety during cache updates.
+	 * Subsequent calls will skip parsing if the cached data is still valid (file unchanged).
+	 * If product-db.xml cannot be located, an error is logged and the method returns without
+	 * throwing an exception, leaving the cache unchanged.
+	 */
 	private static void ensurePackagingFeeCatalogLoaded() {
 		synchronized (PACKAGING_FEE_LOCK) {
 			File productDbFile;
@@ -504,6 +561,30 @@ public class CommonUtils {
 		}
 	}
 
+	/**
+	 * Parses the product-db.xml file and builds the packaging fee catalog cache.
+
+	 * This method reads the product-db.xml file and extracts packaging fee information
+	 * into two in-memory cache maps:
+	 * - packagingFeePriceCache: Maps product code and price code combinations to BigDecimal prices
+	 * - packagingFeePricingMethodCache: Maps the same combinations to pricing method strings
+
+	 * The parsing process:
+	 * 1. Iterates through all Product elements in the XML
+	 * 2. For each product, extracts the ProductCode
+	 * 3. Locates the PriceList element and extracts the PricingMethod (case-insensitive)
+	 * 4. Iterates through all Pricing elements within the PriceList
+	 * 5. For each pricing entry, extracts the priceCode attribute and Price value
+	 * 6. Builds a catalog key from productCode|priceCode and stores in cache maps
+
+	 * Cache keys are constructed as "productCode|priceCode" (e.g., "12345|EATIN").
+	 * Price codes are normalized to uppercase. Only valid numeric prices are cached.
+
+	 * After parsing completes, the method logs the number of catalog entries loaded
+	 * and updates the static cache references atomically.
+
+	 * @param productDbFile The product-db.xml file to parse. Must not be null and must exist.
+	 */
 	private static void parsePackagingFeeCatalog(File productDbFile) {
 		Map<String, BigDecimal> priceMap = new HashMap<>();
 		Map<String, String> pricingMethodMap = new HashMap<>();
