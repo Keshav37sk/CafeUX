@@ -1459,8 +1459,8 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
     public void discountConfirmationAlert(String amount) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountConfirmationAlert", amount))),
                 amount + " discount applied.", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderDiscountAmount", "-$3.00"))),
-                "Confirm Order total reflects the discounted amount is displayed on SalesPannel", true, 1000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderDiscountAmount"))),
+                "Confirm Order total reflects the discounted amount is displayed on Sales Panel", true, 1000);
     }
 }
 
