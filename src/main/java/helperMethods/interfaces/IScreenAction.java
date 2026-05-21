@@ -165,5 +165,9 @@ public interface IScreenAction {
     default void validateCreditDebitGiftCardModel() {}
 
     default void validatePanelPostGiftCardPartialPayment(String discountedAmount) {}
+
+    default void receiptPopup(String yesOrNo) {};
+
+    default void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName) {};
 }
 

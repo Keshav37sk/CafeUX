@@ -7,6 +7,7 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IScreenAction;
 import org.testng.log4testng.Logger;
 import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
@@ -20,7 +21,7 @@ import java.util.Properties;
  * Legacy-specific implementation of ScreenAction.
  * Fully independent from sesame_library — no inheritance from ScreenActionBase.
  */
-public class ScreenActionBaseLegacy implements helperMethods.interfaces.IScreenAction {
+public class ScreenActionBaseLegacy implements IScreenAction {
 
     private static final Logger LOGGER = Logger.getLogger(ScreenActionBaseLegacy.class);
     protected McdPage page;
@@ -142,7 +143,7 @@ public class ScreenActionBaseLegacy implements helperMethods.interfaces.IScreenA
         LoggerHelper.info("Smart Reminder message is displayed correctly.");
     }
 
-    public void handleReceiptPopup(String yesOrNo) {
+    public void receiptPopup(String yesOrNo) {
 
         boolean isReceiptPopupVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.receiptPopUpMsg"))), 0);
         if (!isReceiptPopupVisible) {

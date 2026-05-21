@@ -4,20 +4,19 @@ import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IScreenAction;
 import org.testng.log4testng.Logger;
 
 import java.util.Properties;
 
-/**
- * Legacy ScreenKeywords - orchestrates screen actions for legacy POS.
- */
+
 public class ScreenKeywordsLegacy {
 
     private static final Logger LOGGER = Logger.getLogger(ScreenKeywordsLegacy.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected ScreenActionBaseLegacy screen;
+    protected IScreenAction screen;
 
     public ScreenKeywordsLegacy(Properties prop, String market) {
         LOGGER.info("Initializing ScreenKeywordsLegacy");
@@ -49,7 +48,7 @@ public class ScreenKeywordsLegacy {
 
     public void handleReceiptPopup(String yesOrNo) {
         LoggerHelper.info("Starting: Handle Receipt Popup (Legacy)");
-        screen.handleReceiptPopup(yesOrNo);
+        screen.receiptPopup(yesOrNo);
         LoggerHelper.pass("Receipt popup handled successfully");
     }
 
