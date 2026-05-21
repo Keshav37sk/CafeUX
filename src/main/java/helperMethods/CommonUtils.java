@@ -33,11 +33,7 @@ import actions.McdPage;
 
 public class CommonUtils {
 	private Properties prop;
-	private static final String DEFAULT_STORE_DB_PATH = "C:\\bundles\\sesame-next\\PosData\\store-db.xml";
-	private static final String DEFAULT_NAMES_DB_PATH = "C:\\bundles\\sesame-next\\PosData\\names-db.xml";
-	private static final String DEFAULT_PRODUCT_DB_PATH = "C:\\laptop load\\IE.26.1.1.B27040_Custom\\IE.26.1.1.B27040_Custom\\PosData\\product-db.xml";
-//	private static final String DEFAULT_STORE_DB_PATH = "D:\\NewPos61\\PosData\\store-db.xml";
-//	private static final String DEFAULT_NAMES_DB_PATH = "D:\\NewPos61\\PosData\\names-db.xml";
+	private static Properties staticProp; // Static reference for static methods
 	private static final ObjectMapper objectMapper = new ObjectMapper();
 	private static final ObjectNode featureJson = objectMapper.createObjectNode(); // Make public static
 	private JSONObject namesDbCache = null;
@@ -52,6 +48,55 @@ public class CommonUtils {
 
 	public CommonUtils(Properties prop) {
 		this.prop = prop;
+		CommonUtils.staticProp = prop; // Store for static methods
+	}
+
+	/**
+	 * Gets the store-db.xml file path from properties.
+	 * Falls back to default path if property is not set.
+	 *
+	 * @return the store-db.xml file path
+	 */
+	private static String getStoreDbPath() {
+		if (staticProp != null) {
+			String path = staticProp.getProperty("pos.data.storedb.path");
+			if (path != null && !path.trim().isEmpty()) {
+				return path.trim();
+			}
+		}
+		return "C:\\bundles\\sesame-next\\PosData\\store-db.xml";
+	}
+
+	/**
+	 * Gets the names-db.xml file path from properties.
+	 * Falls back to default path if property is not set.
+	 *
+	 * @return the names-db.xml file path
+	 */
+	private static String getNamesDbPath() {
+		if (staticProp != null) {
+			String path = staticProp.getProperty("pos.data.namesdb.path");
+			if (path != null && !path.trim().isEmpty()) {
+				return path.trim();
+			}
+		}
+		return "C:\\bundles\\sesame-next\\PosData\\names-db.xml";
+	}
+
+	/**
+	 * Gets the product-db.xml file path from properties.
+	 * Falls back to default path if property is not set.
+	 *
+	 * @return the product-db.xml file path
+	 */
+	private static String getProductDbPath() {
+		if (staticProp != null) {
+			String path = staticProp.getProperty("pos.data.productdb.path");
+			if (path != null && !path.trim().isEmpty()) {
+				return path.trim();
+			}
+		}
+		return "C:\\laptop load\\IE.26.1.1.B27040_Custom\\IE.26.1.1.B27040_Custom\\PosData\\product-db.xml";
 	}
 
 	public String returnID(String input) {
@@ -78,7 +123,7 @@ public class CommonUtils {
 	public static void parseStoreDBConfig() throws IOException {
 		featureJson.removeAll(); // Clear previous data
 
-		File file = checkFileExists(DEFAULT_STORE_DB_PATH, "STORE_DB_PATH", "Store db.xml");
+		File file = checkFileExists(getStoreDbPath(), "STORE_DB_PATH", "Store db.xml");
 
 		XmlMapper xmlMapper = new XmlMapper();
 		JsonNode root = xmlMapper.readTree(file);
@@ -140,7 +185,7 @@ public class CommonUtils {
 	public static JSONObject parseNamesDB(String dbLanguage) {
 		JSONObject jsonObject = new JSONObject();
 		try {
-			File fXmlFile = checkFileExists(DEFAULT_NAMES_DB_PATH, "NAMES_DB_PATH", "Names-db.xml");
+			File fXmlFile = checkFileExists(getNamesDbPath(), "NAMES_DB_PATH", "Names-db.xml");
 
 			// Parsing the XML file
 			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
@@ -329,7 +374,7 @@ public class CommonUtils {
 	 */
 	public String getStoreIdFromStoreDB() {
 		try {
-			File file = new File(DEFAULT_STORE_DB_PATH);
+			File file = new File(getStoreDbPath());
 			if (!file.exists()) {
 				return null;
 			}
@@ -356,7 +401,7 @@ public class CommonUtils {
 	 */
 	public String getProductCodeByDTName(String dtName) {
 		try {
-			File file = new File(DEFAULT_NAMES_DB_PATH);
+			File file = new File(getNamesDbPath());
 			if (!file.exists())
 				return null;
 			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
@@ -538,7 +583,7 @@ public class CommonUtils {
 		synchronized (PACKAGING_FEE_LOCK) {
 			File productDbFile;
 			try {
-				productDbFile = checkFileExists(DEFAULT_PRODUCT_DB_PATH, "PRODUCT_DB_PATH", "product-db.xml");
+				productDbFile = checkFileExists(getProductDbPath(), "PRODUCT_DB_PATH", "product-db.xml");
 			} catch (IOException e) {
 				LoggerHelper.error("Unable to locate product-db.xml: " + e.getMessage());
 				return;
@@ -649,7 +694,6 @@ public class CommonUtils {
 			LoggerHelper.info("Loaded packaging fee catalog entries: " + priceMap.size());
 		} catch (Exception e) {
 			LoggerHelper.error("Error parsing product-db.xml packaging fee catalog: " + e.getMessage());
-			e.printStackTrace();
 		}
 
 		packagingFeePriceCache = priceMap;
@@ -705,7 +749,7 @@ public class CommonUtils {
 	 */
 	public String getPortFromStoreDB() {
 		try {
-			File file = new File(DEFAULT_STORE_DB_PATH);
+			File file = new File(getStoreDbPath());
 			if (!file.exists()) {
 				return null;
 			}
