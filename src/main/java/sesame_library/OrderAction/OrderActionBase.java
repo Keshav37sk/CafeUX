@@ -1012,7 +1012,8 @@ public class OrderActionBase implements IOrderAction {
 
     public void clickMakeAMeal() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 5000);
+        commonUtils.waitForMilliseconds(5000); // TODO: need to remove once select drink performance issue get resolved.
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 0);
     }
 
     public void selectDrinkOption() {
