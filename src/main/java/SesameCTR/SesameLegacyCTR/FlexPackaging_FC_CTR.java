@@ -11,7 +11,7 @@ import org.testng.annotations.Test;
 
 /**
  * Sample legacy test under sesame_legacy_tests package.
- * Uses BaseTestController with market=US_Legacy so all Keywords
+ * Uses BaseTestController with market=ireland_legacy so all Keywords
  * route through ComponentRegistry to legacy factory implementations.
  */
 public class FlexPackaging_FC_CTR extends BaseTestController {
