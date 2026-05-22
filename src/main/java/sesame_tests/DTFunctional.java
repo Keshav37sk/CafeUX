@@ -1528,6 +1528,7 @@ public class DTFunctional {
         //page.navigateToOrderRecall();
         page.validateCancelOrderOnRecallOrderPage();
         page.finalizeMobileOrderPaymentDT();
+        // page.navigateToOrderTakingDT();
     }
 
     @Test(timeOut = 300000, groups = {"Popup"})
