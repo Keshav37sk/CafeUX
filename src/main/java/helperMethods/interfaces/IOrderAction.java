@@ -1,6 +1,8 @@
 package helperMethods.interfaces;
 
 
+import java.util.List;
+
 /**
  * Interface defining the contract for Order Action operations.
  * Both sesame_library and sesame_legacy_library implement this independently,
@@ -222,11 +224,19 @@ public interface IOrderAction {
 
     default void selectFlavor(String flavorName) {}
 
+    default void selectPremiumRoastCoffee(){}
+
+    default void selectSweetSize(String size) {}
+
+    default void makeMeal(){}
+
+    default void validateOrderLineItems(List<String> itemNames) {}
+
+    default void selectHappyMealDrink(String drinkName, String drinkType) {}
+
+    default void validateQuantityResetAfterProductSelection() {}
+
     default void getProductPriceAfterDrinkSelectionAndValidate() {}
-
-    default void selectPremiumRoastCoffee() {}
-
-    default void makeMeal() {}
 
     default void selectDrinkSize(String size) {}
 
@@ -235,5 +245,11 @@ public interface IOrderAction {
     default void decrementChoice(String Sauce) {}
 
     default void selectQuarterPounderWithCheese() {}
+
+    default void validateNoReminderAlertDisplayed() {}
+
+    default void clickOnReplaceButtonForSides() {}
+
+    default void validateProductCountConsistencyBetweenDayparts(String daypart1, String daypart2) {}
 }
 

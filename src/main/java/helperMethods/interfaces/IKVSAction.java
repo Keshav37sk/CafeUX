@@ -61,5 +61,9 @@ public interface IKVSAction {
     default void validateORB(String monitorName, String expectedStatus){}
 
     default void miniOrbValidation(String monitorName,String status){}
+
+    default void checkKVSScreenForMultiOrder(){}
+
+    default String validateRecallSecondOrderFirst(int numberOfOrdersToRecall) { return ""; }
 }
 

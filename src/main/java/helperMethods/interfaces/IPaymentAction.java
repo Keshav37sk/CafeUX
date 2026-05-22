@@ -264,12 +264,16 @@ public interface IPaymentAction {
     default void clickOnExactCashButton() {
     }
 
-    default void validateAlertsAfterExactCash() {
-    }
+    default void validateAlertsAfterExactCash() {}
+
     default void validateCardPaymentCompletion(boolean value){}
 
     default void giftCardPartialPaymentApprove(String nodeName, String discountAmount) {}
 
     default void validateCardPaymentCompletion(String nodeName, boolean value){}
-}
 
+    default void confirmOrder( boolean enableRMHC) {}
+
+    default void payWithHiloHaloCashAmount(String amount) {}
+
+}

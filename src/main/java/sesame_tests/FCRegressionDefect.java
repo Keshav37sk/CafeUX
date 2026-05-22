@@ -127,4 +127,26 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
+    public void CTR_T87638_GATRT_17713_Validate_Remove_Promo_Functionality_For_Single_Item() {
+        LoggerHelper.setTestName("CTR-T87638 - GATRT-17713 : [SES-27968][AC#1]Validate remove promo item functionality for single item");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.validatePromoItemModel(3);
+        order.selectAndValidatePromoItem("Hamburger");
+        order.validateSelectedPromoItemOnSalesPanel("1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Hamburger");
+        promotion.promotionNotApplied("1", "Hamburger");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }

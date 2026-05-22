@@ -51,5 +51,11 @@ public interface IMobileOrderAction {
     default void verifyPreviousOrderDisplayOnMobileOrderScreen() {}
 
     default void clickMyMMenuButton() {}
+
+    default void validateEnterMobileCodeWhenNoActiveOrder() {}
+
+    default void clickOnLoyaltyMobileOrderOverlay() {}
+
+    default void clickOnMobileCodeOnLoyaltyModel() {}
 }
 

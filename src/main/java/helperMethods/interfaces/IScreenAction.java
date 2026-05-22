@@ -3,6 +3,8 @@ package helperMethods.interfaces;
 import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
 
+import java.util.List;
+
 /**
  * Interface defining the contract for Screen Action operations.
  * Both sesame_library and sesame_legacy_library implement this independently,
@@ -168,6 +170,34 @@ public interface IScreenAction {
 
     default void validateCondimentOnSalesPanel(String condimentText) {}
 
+    default void validateAllProductPrices() {}
+
+    default List<String> validateOrderDetails() {
+        return null;
+    }
+
+    default void validateShowPriceForProduct(String productName, boolean shouldShowPrice) {}
+
+    default void selectModifyOrderDTOnOrderTakingScreen() {}
+
+    default void LoyaltyCode() {}
+
+    default void clickOnInsertOrder(String orderType) {}
+
+    default void closeLoyaltyCodePopupFromTenderScreen(){}
+
+    default void checkOrderExcludeSlashMultiOrder() {}
+
+    default void validateNoSlashInMultiOrderNumbers() {}
+
+    default void validateSingleOrderHasNoSlash(){}
+
+    default void clearAllOrdersFromOrderRecall() {}
+
+    default void clearSingleRecallOrder() {}
+
+    default void validateOrderRecallScreenForInsertedOrder() {}
+
     default void validateQuantityResetAfterProductSelection() {}
 
     default void validateLoyaltyOptionOnTenderMenu() {}
@@ -207,4 +237,22 @@ public interface IScreenAction {
     default void receiptPopup(String yesOrNo) {}
 
     default void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName) {}
+
+    default void validateSmartReminderAlertForMissingChoice() {}
+
+    default void validateEditOrderUI() {}
+
+    default void validateMultiOrderStateOff() {}
+
+    default void validateMultiOrderStateOn() {}
+
+    default void validateBagDetailsMoreItemsISDisplayed() {}
+
+    default void validateErrorMessageOrderInProgressAndClickOk() {}
+
+     default void validateResetButtonDisabled() {}
+
+     default void validateBagDetailsItemCountNotDisplayed() {}
+
+    default void validateProductGroupedOnSalesPanel(String property, String property1){}
 }

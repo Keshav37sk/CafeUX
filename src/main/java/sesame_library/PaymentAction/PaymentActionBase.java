@@ -11,6 +11,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.TestSessionData;
 import org.testng.log4testng.Logger;
+import posOperations.ReadSalesPanel;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
@@ -1722,7 +1723,37 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         FOERequestHelper.sendGiftCardPartialPaymentApprovedRequest(nodeName, discountAmount);
     }
 
+    /**
+     * Clicks on the "Confirm Order" button to proceed to the payment screen, optionally enables RMHC round-up if specified, and extracts the sales panel data into the panelInfo variable for later use.
+     *
+     * @param enableRMHC A boolean flag indicating whether to enable RMHC round-up after confirming the order. If true, it will click on the RMHC round-up button; if false, it will skip that step.
+     */
+    public void confirmOrder(boolean enableRMHC) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
+                0);
+
+        if (enableRMHC) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Enable RMHC");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC is pressed", false,
+                    0);
+        }
+        panelInfo = screenAction.extractSalesPanelData();
+    }
+
+    public void payWithHiloHaloCashAmount(String amount) {
+        enterCashAmountAndConfirm(amount);
+        navigate.callManagerAuthentication("authenticationHALOHILO");
+    }
+
+    private void enterCashAmountAndConfirm(String amount) {
+        String resolvedAmount = amount;
+        // If amount is not provided, get the total from SalesPanelInfo
+        if (resolvedAmount == null || resolvedAmount.trim().isEmpty()) {
+            SalesPanelInfo salesPanelInfo = screenAction.extractSalesPanelData();
+            resolvedAmount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
+        }
+        navigate.enterNumberOnNumPad(resolvedAmount);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
+    }
 }
-
-
-
