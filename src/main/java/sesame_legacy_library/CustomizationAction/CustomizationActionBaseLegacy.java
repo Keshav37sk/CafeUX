@@ -1,6 +1,5 @@
 package sesame_legacy_library.CustomizationAction;
 
-
 import actions.McdPage;
 import helperMethods.CommonUtils;
 import helperMethods.PlaywrightManager;
