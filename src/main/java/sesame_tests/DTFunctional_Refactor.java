@@ -3021,7 +3021,7 @@ public class DTFunctional_Refactor extends BaseTest {
         screen.validateNoOrdersOnOrderRecallScreen();
     }
 
-    @Test(groups = {"screen"})
+    @Test(groups = {"Screen"})
     public void  CTR_T99010_GATRT_15812_Validate_Orders_should_not_be_showing_as_multiorder_unless_multi_order_button_is_selected_If_first_order_is_DT_mobile_order() {
         LoggerHelper.setTestName("CTR-T99010 GATRT_15812 [SES-28290][IssueCoverage]Validate Orders should not be showing as multiorder unless multi order button is selected If first order is DT mobile order");
         mobileOrder.injectMobileOrder("storeOrder", "ProdInfo.xml");         // Placing Mobile Order #1

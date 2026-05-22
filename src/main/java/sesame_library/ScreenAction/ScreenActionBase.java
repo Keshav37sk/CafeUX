@@ -1321,7 +1321,7 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         // Extract the actual price text from the located element
         String actualPrice = ActionHelper.getText(new McdLocator(page.getByLocator(priceLocator)), "Price for " + productName + " on Sales Panel").trim();
         LoggerHelper.info("Validating Show Price: Expected [" + expectedPrice + "] vs Actual [" + actualPrice + "]");
-        // Compare the actual price with the expected price and log the result
+        // Compare the actual price with the expected price, log the result, and fail on mismatch
         if (actualPrice.equals(expectedPrice)) {
             LoggerHelper.info("✓ Price validation PASSED for " + productName);
         } else {
