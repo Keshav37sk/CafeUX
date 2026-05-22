@@ -101,5 +101,4 @@ public class DTRegressionDefect extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
     }
-
 }
