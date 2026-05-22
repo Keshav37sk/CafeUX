@@ -739,7 +739,6 @@ public class FCFunctional_Refactor extends BaseTest {
         screen.clickOrderHeaderMenuButton();
         screen.clickEditOrderButton();
         payment.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
-        payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
