@@ -139,4 +139,19 @@ public class ScreenKeywords {
         LoggerHelper.pass("Test case BBI-T8982 - Validate Customer Receipt Information passed successfully");
     }
 
+    /**
+     * * - **[BBI-T9346] and [BBI-T9345](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9346/testScript)**
+     * Test Case Name: UX POS - Validate Burger are grouped when no customization is added to the "2 Burger Meal"
+     * Validates that burgers are grouped on the sales panel when no customization is added to the "2 Burger Meal".
+     * This test case ensures that when multiple items of the same product (e.g., Hamburger or Cheeseburger) are added
+     * without customization, they are displayed as a grouped entry with quantity (e.g., "2 Cheeseburger") instead of two
+     * separate entries. This validation confirms that the POS system correctly handles product grouping to improve order
+     * clarity and reduce sales panel clutter, ensuring a cleaner and more organized display for the cashier.
+     */
+    public void validateProductGroupedOnSalesPanel() {
+        LoggerHelper.info("Starting test case: BBI-T9346 - Validate products are grouped when no customization is added");
+        screen.validateProductGroupedOnSalesPanel(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.quantity"));
+        LoggerHelper.pass("Test case BBI-T9346 - Validate products grouped on sales panel passed successfully");
+    }
+
 }

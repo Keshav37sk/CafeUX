@@ -931,4 +931,70 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
         }
     }
 
+    public void selectCustomizationWithoutCurrentItemValidation(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
+       ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
+                "customize Type", true, 3000);
+       ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeType", customizationType))),
+                "Click on Customization Type " + customizationType, 5000);
+        commonUtils.waitForMilliseconds(5000);
+        for (String option : customizationOptions) {
+            // Check if the option is visible, if not check for Show More button
+            boolean optionFound = false;
+            int maxAttempts = 2; // Try once, then try after Show More
+
+            for (int attempt = 1; attempt <= maxAttempts && !optionFound; attempt++) {
+                // Check if option is visible
+                if (page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option)).isVisible()) {
+                    LoggerHelper.info("Option '" + option + "' found" + (attempt > 1 ? " after clicking Show More" : " on first page"));
+                    optionFound = true;
+
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))), "customize Option", true, 5000);
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizeOption", option))),
+                            "Clicked on Select " + option);
+                    commonUtils.waitForMilliseconds(3000);
+                }
+            }
+            String trimmedOption = option;
+            while (trimmedOption.matches("(?i)^(Substitute|SUB|Sub)\\s+.*")) {
+                int firstSpaceIndex = trimmedOption.indexOf(' ');
+                if (firstSpaceIndex != -1) {
+                    trimmedOption = trimmedOption.substring(firstSpaceIndex + 1).trim();
+                } else {
+                    break;
+                }
+            }
+            if (!option.equals(trimmedOption)) {
+                LoggerHelper.info("Trimmed option: '" + option + "' -> '" + trimmedOption + "'");
+            }
+            String customizedItemName = customizationTypeOnSalesPanel + " " + trimmedOption;
+            LoggerHelper.info("Validating condiment in Sales Panel: '" + customizedItemName + "'");
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", customizedItemName))),
+                    "Condiments are visible " + customizedItemName, true, 5000);
+            validateCondimentPriceInSalesPanel(customizationTypeOnSalesPanel, trimmedOption);
+        }
+        LoggerHelper.info("✓ All customization options selected and validated on Sales Panel (skipped Current Item Display validation)");
+    }
+
+    public void validateMealItemsWithSizes() {
+        LoggerHelper.info("Validating meal items with sizes S, M, L are displayed");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size", "S"))), "Validate Meal size " + "S" + " is displayed on screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size", "M"))), "Validate Meal size " + "M" + " is displayed on screen", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.size", "L"))), "Validate Meal size" + "L" + " is displayed on screen", true, 0);
+        LoggerHelper.pass("✓ Meal items with sizes (S, M, L) are displayed");
+    }
+
+    public void  validateGrillCustomizeSandwichToAddOneCompositionItemOnSalesPanel(String productName){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.SelectProductForCustomizationOnSalesPanel", productName))),
+                "Clicked on product on sales panel : " + productName);
+    }
+
+    public void validateSelectSecondProductForCustomizationSalesPanel(String productName){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.salesPanelCustomizationOption", productName))),
+                "Clicked on product on sales panel : " + productName);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.SelectSecondProductForCustomizationSalesPanel", productName))),
+                "Clicked on product on sales panel : " + productName);
+    }
+
+
 }

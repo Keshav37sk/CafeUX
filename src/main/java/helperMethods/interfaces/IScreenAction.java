@@ -251,6 +251,8 @@ public interface IScreenAction {
      default void validateResetButtonDisabled() {}
 
      default void validateBagDetailsItemCountNotDisplayed() {}
+
+   default void validateProductGroupedOnSalesPanel(String property, String property1){}
 }
 
 

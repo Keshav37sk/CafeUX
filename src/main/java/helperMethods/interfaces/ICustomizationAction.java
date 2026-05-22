@@ -82,4 +82,11 @@ public interface ICustomizationAction {
 
     default void validateCustomizeSectionDisplayed() {}
 
+    default void selectCustomizationWithoutCurrentItemValidation(String item, String add, String extra, String americanCheese){}
+
+    default void validateGrillCustomizeSandwichToAddOneCompositionItemOnSalesPanel(String property){}
+
+    default void validateSelectSecondProductForCustomizationSalesPanel(String property){}
+
+   default void validateMealItemsWithSizes(){}
 }
