@@ -64,7 +64,7 @@ public class DTRegressionDefect extends BaseTest {
 
     @Test(timeOut = 300000, groups = {"DTRegressionDefect", "PlacingOrder"})
     public void SES_31560_GATRT_17764_Validate_QuantityIndicatorClearedAfterLaneSelection() {
-        LoggerHelper.setTestName("GATRT-17764 SES-31560 B32056 Validate quantity indicator is removed after items are selected before lane selection on DTOT");
+        LoggerHelper.setTestName("GATRT-17764 SES-31560 B32056 Validate quantity indicator is removed after lane selection on DTOT");
         navigate.launchURL("OT");
         order.productQuantity("3");
         order.selectBigMac();
