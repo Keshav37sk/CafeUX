@@ -1012,7 +1012,8 @@ public class OrderActionBase implements IOrderAction {
 
     public void clickMakeAMeal() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 5000);
+        commonUtils.waitForMilliseconds(5000); // TODO: need to remove once select drink performance issue get resolved.
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 0);
     }
 
     public void selectDrinkOption() {
@@ -1148,7 +1149,7 @@ public class OrderActionBase implements IOrderAction {
                 "Confirm Submit Order button is present", true, 0);
     }
 
-   public void selectHappyMealDrinks(String drinkName, String drinkType) {
+    public void selectHappyMealDrinks(String drinkName, String drinkType) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))),
                 "Clicked on happy meal drink : " + drinkName);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
@@ -1569,6 +1570,57 @@ public class OrderActionBase implements IOrderAction {
                 "Confirmed selected product is displayed on Sales Panel", true, 0);
     }
 
+    // This methods reads the price of the meal after selecting the valid drink and
+    // compare it with price we captured in selectSubProductORChoices and compare
+    // both are same
+    public void getProductPriceAfterDrinkSelectionAndValidate() {
+        String productPriceAfterSelectingChoice = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.priceOnSalesPanel"))),
+                "Price of the product");
+        commonUtils.strAssertEquals(productPriceAfterSelectingChoice, productPriceBeforeSelectingChoice,
+                "The price of the meal is same after selecting the valid drink!!");
+    }
+
+    public void selectPremiumRoastCoffee() {
+        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smallPremiumRoastCoffee"))), 5000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smallPremiumRoastCoffee"))),
+                "Clicked on small Prime Roast Coffee", 5000);
+    }
+
+    public void makeMeal() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Clicked on Coke in Meal Selection");
+    }
+
+    public void selectDrinkSize(String size) {
+        LoggerHelper.info("Selecting drink size: " + size);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkSizeButton", size))),
+                "Clicked on " + size + " size button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.friesAndDrinkSizeConfirmation", size))),
+                size + " size confirmed in sales panel", true, 0);
+    }
+
+    public void incrementChoice(String Sauce) {
+        LoggerHelper.info("Incrementing choice for sauce: " + Sauce);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.increaseChoiceButton", Sauce))),
+                "Clicked on + button to increase quantity for " + Sauce);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceQuantityCount"))), "Updated choice count for ",
+                true, 0);
+    }
+
+    public void decrementChoice(String Sauce) {
+        LoggerHelper.info("Decrementing choice for sauce: " + Sauce);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.minusButton", Sauce))),
+                "Clicked on - button to decrease quantity for " + Sauce);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sauceDecreasedQuantityCount"))),
+                "Updated choice count for ", true, 0);
+    }
+
+    public void selectQuarterPounderWithCheese() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quarterPounderWithCheese"))), "Clicked on Quarter Pounder With Cheese");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))),
+                "Order header menu button is visible", true, 2000); // TO DO - Remove Hard Wait Later
+    }
 }
 
 

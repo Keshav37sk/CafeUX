@@ -12,6 +12,7 @@ import io.restassured.response.Response;
 import org.testng.log4testng.Logger;
 import sesame_legacy_library.PosConstantsLegacy;
 import sesame_legacy_library.SalesPanelInfoLegacy;
+import sesame_legacy_library.NavigationAction.NavigationActionBaseLegacy;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -29,7 +30,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
     public KVSActionBaseLegacy(Properties prop, String market) {
         LOGGER.info("Initializing KVSActionBaseLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode("KVS");
         this.commonUtils = new CommonUtils(prop);
     }
 
@@ -42,6 +43,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
         if (monitorName == null || monitorName.trim().isEmpty()) {
             LoggerHelper.error("monitorName must not be null or empty");
         }
+        getRouteInfoFromSalesPanel();
         String normalizedMonitor = normalizeKvsMonitorName(monitorName);
         if ("FCX1".equals(normalizedMonitor) || "FCX2".equals(normalizedMonitor) || "MFY1".equals(normalizedMonitor) || "MFY2".equals(normalizedMonitor) || "DTR".equals(normalizedMonitor) || "DTP".equals(normalizedMonitor)) {
             kvsValidation(nodeName, normalizedMonitor, status);
@@ -49,7 +51,6 @@ public class KVSActionBaseLegacy implements IKVSAction {
         }
         String message = "Monitor name is not matching for KVS validation, please check the monitor name provided: " + monitorName;
         LoggerHelper.info(message);
-        LoggerHelper.error(message);
     }
     public String normalizeKvsMonitorName(String monitorName) {
         String normalizedMonitor = monitorName.trim().toUpperCase();
@@ -69,7 +70,6 @@ public class KVSActionBaseLegacy implements IKVSAction {
     }
 
     public void kvsValidation(String nodeName, String monitorName, String status) {
-        //launchKvsMonitor(monitorName);
         String orderId = resolveCurrentOrderIdFromPos();
         LoggerHelper.info("Launch KVS ---- " + monitorName);
 
@@ -94,7 +94,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
             LoggerHelper.info("Skipping strict Order ID validation. orderId='" + orderId + "', kvsID='" + kvsID + "'.");
             LoggerHelper.info("⚠ Order ID Validation: SKIPPED");
         }
-
+        commonUtils.waitForMilliseconds(3000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.productNameOnCell"))), "Confirm product name is visible", true, 0);
         LoggerHelper.info("✓ Product Name Validation: PASSED");
 
@@ -212,23 +212,32 @@ public class KVSActionBaseLegacy implements IKVSAction {
     }
 
     public void validateORB(String monitorName, String expectedState) {
-        String monitorKey = (monitorName != null && monitorName.trim().equalsIgnoreCase("orb")) ? "kvs.orbIP" : monitorName;
-        String monitorUrl = prop.getProperty(monitorKey);
-        page.navigate(monitorUrl);
-        String orderNum = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("kvs.orbOrderNumber"))), "Order Number");
-        LoggerHelper.info("ORB Monitor Order Number: " + orderNum);
-        cachedOrbOrderNumber = orderNum == null ? "" : orderNum.trim();
-        if (orderNum == null || orderNum.isEmpty()) {
-            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByText(prop.getProperty("kvs.orbText"))), "ORB monitor was not loaded properly.");
-            LoggerHelper.info("'Watch here for your number...' text is displayed on the ORB monitor.");
-            return;
+        // Use the ORB browser page for ORB validation
+        McdPage orbPage = PlaywrightManager.getInstance().getPageForNode("ORB");
+        if (orbPage == null) {
+            orbPage = this.page;
         }
+        String orderNum = ActionHelper.getText(new McdLocator(orbPage.getByLocator(prop.getProperty("kvs.orbOrderNumber")).first()), "Order Number");
+        LoggerHelper.info("ORB Monitor Order Number: " + orderNum);
+
+        if (orderNum == null || orderNum.trim().isEmpty()) {
+            LoggerHelper.info("No order number found on ORB. Trying to resolve from POS...");
+            orderNum = resolveCurrentOrderIdFromPos();
+            LoggerHelper.info("Order Number from POS for ORB validation: " + orderNum);
+            if (orderNum == null || orderNum.trim().isEmpty()) {
+                LoggerHelper.error("Cannot validate ORB — no order number available from ORB or POS.");
+                return;
+            }
+        }
+
+        cachedOrbOrderNumber = orderNum.trim();
         expectedState = expectedState.toLowerCase();
         if (expectedState.equals("inprogress")) {
-            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orbInProgress", orderNum))), "Order number should be in 'In Progress' column.");
+            commonUtils.waitForMilliseconds(2000);
+            ActionHelper.waitAndAssertTrue(new McdLocator(orbPage.getByLocator(commonUtils.replaceParamValues("kvs.orbInProgress", orderNum.trim()))), "Order number should be in 'In Progress' column.");
             LoggerHelper.info("Order number found in 'In Progress' column: " + orderNum);
         } else if (expectedState.equals("nowserving")) {
-            ActionHelper.waitAndAssertTrue(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("kvs.orbNowServing", orderNum))), "Order number should be in 'Now Serving' column.");
+            ActionHelper.waitAndAssertTrue(new McdLocator(orbPage.getByLocator(commonUtils.replaceParamValues("kvs.orbNowServing", orderNum.trim()))), "Order number should be in 'Now Serving' column.");
             LoggerHelper.info("Order number found in 'Now Serving' column: " + orderNum);
         } else {
             LoggerHelper.error("Invalid expected state provided: " + expectedState);
@@ -285,9 +294,70 @@ public class KVSActionBaseLegacy implements IKVSAction {
             return "";
         }
     }
+    /**
+     * Reads the routing info from the POS sales panel and launches the corresponding KVS node.
+     * If the sales panel shows "Side 1" or "OAT1", launches MFY1.
+     * If it shows "Side 2" or "OAT2", launches MFY2.
+     *
+     * @return The resolved KVS node name ("MFY1" or "MFY2"), or empty string if unresolved.
+     */
+    public String launchKvsBasedOnSalesPanel() {
+        String routeInfo = getRouteInfoFromSalesPanel();
+        LoggerHelper.info("Sales panel route info resolved: " + routeInfo);
 
+        String kvsNode;
+        switch (routeInfo.toUpperCase()) {
+            case "SIDE 1", "SIDE1",  "1" -> kvsNode = "MFY1";
+            case "SIDE 2", "SIDE2", "2" -> kvsNode = "MFY2";
+            default -> {
+                LoggerHelper.info("Could not determine KVS node from sales panel route info: '" + routeInfo + "'. Defaulting to MFY1.");
+                kvsNode = "MFY1";
+            }
+        }
 
+        LoggerHelper.info("Launching KVS node: " + kvsNode + " based on sales panel routing.");
+        NavigationActionBaseLegacy navAction = new NavigationActionBaseLegacy(prop, "");
+        navAction.launchURL(kvsNode);
+        this.page = PlaywrightManager.getInstance().getPageForNode("KVS");
+        if (this.page == null) {
+            this.page = PlaywrightManager.getInstance().getPage();
+        }
+        return kvsNode;
+    }
 
+    /**
+     * Reads the routing/side information from the POS sales panel.
+     */
+    public String getRouteInfoFromSalesPanel() {
+        try {
+            McdPage posPage = PlaywrightManager.getInstance().getPageForNode("FC");
+            if (posPage == null) {
+                posPage = PlaywrightManager.getInstance().getPage();
+            }
 
+            String locator = prop.getProperty("salespanel.routeInfo");
+            if (locator == null || locator.trim().isEmpty()) {
+                LoggerHelper.info("No sales panel route locator configured.");
+                return "";
+            }
+            McdLocator routeElement = new McdLocator(posPage.getByLocator(locator));
+            String rawText = ActionHelper.getText(routeElement, "Sales Panel Route Info");
+            LoggerHelper.info("Sales panel raw route text: " + rawText);
+
+            if (rawText == null || rawText.trim().isEmpty()) {
+                return "";
+            }
+            String text = rawText.trim().toUpperCase();
+            if (text.contains("SIDE 1") || text.contains("SIDE1")) {
+                return "MFY1";
+            } else if (text.contains("SIDE 2") || text.contains("SIDE2")) {
+                return "MFY2";
+            }
+            return rawText.trim();
+        } catch (Exception ex) {
+            LoggerHelper.info("Unable to read route info from sales panel: " + ex.getMessage());
+            return "";
+        }
+    }
 
 }

@@ -88,12 +88,23 @@ public class NavigationActionBase implements INavigationAction {
         }
 
     }
-
     public void closeCashDrawer() {
+        closeCashDrawer("");
+        LoggerHelper.info("Node value is empty or null, skipping cash drawer close operation.");
+    }
 
-        nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
-        nodeName = nodeName.toLowerCase();
-        LoggerHelper.info("Node Name" + nodeName);
+    /**
+     * @Parameter closeCashDrawer for FC,OT and CS Nodes
+     **/
+    public void closeCashDrawer(String node) {
+        if(node.trim().isEmpty()){
+            nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
+            nodeName = nodeName.toLowerCase();
+            LoggerHelper.info("Node value is null or empty we are taking node name from screen  : " + nodeName);
+        }else{
+            nodeName = node;
+            LoggerHelper.info("Node value is not empty or null  : " + nodeName);
+        }
         PosConstants constantsFC = new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
         Response CashDrawerState = null;
 
@@ -495,5 +506,28 @@ public class NavigationActionBase implements INavigationAction {
         // reportAssert(true,"HALO was validated", page.screenshot());
     }
 
+    public void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))), "Clicked takeout reset button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))),
+                "Validate Eat-In displayed and take out deselected", true, 0);
+    }
+
+    // Click on Previous order
+    public void clickOnPreviousOrder() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+                "Previous Order Section is visible", true, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on previous order section");
+    }
+
+    public void LoyaltyCode() {
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.enterLoyaltyCode", "Enter mobile or Loyalty code button"))),
+                "Clicked on Enter mobile or Loyalty code button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyCodePopup"))),
+                "Loyalty code text box displayed", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))),
+                "Closed Loyalty code window", 0);
+    }
 }
 

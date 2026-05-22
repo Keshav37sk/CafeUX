@@ -119,5 +119,38 @@ public class DTCashlessTestcases extends BaseTest {
         screen.validatePanelPostGiftCardPartialPayment("3.00");
         payment.payWithExactCash();
     }
+    @Test(groups = {"Cashless"})
+    public void CTR_T86944_GATRT_17705_CashlessPaymentScenario2() {
+        LoggerHelper.setTestName("CTR-T86944 GATRT-17705 - M2.5 Cashless payment - Scenario 2");
+        navigate.launchURL("OT");
+        order.selectBigMac();
+        navigate.validateLaneSelectionPopUp();
+        navigate.selectLaneFromPopUpWindow("Lane1");
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "6");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.applyGiftCertificate("$1");
+        payment.applyGiftCertificate("$5");
+        payment.clickOnCrewMeal("DT");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Cheeseburger");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.applyGiftCertificate("$5");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.applyGiftCertificate("$1");
+        screen.clickOrderHeaderMenuButton();
+        screen.clickEditOrderButton();
+        payment.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
+        payment.continueToPaymentAndConfirm(false);
+    }
 
 }

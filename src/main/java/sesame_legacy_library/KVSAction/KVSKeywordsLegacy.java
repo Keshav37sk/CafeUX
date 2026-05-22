@@ -23,7 +23,7 @@ public class KVSKeywordsLegacy {
     public KVSKeywordsLegacy(Properties prop, String market) {
         LOGGER.info("Initializing KVSKeywordsLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode("KVS");
         this.commonUtils = new CommonUtils(prop);
         this.kvsAction = KVSActionFactoryLegacy.getInstance(prop, market);
     }
@@ -125,5 +125,17 @@ public class KVSKeywordsLegacy {
         kvsAction.validateORB(monitorName, expectedStatus);
         LoggerHelper.pass("ORB validation passed for monitor: " + monitorName);
     }
+
+    /**
+     * Reads route info from the POS sales panel and launches the correct KVS node (MFY1 or MFY2).
+     * Call this instead of launch.launchPos("MFY1") when routing is dynamic.
+     * @return The resolved KVS node name ("MFY1" or "MFY2").
+     */
+    public void launchKvsFromSalesPanel() {
+        LoggerHelper.info("Determining KVS node from sales panel route info...");
+        String kvsNode = ((KVSActionBaseLegacy) kvsAction).launchKvsBasedOnSalesPanel();
+        LoggerHelper.pass("Launched KVS node based on sales panel: " + kvsNode);
+    }
+    
 }
 

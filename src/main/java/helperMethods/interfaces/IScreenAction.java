@@ -167,5 +167,44 @@ public interface IScreenAction {
     default void validatePanelPostGiftCardPartialPayment(String discountedAmount) {}
 
     default void validateCondimentOnSalesPanel(String condimentText) {}
-}
 
+    default void validateQuantityResetAfterProductSelection() {}
+
+    default void validateLoyaltyOptionOnTenderMenu() {}
+
+    default void validateDisabledQuantityStepper() {}
+
+    default void validateMinusButtonDisabledWhenQuantityZero() {}
+
+    default void validateDrinksChoicesDisplayed() {}
+
+    default void validateAddItemsButtonDisabled() {}
+
+    default void validateAdditionalDiscountNotAppliedWithCrewMeal(String discountType) {}
+
+    default void validateRemoveItemWithManagerAuth() {}
+
+    default void validatePreviousOrderChange(String expectedPreviousOrderChange) {}
+
+    default void validateMissingItemsAreUnique() {}
+
+    default void validateSelectChannelButtonNotVisible() {}
+
+    default void validateItemRemovedMessageNotDisplayed() {}
+
+    default void validateDonationNotAddedToOrder() {}
+
+    default void verifyOrderIDAgainstPrevious() {}
+
+    default void extractOrderNumber() {}
+
+    default void validateRMHCDonationPromptNotDisplayed() {}
+
+    default void validateDaypartDisplayed(String daypart) {}
+
+    default void discountConfirmationAlert(String amount) {}
+
+    default void receiptPopup(String yesOrNo) {}
+
+    default void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName) {}
+}

@@ -77,17 +77,64 @@ public class ExtentListeners implements ITestListener, ISuiteListener, IClassLis
 
 	private String getBase64Image() {
 		try {
-			// Use Playwright to capture screenshot
-			actions.McdPage page = PlaywrightManager.getInstance().getPage();
+			// Use Playwright to capture screenshot from the active page
+			PlaywrightManager pm = PlaywrightManager.getInstance();
+
+			// Wait a brief moment for any animations/transitions to complete
+			try {
+				Thread.sleep(300);
+			} catch (InterruptedException ie) {
+				Thread.currentThread().interrupt();
+			}
+
+			// For Legacy mode, get the page for the active node; for SesameUX, this returns the main page
+			String activeNode = pm.getActivePosNode();
+			LOGGER.info("Attempting to capture screenshot for node: " + activeNode);
+
+			actions.McdPage page = pm.getPageForNode(activeNode);
+			byte[] screenshot = null;
+
 			if (page != null) {
-				byte[] screenshot = page.screenshot();
-				return java.util.Base64.getEncoder().encodeToString(screenshot);
+				try {
+					screenshot = page.screenshot();
+					LOGGER.info("Screenshot captured from node '" + activeNode + "', size: " + screenshot.length + " bytes");
+
+					// If screenshot is suspiciously small (< 5KB), it's likely blank
+					if (screenshot.length < 5000) {
+						LOGGER.warn("Screenshot seems too small (" + screenshot.length + " bytes), trying main page as fallback");
+						page = pm.getPage();
+						if (page != null && page != pm.getPageForNode(activeNode)) {
+							byte[] fallbackScreenshot = page.screenshot();
+							if (fallbackScreenshot.length > screenshot.length) {
+								LOGGER.info("Fallback screenshot is larger (" + fallbackScreenshot.length + " bytes), using it instead");
+								screenshot = fallbackScreenshot;
+							}
+						}
+					}
+				} catch (Exception e) {
+					LOGGER.warn("Failed to capture screenshot from node '" + activeNode + "': " + e.getMessage());
+					page = null;
+				}
+			}
+
+			if (page == null || screenshot == null) {
+				LOGGER.warn("Primary screenshot failed, trying main page");
+				page = pm.getPage();
+				if (page != null) {
+					screenshot = page.screenshot();
+					LOGGER.info("Screenshot captured from main page, size: " + screenshot.length + " bytes");
+				}
+			}
+
+			if (screenshot != null && screenshot.length > 0) {
+				String base64 = java.util.Base64.getEncoder().encodeToString(screenshot);
+				return base64;
 			} else {
-				LOGGER.warn("Cannot take screenshot - Playwright page is null");
+				LOGGER.warn("Cannot take screenshot - No valid page available");
 				return "";
 			}
 		} catch (Exception e) {
-			LOGGER.warn("Failed to capture screenshot: " + e.getMessage());
+			LOGGER.error("Failed to capture screenshot: " + e.getMessage(), e);
 			return "";
 		}
 	}

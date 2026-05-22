@@ -6,6 +6,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Locale;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.Properties;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -30,19 +33,70 @@ import actions.McdPage;
 
 public class CommonUtils {
 	private Properties prop;
-	private static final String DEFAULT_STORE_DB_PATH = "C:\\bundles\\sesame-next\\PosData\\store-db.xml";
-	private static final String DEFAULT_NAMES_DB_PATH = "C:\\bundles\\sesame-next\\PosData\\names-db.xml";
-//	private static final String DEFAULT_STORE_DB_PATH = "D:\\NewPos61\\PosData\\store-db.xml";
-//	private static final String DEFAULT_NAMES_DB_PATH = "D:\\NewPos61\\PosData\\names-db.xml";
+	private static Properties staticProp; // Static reference for static methods
 	private static final ObjectMapper objectMapper = new ObjectMapper();
 	private static final ObjectNode featureJson = objectMapper.createObjectNode(); // Make public static
 	private JSONObject namesDbCache = null;
 	String language = "English";
 	PlaywrightManager playwrightManager = PlaywrightManager.getInstance();
 	private static String mobileOrderInjectionPath;
+	private static final Object PACKAGING_FEE_LOCK = new Object();
+	private static volatile Map<String, BigDecimal> packagingFeePriceCache = null;
+	private static volatile Map<String, String> packagingFeePricingMethodCache = null;
+	private static volatile String cachedProductDbPath = null;
+	private static volatile long cachedProductDbLastModified = 0;
 
 	public CommonUtils(Properties prop) {
 		this.prop = prop;
+		CommonUtils.staticProp = prop; // Store for static methods
+	}
+
+	/**
+	 * Gets the store-db.xml file path from properties.
+	 *
+	 * @return the store-db.xml file path from properties, or null if not configured
+	 */
+	private static String getStoreDbPath() {
+		if (staticProp != null) {
+			String path = staticProp.getProperty("pos.data.storedb.path");
+			if (path != null && !path.trim().isEmpty()) {
+				return path.trim();
+			}
+		}
+		LoggerHelper.error("pos.data.storedb.path property is not configured in properties file");
+		return null;
+	}
+
+	/**
+	 * Gets the names-db.xml file path from properties.
+	 *
+	 * @return the names-db.xml file path from properties, or null if not configured
+	 */
+	private static String getNamesDbPath() {
+		if (staticProp != null) {
+			String path = staticProp.getProperty("pos.data.namesdb.path");
+			if (path != null && !path.trim().isEmpty()) {
+				return path.trim();
+			}
+		}
+		LoggerHelper.error("pos.data.namesdb.path property is not configured in properties file");
+		return null;
+	}
+
+	/**
+	 * Gets the product-db.xml file path from properties.
+	 *
+	 * @return the product-db.xml file path from properties, or null if not configured
+	 */
+	private static String getProductDbPath() {
+		if (staticProp != null) {
+			String path = staticProp.getProperty("pos.data.productdb.path");
+			if (path != null && !path.trim().isEmpty()) {
+				return path.trim();
+			}
+		}
+		LoggerHelper.error("pos.data.productdb.path property is not configured in properties file");
+		return null;
 	}
 
 	public String returnID(String input) {
@@ -69,7 +123,7 @@ public class CommonUtils {
 	public static void parseStoreDBConfig() throws IOException {
 		featureJson.removeAll(); // Clear previous data
 
-		File file = checkFileExists(DEFAULT_STORE_DB_PATH, "STORE_DB_PATH", "Store db.xml");
+		File file = checkFileExists(getStoreDbPath(), "STORE_DB_PATH", "Store db.xml");
 
 		XmlMapper xmlMapper = new XmlMapper();
 		JsonNode root = xmlMapper.readTree(file);
@@ -131,7 +185,7 @@ public class CommonUtils {
 	public static JSONObject parseNamesDB(String dbLanguage) {
 		JSONObject jsonObject = new JSONObject();
 		try {
-			File fXmlFile = checkFileExists(DEFAULT_NAMES_DB_PATH, "NAMES_DB_PATH", "Names-db.xml");
+			File fXmlFile = checkFileExists(getNamesDbPath(), "NAMES_DB_PATH", "Names-db.xml");
 
 			// Parsing the XML file
 			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
@@ -320,7 +374,7 @@ public class CommonUtils {
 	 */
 	public String getStoreIdFromStoreDB() {
 		try {
-			File file = new File(DEFAULT_STORE_DB_PATH);
+			File file = new File(getStoreDbPath());
 			if (!file.exists()) {
 				return null;
 			}
@@ -347,7 +401,7 @@ public class CommonUtils {
 	 */
 	public String getProductCodeByDTName(String dtName) {
 		try {
-			File file = new File(DEFAULT_NAMES_DB_PATH);
+			File file = new File(getNamesDbPath());
 			if (!file.exists())
 				return null;
 			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
@@ -398,6 +452,296 @@ public class CommonUtils {
 	}
 
 	/**
+	 * Preloads the packaging fee catalog from product-db.xml into cache.
+	 *
+	 * This method triggers the loading and caching of all packaging fee data from product-db.xml.
+	 * It's useful to call this during test setup to avoid delays during the first packaging
+	 * fee lookup. Subsequent calls will use the cached data unless the file has been modified.
+	 */
+	public static void preloadPackagingFeeCatalog() {
+		ensurePackagingFeeCatalogLoaded();
+	}
+
+	/**
+	 * Retrieves the packaging fee price for a specific packaging type and tender type.
+	 * 
+	 * This method looks up the packaging fee from the product-db.xml catalog cache.
+	 * It resolves the packaging product code from properties, ensures the catalog is loaded,
+	 * and retrieves the price based on the packaging type and tender type combination.
+	 * 
+	 * @param packagingType The type of packaging (e.g., "SINGLE_USE", "REUSABLE", "BYO").
+	 *                      This value is used to determine which product code to look up
+	 *                      from the properties file.
+	 * @param tenderType    The tender type that determines the price code (e.g., "EATIN", "TAKEOUT").
+	 *                      Values like "EAT_IN" or "EAT IN" are normalized to "EATIN".
+	 * @return The packaging fee price as a BigDecimal, or null if the packaging product code
+	 *         is not configured or the price is not found in product-db.xml.
+	 */
+	public BigDecimal getPackagingFeePrice(String packagingType, String tenderType) {
+		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType);
+		if (packagingProductCode == null || packagingProductCode.isEmpty()) {
+			LoggerHelper.error("Packaging product code not configured for packagingType='" + packagingType + "'.");
+			return null;
+		}
+
+		ensurePackagingFeeCatalogLoaded();
+		String key = buildCatalogKey(packagingProductCode, resolvePriceCode(tenderType));
+		BigDecimal price = packagingFeePriceCache.get(key);
+		if (price == null) {
+			LoggerHelper.error("Packaging fee not found in product-db.xml for productCode='" + packagingProductCode
+					+ "', packagingType='" + packagingType + "', tenderType='" + tenderType + "'.");
+			return null;
+		}
+		return price;
+	}
+
+	/**
+	 * Determines whether a packaging fee is configured as a price reduction.
+	 * This method checks if the pricing method for a given packaging type and tender type
+	 * is set to "PARENT_GROSS_PRICE_REDUCTION" in the product-db.xml catalog. This indicates
+	 * that the packaging fee should be subtracted from the parent item's gross price rather
+	 * than added as a surcharge.
+	 * 
+	 * @param packagingType The type of packaging (e.g., "SINGLE_USE", "REUSABLE", "BYO").
+	 * @param tenderType    The tender type that determines the price code (e.g., "EATIN", "TAKEOUT").
+	 * @return true if the packaging fee uses PARENT_GROSS_PRICE_REDUCTION pricing method,
+	 *         false otherwise (including when product code is not configured or pricing method not found).
+	 */
+	public boolean isPackagingFeeReduction(String packagingType, String tenderType) {
+		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType);
+		if (packagingProductCode == null || packagingProductCode.isEmpty()) {
+			return false;
+		}
+
+		ensurePackagingFeeCatalogLoaded();
+		String key = buildCatalogKey(packagingProductCode, resolvePriceCode(tenderType));
+		String pricingMethod = packagingFeePricingMethodCache.get(key);
+		if (pricingMethod == null) {
+			return false;
+		}
+
+		return "PARENT_GROSS_PRICE_REDUCTION".equalsIgnoreCase(pricingMethod.trim());
+	}
+
+	/**
+	 * Resolves the packaging product code from properties based on the packaging type.
+	 * This method normalizes the packaging type input and maps it to the corresponding
+	 * property key to retrieve the product code. The mapping is as follows:
+	 * - Packaging types containing "SINGLE" → flex.packaging.singleUse.productCode
+	 * - Packaging types containing "REUSABLE" → flex.packaging.reusable.productCode
+	 * - Packaging types containing "BYO", "BRING", "OWN BOX", or "OWNBOX" → flex.packaging.byo.productCode
+	 * 
+	 * @param packagingType The type of packaging to resolve. Input is normalized to uppercase
+	 *                      and checked against known packaging type keywords.
+	 * @return The product code from properties as a trimmed string, or null if:
+	 *         - prop is null
+	 *         - packagingType is null
+	 *         - packagingType doesn't match any known patterns
+	 *         - the property key is not found or is empty
+	 */
+	private String resolvePackagingProductCodeFromProperties(String packagingType) {
+		if (prop == null || packagingType == null) {
+			return null;
+		}
+
+		String normalized = packagingType.trim().toUpperCase(Locale.ROOT);
+		String key;
+		if (normalized.contains("SINGLE")) {
+			key = "flex.packaging.singleUse.productCode";
+		} else if (normalized.contains("REUSABLE")) {
+			key = "flex.packaging.reusable.productCode";
+		} else if (normalized.contains("BYO") || normalized.contains("BRING") || normalized.contains("OWN BOX")
+				|| normalized.contains("OWNBOX")) {
+			key = "flex.packaging.byo.productCode";
+		} else {
+			return null;
+		}
+
+		String code = prop.getProperty(key);
+		if (code == null || code.trim().isEmpty()) {
+			LoggerHelper.error("Missing property key for packaging code: " + key);
+			return null;
+		}
+		return code.trim();
+	}
+
+	/**
+	 * Ensures the packaging fee catalog is loaded from product-db.xml into cache.
+	 * This method implements a thread-safe, lazy-loading mechanism with file modification tracking.
+	 * It performs the following operations:
+	 * 1. Locates product-db.xml using the default path or PRODUCT_DB_PATH environment variable
+	 * 2. Checks if the catalog is already cached and if the file has been modified since last load
+	 * 3. If cache is stale or empty, parses the product-db.xml file to rebuild the cache
+	 * 4. Caches the file path and last modified timestamp for future comparison
+	 * 
+	 * The method uses synchronized locking to ensure thread safety during cache updates.
+	 * Subsequent calls will skip parsing if the cached data is still valid (file unchanged).
+	 * If product-db.xml cannot be located, an error is logged and the method returns without
+	 * throwing an exception, leaving the cache unchanged.
+	 */
+	private static void ensurePackagingFeeCatalogLoaded() {
+		synchronized (PACKAGING_FEE_LOCK) {
+			File productDbFile;
+			try {
+				productDbFile = checkFileExists(getProductDbPath(), "PRODUCT_DB_PATH", "product-db.xml");
+			} catch (IOException e) {
+				LoggerHelper.error("Unable to locate product-db.xml: " + e.getMessage());
+				return;
+			}
+
+			if (productDbFile == null || !productDbFile.exists()) {
+				LoggerHelper.error("product-db.xml not found. Set PRODUCT_DB_PATH for dynamic location.");
+				return;
+			}
+
+			long lastModified = productDbFile.lastModified();
+			if (packagingFeePriceCache != null
+					&& productDbFile.getAbsolutePath().equals(cachedProductDbPath)
+					&& lastModified == cachedProductDbLastModified) {
+				return;
+			}
+			parsePackagingFeeCatalog(productDbFile);
+			cachedProductDbPath = productDbFile.getAbsolutePath();
+			cachedProductDbLastModified = lastModified;
+		}
+	}
+
+	/**
+	 * Parses the product-db.xml file and builds the packaging fee catalog cache.
+
+	 * This method reads the product-db.xml file and extracts packaging fee information
+	 * into two in-memory cache maps:
+	 * - packagingFeePriceCache: Maps product code and price code combinations to BigDecimal prices
+	 * - packagingFeePricingMethodCache: Maps the same combinations to pricing method strings
+
+	 * The parsing process:
+	 * 1. Iterates through all Product elements in the XML
+	 * 2. For each product, extracts the ProductCode
+	 * 3. Locates the PriceList element and extracts the PricingMethod (case-insensitive)
+	 * 4. Iterates through all Pricing elements within the PriceList
+	 * 5. For each pricing entry, extracts the priceCode attribute and Price value
+	 * 6. Builds a catalog key from productCode|priceCode and stores in cache maps
+
+	 * Cache keys are constructed as "productCode|priceCode" (e.g., "12345|EATIN").
+	 * Price codes are normalized to uppercase. Only valid numeric prices are cached.
+
+	 * After parsing completes, the method logs the number of catalog entries loaded
+	 * and updates the static cache references atomically.
+
+	 * @param productDbFile The product-db.xml file to parse. Must not be null and must exist.
+	 */
+	private static void parsePackagingFeeCatalog(File productDbFile) {
+		Map<String, BigDecimal> priceMap = new HashMap<>();
+		Map<String, String> pricingMethodMap = new HashMap<>();
+
+		try {
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(productDbFile);
+			doc.getDocumentElement().normalize();
+
+			NodeList productNodes = doc.getElementsByTagName("Product");
+			for (int i = 0; i < productNodes.getLength(); i++) {
+				Node node = productNodes.item(i);
+				if (node.getNodeType() != Node.ELEMENT_NODE) {
+					continue;
+				}
+				Element product = (Element) node;
+				String productCode = getDirectChildText(product, "ProductCode");
+				if (productCode == null || productCode.isEmpty()) {
+					continue;
+				}
+
+				Element priceList = getFirstDirectChildElement(product, "PriceList");
+				if (priceList == null) {
+					continue;
+				}
+
+				String pricingMethod = getDescendantText(priceList, "PricingMethod");
+				if (pricingMethod == null || pricingMethod.isEmpty()) {
+					pricingMethod = getDescendantText(priceList, "pricingmethod");
+				}
+
+				NodeList pricingNodes = priceList.getElementsByTagName("Pricing");
+				for (int j = 0; j < pricingNodes.getLength(); j++) {
+					Node pricingNode = pricingNodes.item(j);
+					if (pricingNode.getNodeType() != Node.ELEMENT_NODE) {
+						continue;
+					}
+					Element pricingElement = (Element) pricingNode;
+					String priceCode = pricingElement.getAttribute("priceCode");
+					if (priceCode == null || priceCode.trim().isEmpty()) {
+						continue;
+					}
+
+					String priceValue = getDirectChildText(pricingElement, "Price");
+					if (priceValue == null || priceValue.isEmpty()) {
+						continue;
+					}
+
+					try {
+						BigDecimal amount = new BigDecimal(priceValue.trim());
+						String key = buildCatalogKey(productCode, priceCode.trim().toUpperCase(Locale.ROOT));
+						priceMap.putIfAbsent(key, amount);
+						if (pricingMethod != null) {
+							pricingMethodMap.putIfAbsent(key, pricingMethod);
+						}
+					} catch (NumberFormatException ignore) {
+					}
+				}
+			}
+
+			LoggerHelper.info("Loaded packaging fee catalog entries: " + priceMap.size());
+		} catch (Exception e) {
+			LoggerHelper.error("Error parsing product-db.xml packaging fee catalog: " + e.getMessage());
+		}
+
+		packagingFeePriceCache = priceMap;
+		packagingFeePricingMethodCache = pricingMethodMap;
+	}
+
+	private static Element getFirstDirectChildElement(Element parent, String tagName) {
+		NodeList childNodes = parent.getChildNodes();
+		for (int i = 0; i < childNodes.getLength(); i++) {
+			Node child = childNodes.item(i);
+			if (child.getNodeType() == Node.ELEMENT_NODE && tagName.equals(((Element) child).getTagName())) {
+				return (Element) child;
+			}
+		}
+		return null;
+	}
+
+	private static String getDirectChildText(Element parent, String tagName) {
+		Element child = getFirstDirectChildElement(parent, tagName);
+		if (child == null) {
+			return null;
+		}
+		String value = child.getTextContent();
+		return value == null ? null : value.trim();
+	}
+
+	private static String getDescendantText(Element element, String tagName) {
+		NodeList nodes = element.getElementsByTagName(tagName);
+		if (nodes.getLength() == 0) {
+			return null;
+		}
+		String value = nodes.item(0).getTextContent();
+		return value == null ? null : value.trim();
+	}
+
+	private static String buildCatalogKey(String productCode, String priceCode) {
+		return productCode + "|" + priceCode;
+	}
+
+	private String resolvePriceCode(String tenderType) {
+		String normalized = tenderType == null ? "" : tenderType.trim().toUpperCase(Locale.ROOT);
+		if ("EATIN".equals(normalized) || "EAT_IN".equals(normalized) || "EAT IN".equals(normalized)) {
+			return "EATIN";
+		}
+		return "TAKEOUT";
+	}
+
+	/**
 	 * Fetches the value of the 'port' parameter from store-db.xml under
 	 * <Adaptor type="foe.xmlrpc" startonload="true"> and <Section name="main">.
 	 * 
@@ -405,7 +749,7 @@ public class CommonUtils {
 	 */
 	public String getPortFromStoreDB() {
 		try {
-			File file = new File(DEFAULT_STORE_DB_PATH);
+			File file = new File(getStoreDbPath());
 			if (!file.exists()) {
 				return null;
 			}
