@@ -117,8 +117,8 @@ public class FCCTR extends BaseTestController {
     public void CTR_T107594_GATRT_17051_Validate_MealItemsAppearAsExpandedWhenTheyShowThreeOrFewerMealItems() {
         LoggerHelper.setTestName("CTR-T107594 GATRT_17051 [SES-24291]-FC_Validate the Meal items appear as expanded when they show three or fewer meal items");
         NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
-        CUSTOMIZATION.validateMealItemsWithSizes();
         ORDER.orderAnySingleSandwich(); // BBI-T8988
+        CUSTOMIZATION.validateMealItemsWithSizes();
         CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
         ORDER.clickMakeAMeal();
         CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
@@ -130,10 +130,9 @@ public class FCCTR extends BaseTestController {
     public void CTR_T107617_GATRT_17083_Validate_CheeseburgerGroupedWhenNoCustomizationInTwoCheeseburgerMeal() {
         LoggerHelper.setTestName("CTR-T107617 GATRT_17083 [SES-32542]-FC_Validate product 'Cheeseburger' are grouped when no customization is added to the '2 Cheeseburger Meal' (default)");
         NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
-        LoggerHelper.info("Step 2: Selecting two Cheeseburger Meals");
+        ORDER.selectSandwichCheeseburger();
+        ORDER.selectSandwichCheeseburger();
         CUSTOMIZATION.validateMealItemsWithSizes();
-        ORDER.selectSandwichCheeseburger();
-        ORDER.selectSandwichCheeseburger();
         CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
         ORDER.clickMakeAMeal();
         CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
@@ -148,9 +147,9 @@ public class FCCTR extends BaseTestController {
     public void CTR_T107616_GATRT_17082_Validate_CheeseburgerGroupedWhenSameCustomizationInTwoCheeseburgerMeal() {
         LoggerHelper.setTestName("CTR-T107616 GATRT_17082 [SES-32542]-FC_Validate Cheeseburger are grouped when the same customization is added to the '2 Cheeseburger Meal'");
         NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.selectSandwichCheeseburger();
+        ORDER.selectSandwichCheeseburger();
         CUSTOMIZATION.validateMealItemsWithSizes();
-        ORDER.selectSandwichCheeseburger();
-        ORDER.selectSandwichCheeseburger();
         CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
         ORDER.clickMakeAMeal();
         CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
@@ -161,7 +160,5 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
         SCREEN.validateCustomerReceipt();
     }
-
-
 
 }
