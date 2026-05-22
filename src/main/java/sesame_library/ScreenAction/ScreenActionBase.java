@@ -19,6 +19,8 @@ import sesame_library.POSActionsBase;
 import sesame_library.POSActionsFactory;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.testng.Assert.assertEquals;
 
