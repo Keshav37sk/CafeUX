@@ -197,7 +197,7 @@ public class OrderKeywords {
 	 */
 	public void selectSandwichCheeseburger() {
 		LoggerHelper.info("Starting test case: Select Sandwich cheeseBurger");
-		order.selectProduct(prop.getProperty("data.cheeseBurger"));
+		order.selectProduct(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.sandwichesMenu"));
 		LoggerHelper.pass("Select Sandwich cheeseBurger passed successfully");
 	}
 
