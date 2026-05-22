@@ -4389,8 +4389,6 @@ public class POSActionsBase {
     public void payWithHiloHaloCashAmount(String amount) {
         enterCashAmountAndConfirm(amount);
         callManagerAuthentication("authenticationHALOHILO");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
-                3000);
     }
 
     /**

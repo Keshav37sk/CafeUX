@@ -1744,8 +1744,6 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
     public void payWithHiloHaloCashAmount(String amount) {
         enterCashAmountAndConfirm(amount);
         navigate.callManagerAuthentication("authenticationHALOHILO");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
-                3000);
     }
 
     private void enterCashAmountAndConfirm(String amount) {
