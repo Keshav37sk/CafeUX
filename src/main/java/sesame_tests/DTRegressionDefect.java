@@ -62,7 +62,7 @@ public class DTRegressionDefect extends BaseTest {
         payment.payWithExactCash();
     }
 
-    @Test( groups = {"DTRegressionDefect", "Payment"})
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Payment"})
     public void CTR_T104766_GATRT_17717_Validate_User_Navigate_Back_To_Recall_Screen_Once_Order_Is_Tendered_Through_Crew_Meal() {
         LoggerHelper.setTestName("CTR-T104766 GATRT-17717 SES-30048 - POS DT - User should navigate back to order recall screen once order is tendered through CREW Meal discount");
         navigate.launchURL("OT");
