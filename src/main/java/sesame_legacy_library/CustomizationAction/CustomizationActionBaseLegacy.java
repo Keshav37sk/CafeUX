@@ -1,10 +1,8 @@
 package sesame_legacy_library.CustomizationAction;
 
-import actions.McdLocator;
+
 import actions.McdPage;
-import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
-import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.ICustomizationAction;
 import org.testng.log4testng.Logger;
