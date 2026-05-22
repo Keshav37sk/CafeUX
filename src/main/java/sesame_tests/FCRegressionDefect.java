@@ -94,7 +94,7 @@ public class FCRegressionDefect extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"FCRegressionDefect", "PlacingOrder"})
-    public void GATRT_17760_SES_31681_Validate_Sauce_Quantity_Display_For_Multiple_Same_Products() {
+    public void SES_31681_GATRT_17760_Validate_Sauce_Quantity_Display_For_Multiple_Same_Products() {
         LoggerHelper.setTestName("GATRT-17760_[SES-26979][SES-31681][B32056] Validate sauce quantities display correctly when same sauce options are selected for multiple same products");
         navigate.launchURL("FC");
         order.selectDaypart("Lunch");
