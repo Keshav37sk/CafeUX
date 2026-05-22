@@ -1246,6 +1246,11 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.cashlessPaymentDeductedAmt", discountedAmount))), "Validate cashless payment deducted amount $" + discountedAmount,  true, 0);
     }
 
+    public void validateCondimentOnSalesPanel(String condimentText) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", condimentText))),
+                "Condiment '" + condimentText + "' is visible in Sales Panel", true, 0);
+    }
     // This method validates the price for each product on the sales panel against
     // the expected price extracted from the panel info
     public void validateAllProductPrices() {
@@ -1476,8 +1481,6 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))), "Validated that inserted order is completed, hence only non-paid orders appear on the recall order screen", true, 0);
 
     }
-
-
     // To verify if the quantity is reset after selecting the product.
     public void validateQuantityResetAfterProductSelection() {
         String quantity = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityValue"))), "Quantity value").trim();
@@ -1655,20 +1658,14 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
             String orderID = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg"))), "Fetch the Order ID from the submit order popup");
             navigate.navigateToOrderTakingFC();
             LoggerHelper.info("Extracted Order Number from submit order popup: " + orderID);
-            // Wait until the Previous Order section becomes visible
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
                     "Previous Order Section is visible", true, 2000);
-            // Extract the Previous Order ID from the Previous Order section
             String previousOrderID = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderID"))), "Fetch the Previous Order ID from the previous order section");
-            // Extract only the order number from both strings (removes prefix/labels if any)
             String OrderNumber = extractOrderNumber(orderID);
             String previousOrderNumber = extractOrderNumber(previousOrderID);
-            // Compare both extracted order numbers and validate they
             CommonUtils.strAssertEquals(OrderNumber, previousOrderNumber, "Validate that the Order ID from the submit order popup matches the Previous Order ID from the previous order section");
-            // Log success message when both Order IDs match
             LoggerHelper.info("Order ID from submit order popup: " + orderID + " matches Previous Order ID: " + previousOrderID + " from the previous order section, validation passed");
         } else {
-            // Log error if the submitted order confirmation popup did not appear
             LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
         }
     }
@@ -1770,4 +1767,3 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
     }
 
 }
-

@@ -93,6 +93,29 @@ public class FCRegressionDefect extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "PlacingOrder"})
+    public void SES_31681_GATRT_17760_Validate_Sauce_Quantity_Display_For_Multiple_Same_Products() {
+        LoggerHelper.setTestName("GATRT-17760_[SES-26979][SES-31681][B32056] Validate sauce quantities display correctly when same sauce options are selected for multiple same products");
+        navigate.launchURL("FC");
+        order.selectDaypart("Lunch");
+        order.selectCategory("Chicken");
+        order.productQuantity("3");
+        order.selectProductWithoutSubProductORChoices("4 pc. Chicken McNuggets");
+        // Select Honey Mustard sauce for each of the 3 nugget orders
+        order.sauceHoneyMustardPacket();
+        order.sauceHoneyMustardPacket();
+        order.sauceHoneyMustardPacket();
+        // Validate sauce quantity displays correctly on Sales Panel (should show "3 Honey Must Cup", not "1 Honey Must Cup")
+        screen.validateCondimentOnSalesPanel("3 Honey Must Cup");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.validateTenderScreenDisplayed();
+        // Validate sauce quantity displays correctly on tender screen as well
+        screen.validateCondimentOnSalesPanel("3 Honey Must Cup");
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
     @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
     public void CTR_T86956_GATRT_17710_Front_Counter_Eat_In_And_Table_Tag_Scenario1() {
         LoggerHelper.setTestName("CTR-T86956_GATRT-17710_Front Counter Eat In & Table Tag - Scenario 1");

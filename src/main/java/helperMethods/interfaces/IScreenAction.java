@@ -168,6 +168,8 @@ public interface IScreenAction {
 
     default void validatePanelPostGiftCardPartialPayment(String discountedAmount) {}
 
+    default void validateCondimentOnSalesPanel(String condimentText) {}
+
     default void validateAllProductPrices() {}
 
     default List<String> validateOrderDetails() {
@@ -252,7 +254,5 @@ public interface IScreenAction {
 
      default void validateBagDetailsItemCountNotDisplayed() {}
 
-   default void validateProductGroupedOnSalesPanel(String property, String property1){}
+    default void validateProductGroupedOnSalesPanel(String property, String property1){}
 }
-
-
