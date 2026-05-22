@@ -701,7 +701,6 @@ public class DTFunctional {
         // page.navigateToOrderTakingDT();
     }
 
-   // ----------------------------------------
     @Test(timeOut = 300000, groups = {"PlacingOrder"})
     public void CTR_T86264_GATRT_15586_Validate_remove_Item_with_preselected_Quantity() {
         LoggerHelper.setTestName(
@@ -720,7 +719,7 @@ public class DTFunctional {
         page.payWithExactCash();
         // page.navigateToOrderTakingDT();
     }
-//---------------------
+
     @Test(timeOut = 300000, groups = {"PlacingOrder"})
     public void CTR_T95964_RemoveSauceFrom10PCNuggets() {
         LoggerHelper
