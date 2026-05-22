@@ -89,11 +89,19 @@ public interface INavigationAction {
 
      default void validateLaneVisibilityOnOrderTakingScreen() {}
 
+    default void validateRemoveItemWithManagerAuth(){}
+
     default void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {}
 
     default void clickOnPreviousOrder() {}
 
     default void LoyaltyCode() {}
+
+    default void validateMyMButtonMobileOrderFunctionality(String laneNumber) {}
+
+    default void clickOnMyMButtonAndRefreshButton() {}
+
+    default void validateLaneNotSelected() {}
 
 }
 

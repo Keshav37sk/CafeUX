@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="DT Order Functional">
+	<parameter name="market" value="us-postmvp" />
+	<listeners>
+		<listener class-name="testNG.RetryListener"></listener>
+	</listeners>
+	<test name="DT Screen Validation">
+		<groups>
+			<run>
+				<include name="Screen1" />
+			</run>
+		</groups>
+		<classes>
+			<class name="sesame_tests.DTFunctional_Refactor" />
+		</classes>
+	</test>
+
+</suite>
+

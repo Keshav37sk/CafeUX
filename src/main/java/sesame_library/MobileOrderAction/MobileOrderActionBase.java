@@ -412,5 +412,24 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
                 "Clicked on MyM button on sales panel");
     }
+
+    public void validateEnterMobileCodeWhenNoActiveOrder() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "Select Lane’ appears only when there is no active order, so ‘Enter Mobile’ button is also visible.", true, 0);
+    }
+
+    public void clickOnLoyaltyMobileOrderOverlay() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyMobileOrderOverlay"))), "Clicked on Loyalty Mobile Order Overlay");
+    }
+
+    public void clickOnMobileCodeOnLoyaltyModel() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))), "Confirm Mobile Code Input Field is present", true, 0);
+        shortCode = FOEMethodHelper.getLastShortCode();
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                "Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                "Clicked on mobile order code " + shortCode);
+    }
+
 }
 

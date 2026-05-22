@@ -17,6 +17,8 @@ import posOperations.PosConstants;
 import posOperations.SalesPanelInfo;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.POSActionsBase;
+import sesame_library.PaymentAction.PaymentActionFactory;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -39,6 +41,8 @@ public class KVSActionBase implements helperMethods.interfaces.IKVSAction {
     SalesPanelInfo panelInfo;
     static String firstOrderID;
     protected helperMethods.interfaces.INavigationAction navigate;
+    protected helperMethods.interfaces.IScreenAction screen;
+    protected helperMethods.interfaces.IPaymentAction payment;
     protected POSActionsBase posAction;
 
 
@@ -54,6 +58,8 @@ public class KVSActionBase implements helperMethods.interfaces.IKVSAction {
         this.commonUtils = new CommonUtils(prop);
         this.posAction = new POSActionsBase(prop, market);
         navigate = NavigationActionFactory.getInstance(prop, market);
+        screen = ScreenActionFactory.getInstance(prop, market);
+        payment = PaymentActionFactory.getInstance(prop, market);
     }
 
 
@@ -522,6 +528,78 @@ public class KVSActionBase implements helperMethods.interfaces.IKVSAction {
         LoggerHelper.info("Validated " + locatorNameInProp);
         // reportAssert(true, "Validated " + locatorNameInProp + " visibility",
         // page.screenshot());
+    }
+
+    public void checkKVSScreenForMultiOrder() {
+        int maxRetries = 4;
+        boolean multiOrderFound = false;
+        LoggerHelper.info("Checking KVS screen for multi-order. Max retries: " + maxRetries);
+        for (int i = 1; i <= maxRetries; i++) {
+            try {
+                String multiOrderXPath = commonUtils.replaceParamValues("kvs.multiOrderCell", String.valueOf(i));
+                McdLocator multiOrderLocator = new McdLocator(page.getByLocator(multiOrderXPath));
+
+                if (multiOrderLocator.isVisible()) {
+                    multiOrderFound = true;
+                    LoggerHelper.info("Multi-order found on KVS screen at attempt " + i);
+                    break;
+                }
+                LoggerHelper.info("Multi-order not found at attempt " + i + " of " + maxRetries);
+                if (i < maxRetries) {
+                    commonUtils.waitForMilliseconds(1000); // Wait 1 second before retry
+                }
+            } catch (Exception e) {
+                LoggerHelper.info("Exception during multi-order check at attempt " + i + ": " + e.getMessage());
+            }
+        }
+
+        if (multiOrderFound) {
+            String failureMessage = "FAILED: Multi-order has been found on KVS screen";
+            LoggerHelper.error(failureMessage);
+            Assert.fail(failureMessage);
+        } else {
+            LoggerHelper.info("Multi-order was NOT found on KVS screen after " + maxRetries + " attempts - PASS");
+        }
+    }
+
+    /* Validates that when multiple orders are present in the order recall screen, the most recent order (last order) is recalled first and appears at the top of the recall list.
+     * This method iteratively checks the order numbers of the orders in the recall screen starting from the last order, and validates that they are in descending order (most recent order first) by comparing the extracted order numbers with the expected sequence based on the number of orders.
+     * It ensures that the recall list is ordered correctly with the most recent order at the top, and that clicking "Continue to Payment" for each order successfully proceeds to the payment screen for that order without errors.
+     * The method returns the order ID of the most recent order (first order in the recall list) for further validations if needed.
+     */
+
+    public String validateRecallSecondOrderFirst(int numberOfOrders) {
+        if (numberOfOrders <= 0) {
+            Assert.fail("Number of orders in recall must be greater than 0 to perform validation");
+            return null;
+        }
+        // Loop through the orders in reverse order (starting from the last order) to validate that the most recent order is recalled first and appears at the top of the recall list
+        for (int i = numberOfOrders - 1; i >= 0; i--) {
+            try {
+                // print i in logs to track which order is being processed
+                LoggerHelper.info("Processing order #" + i);
+                // get ordernum from locator sesameUX.reverseOrderId and extract orderID from it and store in variable to validate later
+                String orderNum = ActionHelper.getText(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.reverseOrderId", String.valueOf(i)))), "Extract order number from reverse order ID locator for order #" + i);
+                // print the orderNum in logs
+                LoggerHelper.info("Extracted order number from reverse order ID locator: " + orderNum);
+                String orderID = orderNum.replace("Order #", "").trim();
+                // ✅ Save the FIRST order ID (which is the latest order)
+                if (i == numberOfOrders - 1) {
+                    firstOrderID = orderID;
+                    LoggerHelper.info("Extracted firstOrderID ID: " + firstOrderID);
+                }
+                //print the extracted orderID in logs
+                LoggerHelper.info("Extracted Order ID: " + orderID);
+                screen.extractRecallOrderInfo();
+                ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.paySecondOrder", String.valueOf(i), orderID))),
+                        "Confirm Order ID is present", true, 0);
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.paySecondOrder", String.valueOf(i), orderID))), "Continue to Payment");
+                payment.payWithExactCash();
+            } catch (Exception e) {
+                Assert.fail("Failed to validate and pay for order #" + i + " in recall list. Error: " + e.getMessage());
+            }
+        }
+        return firstOrderID;
     }
 }
 

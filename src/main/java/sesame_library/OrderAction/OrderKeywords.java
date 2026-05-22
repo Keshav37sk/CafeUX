@@ -186,7 +186,7 @@ public class OrderKeywords {
 		order.missingItemAlertForHappyMeal();
 		customization.validateCustomizationScreenForHappyMealToy();
 		customization.validateCustomizationScreenForHappyMealDrink();
-		order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
+		order.selectHappyMealDrink(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
 		LoggerHelper.pass("Test case BBI-T9323 - Validate Happy Meal Order: PASSED");
 	}
 
