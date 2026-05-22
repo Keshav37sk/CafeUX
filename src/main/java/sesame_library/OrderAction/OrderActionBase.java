@@ -18,6 +18,8 @@ import sesame_library.PromotionAction.PromotionActionFactory;
 
 import java.util.*;
 
+import static org.testng.Assert.assertEquals;
+
 /**
  * Base class for Order Action operations.
  * Handles product selection and order-related actions independently.
@@ -1012,8 +1014,7 @@ public class OrderActionBase implements IOrderAction {
 
     public void clickMakeAMeal() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        commonUtils.waitForMilliseconds(5000); // TODO: need to remove once select drink performance issue get resolved.
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 5000);
     }
 
     public void selectDrinkOption() {
@@ -1149,7 +1150,7 @@ public class OrderActionBase implements IOrderAction {
                 "Confirm Submit Order button is present", true, 0);
     }
 
-    public void selectHappyMealDrinks(String drinkName, String drinkType) {
+   public void selectHappyMealDrink(String drinkName, String drinkType) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))),
                 "Clicked on happy meal drink : " + drinkName);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
@@ -1570,6 +1571,51 @@ public class OrderActionBase implements IOrderAction {
                 "Confirmed selected product is displayed on Sales Panel", true, 0);
     }
 
+    public void selectPremiumRoastCoffee() {
+        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smallPremiumRoastCoffee"))), 5000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smallPremiumRoastCoffee"))),
+                "Clicked on small Prime Roast Coffee", 5000);
+    }
+
+    public void selectSweetSize(String size) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))),
+                "Confirm " + size + " Size button is present", true, 1000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.sweetSize", size))),
+                "Click on " + size + " Size Button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm RMHC button is present",
+                true, 2000);
+    }
+
+    public void makeMeal() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Clicked on Coke in Meal Selection");
+    }
+
+    public void validateOrderLineItems(List<String> itemNames) {
+        // Validate input list
+        if (itemNames == null || itemNames.isEmpty()) {
+            LoggerHelper.error("Product names list cannot be null or empty.");
+        }
+        for (String itemName : itemNames) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mealProductName", itemName))), itemName + " Product confirmed in sales panel", true, 0);
+        }
+    }
+
+    /**
+     * Validates that the quantity value resets after product selection.
+     * This method checks if the quantity value is empty or null, indicating that it has been reset.
+     * Logs the result of the validation.
+     */
+    public void validateQuantityResetAfterProductSelection() {
+        String quantity = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityValue"))), "Quantity value").trim();
+        if (quantity == null || quantity.isEmpty()) {
+            LoggerHelper.info("Quantity value is reset, after product selection");
+        } else {
+            LoggerHelper.error("Quantity did not reset after product selection");
+        }
+    }
+
     // This methods reads the price of the meal after selecting the valid drink and
     // compare it with price we captured in selectSubProductORChoices and compare
     // both are same
@@ -1578,18 +1624,6 @@ public class OrderActionBase implements IOrderAction {
                 "Price of the product");
         commonUtils.strAssertEquals(productPriceAfterSelectingChoice, productPriceBeforeSelectingChoice,
                 "The price of the meal is same after selecting the valid drink!!");
-    }
-
-    public void selectPremiumRoastCoffee() {
-        ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smallPremiumRoastCoffee"))), 5000);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.smallPremiumRoastCoffee"))),
-                "Clicked on small Prime Roast Coffee", 5000);
-    }
-
-    public void makeMeal() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Clicked on Coke in Meal Selection");
     }
 
     public void selectDrinkSize(String size) {
@@ -1621,6 +1655,66 @@ public class OrderActionBase implements IOrderAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelOrderMenuIcon"))),
                 "Order header menu button is visible", true, 2000); // TO DO - Remove Hard Wait Later
     }
+
+    /**
+     * Validates that no reminder alert is displayed after a valid drink is selected for a Value Meal.
+     * After selecting a valid drink, the system should not show any drink reminder/smart remainder alert.
+     * This is the inverse validation of validateSmartReminderAlertForMissingChoice().
+     */
+    public void validateNoReminderAlertDisplayed() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.AlertMessageForMissingDrinkOption"))),
+                "Smart Remainder Alert 'Would you like a Coke with that?' should NOT be displayed",
+                false, 0);
+    }
+
+    public void clickOnReplaceButtonForSides() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.replaceSidesButton"))), "Clicked on Replace/cancel button for sides item", 2000);
+        selectDrinkRemainderAlert();
+    }
+
+    /**
+     * Validates that product count remains consistent when toggling between dayparts
+     *
+     * @param daypart1 First daypart to validate (e.g., "Breakfast")
+     * @param daypart2 Second daypart to validate (e.g., "Lunch")
+     */
+    public void validateProductCountConsistencyBetweenDayparts(String daypart1, String daypart2) {
+        LoggerHelper.info("Validating product count consistency between " + daypart1 + " and " + daypart2);
+        selectDaypart(daypart1);
+        int productCountDaypart1 = getProductCountForCurrentDaypart();
+        LoggerHelper.info("Product count for " + daypart1 + ": " + productCountDaypart1);
+
+        // Select second daypart and get product count
+        selectDaypart(daypart2);
+        int productCountDaypart2 = getProductCountForCurrentDaypart();
+        LoggerHelper.info("Product count for " + daypart2 + ": " + productCountDaypart2);
+
+        // Switch back to first daypart and verify count hasn't changed
+        selectDaypart(daypart1);
+        int productCountDaypart1Again = getProductCountForCurrentDaypart();
+        LoggerHelper.info("Product count for " + daypart1 + " (after toggle): " + productCountDaypart1Again);
+
+        // Validate counts remain consistent
+        if (productCountDaypart1 == productCountDaypart1Again) {
+            LoggerHelper.info("✓ Product count for " + daypart1 + " remained consistent: " + productCountDaypart1);
+        } else {
+            LoggerHelper.error("✗ Product count changed for " + daypart1 + ": " +
+                    productCountDaypart1 + " vs " + productCountDaypart1Again);
+        }
+
+        // Switch back to second daypart and verify
+        selectDaypart(daypart2);
+        int productCountDaypart2Again = getProductCountForCurrentDaypart();
+        LoggerHelper.info("Product count for " + daypart2 + " (after toggle): " + productCountDaypart2Again);
+
+        if (productCountDaypart2 == productCountDaypart2Again) {
+            LoggerHelper.info("✓ Product count for " + daypart2 + " remained consistent: " + productCountDaypart2);
+        } else {
+            LoggerHelper.error("✗ Product count changed for " + daypart2 + ": " +
+                    productCountDaypart2 + " vs " + productCountDaypart2Again);
+        }
+    }
+
 }
 
 

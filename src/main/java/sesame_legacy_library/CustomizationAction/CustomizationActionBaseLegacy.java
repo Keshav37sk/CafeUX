@@ -1,7 +1,10 @@
 package sesame_legacy_library.CustomizationAction;
 
+import actions.McdLocator;
 import actions.McdPage;
+import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.ICustomizationAction;
 import org.testng.log4testng.Logger;
@@ -20,6 +23,19 @@ public class CustomizationActionBaseLegacy implements ICustomizationAction {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
+    }
+
+    public void validateAddButtonRemainsSelected() {
+        LoggerHelper.info("Validating Add button remains selected");
+        // Check if Add button is still in selected state
+        boolean isAddButtonSelected = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.addButtonSelected"))),
+                0);
+
+        if (isAddButtonSelected) {
+            LoggerHelper.info("✓ Add button remains selected - validation passed");
+        } else {
+            LoggerHelper.error("✗ Add button is not selected - cursor may have shifted to No button");
+        }
     }
 }
 

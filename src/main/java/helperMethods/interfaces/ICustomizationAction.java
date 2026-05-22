@@ -69,4 +69,17 @@ public interface ICustomizationAction {
     default void clickResetButton() {}
 
     default void validateMealDrinkCategory() {}
+
+    default void validateAddButtonRemainsSelected() {}
+
+    default void clickOnQuantityStepper() {}
+
+    default void validateSelectionsRequired(){}
+
+    default void validateMinusButtonDisabledWhenQuantityZero() {}
+
+    default void validateCustomizationNotDisplayed() {}
+
+    default void validateCustomizeSectionDisplayed() {}
+
 }

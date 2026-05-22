@@ -890,4 +890,32 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.drinkCategory", "Frozen"))), "Validate current item " + "Frozen" + " is displayed on customization panel header", true, 0);
     }
 
+    public void clickOnQuantityStepper() {
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
+                "Clicked on quantity stepper button to update the quantity ", 0);
+
+    }
+
+    public void validateSelectionsRequired() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceRequiredAlert"))),
+                "Selections Required button is displayed", true, 0);
+    }
+
+    public void validateMinusButtonDisabledWhenQuantityZero() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Minus button visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Clicked on minus button in quantity stepper");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSauceMissingSymbol"))),
+                "Sauce missing symbol is visible", true, 0);
+    }
+
+    public void validateCustomizationNotDisplayed() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanel"))), "Customization Not Displayed on the screen", false, 0);
+    }
+
+    public void validateCustomizeSectionDisplayed() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))),
+                "Customize section selected is displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Clicked on Customize section on the sales panel");
+    }
+
 }
