@@ -1778,4 +1778,24 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         String expectedGroupedText = expectedQuantity + " " + productName;
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", expectedGroupedText))), "Products are correctly grouped on sales panel as: " + expectedGroupedText, true, 3000);
     }
+
+
+    public void validateMultiOrderDeselectionFromCustomizationPanel() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))), "Click Multi-Order button on customization panel to deselect");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderBadge"))), "Confirm Multi-Order badge is NOT visible on sales panel", false, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderBadge"))), "Confirm Insert Order badge is visible on sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelSubtotalZero"))), "Confirm Subtotal is NOT displayed", true, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))), "Confirm Tax is NOT displayed", true, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), "Confirm Total is NOT displayed", true, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm Lane 1 is NOT displayed", false, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))), "Confirm Lane 2 is NOT displayed", false, 3000);
+    }
+
+    public void validateInsertOrderScreenOnRecallScreen() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderFromRecallScreen"))), "Validate Insert Order button is visible on recall screen", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderFromRecallScreen"))), "click on Insert-Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.standardOrderFromInsertOrder"))), "Validate Standard order button is visible on insert order popup", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderFromInsertOrder"))), "Validate multi order button is visible on insert order popup", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderFromInsertOrder"))), "click on Insert-Order button");
+    }
 }

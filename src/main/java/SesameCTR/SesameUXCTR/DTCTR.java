@@ -199,4 +199,21 @@ public class DTCTR extends BaseTestController {
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107688_GATRT_17085_Validate_CorrectlyUpdateTheScreenwhenDeselectsMultiOrder() {
+        LoggerHelper.setTestName("CTR-T107688- GATRT-17085 [SES-31567]-DT_Validate correctly update the screen when deselects Multi-Order");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.orderAnySingleSandwich();//BBI-T8988
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.validateSubmitOrder(false);// BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        SCREEN.validateInsertOrderScreenOnRecallScreen(); //BBI-T9381
+        SCREEN.validateMultiOrderButtonViaInsertOrderPopup(); //BBI-T9382
+        SCREEN.validateMultiOrderDeselectionFromCustomizationPanel(); //BBI-T9383
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+
+    }
 }
