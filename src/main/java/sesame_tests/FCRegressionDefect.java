@@ -179,4 +179,17 @@ public class FCRegressionDefect extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
+    @Test(groups = {"FCRegressionDefect", "Customization"})
+    public void CTR_T111266_GATRT_17732_Validate_User_Should_Be_Able_To_Change_Size_Of_Non_Customizable_Items_On_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T111266 GATRT-17732 [SES-33225] - Validate user should be able to change size of non-customizable items on sales panel");
+        navigate.launchURL("FC");
+        order.selectProduct("2 Apple Pies", "Sweets");
+        order.selectSweetSize("2 Pack");
+        customization.validateCustomizationNotDisplayed();
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
 }

@@ -170,7 +170,7 @@ public class DTSM_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T100487 GATRT-15366 DT-Tendering Options Validation: Cash");
 		navigate.launchURL("OT");
 		navigate.selectLane("Lane 1");
-		order.selectProduct("Big Mac", "Drinks", "Lunch", "1");
+		order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
 		payment.confirmAndSubmitOrder(false);
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
@@ -368,7 +368,7 @@ public class DTSM_Refactor extends BaseTest {
 		navigate.selectLane("Lane 1");
 		mobileOrder.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
 		mobileOrder.submitMobileOrderAndValidate();
-      navigate.launchURL("CS");
+        navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
 		mobileOrder.finalizeMobileOrderPaymentDT();
 		// page.navigateToOrderTakingDT();

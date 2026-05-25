@@ -211,7 +211,6 @@ public class MobileOrderActionBase implements IMobileOrderAction {
                 "Confirm Mobile Order Button is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
                 "Clicked on Confirm Mobile Order Button");
-        navigate.closeCashDrawer();
     }
 
     public void submitMobileOrderAndValidate() {
@@ -226,10 +225,11 @@ public class MobileOrderActionBase implements IMobileOrderAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalAmountMobileOrder"))),
                 "Confirm Total Amount is displayed on Confirm Order Screen", true, 0);
 
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitMobileOrderButton"))),
                 "Confirm Submit Order Button is visible", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
+//        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitMobileOrderButton"))), "Clicked on Submit Order Button");
+        navigate.closeCashDrawer();
 
     }
 
