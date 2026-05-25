@@ -43,4 +43,75 @@ public class DTRegressionDefect extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
     }
+
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Customization1"})
+    public void SES_32302_GATRT_17756_Validate_McCafe_customization_and_reset_on_DT() {
+        LoggerHelper.setTestName("GATRT-17756 [SES-32302] [SesameNext][32410] On DT after adding customizations for McCafe products also asking to select the lane again");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectCategory("McCafé");
+        order.selectProductWithoutSubProductORChoices("Latte");
+        order.selectTempType("Hot");
+        order.selectFlavor("Caramel Syrup");
+        customization.selectCustomization("Item", "Add", "ADD", "Sugar");
+        customization.clickResetButton();
+        payment.confirmAndSubmitOrder(true);
+        navigate.launchURL("CS");
+        order.validateLaneSelectionPopupNotDisplayed();
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
+
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "PlacingOrder"})
+    public void SES_31560_GATRT_17764_Validate_QuantityIndicatorClearedAfterLaneSelection() {
+        LoggerHelper.setTestName("GATRT-17764 SES-31560 B32056 Validate quantity indicator is removed after lane selection on DTOT");
+        navigate.launchURL("OT");
+        order.productQuantity("3");
+        order.selectBigMac();
+        navigate.validateLaneSelectionPopUp();
+        navigate.selectLaneFromPopUpWindow("Lane1");
+        order.selectProductFromOrderItemList("Big Mac");
+        screen.validatePreselectedQuantityCleared(false);
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
+        customization.validateProductCountUpdated("Quarter Pounder with Cheese", "1");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
+
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Grill"})
+    public void SES_28031_GATRT_17765_Validate_CustomizationGrillIngredientsDisplayed() {
+        LoggerHelper.setTestName("GATRT-17765 SES-28031 SES-24425 Validate customization/grill ingredients are fully displayed for items on DTOT");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac", "Sandwiches");
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("Light", true, true, true, true);
+        customization.validateCustomizationPanel("Only", false, true, true, true);
+        customization.validateCustomizationPanel("Add", true, true, true, true);
+        customization.validateCustomizationPanel("Sub", false, true, true, true);
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("Light", true, true, true, true);
+        customization.validateCustomizationPanel("Add", true, true, true, true);
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
+
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Payment"})
+    public void CTR_T104766_GATRT_17717_Validate_User_Navigate_Back_To_Recall_Screen_Once_Order_Is_Tendered_Through_Crew_Meal() {
+        LoggerHelper.setTestName("CTR-T104766 GATRT-17717 SES-30048 - POS DT - User should navigate back to order recall screen once order is tendered through CREW Meal discount");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.clickOnCrewMeal("DT");
+        screen.validateNoOrdersOnOrderRecallScreen();
+    }
 }

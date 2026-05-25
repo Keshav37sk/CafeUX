@@ -78,9 +78,30 @@ public class LoggerHelper {
 
 			// Get page dynamically and add null check
 			try {
-				McdPage page = PlaywrightManager.getInstance().getPage();
+				// Wait briefly for page to stabilize
+				Thread.sleep(300);
+				
+				PlaywrightManager pm = PlaywrightManager.getInstance();
+				McdPage page = pm.getPageForNode(pm.getActivePosNode());
+
+				if (page == null) {
+					page = pm.getPage();
+				}
+
 				if (page != null) {
-					String converted = Base64.getEncoder().encodeToString(page.screenshot());
+					byte[] screenshot = page.screenshot();
+					// Check if screenshot is suspiciously small (likely blank)
+					if (screenshot.length < 5000) {
+						log.warn("Screenshot seems too small (" + screenshot.length + " bytes), trying alternative page");
+						McdPage altPage = pm.getPage();
+						if (altPage != null && altPage != page) {
+							byte[] altScreenshot = altPage.screenshot();
+							if (altScreenshot.length > screenshot.length) {
+								screenshot = altScreenshot;
+							}
+						}
+					}
+					String converted = Base64.getEncoder().encodeToString(screenshot);
 					test.addScreenCaptureFromBase64String(converted, msg);
 				} else {
 					log.warn("Cannot take screenshot - page is null (Playwright session may not be initialized)");
@@ -112,9 +133,30 @@ public class LoggerHelper {
         if (test != null) {
             test.log(Status.FAIL, msg);
             try {
-                McdPage page = PlaywrightManager.getInstance().getPage();
+                // Wait briefly for page to stabilize
+                Thread.sleep(300);
+                
+                PlaywrightManager pm = PlaywrightManager.getInstance();
+                McdPage page = pm.getPageForNode(pm.getActivePosNode());
+                
+                if (page == null) {
+                    page = pm.getPage();
+                }
+                
                 if (page != null) {
-                    String converted = Base64.getEncoder().encodeToString(page.screenshot());
+                    byte[] screenshot = page.screenshot();
+                    // Check if screenshot is suspiciously small (likely blank)
+                    if (screenshot.length < 5000) {
+                        log.warn("Screenshot seems too small (" + screenshot.length + " bytes), trying alternative page");
+                        McdPage altPage = pm.getPage();
+                        if (altPage != null && altPage != page) {
+                            byte[] altScreenshot = altPage.screenshot();
+                            if (altScreenshot.length > screenshot.length) {
+                                screenshot = altScreenshot;
+                            }
+                        }
+                    }
+                    String converted = Base64.getEncoder().encodeToString(screenshot);
                     test.addScreenCaptureFromBase64String(converted, msg);
                 } else {
                     log.warn("Cannot take screenshot - page is null (Playwright session may not be initialized)");

@@ -195,7 +195,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = {"smoke"})
+	@Test(groups = {"smoke"}, priority = 1)
 	public void CTR_T100490_GATRT_15368_RemoveItem_Atleast1Item_Message_Validation_DT() {
 		LoggerHelper.setTestName("CTR-T100490 GATRT-15368 Remove Item and Atleast 1 Item Message Validation");
 		navigate.launchURL("OT");
@@ -211,7 +211,7 @@ public class DTSM_Refactor extends BaseTest {
 
 	}
 
-	@Test(groups = {"smoke"})
+	@Test(groups = {"smoke"}, priority= -1)
 	public void CTR_T100489_GATRT_15367_DT_Tendering_Options_Validation_HALO_HILO() {
 		LoggerHelper.setTestName("CTR-T100489 GATRT-15367 DT-Tendering Options Validation HALO/HILO");
 		navigate.launchURL("OT");
@@ -278,7 +278,7 @@ public class DTSM_Refactor extends BaseTest {
       navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
 		payment.selectContinueToPaymentDT();
-		payment.addAmountOrPercentDiscount("Percent_10");
+		payment.addAmountOrPercentDiscount("percent-10");
 		payment.cashierButton();
 		payment.payWithExactCash();
       navigate.launchURL("OT");
@@ -291,7 +291,7 @@ public class DTSM_Refactor extends BaseTest {
 		navigate.launchURL("CS");
 		//page.navigateToOrderRecall();
 		payment.selectContinueToPaymentDT();
-		payment.addAmountOrPercentDiscount("Percent_Custom", "50");
+		payment.addAmountOrPercentDiscount("percent-custom", "50");
 		payment.cashierButton();
 		payment.payWithExactCash();
 //		// page.navigateToOrderTakingDT();
@@ -308,7 +308,7 @@ public class DTSM_Refactor extends BaseTest {
 		navigate.launchURL("CS");;
 		//page.navigateToOrderRecall();
 		payment.selectContinueToPaymentDT();
-		payment.addAmountOrPercentDiscount("Percent_10");
+		payment.addAmountOrPercentDiscount("percent-10");
 		payment.cashierButton();
 		payment.payWithExactCash();
       navigate.launchURL("OT");
@@ -321,7 +321,7 @@ public class DTSM_Refactor extends BaseTest {
 		navigate.launchURL("CS");;
 		//page.navigateToOrderRecall();
 		payment.selectContinueToPaymentDT();
-		payment.addAmountOrPercentDiscount("Percent_Custom", "50");
+		payment.addAmountOrPercentDiscount("percent-custom", "50");
 		payment.cashierButton();
 		payment.payWithExactCash();
 		// page.navigateToOrderTakingDT();
@@ -374,7 +374,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-    @Test(groups = {"smoke"})
+    @Test(groups = {"smoke"}, priority =-1)
     public void CTR_T85115_DT_Validate_Hilo_Halo_With_InvalidValid_managerAuthentication() {
         LoggerHelper.setTestName("CTR-T85115 DT Validate Hilo/Halo With Invalid & Valid Manager Authentication");
       navigate.launchURL("OT");

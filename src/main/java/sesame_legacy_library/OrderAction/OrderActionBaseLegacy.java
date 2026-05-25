@@ -22,7 +22,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
 
     public OrderActionBaseLegacy(Properties prop, String market) {
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 
@@ -106,6 +106,39 @@ public class OrderActionBaseLegacy implements IOrderAction {
     public void selectProductWithoutSubProductORChoices(String productName) {
         String buttonId = "(//h2[text()='" + productName + "'])[1]";
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(buttonId)), "Selected: " + productName, 3000);
+    }
+
+    public void selectProduct(String menu, String quantity, String product, String choiceQty, String choice) {
+        commonUtils.waitForMilliseconds(500);
+        if (menu != null && !menu.trim().isEmpty()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu))), "Select Menu");
+            LoggerHelper.info("Menu selected");
+        }
+
+        if (quantity != null && !quantity.trim().isEmpty()) {
+            for (char digit : quantity.toCharArray()) {
+                commonUtils.waitForMilliseconds(1000);
+                String d = String.valueOf(digit);
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.quantity", d))), "Quantity button: " + d);
+                LoggerHelper.info("Clicked quantity digit: " + d);
+            }
+        }
+        commonUtils.waitForMilliseconds(500);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.product", product))), "Select item");
+        LoggerHelper.info("Product selected successfully");
+
+        if (choiceQty != null && !choiceQty.trim().isEmpty()) {
+            for (char digit : choiceQty.toCharArray()) {
+                String d = String.valueOf(digit);
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.quantity", d))), "Choice Qty button: " + d);
+                LoggerHelper.info("Clicked choiceQty digit: " + d);
+            }
+        }
+
+        if (choice != null && !choice.trim().isEmpty()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.choice", choice))), "Select Choice");
+            LoggerHelper.info("Choice selected successfully");
+        }
     }
 
 

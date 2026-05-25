@@ -88,12 +88,23 @@ public class NavigationActionBase implements INavigationAction {
         }
 
     }
-
     public void closeCashDrawer() {
+        closeCashDrawer("");
+        LoggerHelper.info("Node value is empty or null, skipping cash drawer close operation.");
+    }
 
-        nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
-        nodeName = nodeName.toLowerCase();
-        LoggerHelper.info("Node Name" + nodeName);
+    /**
+     * @Parameter closeCashDrawer for FC,OT and CS Nodes
+     **/
+    public void closeCashDrawer(String node) {
+        if(node.trim().isEmpty()){
+            nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
+            nodeName = nodeName.toLowerCase();
+            LoggerHelper.info("Node value is null or empty we are taking node name from screen  : " + nodeName);
+        }else{
+            nodeName = node;
+            LoggerHelper.info("Node value is not empty or null  : " + nodeName);
+        }
         PosConstants constantsFC = new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
         Response CashDrawerState = null;
 
@@ -443,6 +454,8 @@ public class NavigationActionBase implements INavigationAction {
             default:
                 throw new IllegalArgumentException("Invalid functionality: " + functionality);
         }
+
+        closeCashDrawer();
     }
 
     /**
@@ -493,5 +506,70 @@ public class NavigationActionBase implements INavigationAction {
         // reportAssert(true,"HALO was validated", page.screenshot());
     }
 
+    public void validateRemoveItemWithManagerAuth() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Clicked on remove item button");
+        String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlert"))), "Reduction limit reached alert message");
+        String expectedMessage = "This sale has reached 3 reductions, the limit is 3. Enter Manager Number to authorize this operation";
+        if (message != null) {
+            CommonUtils.strAssertEquals(message, expectedMessage, "Validated reduction limit reached alert message");
+        }
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlertPopup"))),
+                "Item is voided after entering ManagerAuth ", true, 0);
+        callManagerAuthentication("authenticationHALOHILO");
+    }
+
+    public void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))), "Clicked takeout reset button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))),
+                "Validate Eat-In displayed and take out deselected", true, 0);
+    }
+
+    // Click on Previous order
+    public void clickOnPreviousOrder() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+                "Previous Order Section is visible", true, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on previous order section");
+    }
+
+    public void LoyaltyCode() {
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.enterLoyaltyCode", "Enter mobile or Loyalty code button"))),
+                "Clicked on Enter mobile or Loyalty code button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyCodePopup"))),
+                "Loyalty code text box displayed", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))),
+                "Closed Loyalty code window", 0);
+    }
+
+    /* Validates the functionality of the MyM Mobile Order Recall and Code Entry screen when accessed from the sales panel.
+     * It selects a lane number, confirms the selection, verifies that the MyM Mobile Order Recall and Code Entry screen is displayed, and then closes the screen to return to the sales panel.
+     */
+    public void validateMyMButtonMobileOrderFunctionality(String laneNumber) {
+        validateLaneSelectionPopUp();
+        // Click on lane selection dropdown
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.laneNumberOption", laneNumber))),
+                "Clicked on laneNumber : " + laneNumber);
+        // Confirm lane selection
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
+                "Clicked on Confirm button for lane selection", 0);
+        // Verify that the MyM Mobile Order Recall and Code Entry screen is displayed
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderScreen"))), "MyM Mobile Order Recall and Code Entry screen is displayed on Sales panel", true, 0);
+        // Close the MyM Mobile Order Recall and Code Entry screen
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Clicked on Close button on MyM Mobile Order Recall and Code Entry screen to navigate back to sales panel");
+        // Verify that we are back on the sales panel
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.DTSalesPanelHeaderDTText"))), "Sales panel is displayed after closing MyM Mobile Order Recall and Code Entry screen", true, 0);
+    }
+
+    public void clickOnMyMButtonAndRefreshButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Validate myM button displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Clicked on myM button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Validate Refresh Button on McDonald's Rewards model", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Clicked Refresh Button on McDonald's Rewards model");
+    }
+
+    public void validateLaneNotSelected() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "'Select Lane' text is visible. So No Lane is selected", true, 0);
+    }
 }
 

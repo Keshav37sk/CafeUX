@@ -11,6 +11,8 @@ public interface INavigationAction {
 
     void closeCashDrawer();
 
+    default void closeCashDrawer(String node){}
+
     default void selectLane(String laneInfo) {
         // No-op by default; override in implementations that support lane selection
     }
@@ -86,5 +88,20 @@ public interface INavigationAction {
     default void skimPopup() {}
 
      default void validateLaneVisibilityOnOrderTakingScreen() {}
+
+    default void validateRemoveItemWithManagerAuth(){}
+
+    default void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {}
+
+    default void clickOnPreviousOrder() {}
+
+    default void LoyaltyCode() {}
+
+    default void validateMyMButtonMobileOrderFunctionality(String laneNumber) {}
+
+    default void clickOnMyMButtonAndRefreshButton() {}
+
+    default void validateLaneNotSelected() {}
+
 }
 

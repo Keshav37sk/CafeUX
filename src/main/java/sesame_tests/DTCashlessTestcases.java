@@ -89,5 +89,68 @@ public class DTCashlessTestcases extends BaseTest {
         payment.validateCardPaymentCompletion("CS", false);
     }
 
+    @Test(groups = {"Cashless"})
+    public void CTR_T86757_GATRT_17689_Validate_Partial_Gift_Card_Payment_And_UI_Updates() {
+        LoggerHelper.setTestName("CTR-T86757 - GATRT-17689 : [SES-24053][AC#2,AC#3][DT Order_GiftCard Partial Payment]-Validate Partial Gift Card Payment and UI Updates");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Giftcard $10", "Other");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.validateCardPaymentPopupApproved("Approved", "CS",true);
+
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.clickCreditDebitGiftCardButton();
+        screen.validateCreditDebitGiftCardModel();
+        payment.giftCardPartialPaymentApprove("CS", "3.00");
+        /*
+         ** TODO: need to add validation once get approval from CTR team on below steps
+         *  Verify the Sesame UI
+         *         * Sales Panel should show a Gift Card line item in the order with the value already paid (discounted)
+         *         * Message (smart reminder ) Gift card applied remaining total :$nn should be displayed on bottom of the screen.
+         *         * And the Total amount should be updated in the screen
+         */
+        screen.validatePanelPostGiftCardPartialPayment("3.00");
+        payment.payWithExactCash();
+    }
+    @Test(groups = {"Cashless"})
+    public void CTR_T86944_GATRT_17705_CashlessPaymentScenario2() {
+        LoggerHelper.setTestName("CTR-T86944 GATRT-17705 - M2.5 Cashless payment - Scenario 2");
+        navigate.launchURL("OT");
+        order.selectBigMac();
+        navigate.validateLaneSelectionPopUp();
+        navigate.selectLaneFromPopUpWindow("Lane1");
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "6");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.applyGiftCertificate("$1");
+        payment.applyGiftCertificate("$5");
+        payment.clickOnCrewMeal("DT");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Cheeseburger");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.applyGiftCertificate("$5");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.applyGiftCertificate("$1");
+        screen.clickOrderHeaderMenuButton();
+        screen.clickEditOrderButton();
+        payment.validateGiftCertificateNotPresentOnSalesPanel("PD $1 Gift Certif.");
+        payment.continueToPaymentAndConfirm(false);
+    }
 
 }

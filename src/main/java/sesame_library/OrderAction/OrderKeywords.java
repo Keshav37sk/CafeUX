@@ -186,7 +186,7 @@ public class OrderKeywords {
 		order.missingItemAlertForHappyMeal();
 		customization.validateCustomizationScreenForHappyMealToy();
 		customization.validateCustomizationScreenForHappyMealDrink();
-		order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
+		order.selectHappyMealDrink(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
 		LoggerHelper.pass("Test case BBI-T9323 - Validate Happy Meal Order: PASSED");
 	}
 
@@ -197,7 +197,7 @@ public class OrderKeywords {
 	 */
 	public void selectSandwichCheeseburger() {
 		LoggerHelper.info("Starting test case: Select Sandwich cheeseBurger");
-		order.selectProduct(prop.getProperty("data.cheeseBurger"));
+		order.selectProduct(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.sandwichesMenu"));
 		LoggerHelper.pass("Select Sandwich cheeseBurger passed successfully");
 	}
 
