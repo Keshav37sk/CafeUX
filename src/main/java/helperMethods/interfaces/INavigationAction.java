@@ -103,5 +103,6 @@ public interface INavigationAction {
 
     default void validateLaneNotSelected() {}
 
+    default void cleanUp(String cleanupMode){}
 }
 

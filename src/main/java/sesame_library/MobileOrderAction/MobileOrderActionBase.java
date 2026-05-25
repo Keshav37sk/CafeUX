@@ -7,21 +7,23 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IMobileOrderAction;
+import helperMethods.interfaces.INavigationAction;
+import helperMethods.interfaces.IScreenAction;
 import org.testng.log4testng.Logger;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.POSActionsBase;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 
 import java.util.Properties;
 
-public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOrderAction {
+public class MobileOrderActionBase implements IMobileOrderAction {
     private static final Logger LOGGER = Logger.getLogger(MobileOrderActionBase.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected POSActionsBase posActions;
-    helperMethods.interfaces.INavigationAction navigate;
+    INavigationAction navigate;
+    IScreenAction screen;
     String shortCode;
 
     /**
@@ -35,8 +37,8 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = new POSActionsBase(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
+        this.screen = ScreenActionFactory.getInstance(prop, market);
     }
 
     public void verifyLoyaltyCodeScenarios() {
@@ -233,7 +235,7 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
 
 
     public void finalizeMobileOrderPaymentDT() {
-        posActions.extractRecallOrderInfo();
+        screen.extractRecallOrderInfo();
         // Verify Order Number, Item, Tax, Total on Finalize Order Screen
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))),
                 "Confirm Finalize Order Button is present", true, 0);
