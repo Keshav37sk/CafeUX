@@ -557,23 +557,23 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
     public String currentOrderNumber() {
         // Always extract fresh sales panel data to get the current order number
         panelInfo = extractSalesPanelData();
-        
+
         int num = panelInfo.getOrderNum();
         LoggerHelper.info("Extracted order number from panel: " + num);
-        
+
         // Handle edge case where order number is 0 or invalid
         if (num <= 0) {
             LoggerHelper.warning("Invalid order number detected: " + num + ". Using default order number 01");
             num = 1; // Default to 1 if invalid
         }
-        
+
         String orderNum;
         if (num < 10) {
             orderNum = "Order #0" + num;
         } else {
             orderNum = "Order #" + num;
         }
-        
+
         LoggerHelper.info("Formatted order number: " + orderNum);
         return orderNum;
     }
@@ -586,17 +586,17 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         Locator items = page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
         int count = items.count();
         LoggerHelper.info("Total multi-order items: " + count);
-        
+
         if (count == 0) {
             LoggerHelper.warning("No multi-order items found on screen");
             return;
         }
-        
+
         // Extract order number from the first multi-order element visible on screen
         // This is more reliable than extracting from panelInfo on Order Recall screen
         String firstOrderText = ActionHelper.getText(new McdLocator(items.first()), "First multi-order element");
         LoggerHelper.info("First multi-order element text: " + firstOrderText);
-        
+
         // Extract the base order number using regex (e.g., "Order #01" from "Order #01/1" or "Order #01")
         String orderText = null;
         if (firstOrderText != null) {
@@ -606,15 +606,15 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
                 orderText = matcher.group();
             }
         }
-        
+
         // Fallback to currentOrderNumber() if extraction fails
         if (orderText == null || orderText.isEmpty()) {
             LoggerHelper.warning("Could not extract order number from multi-order elements, using currentOrderNumber() as fallback");
             orderText = currentOrderNumber();
         }
-        
+
         LoggerHelper.info("Validating multi-orders for: " + orderText);
-        
+
         for (int i = 0; i < count; i++) {
             String mutltiCount = String.valueOf(i);
             LoggerHelper.info("Validating mutltiCount: " + mutltiCount);
@@ -1268,7 +1268,7 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         }
     }
 
-   /** This method extracts product and price details from the sales panel and returns them as a list of strings in the format "ProductName,Price". It uses the existing extractSalesPanelData() method to get the raw data, then processes it to create a list of formatted strings for easier validation in other methods.
+    /** This method extracts product and price details from the sales panel and returns them as a list of strings in the format "ProductName,Price". It uses the existing extractSalesPanelData() method to get the raw data, then processes it to create a list of formatted strings for easier validation in other methods.
      *
      * @return A list of strings where each string contains the product name and price in the format "ProductName,Price".
      */
@@ -1597,13 +1597,12 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         for (String option : deliveryOptions) {
             boolean isVisible = page.getByLocator(commonUtils.replaceParamValues("sesameUX.deliveryOption", option)).isVisible();
             if (!isVisible) {
-                    LoggerHelper.info("✓ " + option + " is NOT displayed on tender screen as expected");
+                LoggerHelper.info("✓ " + option + " is NOT displayed on tender screen as expected");
             } else {
                 LoggerHelper.error("✗ " + option + " is displayed on tender screen, but should NOT be");
             }
         }
     }
-}
 
     public void validateRemoveItemWithManagerAuth() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Clicked on remove item button");
@@ -1779,5 +1778,4 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         String expectedGroupedText = expectedQuantity + " " + productName;
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", expectedGroupedText))), "Products are correctly grouped on sales panel as: " + expectedGroupedText, true, 3000);
     }
-
 }

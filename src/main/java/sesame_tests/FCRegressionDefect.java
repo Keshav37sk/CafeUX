@@ -149,7 +149,6 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
-}
 
     @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
     public void CTR_T111417_GATRT_177355_Validate_Submit_button_screen_is_not_displayed() {
