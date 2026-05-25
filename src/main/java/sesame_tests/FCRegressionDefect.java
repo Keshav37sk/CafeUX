@@ -149,4 +149,34 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void CTR_T111417_GATRT_177355_Validate_Submit_button_screen_is_not_displayed() {
+        LoggerHelper.setTestName("CTR-111417 GATRT-17735 [SES-33788] - Validate Submit button screen is not displayed when user clicks on Edit Order button");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        order.selectProduct("Coke", "Drinks");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.clickOrderHeaderMenuButton();
+        screen.clickEditOrderButton();
+        screen.validateOrderTakingScreenWithProduct("Big Mac");
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void CTR_T106489_GATRT_17730_Validate_Delivery_options_should_not_display_on_tender_screen() {
+        LoggerHelper.setTestName("CTR-106489 GATRT-17730 Validate Delivery options should not be displayed on tender screen");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        order.selectProduct("Coke", "Drinks");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.validateDeliveryOptionsNotDisplayedOnTenderScreen();
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
 }

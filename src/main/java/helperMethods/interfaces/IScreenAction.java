@@ -176,6 +176,8 @@ public interface IScreenAction {
         return null;
     }
 
+    default void validateDeliveryOptionsNotDisplayedOnTenderScreen() {}
+
     default void validateShowPriceForProduct(String productName, boolean shouldShowPrice) {}
 
     default void selectModifyOrderDTOnOrderTakingScreen() {}
