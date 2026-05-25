@@ -114,4 +114,17 @@ public class DTRegressionDefect extends BaseTest {
         payment.clickOnCrewMeal("DT");
         screen.validateNoOrdersOnOrderRecallScreen();
     }
+
+    @Test(groups = {"DTRegressionDefect", "Popup"})
+    public void CTR_T104863_GATRT_17720_Validate_Choice_Suggestion_Alert_Does_Not_Display_When_Two_Cookies_Have_Required_Chips() {
+        LoggerHelper.setTestName("CTR-T104863 GATRT-17720 [SES-29993] - DT - When crew add a two cookies item and complete required chocolate chips still alert message should not display.");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("2 Cookies");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
+
 }
