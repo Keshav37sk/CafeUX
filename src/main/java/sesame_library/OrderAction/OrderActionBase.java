@@ -1126,10 +1126,10 @@ public class OrderActionBase implements IOrderAction {
     // This method is to just select meal and without selecting the choice
     public void selectMealWithoutChoice(String productName) {
         String locatorProductName = productName.replace(" ", "_").replace("'", "_").replace("/", "_");
-        LoggerHelper.info("Modified product name for locator: " + productName);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))),
+        LoggerHelper.info("Modified product name for locator: " + locatorProductName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", productName))),
                 "Confirm button for product '" + productName + "' is present", true, 0);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))),
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", productName))),
                 "Selected menu item: " + productName, 2000);
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
@@ -1162,10 +1162,21 @@ public class OrderActionBase implements IOrderAction {
     }
 
    public void selectHappyMealDrink(String drinkName, String drinkType) {
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUx.drinkSelectionMsg"))).isVisible()) {
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionMsg"))),
+                    "Clicked on choose your Drink", 0);
+        }
+       if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionButton"))).isVisible()) {
+           ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionButton"))),
+                   "Clicked on choose your Drink button", 0);
+       }
+
+       ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
+               "Clicked on happy meal drinkType : " + drinkType);
+       ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
+               "Clicked on happy meal drinkType : " + drinkType);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))),
                 "Clicked on happy meal drink : " + drinkName);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
-                "Clicked on happy meal drinkType : " + drinkType);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
                 "Confirm Submit Order button is present", true, 0);
     }

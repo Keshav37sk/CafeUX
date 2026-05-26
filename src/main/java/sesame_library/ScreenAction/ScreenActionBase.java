@@ -1314,7 +1314,8 @@ public class ScreenActionBase implements IScreenAction {
         LoggerHelper.info("Validating Show Price for product: " + productName + " with expected price: " + expectedPrice);
         // Locate the product on the sales panel by constructing the locator dynamically
         // based on product name
-        String priceLocator = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']//p";
+        //String priceLocator = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']//p";
+        String priceLocator = "//div[@id='menu-options']//div[@aria-label='"+ productName.replace("Medium","").trim()+"']//p";
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(priceLocator)),
                 "Confirm price for " + productName + " is visible on Sales Panel", true, 0);
         // Extract the actual price text from the located element
