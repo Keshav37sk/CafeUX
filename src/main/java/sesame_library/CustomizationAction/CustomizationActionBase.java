@@ -851,8 +851,8 @@ public class CustomizationActionBase implements ICustomizationAction {
 
         if (steps == 0) return; // Already at expected quantity
         for (int i = 0; i < steps; i++) {
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
-                    "Clicked on " + stepperType + " quantity stepper button for product: " + product, 0);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
+                    "Clicked on " + stepperType + " quantity stepper button for product: " + product);
         }
     }
 
@@ -868,7 +868,7 @@ public class CustomizationActionBase implements ICustomizationAction {
         }
         //To verify the updated quantity is reflecting on Sales panel
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.currentProductOnSalesPanel", expectedQuantity, product))),
-                "Updated quantity " + expectedQuantity + " for Product " + product + " on Sales panel", true, 0);
+                "Updated quantity " + expectedQuantity + " for Product " + product + " on Sales panel", true, 2000);
     }
 
     public void clickResetButton() {

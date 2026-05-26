@@ -236,6 +236,7 @@ public class ScreenActionBase implements IScreenAction {
             LoggerHelper.info("✓ Previous order info retrieved successfully:");
             LoggerHelper.info(previousOrderInfo);
             if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
+                commonUtils.waitForMilliseconds(5000);
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))),
                         "Clicked on Multi-Order button on SalesPannel");
                 ActionHelper.waitForSpecifiedVisibility(

@@ -151,7 +151,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectToyButton();
         order.selectCoke();
         order.removeDrink();
-        order.selectHappyMealDrink("DASANI Bottled Water", "bottled");
+        order.selectHappyMealDrink("DASANI Bottled Water", "Bottled");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -893,7 +893,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectHamburgerHappyMeal();
         order.missingItemAlertForHappyMeal();
         order.selectToyButton();
-        order.selectHappyMealDrink("DASANI Bottled Water","bottled");
+        order.selectHappyMealDrink("DASANI Bottled Water","Bottled");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         //navigate.navigateToOrderRecall();
@@ -1087,7 +1087,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectHamburgerHappyMeal();
         screen.validateSmartRemainderAlertFloatingScreen();
         order.selectToyButton();
-        order.selectHappyMealDrink("DASANI Bottled Water","bottled");
+        order.selectHappyMealDrink("DASANI Bottled Water","Bottled");
         payment.confirmAndSubmitOrder(false);
         screen.submitOrderPopupMsg();
         navigate.launchURL("CS");
@@ -1097,7 +1097,7 @@ public class DTFunctional_Refactor extends BaseTest {
         // navigate.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = {"Screen"})
+    @Test(timeOut = 300000, groups = {"Screen"},priority = 1)
     public void CTR_T86349_GATRT_15590_Validate_MainMenu_Buttons_When_Order_Is_Active() {
         LoggerHelper.setTestName("CTR-T86349 GATRT-15590 [SES-23016]- Next - POS DT - Validate Main Menu buttons when order is active");
         navigate.launchURL("OT");
@@ -1245,7 +1245,7 @@ public class DTFunctional_Refactor extends BaseTest {
         // navigate.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = {"Screen"})
+    @Test(timeOut = 300000, groups = {"Screen"},priority = 1)
     public void CTR_T86186_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_Preselected_Quantity_Input() {
         LoggerHelper.setTestName(
                 "CTR-T86186_GATRT-15578_[SES-23510]_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_Preselected Quantity Input");
@@ -1502,7 +1502,7 @@ public class DTFunctional_Refactor extends BaseTest {
         // navigate.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = {"Screen"})
+    @Test(timeOut = 300000, groups = {"Screen"},priority = 2)
     public void CTR_T86193_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_main_menu_button() {
         LoggerHelper.setTestName("CTR_T86193_GATRT-15580_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_main_menu_button");
         navigate.launchURL("OT");
@@ -1736,7 +1736,7 @@ public class DTFunctional_Refactor extends BaseTest {
 		order.selectHamburgerHappyMeal();
 		customization.validateSelectionsRequired();
 		order.selectToyButton();
-        order.selectHappyMealDrink("DASANI Bottled Water","bottled");
+        order.selectHappyMealDrink("DASANI Bottled Water","Bottled");
 		payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
 		//navigate.navigateToOrderRecall();
@@ -2972,7 +2972,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectHappyMeal();
         order.selectHamburgerHappyMeal();
         order.selectToyButton();
-        order.selectHappyMealDrink("Coke", "fountain");
+        order.selectHappyMealDrink("Coke", "Fountain");
         order.validateOrderLineItems(List.of("Extra Small Coke"));
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
@@ -3068,7 +3068,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectHappyMeal();
         order.selectHamburgerHappyMeal();
         order.selectToyButton();
-        order.selectHappyMealDrink("Coke", "fountain");
+        order.selectHappyMealDrink("Coke", "Fountain");
         order.validateOrderLineItems(List.of("Extra Small Coke"));
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
