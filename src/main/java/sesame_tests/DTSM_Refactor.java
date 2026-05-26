@@ -165,7 +165,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = {"smoke"})
+	@Test(groups = {"smoke"}, priority = 999)
 	public void CTR_T100487_GATRT_15366_DT_Tendering_Options_Validation_Cash() {
 		LoggerHelper.setTestName("CTR-T100487 GATRT-15366 DT-Tendering Options Validation: Cash");
 		navigate.launchURL("OT");
@@ -407,7 +407,7 @@ public class DTSM_Refactor extends BaseTest {
         cleanTest();
     }
 
-	@Test(groups = {"smoke"}, priority = 999)
+	@Test(groups = {"smoke"}, priority = 998)
 	public void GATRT_16029_DT_Mobile_Orders_LinkedPayment() {
 		LoggerHelper.setTestName("GATRT-16029 [SES-26823][AC2,AC#3 ][DT Linked Payment] Validate end to end order flow for Linked payment");
 		mobileOrder.injectMobileOrder("storeOrder","LinkedPaymentProdInfo.xml");

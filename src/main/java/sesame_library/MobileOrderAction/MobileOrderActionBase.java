@@ -227,6 +227,7 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
                 "Confirm Submit Order Button is visible", true, 0);
 //        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitMobileOrderButton"))), "Clicked on Submit Order Button");
+        commonUtils.waitForMilliseconds(2000);
         navigate.closeCashDrawer();
 
     }
