@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Legacy_TestCases" verbose="1">
+    <parameter name="market" value="us_legacy"/>
+    <test name="CTR_T80774_Heracross">
+        <groups>
+            <run>
+                <include name="HeraCross"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="SesameCTR.SesameLegacyCTR.FCCTR"/>
+        </classes>
+    </test>
+</suite>
+

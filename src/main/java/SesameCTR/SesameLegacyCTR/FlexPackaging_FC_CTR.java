@@ -62,7 +62,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         nodeORB = prop.getProperty("data.nodeORB");
     }
 
-    @Test(groups = {"legacy-sample"})
+    @Test(groups = {"Flex"})
     public void Flex_Sample_Test() {
         LoggerHelper.setTestName("Legacy FC - Validate Home Screen");
         launch.launchPos(nodeFC);

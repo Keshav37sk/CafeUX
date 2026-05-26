@@ -4,7 +4,7 @@
     <test name="Flex Packaging Legacy Tests">
         <groups>
             <run>
-                <include name="legacy-sample"/>
+                <include name="Flex"/>
             </run>
         </groups>
         <classes>
