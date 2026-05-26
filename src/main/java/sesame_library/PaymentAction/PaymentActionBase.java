@@ -324,11 +324,16 @@ public class PaymentActionBase implements IPaymentAction {
         validateRMHCRoundUpOption();
     }
 
-    public void clickAndValidateSubmitOrder(){
-        panelInfo = screen.extractSalesPanelData();
-        clickOnConfirmOrder();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm back to order taking menu", true, 0);
-    }
+     public void clickAndValidateSubmitOrder(){
+         panelInfo = screen.extractSalesPanelData();
+         // Store panelInfo in TestSessionData for later access by KVS and other components
+         TestSessionData.getInstance().setSalesPanelInfo(panelInfo);
+         TestSessionData.getInstance().setCurrentOrderNumber(String.valueOf(panelInfo.getOrderNum()));
+         LoggerHelper.info("[REPORT_CONFIRMATION][PAYMENT][STORE->TestSessionData] OrderNumber=" + panelInfo.getOrderNum());
+         LoggerHelper.info("[PaymentActionBase] TestSessionData updated | order=" + panelInfo.getOrderNum());
+         clickOnConfirmOrder();
+         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm back to order taking menu", true, 0);
+     }
     /**
      * Selects the "Continue to Payment" option in the order confirmation step.
      * Handles the necessary interactions to proceed to the payment options.
