@@ -1,6 +1,8 @@
 package sesame_library.MobileOrderAction;
 
 
+import actions.McdLocator;
+import helperMethods.ActionHelper;
 import helperMethods.interfaces.IMobileOrderAction;
 import actions.McdPage;
 import helperMethods.CommonUtils;
@@ -53,7 +55,7 @@ public class MobileOrderKeywords {
     public void validateEnterButtonDisabledForShortLoyaltyCode() {
         LoggerHelper.info("Starting : BBI-T9391 - UX POS - Validate Enter button is disabled on entering less than 4 digits of Loyalty code");
         mobileOrderActionBase.clickEnterMobileLoyaltyCodeButton();
-        mobileOrderActionBase.enterNumberOnNumPad("123");
+        mobileOrderActionBase.enterNumberOnNumPad(prop.getProperty("data.invalidCode"));
         mobileOrderActionBase.validateLoyaltyMobileOrderModel(true, false);
         LoggerHelper.pass("Completed : BBI-T9391 - UX POS - Validate Enter button is disabled on entering less than 4 digits of Loyalty code passed successfully");
     }
@@ -68,6 +70,30 @@ public class MobileOrderKeywords {
         mobileOrderActionBase.clickMyMMenuButton();
         mobileOrderActionBase.validateLoyaltyMobileOrderModel(false, false);
         LoggerHelper.pass("Completed : BBI-T9385 - UX POS - Validate MyM button");
+    }
+
+    /**
+     * Finalize mobile order payment for Drive Thru.
+     */
+    public void finalizeMobileOrderPaymentDT() {
+        LoggerHelper.info("Starting : Finalize Mobile Order Payment DT");
+        mobileOrderActionBase.finalizeMobileOrderPaymentDT();
+        LoggerHelper.pass("Completed : Finalize Mobile Order Payment DT");
+    }
+
+    /**
+     * Validates the error message displayed when an invalid loyalty code is entered.
+     * This method verifies that:
+     * - An error message appears when an invalid loyalty code is submitted
+     * - The error message is continuously visible for the expected duration
+     * - The loyalty code window can be closed after the error is displayed
+     * The validation uses a continuous presence check to handle any timing issues
+     * with the error message popup appearance.
+     */
+    public void validateInvalidLoyaltyCodeErrorMessage() {
+        LoggerHelper.info("Starting : Validate Invalid Loyalty Code Error Message");
+        mobileOrderActionBase.validateInvalidLoyaltyCodeErrorMessage();
+        LoggerHelper.pass("Completed : Validate Invalid Loyalty Code Error Message - Error message displayed and dismissed successfully");
     }
 }
 

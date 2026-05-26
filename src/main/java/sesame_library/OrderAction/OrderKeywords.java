@@ -226,4 +226,25 @@ public class OrderKeywords {
 		order.clickMakeAMeal();
 		LoggerHelper.pass("Click Make A Meal: PASSED");
 	}
+
+    /**
+     * UX POS - Validate Multiple Products in Order
+     * This test validates the ability to add multiple different products to the same order
+     * and ensures that each product is correctly added to the sales panel. The test verifies
+     * that the ordering system can handle multiple product selections from the same menu category,
+     */
+    public void validateMultipleProductsInOrder(){
+        LoggerHelper.info("Starting: Validate Multiple Products in Order");
+        
+        LoggerHelper.info("Step 1: Select Hamburger from Sandwiches menu");
+        order.selectProduct(prop.getProperty("data.hamBurger"), prop.getProperty("data.sandwichesMenu"));
+        
+        LoggerHelper.info("Step 2: Select Cheeseburger with Lunch promotional deal (quantity: 4)");
+        order.selectProduct(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.sandwichesMenu"),"Lunch","4");
+        
+        LoggerHelper.info("Step 3: Select McChicken from Sandwiches menu");
+        order.selectProduct(prop.getProperty("data.mcChicken"), prop.getProperty("data.sandwichesMenu"));
+        
+        LoggerHelper.pass("Validate Multiple Products in Order: PASSED");
+    }
 }

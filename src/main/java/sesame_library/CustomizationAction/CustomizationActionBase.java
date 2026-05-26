@@ -996,5 +996,10 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
                 "Clicked on product on sales panel : " + productName);
     }
 
+    public void validateDecrementQuantityStepperForProduct(String productName){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductOnSalesPane", productName))),
+                "Clicked on - button on stepper to decrease quantity for " + productName);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))), "Clicked on Customize section on the sales panel");
+    }
 
 }

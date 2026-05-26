@@ -89,4 +89,6 @@ public interface ICustomizationAction {
     default void validateSelectSecondProductForCustomizationSalesPanel(String property){}
 
    default void validateMealItemsWithSizes(){}
+
+    default void validateDecrementQuantityStepperForProduct(String property){}
 }

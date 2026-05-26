@@ -1,10 +1,13 @@
 package SesameCTR.SesameUXCTR;
 
 import SesameCTR.BaseTestController;
+import actions.McdLocator;
+import helperMethods.ActionHelper;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
 
 
 public class FCCTR extends BaseTestController {
@@ -172,4 +175,22 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T107608_GATRT_17072_Validate_EnterButtonIsDisabledOnEnteringLessThanFourDigitsOfLoyaltyCode() {
+        LoggerHelper.setTestName("CTR-T107608-GATRT_17072 [SES-28859]-FC-Validate Enter button is disabled on entering less than 4 digits ofLoyalty code");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        MOBILEORDER.validateEnterButtonDisabledForShortLoyaltyCode();
+        MOBILEORDER.validateInvalidLoyaltyCodeErrorMessage();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107613_GATRT_17079_Validate_ValidateTheProductRemainsSelectedEvenAfterDecreasingQuantityAndCustomization() {
+        LoggerHelper.setTestName("CTR-T107613 GATRT_17079 [SES-30890]-FC_ Validate the Product remains selected even after decreasing quantity and customization");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.validateMultipleProductsInOrder();
+        ORDER.orderAnySingleSandwich();
+        CUSTOMIZATION.validateDecrementQuantityStepperForProduct(); //BBI-T9474
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
 }
