@@ -150,7 +150,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectToyButton();
         order.selectCoke();
         order.removeDrink();
-        order.selectHappyMealDrink("DASANI Bottled Water", "bottled");
+        order.selectHappyMealDrink("DASANI Bottled Water", "Bottled");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -891,7 +891,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectHamburgerHappyMeal();
         order.missingItemAlertForHappyMeal();
         order.selectToyButton();
-        order.selectHappyMealDrink("DASANI Bottled Water","bottled");
+        order.selectHappyMealDrink("DASANI Bottled Water","Bottled");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         //navigate.navigateToOrderRecall();
@@ -1084,7 +1084,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectHamburgerHappyMeal();
         screen.validateSmartRemainderAlertFloatingScreen();
         order.selectToyButton();
-        order.selectHappyMealDrink("DASANI Bottled Water","bottled");
+        order.selectHappyMealDrink("DASANI Bottled Water","Bottled");
         payment.confirmAndSubmitOrder(false);
         screen.submitOrderPopupMsg();
         navigate.launchURL("CS");
@@ -1733,7 +1733,7 @@ public class DTFunctional_Refactor extends BaseTest {
 		order.selectHamburgerHappyMeal();
 		customization.validateSelectionsRequired();
 		order.selectToyButton();
-        order.selectHappyMealDrink("DASANI Bottled Water","bottled");
+        order.selectHappyMealDrink("DASANI Bottled Water","Bottled");
 		payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
 		//navigate.navigateToOrderRecall();
@@ -2969,7 +2969,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectHappyMeal();
         order.selectHamburgerHappyMeal();
         order.selectToyButton();
-        order.selectHappyMealDrink("Coke", "fountain");
+        order.selectHappyMealDrink("Coke", "Fountain");
         order.validateOrderLineItems(List.of("Extra Small Coke"));
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
@@ -3065,7 +3065,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectHappyMeal();
         order.selectHamburgerHappyMeal();
         order.selectToyButton();
-        order.selectHappyMealDrink("Coke", "fountain");
+        order.selectHappyMealDrink("Coke", "Fountain");
         order.validateOrderLineItems(List.of("Extra Small Coke"));
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
