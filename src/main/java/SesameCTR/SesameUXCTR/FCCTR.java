@@ -1,13 +1,9 @@
 package SesameCTR.SesameUXCTR;
 
 import SesameCTR.BaseTestController;
-import actions.McdLocator;
-import helperMethods.ActionHelper;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
 
 
 public class FCCTR extends BaseTestController {
