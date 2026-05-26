@@ -36,6 +36,7 @@ public class NavigationActionBase implements INavigationAction {
     protected Properties prop;
     protected String nodeName = "";
     protected String baseURL = "";
+    private final String market;
     IOrderAction order;
 
     /**
@@ -46,9 +47,19 @@ public class NavigationActionBase implements INavigationAction {
     public NavigationActionBase(Properties prop, String market) {
         LOGGER.info("Initializing NavigationAction");
         this.prop = prop;
+        this.market = market;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.order= OrderActionFactory.getInstance(prop, market);
+    }
+
+    /**
+     * Lazily resolves OrderAction to avoid constructor recursion with OrderActionBase.
+     */
+    protected IOrderAction getOrderAction() {
+        if (order == null) {
+            order = OrderActionFactory.getInstance(prop, market);
+        }
+        return order;
     }
 
 
@@ -585,7 +596,7 @@ public class NavigationActionBase implements INavigationAction {
             }
 
             if(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")).isVisible()){
-                order.selectSubProductORChoices();
+                getOrderAction().selectSubProductORChoices();
             }
 
             if (page.getByText("Confirm Order").isVisible()) {
