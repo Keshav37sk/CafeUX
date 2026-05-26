@@ -46,7 +46,7 @@ public class FCCTR extends BaseTestController {
         nodeORB = prop.getProperty("data.nodeORB");
     }
 
-    @Test(groups = {"legacy"})
+    @Test(groups = {"HeraCross"})
     public void CTR_T80774_Heracross() {
         LoggerHelper.setTestName("CTR_T80774_Heracross");
         launch.launchPos(nodeFC);
