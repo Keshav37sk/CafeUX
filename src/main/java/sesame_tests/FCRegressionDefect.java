@@ -192,4 +192,47 @@ public class FCRegressionDefect extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
+    public void CTR_T87641_GATRT_17715_Validate_Remove_Promo_Functionality_For_Multiple_Items() {
+        LoggerHelper.setTestName("CTR-T87641 - GATRT-17715 : [SES-27968][AC#2]Validate remove promo item functionality when removing promo for multiple items");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        order.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.validatePromoItemModel(4);
+        order.selectAndValidatePromoItem("Hamburger");
+        order.selectAndValidatePromoItem("Cheeseburger");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Hamburger");
+        order.selectAndValidatePromoItem("Cheeseburger");
+        promotion.promotionNotApplied("1", "Hamburger");
+        promotion.promotionNotApplied("1", "Cheeseburger");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
+    public void CTR_T87632_GATRT_17711_Validate_Apply_Promo_For_Single_Quantity_Item_In_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T87632 - GATRT-17711 :[SES-28215][[AC#1,AC#2,AC#4]Validate Flow for Applying a Promo to a Single-Quantity Item in the Sales Panel of Sesame Next");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.validatePromoItemModel(2);
+        order.selectAndValidatePromoItem("Hamburger");
+        order.validateSelectedPromoItemOnSalesPanel("1");
+        screen.validatePromoPopupMessage();
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
 }
