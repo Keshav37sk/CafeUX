@@ -1491,7 +1491,7 @@ public class FCFunctional_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T87065-GATRT-15700 [SES-25964] Verify submitting an invalid loyalty code");
 		navigate.launchURL("FC");
 		mobileOrder.clickEnterMobileLoyaltyCodeButton();
-		mobileOrder.enterInvalidLoyaltyCode("1234");
+		mobileOrder.enterInvalidLoyaltyCode("1234", false);
 		mobileOrder.validateInvalidLoyaltyCodeErrorMessage();
 		order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
 		payment.selectTakeout();
