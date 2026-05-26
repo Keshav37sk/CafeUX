@@ -176,6 +176,8 @@ public interface IScreenAction {
         return null;
     }
 
+    default void validateDeliveryOptionsNotDisplayedOnTenderScreen() {}
+
     default void validateShowPriceForProduct(String productName, boolean shouldShowPrice) {}
 
     default void selectModifyOrderDTOnOrderTakingScreen() {}
@@ -255,4 +257,8 @@ public interface IScreenAction {
      default void validateBagDetailsItemCountNotDisplayed() {}
 
     default void validateProductGroupedOnSalesPanel(String property, String property1){}
+
+    default void validateMultiOrderDeselectionFromCustomizationPanel(){}
+
+    default void validateInsertOrderScreenOnRecallScreen(){}
 }

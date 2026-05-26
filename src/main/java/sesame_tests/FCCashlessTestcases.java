@@ -166,4 +166,5 @@ public class FCCashlessTestcases extends BaseTest {
         screen.validatePanelPostGiftCardPartialPayment("3.00");
         payment.payWithExactCash();
     }
+
 }

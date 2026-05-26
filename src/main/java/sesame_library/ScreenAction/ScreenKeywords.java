@@ -154,4 +154,41 @@ public class ScreenKeywords {
         LoggerHelper.pass("Test case BBI-T9346 - Validate products grouped on sales panel passed successfully");
     }
 
+    /**
+     * BBI-T9383: Validates Multi-Order button deselection on customization screen via Insert Order flow.
+     * This test case ensures that when the Multi-Order button at the bottom of the customization screen is clicked:
+     * 1. The Multi-Order button is deselected
+     * 2. Multi-Order badge is no longer displayed on sales panel
+     * 3. Insert Order badge remains displayed on sales panel
+     * 4. Total, Subtotal, and Tax sections are hidden
+     * 5. Lane selection options (Lane 1 and Lane 2) are hidden
+     */
+    public void validateMultiOrderDeselectionFromCustomizationPanel() {
+        LoggerHelper.info("Starting test case: BBI-T9383 - Validate Multi-Order button deselection from customization panel");
+        screen.validateMultiOrderDeselectionFromCustomizationPanel();
+        LoggerHelper.pass("Test case BBI-T9383 - Validate Multi-Order button deselection from customization panel passed successfully");
+    }
+
+
+    /**
+     * * - **[BBI-T9381](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9381/testScript)**
+     * Test Case Name: UX POS - Validate "Insert Order" button
+     *
+     * Validates the "Insert Order" functionality on the Recall screen.
+     * This test case ensures that when the "Insert Order" button displayed on the right top corner
+     * is clicked, the Insert Order popup is displayed with the following elements:
+     *
+     * Expected Popup Content:
+     * - Text: "Insert a new order by selecting an order type below."
+     * - Two option buttons:
+     *   1. Standard Order
+     *   2. Multi-Order
+     */
+    public void validateInsertOrderScreenOnRecallScreen(){
+        LoggerHelper.info("Starting test case: BBI-T9381 - Validate Insert Order button on Recall screen");
+        screen.validateInsertOrderScreenOnRecallScreen();
+        LoggerHelper.pass("Test case BBI-T9381 - Validate Insert Order button on Recall screen passed successfully");
+    }
+
+
 }

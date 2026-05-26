@@ -161,4 +161,15 @@ public class FCCTR extends BaseTestController {
         SCREEN.validateCustomerReceipt();
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T107615_GATRT_17081_Validate_MissingMultipleChoicesNavigation() {
+        LoggerHelper.setTestName("CTR-T107615 GATRT_17081 [SES-32107]-FC_ missing multiple choices navigation'");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.selectHamburgerHappyMeal(); //BBI-T9323
+        CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
+        ORDER.validateHappyMealOrder(); //BBI-T9323
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
 }
