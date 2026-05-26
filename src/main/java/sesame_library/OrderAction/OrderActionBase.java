@@ -358,10 +358,12 @@ public class OrderActionBase implements IOrderAction {
             ActionHelper.waitAndClickOptionsTimeout(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", "Drink"))),
                     "Clicked on Select Missing Drink label", 5000);
-        } else {
+        } else if((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
             ActionHelper.waitAndClickOptionsTimeout(
                     new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
-                    "Clicked on Select Missing Drink button", 5000);
+                    "Clicked on Select Missing Drink button", 2000);
+        } else {
+            LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
         }
         String drinkName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
                 "Selected Drink name");
@@ -1064,10 +1066,18 @@ public class OrderActionBase implements IOrderAction {
 
     // This method is click on Select Drink and select valid drink
     public void selectValidDrinkForMeal(String drink) {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
-                "Clicked on Select Drink", 3000);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
-                "Clicked on drink option: " + drink, 2000);
+        if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
+            ActionHelper.waitAndClickOptionsTimeout(
+                    new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                    "Clicked on Select Missing Drink button", 2000);
+        } else {
+            LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
+        }
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
+                "Valid drink option is visible: " + drink, true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
+                "Clicked on drink option: " + drink);
     }
 
     public void validateUpdatedSizeProductInOrderList() {
@@ -1115,10 +1125,10 @@ public class OrderActionBase implements IOrderAction {
     // This method is to just select meal and without selecting the choice
     public void selectMealWithoutChoice(String productName) {
         String locatorProductName = productName.replace(" ", "_").replace("'", "_").replace("/", "_");
-        LoggerHelper.info("Modified product name for locator: " + productName);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))),
-                "Confirm button for product '" + productName + "' is present", true, 0);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.product", locatorProductName))),
+        LoggerHelper.info("Modified product name for locator: " + locatorProductName);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.product", locatorProductName,productName))),
+                "Confirm button for product '" + productName + "' is present", true, 1000);
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.product", locatorProductName,productName))),
                 "Selected menu item: " + productName, 2000);
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", productName))),
