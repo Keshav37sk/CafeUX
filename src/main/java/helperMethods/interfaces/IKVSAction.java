@@ -8,62 +8,97 @@ import java.util.Map;
  */
 public interface IKVSAction {
 
-    default void validateKVSScreenDisplayed() {}
+    default void validateKVSScreenDisplayed() {
+    }
 
-    default void validateOrderOnKVS(String orderNumber) {}
+    default void validateOrderOnKVS(String orderNumber) {
+    }
 
-    default void validateOrderStatus(String orderNumber, String status) {}
+    default void validateOrderStatus(String orderNumber, String status) {
+    }
 
-    default void validateOrderItemOnKVS(String orderNumber, String itemName) {}
+    default void validateOrderItemOnKVS(String orderNumber, String itemName) {
+    }
 
-    default void validateItemQuantityOnKVS(String orderNumber, String itemName, String quantity) {}
+    default void validateItemQuantityOnKVS(String orderNumber, String itemName, String quantity) {
+    }
 
-    default void validateOrderTimer(String orderNumber) {}
+    default void validateOrderTimer(String orderNumber) {
+    }
 
-    default void clickOrderOnKVS(String orderNumber) {}
+    default void clickOrderOnKVS(String orderNumber) {
+    }
 
-    default void serveOrder(String monitor) {}
+    default void serveOrder(String monitor) {
+    }
 
-    default void markOrderAsComplete(String orderNumber) {}
+    default void markOrderAsComplete(String orderNumber) {
+    }
 
-    default void validateOrderCustomization(String orderNumber, String customization) {}
+    default void validateOrderCustomization(String orderNumber, String customization) {
+    }
 
-    default void validateOrderNotOnKVS(String orderNumber) {}
+    default void validateOrderNotOnKVS(String orderNumber) {
+    }
 
-    default void validateKVSStation(String stationName) {}
+    default void validateKVSStation(String stationName) {
+    }
 
-    default void validateOrderPriority(String orderNumber, String priority) {}
+    default void validateOrderPriority(String orderNumber, String priority) {
+    }
 
-    default void validateOrderType(String orderNumber, String orderType) {}
+    default void validateOrderType(String orderNumber, String orderType) {
+    }
 
-    default void doKvsValidation(String spotNumber, Map<String, Object> dataRecords) {}
+    default void doKvsValidation(String spotNumber, Map<String, Object> dataRecords) {
+    }
 
-    default void doKvsValidationWithOffer(String spotNumber, Map<String, Object> dataRecords) {}
+    default void doKvsValidationWithOffer(String spotNumber, Map<String, Object> dataRecords) {
+    }
 
-    default void kvsValidateGeneralInformation(String nodeName, String monitorName, String status) {}
+    default void kvsValidateGeneralInformation(String nodeName, String monitorName, String status) {
+    }
 
-    default void kvsValidation(String nodeName, String monitorName, String Status) {}
+    default void kvsValidation(String nodeName, String monitorName, String Status) {
+    }
 
-    default void validateKVSOrderCount(int expectedCount) {}
+    default void validateKVSOrderCount(int expectedCount) {
+    }
 
     int getCurrentOrderNumber();
 
-    default void validateBorderColorOfCell() {}
+    default void validateBorderColorOfCell() {
+    }
 
-    default void validateMainORB(String monitorName, String expectedState) {}
+    default void validateMainORB(String monitorName, String expectedState) {
+    }
 
-    default void validateSwapTextForMultipleRecalls(String nodeName, String monitorName, String headerLeftText) {}
+    default void validateSwapTextForMultipleRecalls(String nodeName, String monitorName, String headerLeftText) {
+    }
 
-    default void checkPendingOrderStatus() {}
+    default void checkPendingOrderStatus() {
+    }
 
-    default void validateElementVisible(String locatorNameInProp, String description) {}
+    default void validateElementVisible(String locatorNameInProp, String description) {
+    }
 
-    default void validateORB(String monitorName, String expectedStatus){}
+    default void validateORB(String monitorName, String expectedStatus) {
+    }
 
-    default void miniOrbValidation(String monitorName,String status){}
+    default void miniOrbValidation(String monitorName, String status) {
+    }
 
-    default void checkKVSScreenForMultiOrder(){}
+    default void checkKVSScreenForMultiOrder() {
+    }
 
-    default String validateRecallSecondOrderFirst(int numberOfOrdersToRecall) { return ""; }
+    default String validateRecallSecondOrderFirst(int numberOfOrdersToRecall) {
+        return "";
+    }
+
+    default void serveKVSNext() {
+    }
+
+    default void validateKVSNext(String expectedProducts, String expectedPackaging, String monitorName) {
+    }
+
 }
-

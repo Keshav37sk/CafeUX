@@ -113,22 +113,22 @@ public class PlaywrightManager {
 							.build()
 				);
 
-				// Always create the main page
-				page = new McdPage(browserManager.getBrowser());
-
-				// Only create additional pages for Legacy mode
+				// Create pages based on mode
 				if (isLegacyMode) {
+					// Legacy mode: create 4 browser pages (FC, KVS, ORB, FCX)
 					FCpage  = new McdPage(browserManager.getBrowser());
 					KVSpage = new McdPage(browserManager.getBrowser());
 					Orbpage = new McdPage(browserManager.getBrowser());
-                    FcxPage = new McdPage(browserManager.getBrowser());
+					FcxPage = new McdPage(browserManager.getBrowser());
+					page = FCpage; // Set main page to FC page for fallback compatibility
 					log.info("Created 4 browser pages for Legacy mode");
 				} else {
-					// For SesameUX, set them to null
+					// SesameUX mode: create only 1 browser page
+					page = new McdPage(browserManager.getBrowser());
 					FCpage = null;
 					KVSpage = null;
 					Orbpage = null;
-                    FcxPage = null;
+					FcxPage = null;
 					log.info("Created 1 browser page for SesameUX mode");
 				}
 
