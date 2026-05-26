@@ -11,12 +11,9 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import helperMethods.interfaces.IOrderAction;
 import sesame_library.OrderAction.OrderActionFactory;
-import sesame_library.POSActionsBase;
-import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 
 import java.util.ArrayList;
@@ -27,17 +24,17 @@ import java.util.Properties;
 /**
  * Base customization action class.
  * <p>
- * Extends {@link POSActionsBase} so existing customization methods remain available
+ * Extends {@link } so existing customization methods remain available
  * while allowing market-specific overrides in child classes.
  */
-public class CustomizationActionBase implements helperMethods.interfaces.ICustomizationAction {
+public class CustomizationActionBase implements ICustomizationAction {
 
     private static final Logger LOGGER = Logger.getLogger(CustomizationActionBase.class);
     protected McdPage page;
     protected Properties prop;
     private final CommonUtils commonUtils;
     private final IOrderAction orderAction;
-    private final POSActionsBase posActions;
+
     helperMethods.interfaces.INavigationAction navigate;
     IPromotionAction promotion;
 
@@ -54,7 +51,6 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.orderAction = OrderActionFactory.getInstance(prop, market);
-        this.posActions = new POSActionsBase(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
         this.promotion = PromotionActionFactory.getInstance(prop, market);
     }

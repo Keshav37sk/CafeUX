@@ -113,6 +113,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Big Mac Meal");
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         order.clickMakeAMeal();
+        order.selectCoke();
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -124,7 +125,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR_T85087,GATRT-15558 Validate McCafe and short cut quantity POS DT");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectCategory("McCafÃ©");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Latte");
         order.selectFlavor("French Vanilla Syrup");
         order.selectTempType("Cold");
@@ -265,7 +266,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T86865 GATRT-15636 [SES-24114] Validate customization section for McCafe item");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectCategory("McCafÃ©");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Macchiato");
         order.missingItemAlert();
         order.selectTempType("Cold");
@@ -380,7 +381,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR_T86891_GATRT-15641_SES-24503 Validates that an alert is displayed with a suggestive choice - smart reminder logic for missing McCafe item");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectCategory("McCafÃ©");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Latte");
         order.missingItemAlert();
         order.selectTempType("Cold");
@@ -577,6 +578,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         customization.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
+        order.selectCategory("McCaf");
         order.selectPremiumRoastCoffee();
         customization.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
         order.selectProduct("Apple Pie", "Sweets");
@@ -853,7 +855,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Vanilla Shake", "Sweets");
         order.productQuantity("7");
         customization.clickOnQuantityStepper();
-        order.selectCategory("McCafÃ©");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Mocha");
         order.selectTempType("Hot");
         order.selectFlavor("Plain");
@@ -905,7 +907,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T86450 GATRT-15604 [SES-24128][AC#1]-Validate that size options should be display for customized items on sales panel");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("Latte", "McCafÃ©");
+        order.selectProduct("Latte", "McCaf");
         customization.validateSizesOnCustomizationPanel();
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
@@ -997,6 +999,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR-T102624 GATRT-16190 [SesameNext] - Two different Snack wraps should get added when user selects 2 Mix & Match Snack Wrap Meal");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
+        order.selectCategory("Meals");
         order.selectMealWithoutChoice("2 Mix & Match Snack Wrap Meal");
         customization.validateCustomizationPanel("No", false, true, true, true);
         order.selectValidDrinkForMeal("Coke");
@@ -1019,7 +1022,7 @@ public class DTFunctional_Refactor extends BaseTest {
         customization.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
         customization.selectDrinkSizeAndValidateOnSalesPanel("Child", "Extra Small", "Coke");
         customization.selectDrinkSizeAndValidateOnSalesPanel("Senior", "Senior", "Coke");
-        order.selectCategory("McCafÃ©");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Latte");
         customization.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Latte");
         customization.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Latte");
@@ -1845,7 +1848,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.sauceHoneyMustardPacket();
         customization.validateMinusButtonDisabledWhenQuantityZero();
         order.selectProduct("Ketchup Packet", "Other", "Lunch", "2");
-        order.selectCategory("McCafÃ©");
+        order.selectCategory("McCaf");
         order.selectPremiumRoastCoffee();
         customization.selectCustomization("Item", "Add", "ADD", "Cream");
         customization.removeCustomizationAndValidateStepperRemoved("Cream");
@@ -2023,7 +2026,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Big Mac Meal", "Meals", "Lunch", "1");
         order.selectProduct("Minute Maid Orange Juice", "Drinks");
         order.selectProduct("DASANI Bottled Water", "Drinks");
-        order.selectProduct("Premium Roast Coffee", "McCafÃ©");
+        order.selectProduct("Premium Roast Coffee", "McCaf");
         order.selectProduct("Hot Fudge Sundae", "Sweets");
         order.validateNoReminderAlertDisplayed();
         payment.confirmAndSubmitOrder(false);
@@ -2769,7 +2772,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T87059 GATRT-15694 [SES-27756][AC#4] - Next - POS DT - Validate sales panel reflects correct quantity when switching between multiple items");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("Premium Roast Coffee", "McCafÃ©");
+        order.selectProduct("Premium Roast Coffee", "McCaf");
         customization.selectCustomizationWithQuantity("Add", "ADD", "4", "Cream");
         order.validateQuantityResetAfterProductSelection();
         order.selectProduct("Big Mac", "Sandwiches", "Lunch", "2");
@@ -2791,7 +2794,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T87051 GATRT-15690 [SES-27756][AC#1] - Next - POS DT - Validate selected quantity is reflected from Control bar");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("Premium Roast Coffee", "McCafÃ©");
+        order.selectProduct("Premium Roast Coffee", "McCaf");
         order.productQuantity("4");
         customization.selectCustomization("Item", "Add", "ADD 4", "Cream");
         order.validateQuantityResetAfterProductSelection();
@@ -2982,7 +2985,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T99987 - GATRT-16170 [SES-30438] - Next - POS DT - Validate smart reminder flavor selection message is being displayed for cappuccino");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectCategory("McCafÃ©");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Cappuccino");
         screen.validateMissingIcon();
         order.selectFlavor("Plain");
