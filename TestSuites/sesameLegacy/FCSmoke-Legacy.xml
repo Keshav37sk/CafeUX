@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Legacy Test Suite">
+	<parameter name="market" value="us_legacy" />
+	<listeners>
+		<listener class-name="testNG.RetryListener"></listener>
+	</listeners>
+	<test name="FC Smoke">
+		<groups>
+			<run>
+				<include name="Smoke" />
+			</run>
+		</groups>
+		<classes>
+			<class name="SesameCTR.SesameLegacyCTR.FCCTR" />
+		</classes>
+	</test>
+</suite>
