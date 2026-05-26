@@ -1,8 +1,6 @@
 package sesame_library.MobileOrderAction;
 
 
-import actions.McdLocator;
-import helperMethods.ActionHelper;
 import helperMethods.interfaces.IMobileOrderAction;
 import actions.McdPage;
 import helperMethods.CommonUtils;
