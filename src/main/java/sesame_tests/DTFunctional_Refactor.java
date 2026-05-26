@@ -1718,7 +1718,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         mobileOrder.clickEnterMobileLoyaltyCodeButton();
-        mobileOrder.enterInvalidLoyaltyCode("1234");
+        mobileOrder.enterInvalidLoyaltyCode("1234", true);
         mobileOrder.validateInvalidLoyaltyCodeErrorMessage();
         mobileOrder.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         mobileOrder.submitMobileOrderAndValidate();

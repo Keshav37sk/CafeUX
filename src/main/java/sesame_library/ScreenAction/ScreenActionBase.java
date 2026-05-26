@@ -1659,8 +1659,7 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
     }
 
-    public void verifyOrderIDAgainstPrevious() {
-        commonUtils.waitForMilliseconds(3000); // wait for order submitted message to appear
+    public void verifyPopupAndOrderIDPreviousOrder() {
         if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
             LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
                     + " is correctly displayed as the submitted order status on the screen after submitting the order");

@@ -92,7 +92,7 @@ public class MobileOrderActionBase implements IMobileOrderAction {
 
         // Invalid code scenario
         LoggerHelper.info("Validating invalid code scenario on Loyalty Mobile Order screen: Entering invalid short code " + testShortCode + " should display error message and keep the same mobile order displayed");
-        enterInvalidLoyaltyCode(testShortCode);
+        enterInvalidLoyaltyCode(testShortCode, true);
         ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode, "Invalid code scenario:Validate Recall Mobile Order Input Box value matches expected text : " + testShortCode);
         validateInvalidLoyaltyCodeErrorMessage();
     }
@@ -128,14 +128,16 @@ public class MobileOrderActionBase implements IMobileOrderAction {
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Click on Enter Mobile/Loyalty code button", 0);
     }
 
-    public void enterInvalidLoyaltyCode(String shortCode) {
+    public void enterInvalidLoyaltyCode(String shortCode, boolean hitEnterButton) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
                 "Confirm Mobile Code Input Field is present", true, 0);
         enterNumberOnNumPad(shortCode);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
                 "Enter button is visible on Loyalty code popup", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
-                "Click on Enter Mobile/Loyalty code button");
+        if(hitEnterButton) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
+                    "Click on Enter Mobile/Loyalty code button");
+        }
     }
 
     public void validateLoyaltyMobileOrderModel(boolean validateBackSpaceButtonEnabled, boolean validateEnterButtonEnabled) {
