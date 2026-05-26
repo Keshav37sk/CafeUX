@@ -1794,4 +1794,13 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderFromInsertOrder"))), "Validate multi order button is visible on insert order popup", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderFromInsertOrder"))), "click on Insert-Order button");
     }
+
+    public void validatePromoPopupMessage() {
+        if (page.getByLocator(prop.getProperty("sesameUX.PromoPopup")).isVisible()) {
+            LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.PromoPopup")).textContent().trim())
+                    + " Validate dynamic message is correctly displayed on the screen");
+        } else {
+            LoggerHelper.error("Promo popup not visible on the screen");
+        }
+    }
 }

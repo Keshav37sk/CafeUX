@@ -261,4 +261,6 @@ public interface IScreenAction {
     default void validateMultiOrderDeselectionFromCustomizationPanel(){}
 
     default void validateInsertOrderScreenOnRecallScreen(){}
+
+    default void validatePromoPopupMessage(){}
 }
