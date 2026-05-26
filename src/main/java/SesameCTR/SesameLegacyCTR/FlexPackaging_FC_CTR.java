@@ -66,10 +66,16 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
     public void Flex_Sample_Test() {
         LoggerHelper.setTestName("Legacy FC - Validate Home Screen");
         launch.launchPos(nodeFC);
+        launch.launchPos(nodeMFY1);
         order.selectProduct("", "1", "_BIG_MAC", "", "");
         screen.validateFlexPackagingSalesPanel("1", "BYO", "EATIN", "Big Mac", "6.60", "Box BYO");
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
+        kvs.validateKVSNextOrder("Big Mac", "BYO", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
+        kvs.serveKVSNextOrder();
     }
 }
