@@ -219,7 +219,7 @@ public class FCRegressionDefect extends BaseTest {
 
     @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
     public void CTR_T87632_GATRT_17711_Validate_Apply_Promo_For_Single_Quantity_Item_In_Sales_Panel() {
-        LoggerHelper.setTestName("CTR-T87632 - GATRT-17711 :[SES-28215][[AC#1,AC#2,AC#4]Validate Flow for Applying a Promo to a Single-Quantity Item in the Sales Panel of Sesame Next");
+        LoggerHelper.setTestName("CTR-T87632 - GATRT-17711 : [SES-28215][AC#1,AC#2,AC#4] Validate Flow for Applying a Promo to a Single-Quantity Item in the Sales Panel of Sesame Next");
         navigate.launchURL("FC");
         order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
