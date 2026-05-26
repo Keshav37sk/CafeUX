@@ -5856,7 +5856,6 @@ public class POSActionsBase {
     }
 
     public void verifyOrderIDAgainstPrevious() {
-        commonUtils.waitForMilliseconds(3000); // wait for order submitted message to appear
         if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
             LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
                     + " is correctly displayed as the submitted order status on the screen after submitting the order");

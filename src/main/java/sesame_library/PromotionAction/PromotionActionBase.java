@@ -53,6 +53,12 @@ public class PromotionActionBase implements helperMethods.interfaces.IPromotionA
     public void validatePromotionNotCombinedWithMeal(String mealType) {
         // mealType should be passed as "Crew Meal", "Manager Meal"  (case-insensitive)
         String mealButtonProperty = getMealButtonProperty(mealType);
+
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         //click on the specified meal button
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(mealButtonProperty))),
                 "Clicked on " + mealType + " Button");

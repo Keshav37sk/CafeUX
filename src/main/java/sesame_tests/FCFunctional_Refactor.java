@@ -327,7 +327,7 @@ public class FCFunctional_Refactor extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
-    @Test(timeOut = 300000, groups = {"Screen"})
+    @Test(timeOut = 300000, groups = {"Screen"}, priority = 1000)
     public void CTR_T85119_Verify_ButtonIncrementChoice() {
         LoggerHelper.setTestName("[SES-26979]_CTR-T87349_GATRT-15793_Validate UI Preferences: Button Increment Choice");
         navigate.launchURL("FC");
