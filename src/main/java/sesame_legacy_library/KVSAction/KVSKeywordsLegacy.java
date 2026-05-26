@@ -136,6 +136,24 @@ public class KVSKeywordsLegacy {
         String kvsNode = ((KVSActionBaseLegacy) kvsAction).launchKvsBasedOnSalesPanel();
         LoggerHelper.pass("Launched KVS node based on sales panel: " + kvsNode);
     }
-    
+
+    public void serveKVSNextOrder(){
+        LoggerHelper.info("Serving KVS mfy Order is served");
+        kvsAction.serveKVSNext();
+        LoggerHelper.pass("KVS mfy Order is served");
+    }
+
+    /**
+     * Validates the KVS Next order screen for products, packaging type, and monitor-specific fields.
+     * @param expectedProducts Comma-separated list of expected product names (e.g., "Big Mac,Fries")
+     * @param expectedPackaging Expected packaging type: "BYO" (Bring Your Own), "REUSABLE", or "SINGLE_USE"
+     * @param monitorName KVS monitor name (e.g., "MFY", "MFY1", "FCX", "FCX1")
+     */
+    public void validateKVSNextOrder(String expectedProducts, String expectedPackaging, String monitorName){
+        LoggerHelper.info("Validating KVS Next Order - Products: " + expectedProducts + ", Packaging: " + expectedPackaging + ", Monitor: " + monitorName);
+        kvsAction.validateKVSNext(expectedProducts, expectedPackaging, monitorName);
+        LoggerHelper.pass("Validated KVS Next order successfully");
+    }
+
 }
 

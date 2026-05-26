@@ -2,8 +2,6 @@ package sesame_library.KVSAction;
 
 import actions.McdLocator;
 import actions.McdPage;
-import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.options.WaitForSelectorState;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
@@ -16,7 +14,6 @@ import org.testng.log4testng.Logger;
 import posOperations.PosConstants;
 import posOperations.SalesPanelInfo;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.POSActionsBase;
 import sesame_library.PaymentAction.PaymentActionFactory;
 import sesame_library.ScreenAction.ScreenActionFactory;
 
@@ -43,7 +40,6 @@ public class KVSActionBase implements helperMethods.interfaces.IKVSAction {
     protected helperMethods.interfaces.INavigationAction navigate;
     protected helperMethods.interfaces.IScreenAction screen;
     protected helperMethods.interfaces.IPaymentAction payment;
-    protected POSActionsBase posAction;
 
 
     /**
@@ -56,7 +52,6 @@ public class KVSActionBase implements helperMethods.interfaces.IKVSAction {
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posAction = new POSActionsBase(prop, market);
         navigate = NavigationActionFactory.getInstance(prop, market);
         screen = ScreenActionFactory.getInstance(prop, market);
         payment = PaymentActionFactory.getInstance(prop, market);

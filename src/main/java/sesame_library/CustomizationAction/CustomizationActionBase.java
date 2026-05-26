@@ -11,12 +11,9 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
 import helperMethods.interfaces.IOrderAction;
 import sesame_library.OrderAction.OrderActionFactory;
-import sesame_library.POSActionsBase;
-import sesame_library.PromotionAction.PromotionActionBase;
 import sesame_library.PromotionAction.PromotionActionFactory;
 
 import java.util.ArrayList;
@@ -27,17 +24,17 @@ import java.util.Properties;
 /**
  * Base customization action class.
  * <p>
- * Extends {@link POSActionsBase} so existing customization methods remain available
+ * Extends {@link } so existing customization methods remain available
  * while allowing market-specific overrides in child classes.
  */
-public class CustomizationActionBase implements helperMethods.interfaces.ICustomizationAction {
+public class CustomizationActionBase implements ICustomizationAction {
 
     private static final Logger LOGGER = Logger.getLogger(CustomizationActionBase.class);
     protected McdPage page;
     protected Properties prop;
     private final CommonUtils commonUtils;
     private final IOrderAction orderAction;
-    private final POSActionsBase posActions;
+
     helperMethods.interfaces.INavigationAction navigate;
     IPromotionAction promotion;
 
@@ -54,7 +51,6 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
         this.orderAction = OrderActionFactory.getInstance(prop, market);
-        this.posActions = new POSActionsBase(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
         this.promotion = PromotionActionFactory.getInstance(prop, market);
     }
@@ -855,8 +851,8 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
 
         if (steps == 0) return; // Already at expected quantity
         for (int i = 0; i < steps; i++) {
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
-                    "Clicked on " + stepperType + " quantity stepper button for product: " + product, 0);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
+                    "Clicked on " + stepperType + " quantity stepper button for product: " + product);
         }
     }
 
@@ -872,7 +868,7 @@ public class CustomizationActionBase implements helperMethods.interfaces.ICustom
         }
         //To verify the updated quantity is reflecting on Sales panel
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.currentProductOnSalesPanel", expectedQuantity, product))),
-                "Updated quantity " + expectedQuantity + " for Product " + product + " on Sales panel", true, 0);
+                "Updated quantity " + expectedQuantity + " for Product " + product + " on Sales panel", true, 2000);
     }
 
     public void clickResetButton() {
