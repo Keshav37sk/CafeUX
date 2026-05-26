@@ -1839,7 +1839,7 @@ public class FCFunctional {
         page.selectTakeout();
         page.selectContinueToPaymentFC(false);
         page.payWithExactCash();
-        page.verifyOrderIDAgainstPrevious();
+        page.verifyPopupAndOrderIDPreviousOrder();
         page.navigateToOrderTakingFC();
     }
 

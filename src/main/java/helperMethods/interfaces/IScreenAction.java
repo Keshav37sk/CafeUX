@@ -226,7 +226,7 @@ public interface IScreenAction {
 
     default void validateDonationNotAddedToOrder() {}
 
-    default void verifyOrderIDAgainstPrevious() {}
+    default void verifyPopupAndOrderIDPreviousOrder() {}
 
     default void extractOrderNumber() {}
 

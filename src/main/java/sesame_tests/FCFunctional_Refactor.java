@@ -1662,7 +1662,7 @@ public class FCFunctional_Refactor extends BaseTest {
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
-        screen.verifyOrderIDAgainstPrevious();
+        screen.verifyPopupAndOrderIDPreviousOrder();
         navigate.navigateToOrderTakingFC();
     }
 
