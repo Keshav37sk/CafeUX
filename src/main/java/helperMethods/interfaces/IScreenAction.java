@@ -264,5 +264,7 @@ public interface IScreenAction {
 
     default void validatePromoPopupMessage(){}
 
+    default void clickEatInToggleButton() {}
+
     default void validateNoRMHCRoundUpForNonLinkedPayment(){}
 }

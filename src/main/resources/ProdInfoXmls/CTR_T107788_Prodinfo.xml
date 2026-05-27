@@ -1,0 +1,58 @@
+<ProdInfo>
+    <Header Command="0" Version="2"/>
+    <Channel name="GMA_PICKUP" pointOfDistribution="PICKUP" priceCode="TAKEOUT" restaurantFulfillmentFlow="DRIVETHRU" associatedCustomerID="22840000000768082"/>
+    <Order channelOrigin="McDonaldsMobile" orderSrc="1" podName="FOE0019" localOrderKey="81d9f5e6-b76b-4817-a4d9-7a8c6f306e6e" shortCode="{shortCode}" longCode="VE41KB" customerType="1" dcsId="22840000000768082" customerId="80773604" customerNickname="" customerFirstName="+LnbOpjgS3LZbNoLr6lwDQ==" customerLastName="CGAfEyBDvNc2UZWRmkslLQ==" TINNumber="" TINName="" TINAddress="" TINPostalCode="" TINEmail="" isLoyaltyParticipant="true" dyOptin="false" orderType="Pickup" paymentType="1" vendor="" vendorOrderID="" tableServiceId="" tableServiceZoneId="" tableId="" discountType="1" discountId="0" status="128" type="1" taxMode="0" transactionKind="0" totalAmount="6.00" totalTax="0.51" storeId="5153" businessDate="{currentDate}" saleDate="{currentDate}" saleTime="154450" pod="1" remPod="1" major="-1" minor="-1" trackStatus="0" greeting="" crossedBoundary="False" multipleMenuType="true" checkInData="0000099059010001" hashDcsId="e3e2887f063ffa889c2221474290daa5b816bfa4837988239a8d4399952c4b39" profanityDetectedOrCustomerOptedOut="N" customerNameCryptoId="6">
+        <Item index="1">
+            <product unitPrice="3.00" upCharge="0.00" basePrice="5.29" code="5" qty="1"/>
+            <PromotionApplied promotionId="15078284" discountAmount="2.29" offerId="1518580015" promotionCounter="1" eligible="true" originalPrice="5.29" discountType="PRICE">
+                <Actions>
+                    <Action name="SetItemPrice" newValue="3.00" oldValue=""/>
+                </Actions>
+            </PromotionApplied>
+        </Item>
+        <Item index="2">
+            <product unitPrice="3.00" upCharge="0.00" basePrice="5.29" code="5" qty="1"/>
+            <PromotionApplied promotionId="15078284" discountAmount="2.29" offerId="1518580015" promotionCounter="1" eligible="true" originalPrice="5.29" discountType="PRICE">
+                <Actions>
+                    <Action name="SetItemPrice" newValue="3.00" oldValue=""/>
+                </Actions>
+            </PromotionApplied>
+        </Item>
+        <Tender code="10" qty="1" value="6.51" isDonation="false">
+            <cashless cardProv="Visa" cardNum="1142" expire="3/2030" auth="DQTQWNJGW9BBRX65" printFlag="" seqNo="DQTQWNJGW9BBRX65" account="MCD_US_99059" GCBalance="" TerminalId="" ReferenceNumber="" ResponseCode=""/>
+        </Tender>
+        <Promotions>
+            <Promotion id="15078284" promotionCounter="1" discountType="" discountAmount="0.0" offerId="1518580015" exclusive="0" promotionXml="PFByb21vdGlvbiBpZD0iMTUwNzgyODQiIGV4Y2x1c2l2ZT0iZmFsc2UiIHByaW9yaXR5PSIwIiBhZHZlcnRpc2FibGU9ImZhbHNlIiBhbGxvd2VkUXR5PSIxIiByZWRlbXB0aW9uTW9kZT0iTWFudWFsIiBzaG93SW5kaXZpZHVhbFByaWNlcz0idHJ1ZSIgdXNlRGlzY291bnRlZFByaWNlRm9yU2FsZURpc2NvdW50PSJmYWxzZSIgaWdub3JlRVZNT25UT0xEPSJmYWxzZSIgaWdub3JlRGlzY291bnRlZEl0ZW1zPSJmYWxzZSIgRU9MVkVuaGFuY2VkTG9naWM9ImZhbHNlIj48Q29uZGl0aW9ucz48UHJvZHVjdFNldCBjb2Rlcz0iNXw3fDU5MjYiIHF0eT0iMiIgbWluUXR5PSIyIiBlbGlnaWJsZT0idHJ1ZSIgYWxpYXM9Ikl0ZW0gdG8gZGlzY291bnQiIHNhbWVDb2RlPSJmYWxzZSIgYW55UHJvZHVjdD0iZmFsc2UiIG1pblVuaXRQcmljZT0iMCIgbWF4VW5pdFByaWNlPSIwIiBpbmNsdWRlTWF0Y2hlcz0iZmFsc2UiIHNvcnQ9Ik1vc3RFeHBlbnNpdmVGaXJzdCIgLz48RnVsZmlsbG1lbnRUeXBlIHR5cGU9IkRlbGl2ZXJ5fFBpY2t1cCIgLz48b3I+PGFuZD48RGF5T2ZXZWVrIGRheXM9Ik1vbmRheSIgLz48SG91ck9mRGF5IGZyb209IjAwOjAwIiB0bz0iMjM6NTkiIC8+PC9hbmQ+PGFuZD48RGF5T2ZXZWVrIGRheXM9IlR1ZXNkYXkiIC8+PEhvdXJPZkRheSBmcm9tPSIwMDowMCIgdG89IjIzOjU5IiAvPjwvYW5kPjxhbmQ+PERheU9mV2VlayBkYXlzPSJXZWRuZXNkYXkiIC8+PEhvdXJPZkRheSBmcm9tPSIwMDowMCIgdG89IjIzOjU5IiAvPjwvYW5kPjxhbmQ+PERheU9mV2VlayBkYXlzPSJUaHVyc2RheSIgLz48SG91ck9mRGF5IGZyb209IjAwOjAwIiB0bz0iMjM6NTkiIC8+PC9hbmQ+PGFuZD48RGF5T2ZXZWVrIGRheXM9IkZyaWRheSIgLz48SG91ck9mRGF5IGZyb209IjAwOjAwIiB0bz0iMjM6NTkiIC8+PC9hbmQ+PGFuZD48RGF5T2ZXZWVrIGRheXM9IlNhdHVyZGF5IiAvPjxIb3VyT2ZEYXkgZnJvbT0iMDA6MDAiIHRvPSIyMzo1OSIgLz48L2FuZD48YW5kPjxEYXlPZldlZWsgZGF5cz0iU3VuZGF5IiAvPjxIb3VyT2ZEYXkgZnJvbT0iMDA6MDAiIHRvPSIyMzo1OSIgLz48L2FuZD48L29yPjxEYXRlIGZyb209IjIwMjYtMDMtMjUiIHRvPSIyMDI2LTA0LTIwIiAvPjwvQ29uZGl0aW9ucz48UHVuY2hDYXJkQ29uZGl0aW9ucyAvPjxBY3Rpb25zPjxTZXRJdGVtUHJpY2UgaXRlbT0iSXRlbSB0byBkaXNjb3VudCIgcHJpY2U9IjMiIGRpc2NvdW50TGltaXQ9IjAiIC8+PC9BY3Rpb25zPjxMYW5ndWFnZXM+PExhbmd1YWdlIGNvZGU9ImVzLVVTIiBuYW1lPSJTcGFuaXNoIChVbml0ZWQgU3RhdGVzKSI+PE5hbWU+U1BBTklTSCAyIEJpZyBNYWMsIFF1YXJ0ZXIgUG91bmRlciB3aXRoIENoZWVzZSBvciBGaWxldC1PIEZpc2ggZm9yICQ2CkdNQSBEYXJrIFZhbGlkIDEweC9kYXk8L05hbWU+PFNob3J0RGVzY3JpcHRpb24gLz48TG9uZ0Rlc2NyaXB0aW9uPkdNQSBEYXJrIERlcGxveSBUZXN0aW5nIE9mZmVyIFRlcm1zIGFuZCBDb25kaXRpb25zPC9Mb25nRGVzY3JpcHRpb24+PEltYWdlTmFtZT52Y2UtMDBlZjZmZDA2ZDVhZjExMGUwOTdkZGFlYjhlNDg0MDgucG5nPC9JbWFnZU5hbWU+PC9MYW5ndWFnZT48TGFuZ3VhZ2UgY29kZT0iZW4tVVMiIG5hbWU9IkVuZ2xpc2ggKFVuaXRlZCBTdGF0ZXMpIj48TmFtZT4yIEJpZyBNYWMsIFF1YXJ0ZXIgUG91bmRlciB3aXRoIENoZWVzZSBvciBGaWxldC1PIEZpc2ggZm9yICQ2CkdNQSBEYXJrIFZhbGlkIDEweC9kYXk8L05hbWU+PFNob3J0RGVzY3JpcHRpb24gLz48TG9uZ0Rlc2NyaXB0aW9uPkdNQSBEYXJrIERlcGxveSBUZXN0aW5nIE9mZmVyIFRlcm1zIGFuZCBDb25kaXRpb25zLjwvTG9uZ0Rlc2NyaXB0aW9uPjxJbWFnZU5hbWU+YWRmZGJkOTJhNWU1OTg2ZGNjNzdjNjFjNTdhMzAwODBhOGQwYzE2YS5wbmc8L0ltYWdlTmFtZT48L0xhbmd1YWdlPjwvTGFuZ3VhZ2VzPjwvUHJvbW90aW9uPg=="/>
+        </Promotions>
+        <Offers offerId="1518580015" override="false" applied="true" clearAfterOverride="false" promotionId="15078284" promotionCounter="1" tagId="" customerId="80773604" customerType="1" offerType="OFFER" sequence="0" dcsId="22840000000768082" dynamicWorkflow="false"/>
+    </Order>
+    <CategoryHours>
+        <CategoryHour categoryId="1">
+            <Weekday name="Sunday" enabled="true" startTime="04:00" endTime="10:59"/>
+            <Weekday name="Monday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Tuesday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Wednesday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Thursday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Friday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Saturday" enabled="true" startTime="04:00" endTime="10:59"/>
+        </CategoryHour>
+        <CategoryHour categoryId="2">
+            <Weekday name="Sunday" enabled="true" startTime="11:00" endTime="16:59"/>
+            <Weekday name="Monday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Tuesday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Wednesday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Thursday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Friday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Saturday" enabled="true" startTime="11:00" endTime="16:59"/>
+        </CategoryHour>
+        <CategoryHour categoryId="3">
+            <Weekday name="Sunday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Monday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Tuesday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Wednesday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Thursday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Friday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Saturday" enabled="true" startTime="17:00" endTime="21:00"/>
+        </CategoryHour>
+    </CategoryHours>
+</ProdInfo>
