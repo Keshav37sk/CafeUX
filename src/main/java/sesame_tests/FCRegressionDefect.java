@@ -235,4 +235,15 @@ public class FCRegressionDefect extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void CTR_T106356_GATRT_17729_Validate_RMHC_Round_Up_Button_Is_Not_Displayed_On_Continue_To_Payment_For_NonLinked_Payment_Order() {
+        LoggerHelper.setTestName("CTR-106356 GATRT-17729 When clicking in Continue to Payment, from the FC with non linked payment order, should not display the RMHC Round Up button");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.validateNoRMHCRoundUpForNonLinkedPayment();
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }
