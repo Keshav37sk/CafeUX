@@ -265,8 +265,8 @@ public class FCFunctional_Refactor extends BaseTest {
     public void CTR_T99168_Validate_When_crew_selects_size_for_any_product_the_size_selection_should_reset_for_the_next_order() throws InterruptedException {
         LoggerHelper.setTestName("CTR T99168 Validate When crew selects size M/L/S for any product the size selection should reset for the next order");
         navigate.launchURL("FC");
-        order.selectCategory("Drinks");
         payment.selectTakeout();
+        order.selectCategory("Drinks");
         order.selectSize("L");
         order.selectCoke();
         order.validateUpdatedSizeProductInOrderList();
@@ -637,18 +637,6 @@ public class FCFunctional_Refactor extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
-    @Test(timeOut = 300000, groups = {"PlacingOrder"})
-    public void CTR_T104141_GATRT_16197_Validate_Choices_ShouldNot_Display_Size() {
-        LoggerHelper.setTestName("CTR-T104141-GATRT-16197 [SES-30060]- Next - Choices should not display size detail");
-        navigate.launchURL("FC");
-        payment.selectTakeout();
-        order.selectMealWithoutChoice("Big Mac Meal");
-        screen.validateDrinksChoicesDisplayed();
-        payment.selectContinueToPaymentFC(false);
-        payment.payWithExactCash();
-        navigate.navigateToOrderTakingFC();
-    }
-
     @Test(timeOut = 300000, groups = {"Promo"})
     public void CTR_T87038_GATRT_15683_Validate_three_qualifying_items_are_ordered_only_2_grouped_under_promotion() {
         LoggerHelper.setTestName("CTR-T87038 - GATRT-15683 - SES-25790 -Verify that when 3 qualifying items are ordered, only 2 are grouped under the promotion and the remaining item is outside the group");
@@ -887,6 +875,7 @@ public class FCFunctional_Refactor extends BaseTest {
     public void CTR_T104381_GATRT_16205_Validate_MakeAMeal_Not_Applicable_Ala_Carte_Items() {
         LoggerHelper.setTestName("CTR-T104381 - GATRT-16205 [SES-28153] Validate Make it a meal option should not be available for Ala carte items.");
         navigate.launchURL("FC");
+        payment.selectTakeout();
         order.selectDaypart("Breakfast");
         order.selectProduct("Folded Egg", "Other");
         screen.validateMakeMealButtonApplicable("Folded Egg", false);
@@ -894,7 +883,6 @@ public class FCFunctional_Refactor extends BaseTest {
         screen.validateMakeMealButtonApplicable("Round Egg", false);
         order.selectProduct("Roma Tomato - 3 Slices", "Other");
         screen.validateMakeMealButtonApplicable("Roma Tomato - 3 Slices", false);
-        payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();

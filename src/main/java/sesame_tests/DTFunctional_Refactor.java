@@ -3111,5 +3111,18 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
         payment.payWithExactCash();
     }
+
+    @Test(timeOut = 300000, groups = {"PlacingOrder"})
+    public void CTR_T104141_GATRT_16197_Validate_Choices_ShouldNot_Display_Size() {
+        LoggerHelper.setTestName("CTR-T104141-GATRT-16197 [SES-30060]- Next - Choices should not display size detail");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectMealWithoutChoice("Big Mac Meal");
+        screen.validateDrinksChoicesDisplayed();
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
 }
 
