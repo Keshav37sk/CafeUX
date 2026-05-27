@@ -806,6 +806,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Coke", "Drinks", "Lunch", "4");
         payment.confirmAndSubmitOrder(false);
         screen.validatePreviousOrderInfo();
+        navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
         order.selectProduct("McChicken", "Sandwiches", "Lunch", "1");
