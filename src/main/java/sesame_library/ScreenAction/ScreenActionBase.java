@@ -1525,7 +1525,9 @@ public class ScreenActionBase implements IScreenAction {
      */
     public void validateDrinksChoicesDisplayed() {
         // Click the Select Drink button
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Drink");
+        if((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Drink");
+        }
         Locator drinksLocator = page.getByLocator(prop.getProperty("sesameUX.drinkChoicesList"));
         List<String> drinkNames = drinksLocator.allInnerTexts();
         // Log all drink options
