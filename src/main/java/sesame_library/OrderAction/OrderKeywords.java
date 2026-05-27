@@ -228,6 +228,7 @@ public class OrderKeywords {
 	}
 
     /**
+     * * - **[BBI-T10518](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T10518)**
      * Test Case Name: UX POS - Validate Multiple Products in Order
      * This test validates the ability to add multiple different products to the same order
      * and ensures that each product is correctly added and displayed on the Sales Panel.
