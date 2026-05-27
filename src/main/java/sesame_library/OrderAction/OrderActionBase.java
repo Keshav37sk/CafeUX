@@ -160,7 +160,7 @@ public class OrderActionBase implements IOrderAction {
     public void selectCategory(String category) {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
-                "Confirm " + category + " button is present", true, 5000);
+                "Confirm " + category + " button is present", true, 3000);
         ActionHelper.waitAndClick(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.category", category))),
                 "Click on " + category + " Button");
