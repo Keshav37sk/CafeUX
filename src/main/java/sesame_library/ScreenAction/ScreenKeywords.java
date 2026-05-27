@@ -190,5 +190,44 @@ public class ScreenKeywords {
         LoggerHelper.pass("Test case BBI-T9381 - Validate Insert Order button on Recall screen passed successfully");
     }
 
+    /**
+     * * - **[BBI-T9451](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9451/testScript)**
+     * Test Case Name: UX POS - Validate Previous Orders functionality
+     *
+     * Validates the Previous Orders functionality on the UX POS interface.
+     * This test case ensures that the system correctly displays and manages previous order information,
+     * allowing users to view historical order details including products ordered, quantities, prices,
+     * and other relevant transaction information. The validation confirms that previous orders are
+     * accurately retrieved and presented for review or reference purposes.
+     */
+    public void validatePreviousOrders(){
+        LoggerHelper.info("Starting test case: BBI-T9451 - Validate Previous Orders functionality");
+        screen.validatePreviousOrderInfo();
+        LoggerHelper.pass("Test case BBI-T9451 - Validate Previous Orders functionality passed successfully");
+    }
 
+    /**
+     * Test Case: BBI-T9416 - UX POS - Validate expanding Order details by clicking on Expand icon
+     * - **[BBI-T9416](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9416/testScript)**
+     * Validates the expand bag functionality on the Order Recall screen.
+     * This test case ensures that when the expand icon is clicked on an order in the Recall screen:
+     * This functionality allows users to view detailed order information including all items,
+     */
+    public void expandBagOnOrderRecall(){
+        LoggerHelper.info("Starting test case: BBI-T9416 - UX POS - Validate expanding Order details by clicking on Expand icon");
+        screen.expandBagOnOrderRecall();
+        LoggerHelper.pass("Test case BBI-T9416 - UX POS - Validate expanding Order details by clicking on Expand icon passed successfully");
+    }
+
+    /**
+     * Test Case: BBI-T9417 - UX POS - Validate Order information
+     * - **[BBI-T9417](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9417/testScript)**
+     * This test case ensures that when an order is expanded on the Recall screen, all order details are correctly displayed:
+     * This validation is critical for ensuring that staff can accurately review recalled order
+     */
+    public void validateItemsOnBagOnOrderRecall(){
+        LoggerHelper.info("Starting test case: BBI-T9417 - UX POS - Validate Order information");
+        screen.validateItemsOnBagOnOrderRecall("Qtr Cheese");
+        LoggerHelper.pass("Test case BBI-T9417 - UX POS - Validate Order information passed successfully");
+    }
 }
