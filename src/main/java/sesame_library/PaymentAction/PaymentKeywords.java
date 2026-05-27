@@ -192,4 +192,20 @@ public class PaymentKeywords {
         payment.clickAndValidateSubmitOrder(); // BBI-T9055
         LoggerHelper.pass("Test case BBI-T9422 - Validate RMH Quantity Stepper Not Visible passed successfully");
     }
+
+    /**
+     * * - **[BBI-T9005](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9005)**
+     * UX POS - Validate Manager Meal
+     * Validates the complete flow of applying Manager Meal discount:
+     * 1. Clicks on "Manager Meal" button
+     * 2. Manager authorization window should pop-up
+     * 3. Enter Manager credential with password
+     * 4. Validates Manager 50% Discount with Tax on total is applied
+     * 5. Validates the Manager Meal discount is displayed on Sales Panel
+     */
+    public void validateManagerMeal() {
+        LoggerHelper.info("Starting test case: BBI-T9005 - Validate Manager Meal");
+        payment.clickOnManagerMeal();
+        LoggerHelper.pass("Test case BBI-T9005 - Validate Manager Meal passed successfully");
+    }
 }

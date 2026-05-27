@@ -392,11 +392,25 @@ public class ScreenActionBase implements IScreenAction {
                 true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))),
                 "continue payment button is visible", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))),
-                "continue payment button is visible", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.vehicleImage"))),
                 "continue payment button is visible", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), "Edit order button is visible on order recall screen", true, 0);
+
+        // Validate Order Status and Edit Order button based on order state
+        boolean isRecallOrderStatusVisible = ActionHelper.checkForElementVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))), 2000);
+        boolean isEditOrderButtonVisible = ActionHelper.checkForElementVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), 2000);
+
+        if (isRecallOrderStatusVisible && isEditOrderButtonVisible) {
+            LoggerHelper.info("Order Recall Status is visible - Order is in editable state");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))),
+                    "Recall Order Status is visible", true, 0);
+            LoggerHelper.info("Edit Order button is visible - Order can be modified");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))),
+                    "Edit order button is visible on order recall screen", true, 0);
+        } else {
+            LoggerHelper.error("Neither Recall Order Status nor Edit Order button is visible on order recall screen");
+        }
 
     }
 

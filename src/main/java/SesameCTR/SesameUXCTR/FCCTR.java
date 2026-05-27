@@ -190,4 +190,16 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T107795_GATRT_17093_ValidateReturnListOfDiscountTablesOptions() {
+        LoggerHelper.setTestName("CTR-T107795 GATRT_17093 [SES-31241]-FC_Validate Return list of DiscountTables options");
+        NAVIGATE.validateFCHomeScreen(nodeFC); // BBI-T9318
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        PAYMENT.validateTakeOutButton(); // BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PAYMENT.validateManagerMeal(); // BBI-T9005
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validatePreviousOrders(); // BBI-T9451
+    }
+
 }
