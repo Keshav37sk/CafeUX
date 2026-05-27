@@ -127,4 +127,20 @@ public class DTRegressionDefect extends BaseTest {
         payment.payWithExactCash();
     }
 
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Payment"})
+    public void CTR_T104927_GATRT_17722_Validate_RMHC_Round_Up_Line_Displayed_In_Order_Details_When_Round_Up_Is_Applied() {
+        LoggerHelper.setTestName("CTR-T104927 GATRT-17722 When RMHC round up from order taking then should display the RMHC line in the order details");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac");
+        payment.confirmAndSubmitOrder(true);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        screen.clickOrderHeaderMenuButton();
+        screen.clickEditOrderButton();
+        payment.validateRMHCDonationOnSalesPanel();
+        payment.continueToPaymentCS();
+        payment.payWithExactCash();
+    }
+
 }

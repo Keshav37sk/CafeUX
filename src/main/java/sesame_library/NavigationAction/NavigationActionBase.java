@@ -97,7 +97,6 @@ public class NavigationActionBase implements INavigationAction {
         }
         if ("fc".equalsIgnoreCase(targetNode) || "ot".equalsIgnoreCase(targetNode) || "cs".equalsIgnoreCase(targetNode)) {
             LOGGER.info("If the cash drawer is open, the user needs to close it");
-            closeCashDrawer();
         }
 
     }
@@ -192,8 +191,9 @@ public class NavigationActionBase implements INavigationAction {
     public void selectLane(String laneInfo) {
         validateLaneVisibilityOnOrderTakingScreen();
         if (laneInfo.equalsIgnoreCase("Lane 1")) {
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
-                    "Clicked on lane 1", 3000);
+            commonUtils.waitForMilliseconds(1000);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
+                    "Clicked on lane 1");
         } else {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))),
                     "Clicked on lane 2");

@@ -99,7 +99,7 @@ public class MobileOrderActionBase implements IMobileOrderAction {
 
     /**
      * Enters a number using the on-screen numpad by clicking each digit
-     * sequentially. Each digit is clicked with a 3-second delay between clicks.
+     * sequentially. This method uses the mobile recall keyboard locator.
      *
      * @param number The number to be entered on the numpad as a String (e.g.,
      *               "123", "50.00")
@@ -107,8 +107,8 @@ public class MobileOrderActionBase implements IMobileOrderAction {
     public void enterNumberOnNumPad(String number) {
         for (int i = 0; i < number.length(); i++) {
             char digit = number.charAt(i);
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.numPadButtons", String.valueOf(digit)))),
-                    "Table Number '" + digit + "'");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileRecallNumPadButtons", String.valueOf(digit)))),
+                    "Mobile Order Keyboard Number '" + digit + "'");
         }
     }
 
@@ -150,13 +150,13 @@ public class MobileOrderActionBase implements IMobileOrderAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Validate Close(X) icon displayed", true, 0);
 
         if(validateBackSpaceButtonEnabled) {
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "pointer"), "Validate Backspace button disabled");
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "pointer"), "Validate Backspace button enabled");
         } else {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "auto"), "Validate Backspace button disabled");
         }
 
         if(validateEnterButtonEnabled) {
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "pointer"), "Validate Enter Button disabled");
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "pointer"), "Validate Enter Button enabled");
         } else {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "auto"), "Validate Enter Button disabled");
         }

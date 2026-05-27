@@ -78,4 +78,39 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
         kvs.serveKVSNextOrder();
     }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98683_GATRT_18018_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_Hamburger_with_TAX_configured() {
+        LoggerHelper.setTestName("CTR_T98683_GATRT_18018_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_Hamburger_with_TAX_configured");
+        launch.launchPos(nodeFC);
+        screen.clickOnEatInToggleButton();
+        order.selectProduct("", "1", "HAM_BURGER", "", "");
+        screen.validateFlexPackagingSalesPanel("1", "Reusable", "EATIN", "Hamburger", "1.90", "Box RU");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateKVSNextOrder("Hamburger", "R", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Hamburger", "R", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98684_GATRT_18019_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_dessert_with_Tax() {
+        LoggerHelper.setTestName("CTR_T98684_GATRT_18019_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_dessert_with_Tax");
+        launch.launchPos(nodeFC);
+        order.selectProduct("Desserts", "1", "APPLE_PIE", "", "");
+        payment.takeOutTotalAmount();
+        screen.validateFlexPackagingSalesPanel("1", "SingleUse", "EATIN", "apple pie", "2.30", "Box SU");
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "FCX");
+        kvs.serveKVSNextOrder();
+    }
 }

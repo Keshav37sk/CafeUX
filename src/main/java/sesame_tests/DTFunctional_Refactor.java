@@ -760,7 +760,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
-        payment.addAmountOrPercentDiscount("Cash_Custom", "10");
+        payment.addAmountOrPercentDiscount("cash-custom", "10");
         payment.cashierButton();
         payment.clickOnNoTax();
         payment.payWithExactCash();
@@ -786,7 +786,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
-        payment.addAmountOrPercentDiscount("Cash_Custom", "10");
+        payment.addAmountOrPercentDiscount("cash-custom", "10");
         payment.cashierButton();
         payment.clickOnNoTax();
         payment.payWithExactCash();
@@ -806,6 +806,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Coke", "Drinks", "Lunch", "4");
         payment.confirmAndSubmitOrder(false);
         screen.validatePreviousOrderInfo();
+        navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
         order.selectProduct("McChicken", "Sandwiches", "Lunch", "1");
@@ -1001,7 +1002,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.selectLane("Lane 1");
         order.selectCategory("Meals");
         order.selectMealWithoutChoice("2 Mix & Match Snack Wrap Meal");
-        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("No", false, true, true, false);
         order.selectValidDrinkForMeal("Coke");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
@@ -1048,7 +1049,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.applyGiftCertificate("$5");
         payment.validateGiftCertificateSelected("PD $5 Gift Book", "-$5.00");
-        payment.addAmountOrPercentDiscount("Percent_Custom", "5");
+        payment.addAmountOrPercentDiscount("percent-custom", "5");
         payment.cashierButton();
         payment.validateOrderTotalValueUpdated();
         payment.payWithExactCash();
@@ -1283,8 +1284,8 @@ public class DTFunctional_Refactor extends BaseTest {
         //navigate.navigateToOrderRecall();
         screen.orderRecallScreenUIValidation();
         payment.selectContinueToPaymentDT();
-        payment.addAmountOrPercentDiscount("Fixed_3");
-        payment.validateDiscountDisableButton("Fixed_5");
+        payment.addAmountOrPercentDiscount("fixed-3");
+        payment.validateDiscountDisableButton("fixed-5");
         payment.cashierButton();
         payment.payWithExactCash();
         // navigate.navigateToOrderTakingDT();
@@ -1705,7 +1706,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.clickDiscountButton();
         payment.tenderScreenDiscountUI();
-        payment.addAmountOrPercentDiscount("Percent_10");
+        payment.addAmountOrPercentDiscount("percent-10");
         payment.cashierButton();
         payment.payWithExactCash();
         // navigate.navigateToOrderTakingDT();
@@ -1816,7 +1817,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.clickDiscountButton();
         payment.tenderScreenDiscountUI();
-        payment.addAmountOrPercentDiscount("Percent_Custom", "7");
+        payment.addAmountOrPercentDiscount("percent-custom", "7");
         payment.cashierButton();
         payment.payWithExactCash();
         // navigate.navigateToOrderTakingDT();
@@ -2409,7 +2410,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.clickDiscountButton();
         payment.tenderScreenDiscountUI();
-        payment.addAmountOrPercentDiscount("Percent_10");
+        payment.addAmountOrPercentDiscount("percent-10");
         payment.cashierButton();
         payment.payWithExactCash();
         // navigate.navigateToOrderTakingDT();

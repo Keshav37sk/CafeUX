@@ -214,6 +214,18 @@ public class DTCTR extends BaseTestController {
         NAVIGATE.recallOrder(nodeCS); // BBI-T9039
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
 
+    @Test(groups = {"functional"})
+    public void CTR_T107788_GATRT_17070_ValidatingMobilePaidOrderRecallWithAnOfferAppliedAndOrderDetailsIsExpanded() {
+        LoggerHelper.setTestName("CTR-T107788- GATRT-17070 [SES-29201]-DT_Validating mobile Paid order recall with an Offer applied and order details is expanded");
+        MOBILEORDER.injectMobileOrder();
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        MOBILEORDER.enterMobileCodeAndSubmitOrder();
+        MOBILEORDER.submitMobileOrderAndValidate();
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        SCREEN.expandBagOnOrderRecall(); //BBI-T9416
+        SCREEN.validateItemsOnBagOnOrderRecall(); //BBI-T9417
+        MOBILEORDER.finalizeMobileOrderPaymentDT(); //BBI-T9420
     }
 }

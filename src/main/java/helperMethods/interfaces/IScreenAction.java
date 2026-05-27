@@ -263,4 +263,8 @@ public interface IScreenAction {
     default void validateInsertOrderScreenOnRecallScreen(){}
 
     default void validatePromoPopupMessage(){}
+
+    default void clickEatInToggleButton() {}
+
+    default void validateNoRMHCRoundUpForNonLinkedPayment(){}
 }

@@ -992,5 +992,4 @@ public class CustomizationActionBase implements ICustomizationAction {
                 "Clicked on product on sales panel : " + productName);
     }
 
-
 }

@@ -6,7 +6,6 @@ import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
 
-
 public class FCCTR extends BaseTestController {
 
     @Override
@@ -170,6 +169,37 @@ public class FCCTR extends BaseTestController {
         ORDER.validateHappyMealOrder(); //BBI-T9323
         PAYMENT.validateTakeOutButton();//BBI-T9000
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107608_GATRT_17072_Validate_EnterButtonIsDisabledOnEnteringLessThanFourDigitsOfLoyaltyCode() {
+        LoggerHelper.setTestName("CTR-T107608-GATRT_17072 [SES-28859]-FC-Validate Enter button is disabled on entering less than 4 digits ofLoyalty code");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        MOBILEORDER.validateEnterButtonDisabledForShortLoyaltyCode();
+        MOBILEORDER.validateInvalidLoyaltyCodeErrorMessage();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107613_GATRT_17079_Validate_ValidateTheProductRemainsSelectedEvenAfterDecreasingQuantityAndCustomization() {
+        LoggerHelper.setTestName("CTR-T107613 GATRT_17079 [SES-30890]-FC_ Validate the Product remains selected even after decreasing quantity and customization");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.validateMultipleProductsInOrder(); //BBI-T10518
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        CUSTOMIZATION.validateQuantityStepperForDecrement(); //BBI-T9474
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107795_GATRT_17093_ValidateReturnListOfDiscountTablesOptions() {
+        LoggerHelper.setTestName("CTR-T107795 GATRT_17093 [SES-31241]-FC_Validate Return list of DiscountTables options");
+        NAVIGATE.validateFCHomeScreen(nodeFC); // BBI-T9318
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        PAYMENT.validateTakeOutButton(); // BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PAYMENT.validateManagerMeal(); // BBI-T9005
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validatePreviousOrders(); // BBI-T9451
     }
 
 }

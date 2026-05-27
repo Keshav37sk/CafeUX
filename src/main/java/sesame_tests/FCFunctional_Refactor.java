@@ -822,8 +822,8 @@ public class FCFunctional_Refactor extends BaseTest {
         order.selectProduct("Big Mac");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-        payment.addAmountOrPercentDiscount("Fixed_1");
-        payment.validateDiscountDisableButton("Fixed_3");
+        payment.addAmountOrPercentDiscount("fixed-1");
+        payment.validateDiscountDisableButton("fixed-3");
         payment.cashierButton();
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
@@ -1019,7 +1019,7 @@ public class FCFunctional_Refactor extends BaseTest {
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.applyGiftCertificate("$1");
-        payment.addAmountOrPercentDiscount("Percent_Custom", "5");
+        payment.addAmountOrPercentDiscount("percent-custom", "5");
         payment.cashierButton();
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();

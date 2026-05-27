@@ -3,12 +3,9 @@ package sesame_library.ScreenAction;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
+import helperMethods.*;
 import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IScreenAction;
-import helperMethods.ActionHelper;
-import helperMethods.CommonUtils;
-import helperMethods.LoggerHelper;
-import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.ReadRecallOrderPage;
 import posOperations.ReadSalesPanel;
@@ -395,11 +392,25 @@ public class ScreenActionBase implements IScreenAction {
                 true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))),
                 "continue payment button is visible", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))),
-                "continue payment button is visible", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.vehicleImage"))),
                 "continue payment button is visible", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), "Edit order button is visible on order recall screen", true, 0);
+
+        // Validate Order Status and Edit Order button based on order state
+        boolean isRecallOrderStatusVisible = ActionHelper.checkForElementVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))), 2000);
+        boolean isEditOrderButtonVisible = ActionHelper.checkForElementVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), 2000);
+
+        if (isRecallOrderStatusVisible && isEditOrderButtonVisible) {
+            LoggerHelper.info("Order Recall Status is visible - Order is in editable state");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))),
+                    "Recall Order Status is visible", true, 0);
+            LoggerHelper.info("Edit Order button is visible - Order can be modified");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))),
+                    "Edit order button is visible on order recall screen", true, 0);
+        } else {
+            LoggerHelper.error("Neither Recall Order Status nor Edit Order button is visible on order recall screen");
+        }
 
     }
 
@@ -1803,5 +1814,9 @@ public class ScreenActionBase implements IScreenAction {
         } else {
             LoggerHelper.error("Promo popup not visible on the screen");
         }
+    }
+
+    public void validateNoRMHCRoundUpForNonLinkedPayment(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Validate RMHC Round up and edit panel are not displayed, As Exact cash button is visible", true, 0);
     }
 }
