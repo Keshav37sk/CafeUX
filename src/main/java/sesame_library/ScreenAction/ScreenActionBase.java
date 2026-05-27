@@ -1221,7 +1221,7 @@ public class ScreenActionBase implements IScreenAction {
      */
     public void printerPopup(String option) {
         commonUtils.waitForMilliseconds(2000); // Wait for 2 seconds to allow the printer error popup to appear if there is an issue with printing
-        if (page.getByLocator(prop.getProperty("sasameUX.popUpMsg")).isVisible()) {
+        if (page.getByLocator(prop.getProperty("sesameUX.popUpMsg")).isVisible()) {
             LoggerHelper.info("Printer error popup is displayed");
             if (option.equalsIgnoreCase("Yes")) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmYesBtn"))), "Clicked 'Yes' on printer error popup to retry printing");
