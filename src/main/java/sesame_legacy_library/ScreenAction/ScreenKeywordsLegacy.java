@@ -52,6 +52,10 @@ public class ScreenKeywordsLegacy {
         LoggerHelper.pass("Receipt popup handled successfully");
     }
 
-
+    public void clickOnEatInToggleButton() {
+        LoggerHelper.info("Click on Eat In Toggle button");
+        screen.clickEatInToggleButton();
+        LoggerHelper.pass("Clicked on Eatin Toggle button successfully");
+    }
 }
 

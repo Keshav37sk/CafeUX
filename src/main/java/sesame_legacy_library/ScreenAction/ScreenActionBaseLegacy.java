@@ -167,6 +167,11 @@ public class ScreenActionBaseLegacy implements IScreenAction {
         }
     }
 
+    public void clickEatInToggleButton(){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("flex.EatInButton"))), "Click on EaIn Total Toggle Button");
+        LoggerHelper.info("Clicked on EatIn Total toggle button");
+    }
+
 
     @Override
     public SalesPanelInfo extractSalesPanelData() {
