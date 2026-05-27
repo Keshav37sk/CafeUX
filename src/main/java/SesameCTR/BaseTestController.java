@@ -16,6 +16,7 @@ import sesame_legacy_library.ScreenAction.ScreenKeywordsLegacy;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSKeywords;
 import sesame_library.NavigationAction.NavigationActionFactory;
+import sesame_library.MobileOrderAction.MobileOrderKeywords;
 import sesame_library.NavigationAction.NavigationKeywords;
 import sesame_library.OrderAction.OrderKeywords;
 import sesame_library.POSActionsBase;
@@ -52,6 +53,7 @@ public abstract class BaseTestController {
     protected PaymentKeywords PAYMENT;
     protected PromotionKeywords PROMOTION;
     protected ScreenKeywords SCREEN;
+    protected MobileOrderKeywords MOBILEORDER;
     // Extract commonly used properties for test methods
     protected String nodeOT ;
     protected String nodeCS;
@@ -111,6 +113,7 @@ public abstract class BaseTestController {
             PAYMENT = new PaymentKeywords(prop, market);
             PROMOTION = new PromotionKeywords(prop, market);
             SCREEN = new ScreenKeywords(prop, market);
+            MOBILEORDER = new MobileOrderKeywords(prop, market);
             // Close cash drawers via NavigationActionBase
             NAVIGATE.closeCashDrawer("fc");
             NAVIGATE.closeCashDrawer("cs");
