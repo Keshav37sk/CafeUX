@@ -1799,4 +1799,8 @@ public class ScreenActionBase implements IScreenAction {
             LoggerHelper.error("Promo popup not visible on the screen");
         }
     }
+
+    public void validateNoRMHCRoundUpForNonLinkedPayment(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Validate RMHC Round up and edit panel are not displayed, As Exact cash button is visible", true, 0);
+    }
 }
