@@ -107,10 +107,10 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.handleReceiptPopup("No");
         payment.exactCash();
         launch.launchPos(nodeMFY1);
-        kvs.validateKVSNextOrder("Apple Pie", "", "MFY1");
+        kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("Apple Pie", "", "FCX");
+        kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "FCX");
         kvs.serveKVSNextOrder();
     }
 }
