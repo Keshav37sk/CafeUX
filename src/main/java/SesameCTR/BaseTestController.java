@@ -53,6 +53,7 @@ public abstract class BaseTestController {
     protected PaymentKeywords PAYMENT;
     protected PromotionKeywords PROMOTION;
     protected ScreenKeywords SCREEN;
+    protected MobileOrderKeywords MOBILEORDER;
     // Extract commonly used properties for test methods
     protected String nodeOT ;
     protected String nodeCS;
@@ -67,7 +68,6 @@ public abstract class BaseTestController {
     protected ScreenKeywordsLegacy screen;
     protected PaymentKeywordsLegacy payment;
     protected KVSKeywordsLegacy kvs;
-    protected MobileOrderKeywords MOBILEORDER;
     /**
      * Setup environment before test suite execution
      * - Loads properties

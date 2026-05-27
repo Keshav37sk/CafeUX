@@ -228,15 +228,16 @@ public class OrderKeywords {
 	}
 
     /**
-     * UX POS - Validate Multiple Products in Order
+     * Test Case Name: UX POS - Validate Multiple Products in Order
      * This test validates the ability to add multiple different products to the same order
-     * and ensures that each product is correctly added to the sales panel. The test verifies
-     * that the ordering system can handle multiple product selections from the same menu category,
+     * and ensures that each product is correctly added and displayed on the Sales Panel.
+     * The test verifies that the ordering system can handle multiple product selections
+     * from the same menu category without any interference between products.
      */
     public void validateMultipleProductsInOrder(){
-        LoggerHelper.info("Starting: Validate Multiple Products in Order");
+        LoggerHelper.info("Starting Test Case: BBI-T10518 - Validate Multiple Products in Order");
         order.selectProduct(prop.getProperty("data.hamBurger"), prop.getProperty("data.sandwichesMenu"));
         order.selectProduct(prop.getProperty("data.mcChicken"), prop.getProperty("data.sandwichesMenu"));
-        LoggerHelper.pass("Validate Multiple Products in Order: PASSED");
+        LoggerHelper.pass("Test Case BBI-T10518 - Validate Multiple Products in Order: PASSED");
     }
 }
