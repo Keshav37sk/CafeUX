@@ -327,7 +327,7 @@ public class FCFunctional_Refactor extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
-    @Test(timeOut = 300000, groups = {"Screen"})
+    @Test(timeOut = 300000, groups = {"Screen"}, priority = 1000)
     public void CTR_T85119_Verify_ButtonIncrementChoice() {
         LoggerHelper.setTestName("[SES-26979]_CTR-T87349_GATRT-15793_Validate UI Preferences: Button Increment Choice");
         navigate.launchURL("FC");
@@ -1491,7 +1491,7 @@ public class FCFunctional_Refactor extends BaseTest {
 		LoggerHelper.setTestName("CTR-T87065-GATRT-15700 [SES-25964] Verify submitting an invalid loyalty code");
 		navigate.launchURL("FC");
 		mobileOrder.clickEnterMobileLoyaltyCodeButton();
-		mobileOrder.enterInvalidLoyaltyCode("1234");
+		mobileOrder.enterInvalidLoyaltyCode("1234", false);
 		mobileOrder.validateInvalidLoyaltyCodeErrorMessage();
 		order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
 		payment.selectTakeout();
@@ -1662,7 +1662,7 @@ public class FCFunctional_Refactor extends BaseTest {
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
-        screen.verifyOrderIDAgainstPrevious();
+        screen.verifyPopupAndOrderIDPreviousOrder();
         navigate.navigateToOrderTakingFC();
     }
 

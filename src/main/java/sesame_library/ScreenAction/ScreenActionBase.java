@@ -3,6 +3,7 @@ package sesame_library.ScreenAction;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
+import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IScreenAction;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
@@ -13,11 +14,7 @@ import posOperations.ReadRecallOrderPage;
 import posOperations.ReadSalesPanel;
 import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
-
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -29,15 +26,13 @@ import static org.testng.Assert.assertEquals;
  * This class provides common methods and utilities for interacting with various screens of the POS interface, such as extracting sales panel data, validating UI elements, and handling user interactions.
  * It serves as a foundation for more specific screen action classes that can extend its functionality for different markets or screen types.
  */
-public class ScreenActionBase implements helperMethods.interfaces.IScreenAction {
+public class ScreenActionBase implements IScreenAction {
     private static final Logger LOGGER = Logger.getLogger(ScreenActionBase.class);
     protected McdPage page;
     protected Properties prop;
     private final CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
-    IScreenAction screenAction;
-    helperMethods.interfaces.INavigationAction navigate;
-    private final POSActionsBase posActions;
+    INavigationAction navigate;
 
     /**
      * Constructs a new {@code ScreenActionBase} instance.
@@ -50,7 +45,6 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = POSActionsFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
@@ -242,6 +236,7 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
             LoggerHelper.info("✓ Previous order info retrieved successfully:");
             LoggerHelper.info(previousOrderInfo);
             if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
+                commonUtils.waitForMilliseconds(5000);
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))),
                         "Clicked on Multi-Order button on SalesPannel");
                 ActionHelper.waitForSpecifiedVisibility(
@@ -1320,7 +1315,8 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         LoggerHelper.info("Validating Show Price for product: " + productName + " with expected price: " + expectedPrice);
         // Locate the product on the sales panel by constructing the locator dynamically
         // based on product name
-        String priceLocator = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']//p";
+        //String priceLocator = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']//p";
+        String priceLocator = "//div[@id='menu-options']//div[@aria-label='"+ productName.replace("Medium","").trim()+"']//p";
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(priceLocator)),
                 "Confirm price for " + productName + " is visible on Sales Panel", true, 0);
         // Extract the actual price text from the located element
@@ -1663,8 +1659,7 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
     }
 
-    public void verifyOrderIDAgainstPrevious() {
-        commonUtils.waitForMilliseconds(3000); // wait for order submitted message to appear
+    public void verifyPopupAndOrderIDPreviousOrder() {
         if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
             LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
                     + " is correctly displayed as the submitted order status on the screen after submitting the order");
@@ -1797,5 +1792,14 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.standardOrderFromInsertOrder"))), "Validate Standard order button is visible on insert order popup", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderFromInsertOrder"))), "Validate multi order button is visible on insert order popup", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderFromInsertOrder"))), "click on Insert-Order button");
+    }
+
+    public void validatePromoPopupMessage() {
+        if (page.getByLocator(prop.getProperty("sesameUX.PromoPopup")).isVisible()) {
+            LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.PromoPopup")).textContent().trim())
+                    + " Validate dynamic message is correctly displayed on the screen");
+        } else {
+            LoggerHelper.error("Promo popup not visible on the screen");
+        }
     }
 }

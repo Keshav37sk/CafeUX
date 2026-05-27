@@ -5,6 +5,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
+import helperMethods.interfaces.INavigationAction;
 import org.testng.annotations.*;
 import org.testng.SkipException;
 import sesame_legacy_library.KVSAction.KVSKeywordsLegacy;
@@ -14,6 +15,7 @@ import sesame_legacy_library.PaymentAction.PaymentKeywordsLegacy;
 import sesame_legacy_library.ScreenAction.ScreenKeywordsLegacy;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSKeywords;
+import sesame_library.NavigationAction.NavigationActionFactory;
 import sesame_library.MobileOrderAction.MobileOrderKeywords;
 import sesame_library.NavigationAction.NavigationKeywords;
 import sesame_library.OrderAction.OrderKeywords;
@@ -158,8 +160,9 @@ public abstract class BaseTestController {
                 sesame_legacy_library.POSActionBaseLegacy legacyPage = new sesame_legacy_library.POSActionBaseLegacy(prop, market, getCleanupMode());
                 legacyPage.cleanUp(getCleanupMode());
             } else {
-                POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-                page.cleanUp(getCleanupMode());
+                 INavigationAction navigate;
+                navigate = NavigationActionFactory.getInstance(prop, market);
+                navigate.cleanUp(getCleanupMode());
             }
             // Clear TestSessionData after test completes
             TestSessionData.getInstance().clear();

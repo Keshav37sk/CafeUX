@@ -226,7 +226,7 @@ public interface IScreenAction {
 
     default void validateDonationNotAddedToOrder() {}
 
-    default void verifyOrderIDAgainstPrevious() {}
+    default void verifyPopupAndOrderIDPreviousOrder() {}
 
     default void extractOrderNumber() {}
 
@@ -261,4 +261,6 @@ public interface IScreenAction {
     default void validateMultiOrderDeselectionFromCustomizationPanel(){}
 
     default void validateInsertOrderScreenOnRecallScreen(){}
+
+    default void validatePromoPopupMessage(){}
 }

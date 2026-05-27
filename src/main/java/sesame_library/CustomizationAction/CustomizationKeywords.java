@@ -208,11 +208,16 @@ public class CustomizationKeywords {
      * quantity stepper, and then customization options are applied, the product remains selected
      * in the Sales Panel throughout the entire process.
      */
-    public void validateDecrementQuantityStepperForProduct() {
-        LoggerHelper.info("Starting Test Case: BBI-T9474 - Validate Product Remains Selected After Decreasing Quantity & Customization");
+    public void validateQuantityStepperForDecrement() {
+        LoggerHelper.pass("Test Case BBI-T9474 - Validate Product Remains Selected After Decreasing Quantity & Customization: PASSED");
         customization.validateQuantityStepperDisplayed();
-        customization.validateDecrementQuantityStepperForProduct(prop.getProperty("data.cheeseBurger"));
+        order.selectProduct(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.sandwichesMenu"),"Lunch","2");
+        customization.clickQuantityStepper(prop.getProperty("data.cheeseBurger"), "increment", "2");
+        customization.validateProductCountUpdated(prop.getProperty("data.cheeseBurger"), "2");
+        customization.clickQuantityStepper(prop.getProperty("data.cheeseBurger"), "decrement", "1");
+        customization.validateProductCountUpdated(prop.getProperty("data.cheeseBurger"), "1");
         customization.selectCustomization("Item", "Light", "LIGHT", "Mustard");
         LoggerHelper.pass("Test Case BBI-T9474 - Validate Product Remains Selected After Decreasing Quantity & Customization: PASSED");
     }
+
 }

@@ -235,16 +235,8 @@ public class OrderKeywords {
      */
     public void validateMultipleProductsInOrder(){
         LoggerHelper.info("Starting: Validate Multiple Products in Order");
-        
-        LoggerHelper.info("Step 1: Select Hamburger from Sandwiches menu");
         order.selectProduct(prop.getProperty("data.hamBurger"), prop.getProperty("data.sandwichesMenu"));
-        
-        LoggerHelper.info("Step 2: Select Cheeseburger with Lunch promotional deal (quantity: 4)");
-        order.selectProduct(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.sandwichesMenu"),"Lunch","4");
-        
-        LoggerHelper.info("Step 3: Select McChicken from Sandwiches menu");
         order.selectProduct(prop.getProperty("data.mcChicken"), prop.getProperty("data.sandwichesMenu"));
-        
         LoggerHelper.pass("Validate Multiple Products in Order: PASSED");
     }
 }

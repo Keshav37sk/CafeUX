@@ -2,13 +2,11 @@ package sesame_library.PromotionAction;
 
 import actions.McdLocator;
 import actions.McdPage;
+import helperMethods.interfaces.IPromotionAction;
 import helperMethods.interfaces.IScreenAction;
 import helperMethods.*;
 import org.testng.log4testng.Logger;
 import posOperations.SalesPanelInfo;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
-import sesame_library.ScreenAction.ScreenActionBase;
 import sesame_library.ScreenAction.ScreenActionFactory;
 
 import java.util.Objects;
@@ -18,13 +16,12 @@ import java.util.Properties;
  * Base class for Promotion Action operations.
  * Handles promotion selection, application, and validation independently.
  */
-public class PromotionActionBase implements helperMethods.interfaces.IPromotionAction {
+public class PromotionActionBase implements IPromotionAction {
     private static final Logger LOGGER = Logger.getLogger(PromotionActionBase.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
-    POSActionsBase posActions;
     IScreenAction screen;
 
     /**
@@ -38,7 +35,6 @@ public class PromotionActionBase implements helperMethods.interfaces.IPromotionA
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = POSActionsFactory.getInstance(prop, market);
         this.screen = ScreenActionFactory.getInstance(prop, market);
     }
 
@@ -53,6 +49,12 @@ public class PromotionActionBase implements helperMethods.interfaces.IPromotionA
     public void validatePromotionNotCombinedWithMeal(String mealType) {
         // mealType should be passed as "Crew Meal", "Manager Meal"  (case-insensitive)
         String mealButtonProperty = getMealButtonProperty(mealType);
+
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         //click on the specified meal button
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(mealButtonProperty))),
                 "Clicked on " + mealType + " Button");
@@ -275,7 +277,7 @@ public class PromotionActionBase implements helperMethods.interfaces.IPromotionA
      */
     public void validatePromotionPriceDisplayedAfterRemovingPromotionViaTenderScreen(String number, String productName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replacePlaceholderValues("sesameUX.salesPanelItemValidation", number, productName))), "Product name is displayed on sales panel after removing promotion via tender screen", true, 0);
-        panelInfo = posActions.extractSalesPanelData();
+        panelInfo = screen.extractSalesPanelData();
         LoggerHelper.info("Sales Panel Info after extracting data: " + panelInfo.getOrderNum() + ", " + panelInfo.getSubtotal() + ", " + panelInfo.getTax() + ", " + panelInfo.getTotal());
         TestSessionData.getInstance().setSalesPanelInfo(panelInfo.getOrderNum(), panelInfo);
     }

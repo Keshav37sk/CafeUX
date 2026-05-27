@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Flex Packaging Legacy Test Suite">
+	<parameter name="market" value="ireland_legacy" />
+	<listeners>
+		<listener class-name="testNG.RetryListener"></listener>
+	</listeners>
+	<test name="Flex Packaging Legacy Tests">
+		<groups>
+			<run>
+				<include name="Flex" />
+			</run>
+		</groups>
+		<classes>
+			<class name="SesameCTR.SesameLegacyCTR.FlexPackaging_FC_CTR" />
+		</classes>
+	</test>
+</suite>

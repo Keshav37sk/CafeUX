@@ -14,7 +14,7 @@ public interface IMobileOrderAction {
 
     default void enterLoyaltyCodeFromTenderScreen(String shortCode) {}
 
-    default void enterInvalidLoyaltyCode(String shortCode) {}
+    default void enterInvalidLoyaltyCode(String shortCode, boolean hitEnterButton) {}
 
     default void validateLoyaltyMobileOrderModel(boolean validateBackSpaceButtonEnabled, boolean validateEnterButtonEnabled) {}
 

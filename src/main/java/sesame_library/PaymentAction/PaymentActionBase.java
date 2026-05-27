@@ -4,6 +4,8 @@ import FOEHelperMethods.FOERequestHelper;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
+import helperMethods.interfaces.INavigationAction;
+import helperMethods.interfaces.IPaymentAction;
 import helperMethods.interfaces.IScreenAction;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
@@ -11,11 +13,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.TestSessionData;
 import org.testng.log4testng.Logger;
-import posOperations.ReadSalesPanel;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
-import sesame_library.ScreenAction.ScreenActionBase;
 import posOperations.SalesPanelInfo;
 import sesame_library.ScreenAction.ScreenActionFactory;
 import io.restassured.RestAssured;
@@ -33,16 +31,15 @@ import java.util.*;
  * Base class for payment-related actions in the POS system. Provides common methods and utilities for handling payment processes, order confirmation, and related interactions on the sales panel.
  * This class can be extended by market-specific implementations (e.g., PaymentActionUS, PaymentActionUK) to provide additional functionality or override existing methods as needed.
  */
-public class PaymentActionBase implements helperMethods.interfaces.IPaymentAction {
+public class PaymentActionBase implements IPaymentAction {
     private static final Logger LOGGER = Logger.getLogger(PaymentActionBase.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
     String totalValueOfOrder;
-    IScreenAction screenAction;
-    POSActionsBase posActions;
-    helperMethods.interfaces.INavigationAction navigate;
+    IScreenAction screen;
+    INavigationAction navigate;
 
     /**
      * Constructs a new PaymentActionBase instance.
@@ -54,8 +51,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = POSActionsFactory.getInstance(prop, market);
-        this.screenAction = ScreenActionFactory.getInstance(prop, market);
+        this.screen = ScreenActionFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
@@ -294,7 +290,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
             orderNum = "Order #" + num;
         }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
-        posActions.extractRecallOrderInfo();
+        screen.extractRecallOrderInfo();
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.continueToPaymentButtonWithOrderID", orderNum))), "Continue to Payment");
         //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))), "Continue to Payment");
         navigate.closeCashDrawer();
@@ -328,11 +324,16 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         validateRMHCRoundUpOption();
     }
 
-    public void clickAndValidateSubmitOrder(){
-        panelInfo = posActions.extractSalesPanelData();
-        clickOnConfirmOrder();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm back to order taking menu", true, 0);
-    }
+     public void clickAndValidateSubmitOrder(){
+         panelInfo = screen.extractSalesPanelData();
+         // Store panelInfo in TestSessionData for later access by KVS and other components
+         TestSessionData.getInstance().setSalesPanelInfo(panelInfo);
+         TestSessionData.getInstance().setCurrentOrderNumber(String.valueOf(panelInfo.getOrderNum()));
+         LoggerHelper.info("[REPORT_CONFIRMATION][PAYMENT][STORE->TestSessionData] OrderNumber=" + panelInfo.getOrderNum());
+         LoggerHelper.info("[PaymentActionBase] TestSessionData updated | order=" + panelInfo.getOrderNum());
+         clickOnConfirmOrder();
+         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm back to order taking menu", true, 0);
+     }
     /**
      * Selects the "Continue to Payment" option in the order confirmation step.
      * Handles the necessary interactions to proceed to the payment options.
@@ -361,7 +362,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))),
                     "Confirm RMHC is selected", true, 1000);
         }
-        panelInfo = posActions.extractSalesPanelData();
+        panelInfo = screen.extractSalesPanelData();
         LoggerHelper.info("Sales Panel Info after extracting data: " + panelInfo.getOrderNum() + ", " + panelInfo.getSubtotal() + ", " + panelInfo.getTax() + ", " + panelInfo.getTotal());
 
         // Store panelInfo under extracted order number for parallel-safe cross-action access.
@@ -679,7 +680,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      * Extracts the total amount from the sales panel, calculates the expected rounded-up total, and asserts that the displayed total matches the expected value.
      */
     public void validateRMHCRoundUpDonationOnSalesPanel() {
-        panelInfo = screenAction.extractSalesPanelData();
+        panelInfo = screen.extractSalesPanelData();
         double total = panelInfo.getTotal();
         String expectedTotal = String.format("%.2f", Math.ceil(total));
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.expectedOrderTotalAmount", expectedTotal))), "Confirm order total $" + expectedTotal + " is rounded up to whole dollar after RMHC Round Up", true, 0);
@@ -1318,7 +1319,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
     public void payWithCashAmount(String amount) {
         // If amount is not provided, get the total from SalesPanelInfo
         if (amount.trim().isEmpty()) {
-            SalesPanelInfo salesPanelInfo = posActions.extractSalesPanelData();
+            SalesPanelInfo salesPanelInfo = screen.extractSalesPanelData();
             amount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
         }
         navigate.enterNumberOnNumPad(amount);
@@ -1702,7 +1703,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
     public void validateCardPaymentCompletion(String nodeName, boolean isAutoDisappearPopup) {
         if (isAutoDisappearPopup) {
             commonUtils.waitForMilliseconds(3000);
-            screenAction.validateOrderCompletedMessage();
+            screen.validateOrderCompletedMessage();
         } else {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderClose"))),
                     "'X' button on Payment complete popup is displayed",true,0);
@@ -1710,7 +1711,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
                     "Close button on Payment complete popup is displayed",true,0);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompleteCloseButton"))),
                     "Clicked on Close button of payment complete popup");
-            screenAction.validateOrderCompletedMessage();
+            screen.validateOrderCompletedMessage();
         }
         navigate.closeCashDrawer();
         if("CS".equalsIgnoreCase(nodeName)) {
@@ -1738,7 +1739,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC is pressed", false,
                     0);
         }
-        panelInfo = screenAction.extractSalesPanelData();
+        panelInfo = screen.extractSalesPanelData();
     }
 
     public void payWithHiloHaloCashAmount(String amount) {
@@ -1750,7 +1751,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         String resolvedAmount = amount;
         // If amount is not provided, get the total from SalesPanelInfo
         if (resolvedAmount == null || resolvedAmount.trim().isEmpty()) {
-            SalesPanelInfo salesPanelInfo = screenAction.extractSalesPanelData();
+            SalesPanelInfo salesPanelInfo = screen.extractSalesPanelData();
             resolvedAmount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
         }
         navigate.enterNumberOnNumPad(resolvedAmount);
