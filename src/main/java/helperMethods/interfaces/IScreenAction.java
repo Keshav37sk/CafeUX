@@ -269,4 +269,6 @@ public interface IScreenAction {
     default void validateNoRMHCRoundUpForNonLinkedPayment(){}
 
     default void validateDrinkCategories(){}
+
+    default void storeOrderOT(){}
 }

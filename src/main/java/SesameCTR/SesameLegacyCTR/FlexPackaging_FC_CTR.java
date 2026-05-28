@@ -64,7 +64,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 
     @Test(groups = {"Flex"})
     public void Flex_Sample_Test() {
-        LoggerHelper.setTestName("Legacy FC - Validate Home Screen");
+        LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test");
         launch.launchPos(nodeFC);
         launch.launchPos(nodeMFY1);
         order.selectProduct("", "1", "_BIG_MAC", "", "");

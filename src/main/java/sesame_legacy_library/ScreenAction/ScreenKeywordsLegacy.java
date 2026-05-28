@@ -57,5 +57,11 @@ public class ScreenKeywordsLegacy {
         screen.clickEatInToggleButton();
         LoggerHelper.pass("Clicked on Eatin Toggle button successfully");
     }
+
+    public void storeOrder(){
+        LoggerHelper.info("Starting: Store Order OT (Legacy)");
+        screen.storeOrderOT();
+        LoggerHelper.pass("Store Order OT validated successfully");
+    }
 }
 

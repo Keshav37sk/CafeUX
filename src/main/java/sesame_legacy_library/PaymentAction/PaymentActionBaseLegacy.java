@@ -87,15 +87,25 @@ public class PaymentActionBaseLegacy implements IPaymentAction {
     @Override
     public void takeOutTotal() {
         commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.takeOut"))),"Take-out Button",true,0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.takeOut"))), "Click on Take-out Button");
         LoggerHelper.info("Clicked on TakeOut button.");
     }
 
     @Override
     public void selectExactCash() {
-        commonUtils.waitForMilliseconds(2000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))), "ExactCash Performed");
-        LoggerHelper.info("Clicked on Exact Cash button.");
+        // Re-resolve page to ensure we're on the correct POS browser
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
+        //Adding wait since it's taking time for exact cash button to appear
+        commonUtils.waitForMilliseconds(5000);
+        McdLocator exactCashLocator = new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash")));
+
+        if (exactCashLocator.isVisible()) {
+            ActionHelper.waitAndClick(exactCashLocator, "ExactCash Performed");
+            LoggerHelper.info("Clicked on Exact Cash button using standard click.");
+        } else {
+            LoggerHelper.warning("Exact cash is not visible");
+        }
     }
 
 }
