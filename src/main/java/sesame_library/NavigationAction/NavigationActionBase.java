@@ -694,6 +694,7 @@ public class NavigationActionBase implements INavigationAction {
             } else {
                 LoggerHelper.info("No existing orders found on " + node);
             }
+            closeCashDrawer();
         }
     }
 }
