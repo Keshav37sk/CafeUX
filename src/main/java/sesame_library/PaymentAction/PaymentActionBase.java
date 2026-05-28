@@ -578,6 +578,11 @@ public class PaymentActionBase implements IPaymentAction {
      */
     public void applyGiftCertificate(String giftCertificateValue) {
         totalValueOfOrder = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
             clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
             navigate.closeCashDrawer();
@@ -913,6 +918,11 @@ public class PaymentActionBase implements IPaymentAction {
      * @param discountType The specific discount type to select if the type is "Discounts" (e.g., "Cash_Custom", "Percent_Custom").
      */
     public void handleDiscountOrManagerMealPopUP(String type, String discountType) {
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         if ("Discounts".equalsIgnoreCase(type)) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))),
                     "Select discount type " + discountType);
@@ -956,6 +966,11 @@ public class PaymentActionBase implements IPaymentAction {
      */
     public void validateMealWithInvalidManagerCredentials(String mealType) {
         totalValueOfOrder = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         // mealType should be passed as "Crew Meal", "Manager Meal"  (case-insensitive)
         String mealButtonProperty = getMealButtonProperty(mealType);
         //click on the specified meal button

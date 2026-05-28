@@ -1032,7 +1032,9 @@ public class OrderActionBase implements IOrderAction {
     }
 
     public void selectDrinkOption() {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "Selected Drink ", 0);
+        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.missingDrinkIcon"))).isVisible()) {
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "Selected Drink ", 0);
+        }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.missingDrinkIcon"))), "Missing drink icon is displayed", true, 0);
     }
 
