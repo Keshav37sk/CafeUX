@@ -139,4 +139,32 @@ public class FCCashlessTestcases extends BaseTest {
         payment.giftCardApprove("FC");
         payment.validateCardPaymentCompletion("FC", false);
     }
+
+    @Test(groups = {"Cashless"})
+    public void CTR_T87501_GATRT_17698_Validate_Partial_Payment_Through_Gift_Card_Take_Out() {
+        LoggerHelper.setTestName("CTR-T87501 - GATRT-17698: [SES-24367][AC#1,AC#2,AC#3][FC Gift Card] Validate partial payment flow through gift card -take out");
+        navigate.launchURL("FC");
+        payment.selectTakeout();
+        order.selectProduct("Giftcard $10", "Other");
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        payment.handleGiftCardPopups(true);
+
+        order.selectProduct("Big Mac", "Sandwiches");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.clickCreditDebitGiftCardButton();
+        screen.validateCreditDebitGiftCardModel();
+        payment.giftCardPartialPaymentApprove("FC", "3.00");
+        /*
+         ** TODO: need to add validation once get approval from CTR team on below steps
+         *  Verify dynamic feedback bar(message on the bottom of the screen) should be displayed
+         *         * Sales Panel should show a Gift Card line item in the order with the value already paid (discounted)
+         *         * And the Feedback Bar should display "Gift Card applied. Remaining total: $[amount]"
+         *         * And the total discounts are displayed in the total calculation in the Sales Panel
+         */
+        screen.validatePanelPostGiftCardPartialPayment("3.00");
+        payment.payWithExactCash();
+    }
+
 }

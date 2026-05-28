@@ -7,21 +7,23 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
+import helperMethods.interfaces.IMobileOrderAction;
+import helperMethods.interfaces.INavigationAction;
+import helperMethods.interfaces.IScreenAction;
 import org.testng.log4testng.Logger;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.POSActionsBase;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 
 import java.util.Properties;
 
-public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOrderAction {
+public class MobileOrderActionBase implements IMobileOrderAction {
     private static final Logger LOGGER = Logger.getLogger(MobileOrderActionBase.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
-    protected POSActionsBase posActions;
-    helperMethods.interfaces.INavigationAction navigate;
+    INavigationAction navigate;
+    IScreenAction screen;
     String shortCode;
 
     /**
@@ -35,8 +37,8 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = new POSActionsBase(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
+        this.screen = ScreenActionFactory.getInstance(prop, market);
     }
 
     public void verifyLoyaltyCodeScenarios() {
@@ -90,14 +92,14 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
 
         // Invalid code scenario
         LoggerHelper.info("Validating invalid code scenario on Loyalty Mobile Order screen: Entering invalid short code " + testShortCode + " should display error message and keep the same mobile order displayed");
-        enterInvalidLoyaltyCode(testShortCode);
+        enterInvalidLoyaltyCode(testShortCode, true);
         ActionHelper.waitAndAssertInputValueEquals(mobileOrderInput, testShortCode, "Invalid code scenario:Validate Recall Mobile Order Input Box value matches expected text : " + testShortCode);
         validateInvalidLoyaltyCodeErrorMessage();
     }
 
     /**
      * Enters a number using the on-screen numpad by clicking each digit
-     * sequentially. Each digit is clicked with a 3-second delay between clicks.
+     * sequentially. This method uses the mobile recall keyboard locator.
      *
      * @param number The number to be entered on the numpad as a String (e.g.,
      *               "123", "50.00")
@@ -105,8 +107,8 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
     public void enterNumberOnNumPad(String number) {
         for (int i = 0; i < number.length(); i++) {
             char digit = number.charAt(i);
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.numPadButtons", String.valueOf(digit)))),
-                    "Table Number '" + digit + "'");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileRecallNumPadButtons", String.valueOf(digit)))),
+                    "Mobile Order Keyboard Number '" + digit + "'");
         }
     }
 
@@ -126,14 +128,16 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))), "Click on Enter Mobile/Loyalty code button", 0);
     }
 
-    public void enterInvalidLoyaltyCode(String shortCode) {
+    public void enterInvalidLoyaltyCode(String shortCode, boolean hitEnterButton) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))),
                 "Confirm Mobile Code Input Field is present", true, 0);
         enterNumberOnNumPad(shortCode);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
                 "Enter button is visible on Loyalty code popup", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
-                "Click on Enter Mobile/Loyalty code button");
+        if(hitEnterButton) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
+                    "Click on Enter Mobile/Loyalty code button");
+        }
     }
 
     public void validateLoyaltyMobileOrderModel(boolean validateBackSpaceButtonEnabled, boolean validateEnterButtonEnabled) {
@@ -146,13 +150,13 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Validate Close(X) icon displayed", true, 0);
 
         if(validateBackSpaceButtonEnabled) {
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "pointer"), "Validate Backspace button disabled");
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "pointer"), "Validate Backspace button enabled");
         } else {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.mobileRecallBackspaceBtn"), "cursor", "auto"), "Validate Backspace button disabled");
         }
 
         if(validateEnterButtonEnabled) {
-            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "pointer"), "Validate Enter Button disabled");
+            ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "pointer"), "Validate Enter Button enabled");
         } else {
             ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"), "cursor", "auto"), "Validate Enter Button disabled");
         }
@@ -209,7 +213,6 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
                 "Confirm Mobile Order Button is visible", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
                 "Clicked on Confirm Mobile Order Button");
-        navigate.closeCashDrawer();
     }
 
     public void submitMobileOrderAndValidate() {
@@ -224,16 +227,18 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalAmountMobileOrder"))),
                 "Confirm Total Amount is displayed on Confirm Order Screen", true, 0);
 
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))),
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitMobileOrderButton"))),
                 "Confirm Submit Order Button is visible", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
+//        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitMobileOrderButton"))), "Clicked on Submit Order Button");
+        commonUtils.waitForMilliseconds(2000);
+        navigate.closeCashDrawer();
 
     }
 
 
     public void finalizeMobileOrderPaymentDT() {
-        posActions.extractRecallOrderInfo();
+        screen.extractRecallOrderInfo();
         // Verify Order Number, Item, Tax, Total on Finalize Order Screen
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))),
                 "Confirm Finalize Order Button is present", true, 0);
@@ -412,5 +417,24 @@ public class MobileOrderActionBase implements helperMethods.interfaces.IMobileOr
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
                 "Clicked on MyM button on sales panel");
     }
+
+    public void validateEnterMobileCodeWhenNoActiveOrder() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "Select Lane’ appears only when there is no active order, so ‘Enter Mobile’ button is also visible.", true, 0);
+    }
+
+    public void clickOnLoyaltyMobileOrderOverlay() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyMobileOrderOverlay"))), "Clicked on Loyalty Mobile Order Overlay");
+    }
+
+    public void clickOnMobileCodeOnLoyaltyModel() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallMobileOrderInputBox"))), "Confirm Mobile Code Input Field is present", true, 0);
+        shortCode = FOEMethodHelper.getLastShortCode();
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                "Confirm mobile order code " + shortCode + " is present in Mobile Orders Section", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
+                "Clicked on mobile order code " + shortCode);
+    }
+
 }
 

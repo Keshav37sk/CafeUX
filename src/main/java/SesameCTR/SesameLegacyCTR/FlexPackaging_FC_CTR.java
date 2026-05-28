@@ -1,0 +1,116 @@
+package SesameCTR.SesameLegacyCTR;
+
+import SesameCTR.BaseTestController;
+import helperMethods.CommonUtils;
+import helperMethods.LoggerHelper;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Test;
+
+/**
+ * Sample legacy test under sesame_legacy_tests package.
+ * Uses BaseTestController with market=ireland_legacy so all Keywords
+ * route through ComponentRegistry to legacy factory implementations.
+ */
+public class FlexPackaging_FC_CTR extends BaseTestController {
+    String nodeFC;
+    String nodeMFY1;
+    String nodeFCX;
+    String nodeORB;
+
+    @Override
+    protected String getMarket() {
+        return "ireland_legacy";
+    }
+
+    @Override
+    protected String getReportName() {
+        return "Ireland Flex packaging Sample Test ";
+    }
+
+    @Override
+    protected String getReportFileName() {
+        return "Ireland Flex packaging-Sample-Test";
+    }
+
+    @Override
+    protected String getCleanupMode() {
+        return "FC";
+    }
+
+    /**
+     * Extends the parent @BeforeSuite to also preload the packaging-fee catalog
+     * from product-db.xml once for the entire FlexPackaging suite.
+     * All test methods in this class share the cached data — no repeated XML parsing.
+     */
+    @BeforeSuite(alwaysRun = true)
+    @Parameters({"market"})
+    @Override
+    public void setupEnv(@Optional("__DEFAULT_MARKET__") String marketParam) {
+        super.setupEnv(marketParam);
+        CommonUtils.preloadPackagingFeeCatalog();
+    }
+
+    @BeforeTest(alwaysRun = true)
+    public void setupTestData() {
+        super.loadTestData();
+        nodeFC = prop.getProperty("data.nodeFC");
+        nodeMFY1 = prop.getProperty("data.nodeMFY1");
+        nodeFCX = prop.getProperty("data.nodeFCX");
+        nodeORB = prop.getProperty("data.nodeORB");
+    }
+
+    @Test(groups = {"Flex"})
+    public void Flex_Sample_Test() {
+        LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test");
+        launch.launchPos(nodeFC);
+        launch.launchPos(nodeMFY1);
+        order.selectProduct("", "1", "_BIG_MAC", "", "");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "EATIN", "Big Mac", "6.60", "Box BYO");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        kvs.validateKVSNextOrder("Big Mac", "BYO", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98683_GATRT_18018_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_Hamburger_with_TAX_configured() {
+        LoggerHelper.setTestName("CTR_T98683_GATRT_18018_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_Hamburger_with_TAX_configured");
+        launch.launchPos(nodeFC);
+        screen.clickOnEatInToggleButton();
+        order.selectProduct("", "1", "HAM_BURGER", "", "");
+        screen.validateFlexPackagingSalesPanel("1", "Reusable", "EATIN", "Hamburger", "1.90", "Box RU");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateKVSNextOrder("Hamburger", "R", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Hamburger", "R", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98684_GATRT_18019_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_dessert_with_Tax() {
+        LoggerHelper.setTestName("CTR_T98684_GATRT_18019_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_dessert_with_Tax");
+        launch.launchPos(nodeFC);
+        order.selectProduct("Desserts", "1", "APPLE_PIE", "", "");
+        payment.takeOutTotalAmount();
+        screen.validateFlexPackagingSalesPanel("1", "SingleUse", "EATIN", "apple pie", "2.30", "Box SU");
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+}

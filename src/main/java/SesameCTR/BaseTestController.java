@@ -5,6 +5,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
 import helperMethods.TestSessionData;
+import helperMethods.interfaces.INavigationAction;
 import org.testng.annotations.*;
 import org.testng.SkipException;
 import sesame_legacy_library.KVSAction.KVSKeywordsLegacy;
@@ -14,6 +15,8 @@ import sesame_legacy_library.PaymentAction.PaymentKeywordsLegacy;
 import sesame_legacy_library.ScreenAction.ScreenKeywordsLegacy;
 import sesame_library.CustomizationAction.CustomizationKeywords;
 import sesame_library.KVSAction.KVSKeywords;
+import sesame_library.NavigationAction.NavigationActionFactory;
+import sesame_library.MobileOrderAction.MobileOrderKeywords;
 import sesame_library.NavigationAction.NavigationKeywords;
 import sesame_library.OrderAction.OrderKeywords;
 import sesame_library.POSActionsBase;
@@ -50,11 +53,13 @@ public abstract class BaseTestController {
     protected PaymentKeywords PAYMENT;
     protected PromotionKeywords PROMOTION;
     protected ScreenKeywords SCREEN;
+    protected MobileOrderKeywords MOBILEORDER;
     // Extract commonly used properties for test methods
     protected String nodeOT ;
     protected String nodeCS;
     protected String nodeFC ;
     protected String nodeMFY1 ;
+    protected String nodeMFY2 ;
     protected String nodeFCX;
     protected String nodeORB;
     //Legacy components
@@ -88,6 +93,7 @@ public abstract class BaseTestController {
 
             // Initialize Playwright with market parameter to determine Legacy vs SesameUX mode
             PlaywrightManager.getInstance().startPlaywrightSession(market);
+            PlaywrightManager.getInstance().setActivePosNode(getCleanupMode());
 
             // Create report early so extent is available even if later steps fail
             LoggerHelper.createReport(getReportName(), getReportFileName());
@@ -107,8 +113,11 @@ public abstract class BaseTestController {
             PAYMENT = new PaymentKeywords(prop, market);
             PROMOTION = new PromotionKeywords(prop, market);
             SCREEN = new ScreenKeywords(prop, market);
+            MOBILEORDER = new MobileOrderKeywords(prop, market);
             // Close cash drawers via NavigationActionBase
-            NAVIGATE.closeCashDrawer();
+            NAVIGATE.closeCashDrawer("fc");
+            NAVIGATE.closeCashDrawer("cs");
+            NAVIGATE.closeCashDrawer("ot");
         } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException("setupEnv failed: " + e.getMessage(), e);
@@ -123,6 +132,7 @@ public abstract class BaseTestController {
         nodeCS = prop.getProperty("data.nodeCS");
         nodeFC = prop.getProperty("data.nodeFC");
         nodeMFY1 = prop.getProperty("data.nodeMFY1");
+        nodeMFY2 = prop.getProperty("data.nodeMFY2");
         nodeFCX = prop.getProperty("data.nodeFCX");
         nodeORB = prop.getProperty("data.nodeORB");
         LoggerHelper.info("BaseTestController initialized for market: " + market);
@@ -150,8 +160,9 @@ public abstract class BaseTestController {
                 sesame_legacy_library.POSActionBaseLegacy legacyPage = new sesame_legacy_library.POSActionBaseLegacy(prop, market, getCleanupMode());
                 legacyPage.cleanUp(getCleanupMode());
             } else {
-                POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-                page.cleanUp(getCleanupMode());
+                 INavigationAction navigate;
+                navigate = NavigationActionFactory.getInstance(prop, market);
+                navigate.cleanUp(getCleanupMode());
             }
             // Clear TestSessionData after test completes
             TestSessionData.getInstance().clear();

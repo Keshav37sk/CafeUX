@@ -199,4 +199,33 @@ public class DTCTR extends BaseTestController {
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107688_GATRT_17085_Validate_CorrectlyUpdateTheScreenwhenDeselectsMultiOrder() {
+        LoggerHelper.setTestName("CTR-T107688- GATRT-17085 [SES-31567]-DT_Validate correctly update the screen when deselects Multi-Order");
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        ORDER.orderAnySingleSandwich();//BBI-T8988
+        PAYMENT.validateConfirmOrder(); // BBI-T9033
+        PAYMENT.validateSubmitOrder(false);// BBI-T9055
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        SCREEN.validateInsertOrderScreenOnRecallScreen(); //BBI-T9381
+        SCREEN.validateMultiOrderButtonViaInsertOrderPopup(); //BBI-T9382
+        SCREEN.validateMultiOrderDeselectionFromCustomizationPanel(); //BBI-T9383
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107788_GATRT_17070_ValidatingMobilePaidOrderRecallWithAnOfferAppliedAndOrderDetailsIsExpanded() {
+        LoggerHelper.setTestName("CTR-T107788- GATRT-17070 [SES-29201]-DT_Validating mobile Paid order recall with an Offer applied and order details is expanded");
+        MOBILEORDER.injectMobileOrder();
+        NAVIGATE.validateAndLaneSelection(nodeOT, lane1);// BBI-T9050
+        MOBILEORDER.enterMobileCodeAndSubmitOrder();
+        MOBILEORDER.submitMobileOrderAndValidate();
+        NAVIGATE.recallOrder(nodeCS); // BBI-T9039
+        SCREEN.expandBagOnOrderRecall(); //BBI-T9416
+        SCREEN.validateItemsOnBagOnOrderRecall(); //BBI-T9417
+        MOBILEORDER.finalizeMobileOrderPaymentDT(); //BBI-T9420
+    }
 }

@@ -66,6 +66,29 @@ public interface ICustomizationAction {
 
     default void validateProductCountUpdated(String property,String property1){}
 
-    default void validateMealDrinkCategory(){};
-}
+    default void clickResetButton() {}
 
+    default void validateMealDrinkCategory() {}
+
+    default void validateAddButtonRemainsSelected() {}
+
+    default void clickOnQuantityStepper() {}
+
+    default void validateSelectionsRequired(){}
+
+    default void validateMinusButtonDisabledWhenQuantityZero() {}
+
+    default void validateCustomizationNotDisplayed() {}
+
+    default void validateCustomizeSectionDisplayed() {}
+
+    default void selectCustomizationWithoutCurrentItemValidation(String item, String add, String extra, String americanCheese){}
+
+    default void validateGrillCustomizeSandwichToAddOneCompositionItemOnSalesPanel(String property){}
+
+    default void validateSelectSecondProductForCustomizationSalesPanel(String property){}
+
+   default void validateMealItemsWithSizes(){}
+
+    default void validateDecrementQuantityStepperForProduct(String property){}
+}

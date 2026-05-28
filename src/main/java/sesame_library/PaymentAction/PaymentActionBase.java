@@ -4,6 +4,8 @@ import FOEHelperMethods.FOERequestHelper;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
+import helperMethods.interfaces.INavigationAction;
+import helperMethods.interfaces.IPaymentAction;
 import helperMethods.interfaces.IScreenAction;
 import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
@@ -12,9 +14,6 @@ import helperMethods.PlaywrightManager;
 import helperMethods.TestSessionData;
 import org.testng.log4testng.Logger;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
-import sesame_library.ScreenAction.ScreenActionBase;
 import posOperations.SalesPanelInfo;
 import sesame_library.ScreenAction.ScreenActionFactory;
 import io.restassured.RestAssured;
@@ -32,16 +31,15 @@ import java.util.*;
  * Base class for payment-related actions in the POS system. Provides common methods and utilities for handling payment processes, order confirmation, and related interactions on the sales panel.
  * This class can be extended by market-specific implementations (e.g., PaymentActionUS, PaymentActionUK) to provide additional functionality or override existing methods as needed.
  */
-public class PaymentActionBase implements helperMethods.interfaces.IPaymentAction {
+public class PaymentActionBase implements IPaymentAction {
     private static final Logger LOGGER = Logger.getLogger(PaymentActionBase.class);
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
     String totalValueOfOrder;
-    IScreenAction screenAction;
-    POSActionsBase posActions;
-    helperMethods.interfaces.INavigationAction navigate;
+    IScreenAction screen;
+    INavigationAction navigate;
 
     /**
      * Constructs a new PaymentActionBase instance.
@@ -53,8 +51,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = POSActionsFactory.getInstance(prop, market);
-        this.screenAction = ScreenActionFactory.getInstance(prop, market);
+        this.screen = ScreenActionFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
@@ -293,7 +290,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
             orderNum = "Order #" + num;
         }
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
-        posActions.extractRecallOrderInfo();
+        screen.extractRecallOrderInfo();
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.continueToPaymentButtonWithOrderID", orderNum))), "Continue to Payment");
         //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))), "Continue to Payment");
         navigate.closeCashDrawer();
@@ -327,11 +324,16 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         validateRMHCRoundUpOption();
     }
 
-    public void clickAndValidateSubmitOrder(){
-        panelInfo = posActions.extractSalesPanelData();
-        clickOnConfirmOrder();
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm back to order taking menu", true, 0);
-    }
+     public void clickAndValidateSubmitOrder(){
+         panelInfo = screen.extractSalesPanelData();
+         // Store panelInfo in TestSessionData for later access by KVS and other components
+         TestSessionData.getInstance().setSalesPanelInfo(panelInfo);
+         TestSessionData.getInstance().setCurrentOrderNumber(String.valueOf(panelInfo.getOrderNum()));
+         LoggerHelper.info("[REPORT_CONFIRMATION][PAYMENT][STORE->TestSessionData] OrderNumber=" + panelInfo.getOrderNum());
+         LoggerHelper.info("[PaymentActionBase] TestSessionData updated | order=" + panelInfo.getOrderNum());
+         clickOnConfirmOrder();
+         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm back to order taking menu", true, 0);
+     }
     /**
      * Selects the "Continue to Payment" option in the order confirmation step.
      * Handles the necessary interactions to proceed to the payment options.
@@ -360,7 +362,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectProductFromOrderItemList", "Donation"))),
                     "Confirm RMHC is selected", true, 1000);
         }
-        panelInfo = posActions.extractSalesPanelData();
+        panelInfo = screen.extractSalesPanelData();
         LoggerHelper.info("Sales Panel Info after extracting data: " + panelInfo.getOrderNum() + ", " + panelInfo.getSubtotal() + ", " + panelInfo.getTax() + ", " + panelInfo.getTotal());
 
         // Store panelInfo under extracted order number for parallel-safe cross-action access.
@@ -414,7 +416,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      * 5. Validates that the subtotal, tax, and total amounts are updated to $0.00 after applying the crew meal discount.
      * 6. Validates that the employee meal amount is displayed as a negative value equal to the original subtotal, indicating a 100% discount.
      */
-    public void clickOnCrewMeal() {
+    public void clickOnCrewMeal(String orderType) {
 
         // Fetch amounts directly from panelInfo before Crew Meal discount
         double subtotalBeforeCrewMeal = panelInfo.getSubtotal();
@@ -430,28 +432,29 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
 
         //Close Drawer
         navigate.closeCashDrawer();
+        if (orderType.equalsIgnoreCase("FC")) {
+            // Click on Previous order
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+                    "Previous Order Section is visible", true, 2000);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on Previous Order Button");
 
-        // Click on Previous order
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
-                "Previous Order Section is visible", true, 2000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on Previous Order Button");
-
-        // Fetch amounts directly from DOM after Crew Meal discount is applied using
-        // ActionHelper.getText
-        String zeroAmount = "$0.00";
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderItemValue", zeroAmount))), "Confirmed Subtotal is $0.00",
-                true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTaxValue", zeroAmount))),
-                "Confirmed Tax Amount should be $0.00", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTotalValue", zeroAmount))),
-                "Confirmed Total Amount should be $0.00", true, 0);
-        // Employee meal validation
-        String employeeMealAmount = String.format("-$%.2f", subtotalBeforeCrewMeal);
-        ActionHelper.waitForSpecifiedVisibility(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderEmployeeMealValue", employeeMealAmount))),
-                "Confirmed Employee Meal amount is '" + employeeMealAmount + "'", true, 0);
+            // Fetch amounts directly from DOM after Crew Meal discount is applied using
+            // ActionHelper.getText
+            String zeroAmount = "$0.00";
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderItemValue", zeroAmount))), "Confirmed Subtotal is $0.00",
+                    true, 0);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTaxValue", zeroAmount))),
+                    "Confirmed Tax Amount should be $0.00", true, 0);
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderTotalValue", zeroAmount))),
+                    "Confirmed Total Amount should be $0.00", true, 0);
+            // Employee meal validation
+            String employeeMealAmount = String.format("-$%.2f", subtotalBeforeCrewMeal);
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderEmployeeMealValue", employeeMealAmount))),
+                    "Confirmed Employee Meal amount is '" + employeeMealAmount + "'", true, 0);
+        }
     }
 
     /**
@@ -575,6 +578,11 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      */
     public void applyGiftCertificate(String giftCertificateValue) {
         totalValueOfOrder = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         if (giftCertificateValue.equals("$1") || giftCertificateValue.equals("$5")) {
             clickOrderActionsButton("sesameUX.orderAction" + giftCertificateValue + "GiftCertificate");
             navigate.closeCashDrawer();
@@ -677,7 +685,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      * Extracts the total amount from the sales panel, calculates the expected rounded-up total, and asserts that the displayed total matches the expected value.
      */
     public void validateRMHCRoundUpDonationOnSalesPanel() {
-        panelInfo = screenAction.extractSalesPanelData();
+        panelInfo = screen.extractSalesPanelData();
         double total = panelInfo.getTotal();
         String expectedTotal = String.format("%.2f", Math.ceil(total));
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.expectedOrderTotalAmount", expectedTotal))), "Confirm order total $" + expectedTotal + " is rounded up to whole dollar after RMHC Round Up", true, 0);
@@ -910,6 +918,11 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      * @param discountType The specific discount type to select if the type is "Discounts" (e.g., "Cash_Custom", "Percent_Custom").
      */
     public void handleDiscountOrManagerMealPopUP(String type, String discountType) {
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         if ("Discounts".equalsIgnoreCase(type)) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))),
                     "Select discount type " + discountType);
@@ -953,6 +966,11 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
      */
     public void validateMealWithInvalidManagerCredentials(String mealType) {
         totalValueOfOrder = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.totalValueOfOrder"))), "Fetch Order Total");
+        //Check if more Action Button is visible
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))).isVisible()){
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.moreActionButton"))), "Clicked on More Action Button");
+        }
+
         // mealType should be passed as "Crew Meal", "Manager Meal"  (case-insensitive)
         String mealButtonProperty = getMealButtonProperty(mealType);
         //click on the specified meal button
@@ -1123,7 +1141,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
                 "Select Discount Type: " + discountAmountOrPercent, 5000);
         // If it's a custom discount, enter the custom amount or percent using the
         // numpad
-        if ("Cash_Custom".equals(discountAmountOrPercent) || "Percent_Custom".equals(discountAmountOrPercent)) {
+        if ("cash-custom".equals(discountAmountOrPercent) || "percent-custom".equals(discountAmountOrPercent)) {
             navigate.enterNumberOnNumPad(customAmountOrPercent[0]);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Enter confirmDiscount Button");
         }
@@ -1132,10 +1150,15 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         navigate.callManagerAuthentication("basicAuthentication");
         // Validate the expected discount text and amount/percent displayed on Sales
         // Panel
-        String expectedDiscountText = discountAmountOrPercent.equals("Cash_Custom") ? "$0." + customAmountOrPercent[0] + " Discount"
+        String expectedDiscountText = discountAmountOrPercent.equals("cash-custom") ? "$0." + customAmountOrPercent[0] + " Discount"
+                : discountAmountOrPercent.equals("percent-custom") ? customAmountOrPercent[0] + "% Discount"
+                : discountAmountOrPercent.startsWith("fixed-") ? "$" + discountAmountOrPercent.split("-")[1] + " Discount"
+                : discountAmountOrPercent.startsWith("percent-") ? discountAmountOrPercent.split("-")[1] + "% Discount"
+                : discountAmountOrPercent.equals("Cash_Custom") ? "$0." + customAmountOrPercent[0] + " Discount"
                 : discountAmountOrPercent.equals("Percent_Custom") ? customAmountOrPercent[0] + "% Discount"
                 : discountAmountOrPercent.startsWith("Fixed_") ? "$" + discountAmountOrPercent.split("_")[1] + " Discount"
                 : discountAmountOrPercent.startsWith("Percent_") ? discountAmountOrPercent.split("_")[1] + "% Discount" : "Discount";
+
         LoggerHelper.info("Expected Discount Text: " + expectedDiscountText);
         // Wait for the discount line with the expected text and amount/percent to be
         // visible on the Sales Panel
@@ -1311,7 +1334,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
     public void payWithCashAmount(String amount) {
         // If amount is not provided, get the total from SalesPanelInfo
         if (amount.trim().isEmpty()) {
-            SalesPanelInfo salesPanelInfo = posActions.extractSalesPanelData();
+            SalesPanelInfo salesPanelInfo = screen.extractSalesPanelData();
             amount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
         }
         navigate.enterNumberOnNumPad(amount);
@@ -1695,7 +1718,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
     public void validateCardPaymentCompletion(String nodeName, boolean isAutoDisappearPopup) {
         if (isAutoDisappearPopup) {
             commonUtils.waitForMilliseconds(3000);
-            screenAction.validateOrderCompletedMessage();
+            screen.validateOrderCompletedMessage();
         } else {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderClose"))),
                     "'X' button on Payment complete popup is displayed",true,0);
@@ -1703,7 +1726,7 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
                     "Close button on Payment complete popup is displayed",true,0);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.paymentCompleteCloseButton"))),
                     "Clicked on Close button of payment complete popup");
-            screenAction.validateOrderCompletedMessage();
+            screen.validateOrderCompletedMessage();
         }
         navigate.closeCashDrawer();
         if("CS".equalsIgnoreCase(nodeName)) {
@@ -1716,7 +1739,37 @@ public class PaymentActionBase implements helperMethods.interfaces.IPaymentActio
         FOERequestHelper.sendGiftCardPartialPaymentApprovedRequest(nodeName, discountAmount);
     }
 
+    /**
+     * Clicks on the "Confirm Order" button to proceed to the payment screen, optionally enables RMHC round-up if specified, and extracts the sales panel data into the panelInfo variable for later use.
+     *
+     * @param enableRMHC A boolean flag indicating whether to enable RMHC round-up after confirming the order. If true, it will click on the RMHC round-up button; if false, it will skip that step.
+     */
+    public void confirmOrder(boolean enableRMHC) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC button is present", true,
+                0);
+
+        if (enableRMHC) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Enable RMHC");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC is pressed", false,
+                    0);
+        }
+        panelInfo = screen.extractSalesPanelData();
+    }
+
+    public void payWithHiloHaloCashAmount(String amount) {
+        enterCashAmountAndConfirm(amount);
+        navigate.callManagerAuthentication("authenticationHALOHILO");
+    }
+
+    private void enterCashAmountAndConfirm(String amount) {
+        String resolvedAmount = amount;
+        // If amount is not provided, get the total from SalesPanelInfo
+        if (resolvedAmount == null || resolvedAmount.trim().isEmpty()) {
+            SalesPanelInfo salesPanelInfo = screen.extractSalesPanelData();
+            resolvedAmount = String.valueOf(salesPanelInfo.getTotal()).replace(".", "");
+        }
+        navigate.enterNumberOnNumPad(resolvedAmount);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmButton"))), "Confirm Amount");
+    }
 }
-
-
-

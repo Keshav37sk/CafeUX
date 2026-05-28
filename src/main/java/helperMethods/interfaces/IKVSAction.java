@@ -15,7 +15,6 @@ public interface IKVSAction {
     default void validateOrderStatus(String orderNumber, String status) {}
 
     default void validateOrderItemOnKVS(String orderNumber, String itemName) {}
-
     default void validateItemQuantityOnKVS(String orderNumber, String itemName, String quantity) {}
 
     default void validateOrderTimer(String orderNumber) {}
@@ -58,8 +57,18 @@ public interface IKVSAction {
 
     default void validateElementVisible(String locatorNameInProp, String description) {}
 
-    default void validateORB(String monitorName, String expectedStatus){}
+    default void validateORB(String monitorName, String expectedStatus) {}
 
-    default void miniOrbValidation(String monitorName,String status){}
+    default void miniOrbValidation(String monitorName, String status) {}
+
+    default void checkKVSScreenForMultiOrder() {}
+
+    default String validateRecallSecondOrderFirst(int numberOfOrdersToRecall) {
+        return "";
+    }
+
+    default void serveKVSNext() {}
+
+    default void validateKVSNext(String expectedProducts, String expectedPackaging, String monitorName) {}
+
 }
-

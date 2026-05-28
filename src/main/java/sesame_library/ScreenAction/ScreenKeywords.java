@@ -139,4 +139,95 @@ public class ScreenKeywords {
         LoggerHelper.pass("Test case BBI-T8982 - Validate Customer Receipt Information passed successfully");
     }
 
+    /**
+     * * - **[BBI-T9346] and [BBI-T9345](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9346/testScript)**
+     * Test Case Name: UX POS - Validate Burger are grouped when no customization is added to the "2 Burger Meal"
+     * Validates that burgers are grouped on the sales panel when no customization is added to the "2 Burger Meal".
+     * This test case ensures that when multiple items of the same product (e.g., Hamburger or Cheeseburger) are added
+     * without customization, they are displayed as a grouped entry with quantity (e.g., "2 Cheeseburger") instead of two
+     * separate entries. This validation confirms that the POS system correctly handles product grouping to improve order
+     * clarity and reduce sales panel clutter, ensuring a cleaner and more organized display for the cashier.
+     */
+    public void validateProductGroupedOnSalesPanel() {
+        LoggerHelper.info("Starting test case: BBI-T9346 - Validate products are grouped when no customization is added");
+        screen.validateProductGroupedOnSalesPanel(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.quantity"));
+        LoggerHelper.pass("Test case BBI-T9346 - Validate products grouped on sales panel passed successfully");
+    }
+
+    /**
+     * BBI-T9383: Validates Multi-Order button deselection on customization screen via Insert Order flow.
+     * This test case ensures that when the Multi-Order button at the bottom of the customization screen is clicked:
+     * 1. The Multi-Order button is deselected
+     * 2. Multi-Order badge is no longer displayed on sales panel
+     * 3. Insert Order badge remains displayed on sales panel
+     * 4. Total, Subtotal, and Tax sections are hidden
+     * 5. Lane selection options (Lane 1 and Lane 2) are hidden
+     */
+    public void validateMultiOrderDeselectionFromCustomizationPanel() {
+        LoggerHelper.info("Starting test case: BBI-T9383 - Validate Multi-Order button deselection from customization panel");
+        screen.validateMultiOrderDeselectionFromCustomizationPanel();
+        LoggerHelper.pass("Test case BBI-T9383 - Validate Multi-Order button deselection from customization panel passed successfully");
+    }
+
+
+    /**
+     * * - **[BBI-T9381](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9381/testScript)**
+     * Test Case Name: UX POS - Validate "Insert Order" button
+     *
+     * Validates the "Insert Order" functionality on the Recall screen.
+     * This test case ensures that when the "Insert Order" button displayed on the right top corner
+     * is clicked, the Insert Order popup is displayed with the following elements:
+     *
+     * Expected Popup Content:
+     * - Text: "Insert a new order by selecting an order type below."
+     * - Two option buttons:
+     *   1. Standard Order
+     *   2. Multi-Order
+     */
+    public void validateInsertOrderScreenOnRecallScreen(){
+        LoggerHelper.info("Starting test case: BBI-T9381 - Validate Insert Order button on Recall screen");
+        screen.validateInsertOrderScreenOnRecallScreen();
+        LoggerHelper.pass("Test case BBI-T9381 - Validate Insert Order button on Recall screen passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9451](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9451/testScript)**
+     * Test Case Name: UX POS - Validate Previous Orders functionality
+     *
+     * Validates the Previous Orders functionality on the UX POS interface.
+     * This test case ensures that the system correctly displays and manages previous order information,
+     * allowing users to view historical order details including products ordered, quantities, prices,
+     * and other relevant transaction information. The validation confirms that previous orders are
+     * accurately retrieved and presented for review or reference purposes.
+     */
+    public void validatePreviousOrders(){
+        LoggerHelper.info("Starting test case: BBI-T9451 - Validate Previous Orders functionality");
+        screen.validatePreviousOrderInfo();
+        LoggerHelper.pass("Test case BBI-T9451 - Validate Previous Orders functionality passed successfully");
+    }
+
+    /**
+     * Test Case: BBI-T9416 - UX POS - Validate expanding Order details by clicking on Expand icon
+     * - **[BBI-T9416](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9416/testScript)**
+     * Validates the expand bag functionality on the Order Recall screen.
+     * This test case ensures that when the expand icon is clicked on an order in the Recall screen:
+     * This functionality allows users to view detailed order information including all items,
+     */
+    public void expandBagOnOrderRecall(){
+        LoggerHelper.info("Starting test case: BBI-T9416 - UX POS - Validate expanding Order details by clicking on Expand icon");
+        screen.expandBagOnOrderRecall();
+        LoggerHelper.pass("Test case BBI-T9416 - UX POS - Validate expanding Order details by clicking on Expand icon passed successfully");
+    }
+
+    /**
+     * Test Case: BBI-T9417 - UX POS - Validate Order information
+     * - **[BBI-T9417](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9417/testScript)**
+     * This test case ensures that when an order is expanded on the Recall screen, all order details are correctly displayed:
+     * This validation is critical for ensuring that staff can accurately review recalled order
+     */
+    public void validateItemsOnBagOnOrderRecall(){
+        LoggerHelper.info("Starting test case: BBI-T9417 - UX POS - Validate Order information");
+        screen.validateItemsOnBagOnOrderRecall("Qtr Cheese");
+        LoggerHelper.pass("Test case BBI-T9417 - UX POS - Validate Order information passed successfully");
+    }
 }

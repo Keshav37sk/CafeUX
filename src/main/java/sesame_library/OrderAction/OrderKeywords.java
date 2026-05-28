@@ -186,7 +186,7 @@ public class OrderKeywords {
 		order.missingItemAlertForHappyMeal();
 		customization.validateCustomizationScreenForHappyMealToy();
 		customization.validateCustomizationScreenForHappyMealDrink();
-		order.selectHappyMealDrinks(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
+		order.selectHappyMealDrink(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
 		LoggerHelper.pass("Test case BBI-T9323 - Validate Happy Meal Order: PASSED");
 	}
 
@@ -197,7 +197,7 @@ public class OrderKeywords {
 	 */
 	public void selectSandwichCheeseburger() {
 		LoggerHelper.info("Starting test case: Select Sandwich cheeseBurger");
-		order.selectProduct(prop.getProperty("data.cheeseBurger"));
+		order.selectProduct(prop.getProperty("data.cheeseBurger"), prop.getProperty("data.sandwichesMenu"));
 		LoggerHelper.pass("Select Sandwich cheeseBurger passed successfully");
 	}
 
@@ -226,4 +226,19 @@ public class OrderKeywords {
 		order.clickMakeAMeal();
 		LoggerHelper.pass("Click Make A Meal: PASSED");
 	}
+
+    /**
+     * * - **[BBI-T10518](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T10518)**
+     * Test Case Name: UX POS - Validate Multiple Products in Order
+     * This test validates the ability to add multiple different products to the same order
+     * and ensures that each product is correctly added and displayed on the Sales Panel.
+     * The test verifies that the ordering system can handle multiple product selections
+     * from the same menu category without any interference between products.
+     */
+    public void validateMultipleProductsInOrder(){
+        LoggerHelper.info("Starting Test Case: BBI-T10518 - Validate Multiple Products in Order");
+        order.selectProduct(prop.getProperty("data.hamBurger"), prop.getProperty("data.sandwichesMenu"));
+        order.selectProduct(prop.getProperty("data.mcChicken"), prop.getProperty("data.sandwichesMenu"));
+        LoggerHelper.pass("Test Case BBI-T10518 - Validate Multiple Products in Order: PASSED");
+    }
 }

@@ -14,6 +14,9 @@ import sesame_legacy_library.POSActionsFactoryLegacy;
 
 import java.util.Properties;
 
+/**
+ * @deprecated
+ */
 public class CTR_T80774_Heracross {
     Properties prop;
     PlaywrightManager playwrightManager;

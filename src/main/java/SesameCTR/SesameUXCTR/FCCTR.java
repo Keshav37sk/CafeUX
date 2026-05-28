@@ -6,7 +6,6 @@ import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
 
-
 public class FCCTR extends BaseTestController {
 
     @Override
@@ -118,6 +117,7 @@ public class FCCTR extends BaseTestController {
         LoggerHelper.setTestName("CTR-T107594 GATRT_17051 [SES-24291]-FC_Validate the Meal items appear as expanded when they show three or fewer meal items");
         NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
         ORDER.orderAnySingleSandwich(); // BBI-T8988
+        CUSTOMIZATION.validateMealItemsWithSizes();
         CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
         ORDER.clickMakeAMeal();
         CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
@@ -125,4 +125,81 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
+    @Test(groups = {"functional"})
+    public void CTR_T107617_GATRT_17083_Validate_CheeseburgerGroupedWhenNoCustomizationInTwoCheeseburgerMeal() {
+        LoggerHelper.setTestName("CTR-T107617 GATRT_17083 [SES-32542]-FC_Validate product 'Cheeseburger' are grouped when no customization is added to the '2 Cheeseburger Meal' (default)");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.selectSandwichCheeseburger();
+        ORDER.selectSandwichCheeseburger();
+        CUSTOMIZATION.validateMealItemsWithSizes();
+        CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
+        ORDER.clickMakeAMeal();
+        CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
+        SCREEN.validateProductGroupedOnSalesPanel(); //[BBI-T9346] //[BBI-T9345]
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validateCustomerReceipt();
     }
+
+
+    @Test(groups = {"functional"})
+    public void CTR_T107616_GATRT_17082_Validate_CheeseburgerGroupedWhenSameCustomizationInTwoCheeseburgerMeal() {
+        LoggerHelper.setTestName("CTR-T107616 GATRT_17082 [SES-32542]-FC_Validate Cheeseburger are grouped when the same customization is added to the '2 Cheeseburger Meal'");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.selectSandwichCheeseburger();
+        ORDER.selectSandwichCheeseburger();
+        CUSTOMIZATION.validateMealItemsWithSizes();
+        CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
+        ORDER.clickMakeAMeal();
+        CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
+        CUSTOMIZATION.validateGrillCustomizeSandwichToAddOneCompositionItem(); //BBI-T8993]
+        CUSTOMIZATION.validateCustomizationProductOnSalesPanel();
+        SCREEN.validateProductGroupedOnSalesPanel(); //[BBI-T9346] //[BBI-T9345]
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validateCustomerReceipt();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107615_GATRT_17081_Validate_MissingMultipleChoicesNavigation() {
+        LoggerHelper.setTestName("CTR-T107615 GATRT_17081 [SES-32107]-FC_ missing multiple choices navigation'");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.selectHamburgerHappyMeal(); //BBI-T9323
+        CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
+        ORDER.validateHappyMealOrder(); //BBI-T9323
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107608_GATRT_17072_Validate_EnterButtonIsDisabledOnEnteringLessThanFourDigitsOfLoyaltyCode() {
+        LoggerHelper.setTestName("CTR-T107608-GATRT_17072 [SES-28859]-FC-Validate Enter button is disabled on entering less than 4 digits ofLoyalty code");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        MOBILEORDER.validateEnterButtonDisabledForShortLoyaltyCode();
+        MOBILEORDER.validateInvalidLoyaltyCodeErrorMessage();
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107613_GATRT_17079_Validate_ValidateTheProductRemainsSelectedEvenAfterDecreasingQuantityAndCustomization() {
+        LoggerHelper.setTestName("CTR-T107613 GATRT_17079 [SES-30890]-FC_ Validate the Product remains selected even after decreasing quantity and customization");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.validateMultipleProductsInOrder(); //BBI-T10518
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        CUSTOMIZATION.validateQuantityStepperForDecrement(); //BBI-T9474
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107795_GATRT_17093_ValidateReturnListOfDiscountTablesOptions() {
+        LoggerHelper.setTestName("CTR-T107795 GATRT_17093 [SES-31241]-FC_Validate Return list of DiscountTables options");
+        NAVIGATE.validateFCHomeScreen(nodeFC); // BBI-T9318
+        ORDER.orderAnySingleSandwich(); // BBI-T8988
+        PAYMENT.validateTakeOutButton(); // BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
+        PAYMENT.validateManagerMeal(); // BBI-T9005
+        PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
+        SCREEN.validatePreviousOrders(); // BBI-T9451
+    }
+
+}

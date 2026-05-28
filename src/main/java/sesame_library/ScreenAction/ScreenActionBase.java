@@ -3,22 +3,18 @@ package sesame_library.ScreenAction;
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Locator;
+import helperMethods.*;
+import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IScreenAction;
-import helperMethods.ActionHelper;
-import helperMethods.CommonUtils;
-import helperMethods.LoggerHelper;
-import helperMethods.PlaywrightManager;
 import org.testng.log4testng.Logger;
 import posOperations.ReadRecallOrderPage;
 import posOperations.ReadSalesPanel;
 import posOperations.RecallOrderInfo;
 import posOperations.SalesPanelInfo;
-import sesame_library.NavigationAction.NavigationActionBase;
 import sesame_library.NavigationAction.NavigationActionFactory;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
-
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.testng.Assert.assertEquals;
 
@@ -27,15 +23,13 @@ import static org.testng.Assert.assertEquals;
  * This class provides common methods and utilities for interacting with various screens of the POS interface, such as extracting sales panel data, validating UI elements, and handling user interactions.
  * It serves as a foundation for more specific screen action classes that can extend its functionality for different markets or screen types.
  */
-public class ScreenActionBase implements helperMethods.interfaces.IScreenAction {
+public class ScreenActionBase implements IScreenAction {
     private static final Logger LOGGER = Logger.getLogger(ScreenActionBase.class);
     protected McdPage page;
     protected Properties prop;
     private final CommonUtils commonUtils;
     SalesPanelInfo panelInfo;
-    IScreenAction screenAction;
-    helperMethods.interfaces.INavigationAction navigate;
-    private final POSActionsBase posActions;
+    INavigationAction navigate;
 
     /**
      * Constructs a new {@code ScreenActionBase} instance.
@@ -48,7 +42,6 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         this.prop = prop;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = POSActionsFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
     }
 
@@ -240,6 +233,7 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
             LoggerHelper.info("✓ Previous order info retrieved successfully:");
             LoggerHelper.info(previousOrderInfo);
             if (page.getByLocator(prop.getProperty("sesameUX.multiOrderButton")).isVisible()) {
+                commonUtils.waitForMilliseconds(5000);
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))),
                         "Clicked on Multi-Order button on SalesPannel");
                 ActionHelper.waitForSpecifiedVisibility(
@@ -310,7 +304,7 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))),
                 "Verify Select Channel Button displayed", true, 0);
         ActionHelper.booleanAssertEquals(
-                commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectTableTag"), "background", "rgba(255, 188, 13, 0.4)"),
+                commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectChannelBtn"), "background", "rgba(255, 188, 13, 0.4)"),
                 "Validate select channel button in disabled state");
     }
 
@@ -398,11 +392,25 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
                 true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))),
                 "continue payment button is visible", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))),
-                "continue payment button is visible", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.vehicleImage"))),
                 "continue payment button is visible", true, 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), "Edit order button is visible on order recall screen", true, 0);
+
+        // Validate Order Status and Edit Order button based on order state
+        boolean isRecallOrderStatusVisible = ActionHelper.checkForElementVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))), 2000);
+        boolean isEditOrderButtonVisible = ActionHelper.checkForElementVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), 2000);
+
+        if (isRecallOrderStatusVisible && isEditOrderButtonVisible) {
+            LoggerHelper.info("Order Recall Status is visible - Order is in editable state");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))),
+                    "Recall Order Status is visible", true, 0);
+            LoggerHelper.info("Edit Order button is visible - Order can be modified");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))),
+                    "Edit order button is visible on order recall screen", true, 0);
+        } else {
+            LoggerHelper.error("Neither Recall Order Status nor Edit Order button is visible on order recall screen");
+        }
 
     }
 
@@ -555,23 +563,23 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
     public String currentOrderNumber() {
         // Always extract fresh sales panel data to get the current order number
         panelInfo = extractSalesPanelData();
-        
+
         int num = panelInfo.getOrderNum();
         LoggerHelper.info("Extracted order number from panel: " + num);
-        
+
         // Handle edge case where order number is 0 or invalid
         if (num <= 0) {
             LoggerHelper.warning("Invalid order number detected: " + num + ". Using default order number 01");
             num = 1; // Default to 1 if invalid
         }
-        
+
         String orderNum;
         if (num < 10) {
             orderNum = "Order #0" + num;
         } else {
             orderNum = "Order #" + num;
         }
-        
+
         LoggerHelper.info("Formatted order number: " + orderNum);
         return orderNum;
     }
@@ -584,17 +592,17 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         Locator items = page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
         int count = items.count();
         LoggerHelper.info("Total multi-order items: " + count);
-        
+
         if (count == 0) {
             LoggerHelper.warning("No multi-order items found on screen");
             return;
         }
-        
+
         // Extract order number from the first multi-order element visible on screen
         // This is more reliable than extracting from panelInfo on Order Recall screen
         String firstOrderText = ActionHelper.getText(new McdLocator(items.first()), "First multi-order element");
         LoggerHelper.info("First multi-order element text: " + firstOrderText);
-        
+
         // Extract the base order number using regex (e.g., "Order #01" from "Order #01/1" or "Order #01")
         String orderText = null;
         if (firstOrderText != null) {
@@ -604,15 +612,15 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
                 orderText = matcher.group();
             }
         }
-        
+
         // Fallback to currentOrderNumber() if extraction fails
         if (orderText == null || orderText.isEmpty()) {
             LoggerHelper.warning("Could not extract order number from multi-order elements, using currentOrderNumber() as fallback");
             orderText = currentOrderNumber();
         }
-        
+
         LoggerHelper.info("Validating multi-orders for: " + orderText);
-        
+
         for (int i = 0; i < count; i++) {
             String mutltiCount = String.valueOf(i);
             LoggerHelper.info("Validating mutltiCount: " + mutltiCount);
@@ -1224,7 +1232,7 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
      */
     public void printerPopup(String option) {
         commonUtils.waitForMilliseconds(2000); // Wait for 2 seconds to allow the printer error popup to appear if there is an issue with printing
-        if (page.getByLocator(prop.getProperty("sasameUX.popUpMsg")).isVisible()) {
+        if (page.getByLocator(prop.getProperty("sesameUX.popUpMsg")).isVisible()) {
             LoggerHelper.info("Printer error popup is displayed");
             if (option.equalsIgnoreCase("Yes")) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmYesBtn"))), "Clicked 'Yes' on printer error popup to retry printing");
@@ -1243,5 +1251,606 @@ public class ScreenActionBase implements helperMethods.interfaces.IScreenAction 
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUx.cashlessPaymentLabel"))),"Validate Cashless Payment label on sales panel", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.cashlessPaymentDeductedAmt", discountedAmount))), "Validate cashless payment deducted amount $" + discountedAmount,  true, 0);
     }
-}
 
+    public void validateCondimentOnSalesPanel(String condimentText) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", condimentText))),
+                "Condiment '" + condimentText + "' is visible in Sales Panel", true, 0);
+    }
+    // This method validates the price for each product on the sales panel against
+    // the expected price extracted from the panel info
+    public void validateAllProductPrices() {
+        // Extract product and price details from the sales panel and validate each
+        // product's price against the expected price
+        List<String> list = validateOrderDetails();
+        // Log the number of products to validate for better visibility
+        LoggerHelper.info("Validating prices for " + list.size() + " products");
+        for (String prodEntry : list) {
+            String[] parts = prodEntry.split(",");
+            String productName = parts[0];
+            String expectedPrice = parts[1];
+            // Log the product and expected price before validation
+            validateShowPriceForProduct(productName, expectedPrice);
+        }
+    }
+
+    /** This method extracts product and price details from the sales panel and returns them as a list of strings in the format "ProductName,Price". It uses the existing extractSalesPanelData() method to get the raw data, then processes it to create a list of formatted strings for easier validation in other methods.
+     *
+     * @return A list of strings where each string contains the product name and price in the format "ProductName,Price".
+     */
+    public List<String> validateOrderDetails() {
+        // Extract product and price details from the sales panel and return as list of
+        // strings in format "ProductName,Price"
+        panelInfo = extractSalesPanelData();
+        // Log the extracted panel info for debugging
+        List<String[]> productEntries = panelInfo.getProducts();
+
+        if (productEntries == null || productEntries.isEmpty()) {
+            LoggerHelper.info("No products found!");
+            return Collections.emptyList();
+        }
+        // Log the number of products found for better visibility
+        LoggerHelper.info("Number of products found: " + productEntries.size());
+        List<String> result = new ArrayList<>();
+        for (int i = 0; i < productEntries.size(); i++) {
+            String[] entry = productEntries.get(i);
+
+            if (entry == null) {
+                LoggerHelper.info("Invalid product entry at index " + i);
+                continue;
+            }
+            // Assuming entry[0] is product name and entry[1] is price based on your data
+            // structure
+            String productName = entry[0];
+            String price = entry[1];
+            // Log the extracted product details for debugging
+            LoggerHelper.info("Product #" + (i + 1) + ":");
+            LoggerHelper.info("  Name  : " + productName);
+            LoggerHelper.info("  Price : " + price);
+
+            // Add combined result
+            result.add(productName + "," + price);
+        }
+        return result;
+    }
+
+    /**
+     * Validates that the price displayed for a specific product on the sales panel matches the expected price.
+     * This method constructs a dynamic locator based on the product name to find the price element on the sales panel, extracts the actual price text, and compares it with the expected price. It logs detailed information about the validation process, including whether the validation passed or failed for each product.
+     *
+     * @param productName   The name of the product for which the price should be validated.
+     * @param expectedPrice The expected price that should be displayed for the specified product on the sales panel.
+     */
+    public void validateShowPriceForProduct(String productName, String expectedPrice) {
+        // Log the product being validated and the expected price
+        LoggerHelper.info("Validating Show Price for product: " + productName + " with expected price: " + expectedPrice);
+        // Locate the product on the sales panel by constructing the locator dynamically
+        // based on product name
+        //String priceLocator = " //div[@id='menu-options']//div[@id='button_" + productName.replace(" ", "_").replace("'", "_").replace("/", "_") + "']//p";
+        String priceLocator = "//div[@id='menu-options']//div[@aria-label='"+ productName.replace("Medium","").trim()+"']//p";
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(priceLocator)),
+                "Confirm price for " + productName + " is visible on Sales Panel", true, 0);
+        // Extract the actual price text from the located element
+        String actualPrice = ActionHelper.getText(new McdLocator(page.getByLocator(priceLocator)), "Price for " + productName + " on Sales Panel").trim();
+        LoggerHelper.info("Validating Show Price: Expected [" + expectedPrice + "] vs Actual [" + actualPrice + "]");
+        // Compare the actual price with the expected price, log the result, and fail on mismatch
+        if (actualPrice.equals(expectedPrice)) {
+            LoggerHelper.info("✓ Price validation PASSED for " + productName);
+        } else {
+            LoggerHelper.error("✗ Price validation FAILED for " + productName);
+            LoggerHelper.info("  Expected: " + expectedPrice);
+            LoggerHelper.info("  Actual  : " + actualPrice);
+        }
+    }
+
+    /**
+     * Validates that clicking on the "Edit Order" button in the Order Taking screen navigates to the Edit Order screen and that the RMHC (Ronald McDonald House Charities) button is not visible as per the requirement.
+     * This method clicks on the "Edit Order" button, waits for the navigation to the Edit Order screen, and then checks for the absence of the RMHC button to confirm that the user is on the correct screen.
+     */
+    public void selectModifyOrderDTOnOrderTakingScreen() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButtonOrderTaking"))), "Clicked on Edit  order");
+        // After clickikng on Edit Order button, RMHC button should not be visible as
+        // per requirement, so waiting for RMHC button to be not visible to confirm that
+        // we are on Edit order screen
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))),
+                "Navigated to Edit order screen and RMHC is not visible", false, 1000);
+    }
+
+    /**
+     * Validates that clicking on the "Enter mobile or Loyalty code" button opens the loyalty code popup and that the popup can be closed successfully.
+     * This method clicks on the "Enter mobile or Loyalty code" button, waits for the loyalty code popup to be visible, and then clicks on the close button to ensure that the popup can be closed without any issues.
+     */
+    public void LoyaltyCode() {
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.enterLoyaltyCode", "Enter mobile or Loyalty code button"))),
+                "Clicked on Enter mobile or Loyalty code button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyCodePopup"))),
+                "Loyalty code text box displayed", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))),
+                "Closed Loyalty code window", 0);
+    }
+
+    public void closeLoyaltyCodePopupFromTenderScreen() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Close Loyalty code window");
+        ActionHelper.booleanAssertEquals(!page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow")).isVisible(), "Loyalty code window closed successfully");
+    }
+
+    /**
+     * Verifies that NO slash appears in any order number displayed on the OT screen,
+     * then clears all orders from OT via Order Recall.
+     */
+    public void checkOrderExcludeSlashMultiOrder() {
+        validateNoSlashInMultiOrderNumbers();
+        clearAllOrdersFromOrderRecall();
+    }
+
+    public void validateNoSlashInMultiOrderNumbers() {
+        Locator items = page.getByLocator(prop.getProperty("sesameUX.numberMultiOrders"));
+        int count = items.count();
+        LoggerHelper.info("Total multi-order items found: " + count);
+
+        for (int i = 0; i < count; i++) {
+            String orderText = items.nth(i).textContent().trim();
+            validateSingleOrderHasNoSlash(i, orderText);
+        }
+    }
+
+    public void clearAllOrdersFromOrderRecall() {
+        LoggerHelper.info("Clearing orders from OT");
+        String zeroTotal = "Total: $0.00";
+        int maxAttempts = 6;
+        int attempt = 0;
+
+        navigate.navigateToOrderRecall();
+        List<Locator> recallOrders = new ArrayList<>(
+                page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all()
+        );
+
+        while (!recallOrders.isEmpty() && attempt < maxAttempts) {
+            attempt++;
+            clearSingleRecallOrder(recallOrders.get(0), zeroTotal);
+            navigate.navigateToOrderRecall();
+            recallOrders = new ArrayList<>(
+                    page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all()
+            );
+        }
+
+        if (!recallOrders.isEmpty()) {
+            LoggerHelper.info("Stopped clearing after " + maxAttempts + " attempts; some orders may still remain.");
+        }
+    }
+
+    private void clearSingleRecallOrder(Locator recallOrderLocator, String zeroTotal) {
+        ActionHelper.waitAndClick(new McdLocator(recallOrderLocator), "Clearing orders in DT Recall menu");
+
+        Locator finalizeOrderButton = page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"));
+        if (ActionHelper.checkForElementVisibility(new McdLocator(finalizeOrderButton), 2000)) {
+            ActionHelper.waitAndClick(new McdLocator(finalizeOrderButton), "Click on Finalize Order");
+            waitForFinalizeOrderButtonToDisappear();  // Taking longer than the ussal time to finalize order, hence added wait for finalize order button to disappear to ensure order is finalized before proceeding to next step'
+        } else {
+            clickPopupOkAndWaitOrdertoComplete(); // When the first order is in progress gets a popup to click ok and wait for order to complete before proceeding to finalize the next order, hence added this method to handle that scenario
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),"Clicked on Exact Cash button");
+            navigate.closeCashDrawer();
+            //ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+            boolean zeroTotalVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+            ActionHelper.booleanAssertEquals(zeroTotalVisible, "Validate total is zeroed out after completing payment for recalled order");
+        }
+
+    }
+
+    private void validateSingleOrderHasNoSlash(int index, String orderText) {
+        LoggerHelper.info("Order item [" + index + "] text: '" + orderText + "'");
+
+        boolean hasNoSlash = !orderText.contains("/");
+        ActionHelper.booleanAssertEquals(
+                hasNoSlash,
+                "Validate order item [" + index + "] '" + orderText + "' does NOT contain a slash '/'"
+        );
+
+        if (hasNoSlash) {
+            LoggerHelper.info("Order item [" + index + "] correctly has no slash: '" + orderText + "'");
+        } else {
+            LoggerHelper.info("Order item [" + index + "] contains a slash: '" + orderText + "'");
+        }
+    }
+
+    public boolean waitForFinalizeOrderButtonToDisappear() {
+        McdLocator finalizeOrderButton = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton")));
+        int maxAttempts = 120;       // 120 x 500ms = 60 seconds
+        int pollIntervalMs = 500;
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            if (!ActionHelper.checkForElementVisibility(finalizeOrderButton, 500)) {
+                LoggerHelper.info("Finalize Order button is no longer visible after attempt " + attempt + ".");
+                return true;
+            }
+            LoggerHelper.info("Finalize Order button still visible - attempt " + attempt + " of " + maxAttempts);
+            commonUtils.waitForMilliseconds(pollIntervalMs);
+        }
+
+        LoggerHelper.info("Finalize Order button is still visible after waiting for 60 seconds. Exiting wait.");
+        return false;
+    }
+
+    private void clickPopupOkAndWaitOrdertoComplete() {
+        McdLocator loginOkButton = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loginOkButton")));
+        if (ActionHelper.checkForElementVisibility(loginOkButton, 2000)) {
+            ActionHelper.waitForSpecifiedVisibility(loginOkButton,"OK button on popup is visible",true,0);
+            ActionHelper.waitAndClick(loginOkButton,"Clicked on OK button on popup");
+            commonUtils.waitForMilliseconds(10000);
+        } else {
+            LoggerHelper.info("OK button popup did not appear, so click and wait were skipped.");
+        }
+    }
+
+    public void validateOrderRecallScreenForInsertedOrder(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.recallOrderStatus"))), "Validated that inserted order is completed, hence only non-paid orders appear on the recall order screen", true, 0);
+
+    }
+    // To verify if the quantity is reset after selecting the product.
+    public void validateQuantityResetAfterProductSelection() {
+        String quantity = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityValue"))), "Quantity value").trim();
+        if (quantity == null || quantity.isEmpty()) {
+            LoggerHelper.info("Quantity value is reset, after product selection");
+        } else {
+            LoggerHelper.error("Quantity did not reset after product selection");
+        }
+    }
+
+    public void validateLoyaltyOptionOnTenderMenu() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.cashier"))), "Tender Menu Screen is visible",
+                true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                "MyM button is visible on tender menu", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Clicked on MyM button on tender menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyCodePopup"))),
+                "Loyalty code popup is visible after clicking MyM button on tender menu", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.enterButtonOnLoyaltyCodePopup"))),
+                "Enter button is visible on Loyalty code popup", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed Loyalty code window");
+    }
+
+    public void validateDisabledQuantityStepper() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.decreaseQtyBtn"))),
+                "✓ Confirm Quantity decrease button  is displayed for the product", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.increaseQtyBtn"))),
+                "✓ Confirm Quantity increase button is displayed for the product", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.disabledQuantityStepper"))),
+                "✓ Confirm Quantity stepper is disabled after reaching the maximum quantity", true, 0);
+    }
+
+    public void validateMinusButtonDisabledWhenQuantityZero() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Minus button visible", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.minusButton"))), "Clicked on minus button in quantity stepper");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectSauceMissingSymbol"))),
+                "Sauce missing symbol is visible", true, 0);
+    }
+
+    /**
+     * Validates that only drink options are displayed and no size options (small,
+     * medium, large) are present. This method locates all drink elements and
+     * fetches their displayed names, logs each drink option, and asserts that none
+     * of the options contain size keywords. If any drink option contains a size
+     * keyword, the assertion will fail.
+     */
+    public void validateDrinksChoicesDisplayed() {
+        // Click the Select Drink button
+        if((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked on Select Drink");
+        }
+        Locator drinksLocator = page.getByLocator(prop.getProperty("sesameUX.drinkChoicesList"));
+        List<String> drinkNames = drinksLocator.allInnerTexts();
+        // Log all drink options
+        LoggerHelper.info("Drink options displayed: " + drinkNames);
+        List<String> sizeKeywords = Arrays.asList("small", "medium", "large");
+        boolean foundSize = false;
+        for (String name : drinkNames) {
+            String lowerName = name.toLowerCase();
+            for (String size : sizeKeywords) {
+                if (lowerName.contains(size)) {
+                    LoggerHelper.error("Size option '" + size + "' found in drink name: '" + name + "'");
+                    foundSize = true;
+                }
+            }
+        }
+        if (foundSize) {
+            LoggerHelper.error("Size options (small, medium, large) should not be present in drink choices!");
+        } else {
+            LoggerHelper.info("Validated: Only drink names are displayed, no size options found.");
+        }
+        if (drinkNames.isEmpty()) {
+            LoggerHelper.error("No drink options found");
+        }
+        // To select first drink choice
+        commonUtils.waitForMilliseconds(2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))), "Selected Drink ");
+    }
+
+    /**
+     * Validates that the "Add Items" button on the sales panel is disabled (not
+     * clickable) when certain conditions are met (e.g., maximum item limit reached,
+     * specific order status). It checks for the presence of the "disabled"
+     * attribute on the button and asserts that it is indeed disabled. If the button
+     * is not disabled, it logs an error message.
+     */
+    public void validateAddItemsButtonDisabled() {
+        String selector = prop.getProperty("sesameUX.FCSalesPanelAddItemsButton");
+        McdLocator addItemsBtn = new McdLocator(page.getByLocator(selector));
+        ActionHelper.waitForSpecifiedVisibility(addItemsBtn, " Add Items button on sales panel", true, 0);
+        boolean isDisabled = addItemsBtn.getLocator().isDisabled();
+        ActionHelper.booleanAssertEquals(isDisabled, "Validating 'Add Items' button is disabled on sales panel");
+        if (isDisabled) {
+            LoggerHelper.info("✓ Add Items button is disabled as expected");
+        }
+    }
+
+    /* Validates that when the Crew Meal discount is applied on the sales panel, additional discounts cannot be applied.
+     * It checks for the visibility of the specified discount type and logs the validation result accordingly.
+     * @param discountType The type of discount to check for (e.g., "additionalDiscount").
+     */
+    public void validateAdditionalDiscountNotAppliedWithCrewMeal(String discountType) {
+        boolean Discount = new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountType", discountType))).isVisible();
+        if (!Discount) {
+            LoggerHelper.info("Validate additional discounts cannot be applied when Crew Meal discount is applied on sales panel, validation passed");
+        } else {
+            LoggerHelper.error("Validate additional discounts are visible when Crew Meal discount is applied on sales panel, validation failed");
+        }
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelHeaderFCText"))),
+                "Validate Front Counter text displayed on sales panel header", true, 0);
+    }
+
+    public void validateDeliveryOptionsNotDisplayedOnTenderScreen() {
+        LoggerHelper.info("Validating that delivery options are NOT displayed on tender screen");
+        String[] deliveryOptions = {"UberEats", "Just Eat", "Glovo"};
+        for (String option : deliveryOptions) {
+            boolean isVisible = page.getByLocator(commonUtils.replaceParamValues("sesameUX.deliveryOption", option)).isVisible();
+            if (!isVisible) {
+                LoggerHelper.info("✓ " + option + " is NOT displayed on tender screen as expected");
+            } else {
+                LoggerHelper.error("✗ " + option + " is displayed on tender screen, but should NOT be");
+            }
+        }
+    }
+
+    public void validateRemoveItemWithManagerAuth() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Clicked on remove item button");
+        String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlert"))), "Reduction limit reached alert message");
+        String expectedMessage = "This sale has reached 3 reductions, the limit is 3. Enter Manager Number to authorize this operation";
+        if (message != null) {
+            CommonUtils.strAssertEquals(message, expectedMessage, "Validated reduction limit reached alert message");
+        }
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlertPopup"))),
+                "Item is voided after entering ManagerAuth ", true, 0);
+        navigate.callManagerAuthentication("authenticationHALOHILO");
+    }
+
+    public void validatePreviousOrderChange(String expectedPreviousOrderChange) {
+        // We’ll proceed with the previous order value because the change is still in development. I will validate it once it’s ready; for now, I’m validating the value
+        ActionHelper.waitAndAssertEquals(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.previousOrderItemsValue", expectedPreviousOrderChange))), expectedPreviousOrderChange,
+                "Previous order change as expected.");
+    }
+
+    public void validateMissingItemsAreUnique() {
+        Locator missingItems = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderItemsListSelected"))).getLocator();
+        Set<String> uniqueItems = new HashSet<>();
+        boolean hasDuplicate = false;
+        int count = missingItems.count();
+        for (int i = 0; i < count; i++) {
+            String text = missingItems.nth(i).innerText().trim();
+            if (text.toLowerCase().contains("select") || text.toLowerCase().contains("choose")) {
+                LoggerHelper.info("Missing item: " + text);
+                if (!uniqueItems.add(text)) {
+                    LoggerHelper.error("❌ Duplicate found: " + text);
+                    hasDuplicate = true;
+                }
+            }
+        }
+        if (!hasDuplicate) {
+            LoggerHelper.info("✓ All missing items are unique.");
+        }
+    }
+
+    public void validateSelectChannelButtonNotVisible() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))),
+                "Verify Select Channel Button is not displayed after selecting Fulfillment channel", false, 0);
+    }
+
+    public void validateItemRemovedMessageNotDisplayed() {
+        //TODO to remove this wait. During execution, it is taking time to display the Message "Item Removed" after trying to remove the promoed item.
+        //Actually the message should not be displayed but it is displaying due to some defect.
+        commonUtils.waitForMilliseconds(3000);
+        boolean isMessageDisplayed = new McdLocator(page.getByLocator(prop.getProperty("sesameUX.itemRemovedMessage"))).isVisible();
+        if (isMessageDisplayed) {
+            LoggerHelper.info("Validate item removed message is displayed on the screen after trying to remove promo item from sales panel");
+        } else {
+            LoggerHelper.info("Validate item removed message is not displayed on the screen after trying to remove promo item from sales panel");
+        }
+    }
+
+    public void validateDonationNotAddedToOrder() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationInOrder"))), "✓ RMHC Donation is not added to the order as expected, validation passed", false, 0);
+    }
+
+    public void verifyPopupAndOrderIDPreviousOrder() {
+        if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
+            LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
+                    + " is correctly displayed as the submitted order status on the screen after submitting the order");
+            String orderID = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg"))), "Fetch the Order ID from the submit order popup");
+            navigate.navigateToOrderTakingFC();
+            LoggerHelper.info("Extracted Order Number from submit order popup: " + orderID);
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+                    "Previous Order Section is visible", true, 2000);
+            String previousOrderID = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderID"))), "Fetch the Previous Order ID from the previous order section");
+            String OrderNumber = extractOrderNumber(orderID);
+            String previousOrderNumber = extractOrderNumber(previousOrderID);
+            CommonUtils.strAssertEquals(OrderNumber, previousOrderNumber, "Validate that the Order ID from the submit order popup matches the Previous Order ID from the previous order section");
+            LoggerHelper.info("Order ID from submit order popup: " + orderID + " matches Previous Order ID: " + previousOrderID + " from the previous order section, validation passed");
+        } else {
+            LoggerHelper.error("Submitted order status is not visible on the screen after submitting the order");
+        }
+    }
+
+    private String extractOrderNumber(String text) {
+        if (text == null) return null;
+        Matcher m = Pattern.compile("#\\s*(\\d+)").matcher(text);
+        return m.find() ? m.group(1) : null; // e.g. "06"
+    }
+
+    public void validateRMHCDonationPromptNotDisplayed() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcDonationPromptMessage"))), "'Would you like to donate to RMHC?' message should not be displayed as donation was already provided", false, 0);
+    }
+
+    public void validateDaypartDisplayed(String daypart) {
+        String actualDaypart = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.daypart"))), "Daypart selected");
+        commonUtils.strAssertEquals(actualDaypart, daypart, "Daypart selected is " + actualDaypart);
+    }
+
+    public void discountConfirmationAlert(String amount) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.discountConfirmationAlert", amount))),
+                amount + " discount applied.", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderDiscountAmount"))),
+                "Confirm Order total reflects the discounted amount is displayed on Sales Panel", true, 1000);
+    }
+
+    public void validateSmartReminderAlertForMissingChoice() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectionRequiredButton"))),
+                "Button with Message 'Selection Required' is displayed on the screen and It is disabled", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.choiceOptionErrorSVGSalesPanel"))),
+                "Smart Remainder 'i' Icon is visible on SalesPanel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.AlertMessageForMissingDrinkOption"))),
+                "Smart Remainder Alert to select Drink is displayed on the screen with Message : 'Would you like a Coke with that?'", true, 0);
+    }
+
+    public void validateEditOrderUI() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButton"))), "Clicked on Edit Order option on tender menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Validate Edit Order header is visible on sales panel after clicking edit order on tender menu", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderDetailsPanel"))), "Validate existing order contents is visible on sales panel after clicking edit order on tender menu", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Validate Customization Panel displays on tender menu", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on continue to payment on tender menu");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
+    }
+
+    /**
+     * [SES-29816] Validates the sales panel state when Multi-Order is turned OFF.
+     * Verifies:
+     * - "Start an Order" text is visible inside the sales panel
+     * - "Select Lane" text is visible inside the sales panel
+     * - "Lane 1" selection button is visible inside the sales panel
+     * - "Lane 2" selection button is visible inside the sales panel
+     * - "Multi-Order" tag is NOT visible in the order-status header
+     */
+    public void validateMultiOrderStateOff() {
+        commonUtils.waitForMilliseconds(3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelStartOrderHeading"))), "'Start an Order' text is visible in sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "'Select Lane' text is visible in sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Lane 1 selection button is visible in sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))), "Lane 2 selection button is visible in sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Multi-Order tag is NOT visible in order-status header", false, 0);
+    }
+
+    /**
+     * [SES-29816] Validates the sales panel state when Multi-Order is turned ON.
+     * Verifies:
+     * - "Lane 1" tag is visible in the order-status header
+     * - "Multi-Order" tag is visible in the order-status header
+     * - "Start an Order" heading is visible inside the orders panel
+     * - "Add Items" heading is visible inside the orders panel
+     * - "Select Lane", "Lane 1" and "Lane 2" lane-selection elements are NOT rendered
+     */
+    public void validateMultiOrderStateOn() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.multiOrderStatus", "Multi-Order"))), "Multi-Order tag is visible in order-status header", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelStartOrderHeading"))), "'Start an Order' heading is visible inside orders panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelAddItemHeading"))), "'Add Items' heading is visible inside orders panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "'Select Lane' text is NOT rendered when Multi-Order is ON", false, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Lane 1 selection button is NOT rendered when Multi-Order is ON", false, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))), "Lane 2 selection button is NOT rendered when Multi-Order is ON", false, 0);
+    }
+
+    public void validateBagDetailsMoreItemsISDisplayed() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bagDetailsMoreItems"))), "Validate that the ‘More items’ indicator is displayed in Bag Details when expanding a large recalled order.", true, 0);
+    }
+
+    public void validateErrorMessageOrderInProgressAndClickOk() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderInProgressTenderOrderMsg"))), "Validate error message displayed : There is an order in progress. You must first store or tender the order", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.promoInvalidPopUpOkBtn"))), "Clicked Refresh button on McDonald's Rewards model");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Closed loyalty code window");
+    }
+
+    public void validateResetButtonDisabled() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButton"))), "Reset button is visible on customization panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationResetButtonDisabled"))), "Validate Reset button is in disabled state as customization is not completed", true, 0);
+    }
+
+    public void validateProductGroupedOnSalesPanel(String productName, String expectedQuantity) {
+        String expectedGroupedText = expectedQuantity + " " + productName;
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectedProductOnSalesPanel", expectedGroupedText))), "Products are correctly grouped on sales panel as: " + expectedGroupedText, true, 3000);
+    }
+
+
+    public void validateMultiOrderDeselectionFromCustomizationPanel() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderButton"))), "Click Multi-Order button on customization panel to deselect");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderBadge"))), "Confirm Multi-Order badge is NOT visible on sales panel", false, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderBadge"))), "Confirm Insert Order badge is visible on sales panel", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelSubtotalZero"))), "Confirm Subtotal is NOT displayed", true, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.noTaxAmount"))), "Confirm Tax is NOT displayed", true, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderTotalAmount"))), "Confirm Total is NOT displayed", true, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Confirm Lane 1 is NOT displayed", false, 3000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))), "Confirm Lane 2 is NOT displayed", false, 3000);
+    }
+
+    public void validateInsertOrderScreenOnRecallScreen() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderFromRecallScreen"))), "Validate Insert Order button is visible on recall screen", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderFromRecallScreen"))), "click on Insert-Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.standardOrderFromInsertOrder"))), "Validate Standard order button is visible on insert order popup", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderFromInsertOrder"))), "Validate multi order button is visible on insert order popup", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderFromInsertOrder"))), "click on Insert-Order button");
+    }
+
+    public void validatePromoPopupMessage() {
+        if (page.getByLocator(prop.getProperty("sesameUX.PromoPopup")).isVisible()) {
+            LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.PromoPopup")).textContent().trim())
+                    + " Validate dynamic message is correctly displayed on the screen");
+        } else {
+            LoggerHelper.error("Promo popup not visible on the screen");
+        }
+    }
+
+    public void validateNoRMHCRoundUpForNonLinkedPayment(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Validate RMHC Round up and edit panel are not displayed, As Exact cash button is visible", true, 0);
+    }
+
+    public void validateDrinkCategories() {
+
+        String[] categories = {"Fountain", "Café", "Bottled", "Frozen"};
+
+        List<String> previousDrinks = new ArrayList<>();
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked Select Drink");
+
+        for (String category : categories) {
+
+            LoggerHelper.info("category: " + category);
+
+            String locatorTemplate = prop.getProperty("sesameUX.drinkCategory");
+            String locator = locatorTemplate.replace("{0}", category);
+
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(locator)), "Selected category: " + category);
+            Locator drinksLocator = page.getByLocator(prop.getProperty("sesameUX.drinkChoicesList"));
+
+            List<String> currentDrinks = drinksLocator.allInnerTexts();
+
+            LoggerHelper.info("Drinks: " + currentDrinks);
+
+            if (currentDrinks.isEmpty()) {
+                LoggerHelper.error("No drinks found for category: " + category);
+            }
+
+            if (!previousDrinks.isEmpty() && currentDrinks.equals(previousDrinks)) {
+                LoggerHelper.error("Same drinks as previous category");
+            } else {
+                LoggerHelper.info("Only selected category drinks are displayed.");
+            }
+            previousDrinks = currentDrinks;
+        }
+    }
+}

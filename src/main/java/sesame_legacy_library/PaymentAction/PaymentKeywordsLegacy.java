@@ -26,7 +26,7 @@ public class PaymentKeywordsLegacy {
     public PaymentKeywordsLegacy(Properties prop, String market) {
         LOGGER.info("Initializing PaymentKeywordsLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
         this.payment = PaymentActionFactoryLegacy.getInstance(prop, market);
     }

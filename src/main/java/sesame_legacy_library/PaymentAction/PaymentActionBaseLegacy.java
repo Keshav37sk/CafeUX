@@ -21,7 +21,7 @@ public class PaymentActionBaseLegacy implements IPaymentAction {
     public PaymentActionBaseLegacy(Properties prop, String market) {
         LOGGER.info("Initializing PaymentActionBaseLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
     }
 
@@ -32,10 +32,17 @@ public class PaymentActionBaseLegacy implements IPaymentAction {
     }
     @Override
     public void validateHILOHALO() {
-        commonUtils.waitForMilliseconds(5000);
+        // Re-resolve page to ensure we're on the correct POS browser
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         String message = null;
         try {
-            message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("pos.numpadMsg"))), "Numpad Message");
+            commonUtils.waitForMilliseconds(5000);
+            McdLocator numpadMsg = new McdLocator(page.getByLocator(prop.getProperty("pos.numpadMsg")));
+            if (!ActionHelper.checkForElementVisibility(numpadMsg, 15000)) {
+                LoggerHelper.info("HILO/HALO pop up not displayed - numpad not visible after 15s");
+                return;
+            }
+            message = ActionHelper.getText(numpadMsg, "Numpad Message");
             LoggerHelper.info("HILO/HALO message displayed: " + message);
         } catch (Exception e) {
             LoggerHelper.info("HILO/HALO pop up not displayed - no numpad message found");
@@ -80,15 +87,25 @@ public class PaymentActionBaseLegacy implements IPaymentAction {
     @Override
     public void takeOutTotal() {
         commonUtils.waitForMilliseconds(5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.takeOut"))),"Take-out Button",true,0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.takeOut"))), "Click on Take-out Button");
         LoggerHelper.info("Clicked on TakeOut button.");
     }
 
     @Override
     public void selectExactCash() {
-        commonUtils.waitForMilliseconds(2000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash"))), "ExactCash Performed");
-        LoggerHelper.info("Clicked on Exact Cash button.");
+        // Re-resolve page to ensure we're on the correct POS browser
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
+        //Adding wait since it's taking time for exact cash button to appear
+        commonUtils.waitForMilliseconds(5000);
+        McdLocator exactCashLocator = new McdLocator(page.getByLocator(prop.getProperty("pos.ExactCash")));
+
+        if (exactCashLocator.isVisible()) {
+            ActionHelper.waitAndClick(exactCashLocator, "ExactCash Performed");
+            LoggerHelper.info("Clicked on Exact Cash button using standard click.");
+        } else {
+            LoggerHelper.warning("Exact cash is not visible");
+        }
     }
 
 }

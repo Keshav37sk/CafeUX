@@ -23,7 +23,7 @@ public class KVSKeywordsLegacy {
     public KVSKeywordsLegacy(Properties prop, String market) {
         LOGGER.info("Initializing KVSKeywordsLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode("KVS");
         this.commonUtils = new CommonUtils(prop);
         this.kvsAction = KVSActionFactoryLegacy.getInstance(prop, market);
     }
@@ -125,5 +125,35 @@ public class KVSKeywordsLegacy {
         kvsAction.validateORB(monitorName, expectedStatus);
         LoggerHelper.pass("ORB validation passed for monitor: " + monitorName);
     }
+
+    /**
+     * Reads route info from the POS sales panel and launches the correct KVS node (MFY1 or MFY2).
+     * Call this instead of launch.launchPos("MFY1") when routing is dynamic.
+     * @return The resolved KVS node name ("MFY1" or "MFY2").
+     */
+    public void launchKvsFromSalesPanel() {
+        LoggerHelper.info("Determining KVS node from sales panel route info...");
+        String kvsNode = ((KVSActionBaseLegacy) kvsAction).launchKvsBasedOnSalesPanel();
+        LoggerHelper.pass("Launched KVS node based on sales panel: " + kvsNode);
+    }
+
+    public void serveKVSNextOrder(){
+        LoggerHelper.info("Serving KVS mfy Order is served");
+        kvsAction.serveKVSNext();
+        LoggerHelper.pass("KVS mfy Order is served");
+    }
+
+    /**
+     * Validates the KVS Next order screen for products, packaging type, and monitor-specific fields.
+     * @param expectedProducts Comma-separated list of expected product names (e.g., "Big Mac,Fries")
+     * @param expectedPackaging Expected packaging type: "BYO" (Bring Your Own), "REUSABLE", or "SINGLE_USE"
+     * @param monitorName KVS monitor name (e.g., "MFY", "MFY1", "FCX", "FCX1")
+     */
+    public void validateKVSNextOrder(String expectedProducts, String expectedPackaging, String monitorName){
+        LoggerHelper.info("Validating KVS Next Order - Products: " + expectedProducts + ", Packaging: " + expectedPackaging + ", Monitor: " + monitorName);
+        kvsAction.validateKVSNext(expectedProducts, expectedPackaging, monitorName);
+        LoggerHelper.pass("Validated KVS Next order successfully");
+    }
+
 }
 

@@ -9,16 +9,20 @@ import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.INavigationAction;
+import helperMethods.interfaces.IOrderAction;
+import helperMethods.interfaces.IScreenAction;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import mcd.core.loggers.LogManager;
 import org.json.JSONObject;
 import org.testng.log4testng.Logger;
 import posOperations.PosConstants;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
+import sesame_library.OrderAction.OrderActionFactory;
+import sesame_library.PromotionAction.PromotionActionFactory;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 
+import java.util.List;
 import java.util.Properties;
 
 import static org.testng.Assert.assertEquals;
@@ -30,11 +34,13 @@ import static org.testng.Assert.assertEquals;
 public class NavigationActionBase implements INavigationAction {
     private static final Logger LOGGER = Logger.getLogger(NavigationActionBase.class);
     private final CommonUtils commonUtils;
-    private final POSActionsBase posActions;
     protected McdPage page;
     protected Properties prop;
     protected String nodeName = "";
     protected String baseURL = "";
+    private final String market;
+    IOrderAction order;
+    IScreenAction screen;
 
     /**
      * Constructs a new NavigationActionBase instance.
@@ -44,10 +50,31 @@ public class NavigationActionBase implements INavigationAction {
     public NavigationActionBase(Properties prop, String market) {
         LOGGER.info("Initializing NavigationAction");
         this.prop = prop;
+        this.market = market;
         this.page = PlaywrightManager.getInstance().getPage();
         this.commonUtils = new CommonUtils(prop);
-        this.posActions = POSActionsFactory.getInstance(prop, market);
     }
+
+    /**
+     * Lazily resolves OrderAction to avoid constructor recursion with OrderActionBase.
+     */
+    protected IOrderAction getOrderAction() {
+        if (order == null) {
+            order = OrderActionFactory.getInstance(prop, market);
+        }
+        return order;
+    }
+
+    /**
+     * Lazily resolves ScreenAction to avoid constructor recursion with ScreenActionBase.
+     */
+    protected IScreenAction getScreenAction() {
+        if (screen == null) {
+            screen = ScreenActionFactory.getInstance(prop, market);
+        }
+        return screen;
+    }
+
 
 
     /**
@@ -84,16 +111,26 @@ public class NavigationActionBase implements INavigationAction {
         }
         if ("fc".equalsIgnoreCase(targetNode) || "ot".equalsIgnoreCase(targetNode) || "cs".equalsIgnoreCase(targetNode)) {
             LOGGER.info("If the cash drawer is open, the user needs to close it");
-            closeCashDrawer();
         }
 
     }
-
     public void closeCashDrawer() {
+        closeCashDrawer("");
+        LoggerHelper.info("Node value is empty or null, skipping cash drawer close operation.");
+    }
 
-        nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
-        nodeName = nodeName.toLowerCase();
-        LoggerHelper.info("Node Name" + nodeName);
+    /**
+     * @Parameter closeCashDrawer for FC,OT and CS Nodes
+     **/
+    public void closeCashDrawer(String node) {
+        if(node.trim().isEmpty()){
+            nodeName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.nodeName"))), "Node name locator");
+            nodeName = nodeName.toLowerCase();
+            LoggerHelper.info("Node value is null or empty we are taking node name from screen  : " + nodeName);
+        }else{
+            nodeName = node;
+            LoggerHelper.info("Node value is not empty or null  : " + nodeName);
+        }
         PosConstants constantsFC = new PosConstants(prop.getProperty("pos1.node"), prop.getProperty("pos1.baseUrl"));
         Response CashDrawerState = null;
 
@@ -127,32 +164,32 @@ public class NavigationActionBase implements INavigationAction {
         }
         JSONObject jn = new JSONObject(CashDrawerState.getBody().print());
         if (!jn.get("state").equals("opened")) {
-            LogManager.logDebug(POSActionsBase.class.getName(), " cashdrawer not open" + jn.get("state"));
+            LogManager.logDebug(NavigationActionBase.class.getName(), " cashdrawer not open" + jn.get("state"));
         }
 
         if (nodeName.contains("fc")) {
-            LogManager.logDebug(POSActionsBase.class.getName(), "FC cashdrawer login status " + jn.get("state"));
+            LogManager.logDebug(NavigationActionBase.class.getName(), "FC cashdrawer login status " + jn.get("state"));
             CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsFC.getCashdrawerClosePayload())
                     .post(constantsFC.getCashdrawerCloseUrl());
             JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
             assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
         } else if (nodeName.contains("ot")) {
             PosConstants constantsOT = new PosConstants(prop.getProperty("pos2.node"), prop.getProperty("pos2.baseUrl"));
-            LogManager.logDebug(POSActionsBase.class.getName(), "OT cashdrawer login status " + jn.get("state"));
+            LogManager.logDebug(NavigationActionBase.class.getName(), "OT cashdrawer login status " + jn.get("state"));
             CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsOT.getCashdrawerClosePayload())
                     .post(constantsOT.getCashdrawerCloseUrl());
             JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
             assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
         } else if (nodeName.contains("cs")) {
             PosConstants constantsCS = new PosConstants(prop.getProperty("pos3.node"), prop.getProperty("pos3.baseUrl"));
-            LogManager.logDebug(POSActionsBase.class.getName(), "CS cashdrawer login status " + jn.get("state"));
+            LogManager.logDebug(NavigationActionBase.class.getName(), "CS cashdrawer login status " + jn.get("state"));
             CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsCS.getCashdrawerClosePayload())
                     .post(constantsCS.getCashdrawerCloseUrl());
             JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
             assertEquals(Open.get("state"), "closed", "CashDrawer is in closed state");
         } else if (nodeName.contains("dlv")) {
             PosConstants constantsDLV = new PosConstants(prop.getProperty("pos4.node"), prop.getProperty("pos4.baseUrl"));
-            LogManager.logDebug(POSActionsBase.class.getName(), "DLV cashdrawer login status " + jn.get("state"));
+            LogManager.logDebug(NavigationActionBase.class.getName(), "DLV cashdrawer login status " + jn.get("state"));
             CashDrawerState = RestAssured.given().header("Content-Type", "application/json").body(constantsDLV.getCashdrawerClosePayload())
                     .post(constantsDLV.getCashdrawerCloseUrl());
             JSONObject Open = new JSONObject(CashDrawerState.getBody().print());
@@ -168,8 +205,9 @@ public class NavigationActionBase implements INavigationAction {
     public void selectLane(String laneInfo) {
         validateLaneVisibilityOnOrderTakingScreen();
         if (laneInfo.equalsIgnoreCase("Lane 1")) {
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
-                    "Clicked on lane 1", 3000);
+            commonUtils.waitForMilliseconds(1000);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
+                    "Clicked on lane 1");
         } else {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane2"))),
                     "Clicked on lane 2");
@@ -443,6 +481,8 @@ public class NavigationActionBase implements INavigationAction {
             default:
                 throw new IllegalArgumentException("Invalid functionality: " + functionality);
         }
+
+        closeCashDrawer();
     }
 
     /**
@@ -493,5 +533,199 @@ public class NavigationActionBase implements INavigationAction {
         // reportAssert(true,"HALO was validated", page.screenshot());
     }
 
+    public void validateRemoveItemWithManagerAuth() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.removeItemButton"))), "Clicked on remove item button");
+        String message = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlert"))), "Reduction limit reached alert message");
+        String expectedMessage = "This sale has reached 3 reductions, the limit is 3. Enter Manager Number to authorize this operation";
+        if (message != null) {
+            CommonUtils.strAssertEquals(message, expectedMessage, "Validated reduction limit reached alert message");
+        }
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.reductionLimitReachedAlertPopup"))),
+                "Item is voided after entering ManagerAuth ", true, 0);
+        callManagerAuthentication("authenticationHALOHILO");
+    }
+
+    public void clickOnTakeoutResetButtonAndValidateFulfilmentChannelDeselected() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOutButtonResetIcon"))), "Clicked takeout reset button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatIn"))),
+                "Validate Eat-In displayed and take out deselected", true, 0);
+    }
+
+    // Click on Previous order
+    public void clickOnPreviousOrder() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))),
+                "Previous Order Section is visible", true, 2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderSection"))), "Clicked on previous order section");
+    }
+
+    public void LoyaltyCode() {
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.enterLoyaltyCode", "Enter mobile or Loyalty code button"))),
+                "Clicked on Enter mobile or Loyalty code button", 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.loyaltyCodePopup"))),
+                "Loyalty code text box displayed", true, 0);
+        ActionHelper.waitAndClickOptionsTimeout(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.closeLoyaltyCodeWindow", "Close Loyalty code window"))),
+                "Closed Loyalty code window", 0);
+    }
+
+    /* Validates the functionality of the MyM Mobile Order Recall and Code Entry screen when accessed from the sales panel.
+     * It selects a lane number, confirms the selection, verifies that the MyM Mobile Order Recall and Code Entry screen is displayed, and then closes the screen to return to the sales panel.
+     */
+    public void validateMyMButtonMobileOrderFunctionality(String laneNumber) {
+        validateLaneSelectionPopUp();
+        // Click on lane selection dropdown
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.laneNumberOption", laneNumber))),
+                "Clicked on laneNumber : " + laneNumber);
+        // Confirm lane selection
+        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
+                "Clicked on Confirm button for lane selection", 0);
+        // Verify that the MyM Mobile Order Recall and Code Entry screen is displayed
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.mobileOrderScreen"))), "MyM Mobile Order Recall and Code Entry screen is displayed on Sales panel", true, 0);
+        // Close the MyM Mobile Order Recall and Code Entry screen
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Clicked on Close button on MyM Mobile Order Recall and Code Entry screen to navigate back to sales panel");
+        // Verify that we are back on the sales panel
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.DTSalesPanelHeaderDTText"))), "Sales panel is displayed after closing MyM Mobile Order Recall and Code Entry screen", true, 0);
+    }
+
+    public void clickOnMyMButtonAndRefreshButton() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Validate myM button displayed", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))), "Clicked on myM button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Validate Refresh Button on McDonald's Rewards model", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.refreshIconMobileOrder"))), "Clicked Refresh Button on McDonald's Rewards model");
+    }
+
+    public void validateLaneNotSelected() {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(prop.getProperty("sesameUX.selectLane"))), "'Select Lane' text is visible. So No Lane is selected", true, 0);
+    }
+
+    public void cleanUp(String node) {
+        LoggerHelper.info("Clearing orders from " + node);
+
+        if (node.equalsIgnoreCase("OT")) {
+            launchURL(node);
+
+            if (page.getByLocator(prop.getProperty("sesameUX.lane1NotSelected")).isVisible()) {
+                ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))), "Clicked on lane 1", 3000);
+            }
+
+            if(page.getByLocator(prop.getProperty("sesameUX.selectSubProductText")).isVisible()){
+                getOrderAction().selectSubProductORChoices();
+            }
+
+            if (page.getByText("Confirm Order").isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
+            }
+            commonUtils.waitForMilliseconds(3000);
+            if (page.getByText("Submit Order").isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
+            }
+
+            if (page.getByText("Submit Multi-Order").isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
+            }
+
+            if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pendingOrderNumber"))).isVisible()){
+                getScreenAction().clickOrderHeaderMenuButton();
+                getOrderAction().clickOnVoidOrder();
+            }
+            // Check if it's in the product selection stage
+
+            //MobileOrders
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                    "MyM button is visible on sales panel", true, 0);
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                    "Clicked on MyM button on sales panel");
+            if (page.getByLocator(prop.getProperty("sesameUX.noMobileOrdersFound")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.closeLoyaltyCodeWindow"))), "Close Loyalty PopupScreen");
+            } else {
+                List<Locator> allMobileOrderLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
+                LoggerHelper.info("Locator Size : " + allMobileOrderLocators.size());
+
+                while (allMobileOrderLocators.size() > 0) {
+                    ActionHelper.waitAndClick(new McdLocator(allMobileOrderLocators.get(0)), "Clearing Mobile Orders");
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Confirm Mobile Order Button");
+                    commonUtils.waitForMilliseconds(3000);
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmMobileOrderButton"))), "Clicked on Submit Order Button");
+                    selectLane("Lane 1");
+                    ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                            "MyM button is visible on sales panel", true, 0);
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.FCSalesPanelMyMButton"))),
+                            "Clicked on MyM button on sales panel");
+                    allMobileOrderLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
+                }
+
+            }
+            launchURL("CS");
+            // multipleFinalizeOrder();
+            commonUtils.waitForMilliseconds(5000);
+            List<Locator> allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
+            if (allLocators.size() == 0) {
+                LoggerHelper.info("No orders found in recall Screen");
+                return;
+            }
+            for (int i = 0; i < allLocators.size(); i++) {
+                ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
+                commonUtils.waitForMilliseconds(3000);
+                if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+                    closeCashDrawer();
+                }
+                //allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
+                if (page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton")).isVisible()) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Exact Cash button");
+                    closeCashDrawer();
+                }
+                if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))).isVisible()){
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), "Clicked on Edit button");
+                    getScreenAction().clickOrderHeaderMenuButton();
+                    getOrderAction().clickOnVoidOrder();
+                }
+            }
+        }
+        // Clearing order from FC
+        if (node.equalsIgnoreCase("FC")) {
+            // TODO: Need to add condition to check tender in URL.
+            // Do exact cash if order is pending on tender screen.
+            if (page.getByLocator(prop.getProperty("sesameUX.cashierButton")).isVisible() && !page.getByLocator(prop.getProperty("sesameUX.tenderStatus")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+            }
+
+            commonUtils.waitForMilliseconds(5000); // Launch URL taking time to load the page
+            // to check if TakeOut/EatIn is not selected
+            if (page.getByLocator(prop.getProperty("sesameUX.salesPanelOrderStatus")).isVisible()) {
+                if (page.getByLocator(prop.getProperty("sesameUX.selectChannelButton")).isVisible()) {
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+                    //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                }
+                commonUtils.waitForMilliseconds(2000);
+                if (page.getByLocator(prop.getProperty("sesameUX.EatInButton")).isVisible()) {
+//                    resetFulfilmentChannelIfSelectedAny();
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.EatInButton"))), "Clicked on Eat In Reset button");
+                    ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab", 3000);
+                    //ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Continue to payment button is visible ", true, 5000);
+                }
+                // if continue to payment button is visible click on it
+                if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), 2000)) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Continue to Payment");
+                }
+                // Tendering the order with exact cash and clicking on Back button since after
+                // disabling Cash drawer, the page is not returning back to Order Taking screen
+                if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), 5000)) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+                    closeCashDrawer();
+                    navigateToOrderTakingFC();
+                }
+
+                if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pendingOrderNumber"))).isVisible()){
+                  getScreenAction().clickOrderHeaderMenuButton();
+                  getOrderAction().clickOnVoidOrder();
+                }
+            } else {
+                LoggerHelper.info("No existing orders found on " + node);
+            }
+            closeCashDrawer();
+        }
+    }
 }
 

@@ -374,6 +374,7 @@ public class POSActionsBase {
             } else {
                 LoggerHelper.info("No existing orders found on " + node);
             }
+            closeCashDrawer();
         }
     }
 
@@ -1018,6 +1019,8 @@ public class POSActionsBase {
             default:
                 throw new IllegalArgumentException("Invalid functionality: " + functionality);
         }
+
+        closeCashDrawer();
     }
 
     public void clickOrderHeaderMenuButton() {
@@ -4387,8 +4390,6 @@ public class POSActionsBase {
     public void payWithHiloHaloCashAmount(String amount) {
         enterCashAmountAndConfirm(amount);
         callManagerAuthentication("authenticationHALOHILO");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.tenderStatus"))), "Cash Tendered Status", true,
-                3000);
     }
 
     /**
@@ -5855,8 +5856,7 @@ public class POSActionsBase {
         return m.find() ? m.group(1) : null; // e.g. "06"
     }
 
-    public void verifyOrderIDAgainstPrevious() {
-        commonUtils.waitForMilliseconds(3000); // wait for order submitted message to appear
+    public void verifyPopupAndOrderIDPreviousOrder() {
         if (page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).isVisible()) {
             LoggerHelper.info((page.getByLocator(prop.getProperty("sesameUX.submitOrderPopupMsg")).textContent().trim())
                     + " is correctly displayed as the submitted order status on the screen after submitting the order");

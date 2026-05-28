@@ -23,7 +23,7 @@ public class NavigationKeywordsLegacy {
     public NavigationKeywordsLegacy(Properties prop, String market) {
         LOGGER.info("Initializing NavigationKeywordsLegacy");
         this.prop = prop;
-        this.page = PlaywrightManager.getInstance().getPage();
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         this.commonUtils = new CommonUtils(prop);
         navigate = NavigationActionFactoryLegacy.getInstance(prop, market);
     }
@@ -47,6 +47,13 @@ public class NavigationKeywordsLegacy {
 
     public void closeCashDrawer() {
         navigate.closeCashDrawer();
+    }
+
+    public void recallOrder(){
+        LoggerHelper.info("Recalling Order");
+        navigate.navigateToOrderRecall();
+        LoggerHelper.pass("Order recall successful");
+
     }
 }
 

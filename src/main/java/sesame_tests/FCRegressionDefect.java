@@ -78,4 +78,185 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
+    public void SES_31811_GATRT_17759_Validate_Tag_ID_Zero_Error_Message_Displayed() {
+        LoggerHelper.setTestName("GATRT-17759 SES-31811 B32056 Validate error message 'Tag ID should be greater than 0' is displayed on Sesame UI when entering 0 as Tag ID");
+        navigate.launchURL("FC");
+        order.selectBigMac();
+        payment.selectEatIn();
+        screen.clickOnSelectTableTag();
+        navigate.enterNumberOnNumPad("0");
+        screen.validateErrorWhenZeroEnteredOnTableTagSelection();
+        payment.handleTableTagIdErrorAndRetry("10");
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "PlacingOrder"})
+    public void SES_31681_GATRT_17760_Validate_Sauce_Quantity_Display_For_Multiple_Same_Products() {
+        LoggerHelper.setTestName("GATRT-17760_[SES-26979][SES-31681][B32056] Validate sauce quantities display correctly when same sauce options are selected for multiple same products");
+        navigate.launchURL("FC");
+        order.selectDaypart("Lunch");
+        order.selectCategory("Chicken");
+        order.productQuantity("3");
+        order.selectProductWithoutSubProductORChoices("4 pc. Chicken McNuggets");
+        // Select Honey Mustard sauce for each of the 3 nugget orders
+        order.sauceHoneyMustardPacket();
+        order.sauceHoneyMustardPacket();
+        order.sauceHoneyMustardPacket();
+        // Validate sauce quantity displays correctly on Sales Panel (should show "3 Honey Must Cup", not "1 Honey Must Cup")
+        screen.validateCondimentOnSalesPanel("3 Honey Must Cup");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.validateTenderScreenDisplayed();
+        // Validate sauce quantity displays correctly on tender screen as well
+        screen.validateCondimentOnSalesPanel("3 Honey Must Cup");
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
+    public void CTR_T86956_GATRT_17710_Front_Counter_Eat_In_And_Table_Tag_Scenario1() {
+        LoggerHelper.setTestName("CTR-T86956_GATRT-17710_Front Counter Eat In & Table Tag - Scenario 1");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        payment.eatInOrder("10");
+        navigate.navigateBackToOrderEditing();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
+    public void CTR_T87638_GATRT_17713_Validate_Remove_Promo_Functionality_For_Single_Item() {
+        LoggerHelper.setTestName("CTR-T87638 - GATRT-17713 : [SES-27968][AC#1]Validate remove promo item functionality for single item");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.validatePromoItemModel(3);
+        order.selectAndValidatePromoItem("Hamburger");
+        order.validateSelectedPromoItemOnSalesPanel("1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Hamburger");
+        promotion.promotionNotApplied("1", "Hamburger");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void CTR_T111417_GATRT_177355_Validate_Submit_button_screen_is_not_displayed() {
+        LoggerHelper.setTestName("CTR-111417 GATRT-17735 [SES-33788] - Validate Submit button screen is not displayed when user clicks on Edit Order button");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        order.selectProduct("Coke", "Drinks");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.clickOrderHeaderMenuButton();
+        screen.clickEditOrderButton();
+        screen.validateOrderTakingScreenWithProduct("Big Mac");
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void CTR_T106489_GATRT_17730_Validate_Delivery_options_should_not_display_on_tender_screen() {
+        LoggerHelper.setTestName("CTR-106489 GATRT-17730 Validate Delivery options should not be displayed on tender screen");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        order.selectProduct("Coke", "Drinks");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.validateDeliveryOptionsNotDisplayedOnTenderScreen();
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(groups = {"FCRegressionDefect", "Customization"})
+    public void CTR_T111266_GATRT_17732_Validate_User_Should_Be_Able_To_Change_Size_Of_Non_Customizable_Items_On_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T111266 GATRT-17732 [SES-33225] - Validate user should be able to change size of non-customizable items on sales panel");
+        navigate.launchURL("FC");
+        order.selectProduct("2 Apple Pies", "Sweets");
+        order.selectSweetSize("2 Pack");
+        customization.validateCustomizationNotDisplayed();
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
+    public void CTR_T87641_GATRT_17715_Validate_Remove_Promo_Functionality_For_Multiple_Items() {
+        LoggerHelper.setTestName("CTR-T87641 - GATRT-17715 : [SES-27968][AC#2]Validate remove promo item functionality when removing promo for multiple items");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "", "1");
+        order.selectProduct("Cheeseburger", "Sandwiches", "Lunch", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.validatePromoItemModel(4);
+        order.selectAndValidatePromoItem("Hamburger");
+        order.selectAndValidatePromoItem("Cheeseburger");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Hamburger");
+        order.selectAndValidatePromoItem("Cheeseburger");
+        promotion.promotionNotApplied("1", "Hamburger");
+        promotion.promotionNotApplied("1", "Cheeseburger");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
+    public void CTR_T87632_GATRT_17711_Validate_Apply_Promo_For_Single_Quantity_Item_In_Sales_Panel() {
+        LoggerHelper.setTestName("CTR-T87632 - GATRT-17711 : [SES-28215][AC#1,AC#2,AC#4] Validate Flow for Applying a Promo to a Single-Quantity Item in the Sales Panel of Sesame Next");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.validatePromoItemModel(2);
+        order.selectAndValidatePromoItem("Hamburger");
+        order.validateSelectedPromoItemOnSalesPanel("1");
+        screen.validatePromoPopupMessage();
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Payment"})
+    public void CTR_T106356_GATRT_17729_Validate_RMHC_Round_Up_Button_Is_Not_Displayed_On_Continue_To_Payment_For_NonLinked_Payment_Order() {
+        LoggerHelper.setTestName("CTR-106356 GATRT-17729 When clicking in Continue to Payment, from the FC with non linked payment order, should not display the RMHC Round Up button");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        screen.validateNoRMHCRoundUpForNonLinkedPayment();
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "PlacingOrder"})
+    public void CTR_T104961_GATRT_17723_Validate_Drink_Filtering_By_Category_In_Select_Meal_Drink_Section() {
+        LoggerHelper.setTestName("CTR-T104961 GATRT-17723 [SES-29977] Drinks should be filtered by category in the Select Meal Drink section");
+        navigate.launchURL("FC");
+        order.selectMealWithoutChoice("Double Quarter Pounder with Cheese Meal");
+        screen.validateDrinkCategories();
+        order.selectValidDrinkForMeal("Vanilla Shake");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }
