@@ -304,7 +304,7 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectChannelButton"))),
                 "Verify Select Channel Button displayed", true, 0);
         ActionHelper.booleanAssertEquals(
-                commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectTableTag"), "background", "rgba(255, 188, 13, 0.4)"),
+                commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.selectChannelBtn"), "background", "rgba(255, 188, 13, 0.4)"),
                 "Validate select channel button in disabled state");
     }
 
