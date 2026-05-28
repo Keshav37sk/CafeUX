@@ -1,16 +1,13 @@
 package sesame_tests;
 
 
+import helperMethods.*;
 import helperMethods.interfaces.IKVSAction;
 import helperMethods.interfaces.IMobileOrderAction;
 import helperMethods.interfaces.IPromotionAction;
 import helperMethods.interfaces.IPaymentAction;
 import helperMethods.interfaces.ICustomizationAction;
 import helperMethods.interfaces.IScreenAction;
-import helperMethods.LoggerHelper;
-import helperMethods.PlaywrightManager;
-import helperMethods.PropertiesFactory;
-import helperMethods.TestSessionData;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
@@ -139,8 +136,13 @@ public abstract class BaseTest {
     public void cleanTest() {
         try {
             LoggerHelper.info("Cleaning up tests");
-            POSActionsBase page = POSActionsFactory.getInstance(prop, market);
-            page.cleanUp(getCleanupMode());
+            if ("us-postmvp".equalsIgnoreCase(market)) {
+                INavigationAction navigationActionBase = NavigationActionFactory.getInstance(prop, market);
+                navigationActionBase.cleanUp(getCleanupMode());
+            } else {
+                POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+                page.cleanUp(getCleanupMode());
+            }
             // Clear TestSessionData after test completes
             TestSessionData.getInstance().clear();
             LoggerHelper.info("TestSessionData cleared for next test");
