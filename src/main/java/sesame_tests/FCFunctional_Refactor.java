@@ -1093,8 +1093,8 @@ public class FCFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentFC(false);
         payment.clickOnManagerMeal();
         payment.clickDiscountButton();
-        payment.handleDiscountOrManagerMealPopUP("Discounts", "Fixed_1");
-        payment.handleDiscountOrManagerMealPopUP("Discounts", "Fixed_5");
+        payment.handleDiscountOrManagerMealPopUP("Discounts", "fixed-1");
+        payment.handleDiscountOrManagerMealPopUP("Discounts", "fixed-5");
         payment.cashierButton();
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
@@ -1455,10 +1455,10 @@ public class FCFunctional_Refactor extends BaseTest {
         order.selectProduct("Big Mac");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(true);
-        payment.applyDiscountWhenRMHCDonationExist("Fixed_1");
+        payment.applyDiscountWhenRMHCDonationExist("fixed-1");
         payment.discountPopupMsg();
         payment.discountPopupCancelButton();
-        payment.applyDiscountWhenRMHCDonationExist("Fixed_1");
+        payment.applyDiscountWhenRMHCDonationExist("fixed-1");
         payment.discountPopupOkButton();
         payment.cashierButton();
         payment.payWithExactCash();
