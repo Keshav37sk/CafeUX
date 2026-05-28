@@ -10,6 +10,7 @@ import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.interfaces.INavigationAction;
 import helperMethods.interfaces.IOrderAction;
+import helperMethods.interfaces.IScreenAction;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import mcd.core.loggers.LogManager;
@@ -18,6 +19,7 @@ import org.testng.log4testng.Logger;
 import posOperations.PosConstants;
 import sesame_library.OrderAction.OrderActionFactory;
 import sesame_library.PromotionAction.PromotionActionFactory;
+import sesame_library.ScreenAction.ScreenActionFactory;
 
 
 import java.util.List;
@@ -38,6 +40,7 @@ public class NavigationActionBase implements INavigationAction {
     protected String baseURL = "";
     private final String market;
     IOrderAction order;
+    IScreenAction screen;
 
     /**
      * Constructs a new NavigationActionBase instance.
@@ -61,6 +64,17 @@ public class NavigationActionBase implements INavigationAction {
         }
         return order;
     }
+
+    /**
+     * Lazily resolves ScreenAction to avoid constructor recursion with ScreenActionBase.
+     */
+    protected IScreenAction getScreenAction() {
+        if (screen == null) {
+            screen = ScreenActionFactory.getInstance(prop, market);
+        }
+        return screen;
+    }
+
 
 
     /**
@@ -610,6 +624,11 @@ public class NavigationActionBase implements INavigationAction {
             if (page.getByText("Submit Multi-Order").isVisible()) {
                 ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Confirm Order");
             }
+
+            if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pendingOrderNumber"))).isVisible()){
+                getScreenAction().clickOrderHeaderMenuButton();
+                getOrderAction().clickOnVoidOrder();
+            }
             // Check if it's in the product selection stage
 
             //MobileOrders
@@ -635,6 +654,7 @@ public class NavigationActionBase implements INavigationAction {
                             "Clicked on MyM button on sales panel");
                     allMobileOrderLocators = page.getByLocator(prop.getProperty("sesameUX.mobileOrderList")).all();
                 }
+
             }
             launchURL("CS");
             // multipleFinalizeOrder();
@@ -655,6 +675,11 @@ public class NavigationActionBase implements INavigationAction {
                 if (page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton")).isVisible()) {
                     ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Exact Cash button");
                     closeCashDrawer();
+                }
+                if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))).isVisible()){
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), "Clicked on Edit button");
+                    getScreenAction().clickOrderHeaderMenuButton();
+                    getOrderAction().clickOnVoidOrder();
                 }
             }
         }
@@ -690,6 +715,11 @@ public class NavigationActionBase implements INavigationAction {
                     ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
                     closeCashDrawer();
                     navigateToOrderTakingFC();
+                }
+
+                if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.pendingOrderNumber"))).isVisible()){
+                  getScreenAction().clickOrderHeaderMenuButton();
+                  getOrderAction().clickOnVoidOrder();
                 }
             } else {
                 LoggerHelper.info("No existing orders found on " + node);

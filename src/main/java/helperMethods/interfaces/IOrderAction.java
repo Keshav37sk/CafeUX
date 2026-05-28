@@ -251,5 +251,7 @@ public interface IOrderAction {
     default void clickOnReplaceButtonForSides() {}
 
     default void validateProductCountConsistencyBetweenDayparts(String daypart1, String daypart2) {}
+
+    default void clickOnVoidOrder(){}
 }
 
