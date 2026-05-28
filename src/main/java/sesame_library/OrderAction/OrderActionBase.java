@@ -370,13 +370,17 @@ public class OrderActionBase implements IOrderAction {
             ActionHelper.waitAndClickOptionsTimeout(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", "Drink"))),
                     "Clicked on Select Missing Drink label", 5000);
-        } else if((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
-            ActionHelper.waitAndClickOptionsTimeout(
-                    new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
-                    "Clicked on Select Missing Drink button", 2000);
-        } else {
+        } else if("us-postmvp".equalsIgnoreCase(market)) {
             LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
-        }
+        }  else {
+                if(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")).isVisible()){
+                    ActionHelper.waitAndClickOptionsTimeout(
+                            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                            "Clicked on Select Missing Drink button", 2000);
+                }else{
+                    LoggerHelper.info("No specific Drink selection button found, but default button is also not visible. Skipping drink selection.");
+                }
+            }
         String drinkName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
                 "Selected Drink name");
         // Select default first choice
@@ -1028,7 +1032,7 @@ public class OrderActionBase implements IOrderAction {
 
     public void clickMakeAMeal() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 5000);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "'Select Drink' header is displayed", true, 0);
     }
 
     public void selectDrinkOption() {
@@ -1072,8 +1076,13 @@ public class OrderActionBase implements IOrderAction {
     }
 
     public void selectDrink() {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "Selected Drink ", 0);
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drink"))), "Selected Drink ", 0);
+        LoggerHelper.info( "market is "+market);
+        if("us-postmvp".equalsIgnoreCase(market)){
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drink"))), "Selected Drink ", 0);
+        }else {
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrink"))), "Selected Drink ", 0);
+            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drink"))), "Selected Drink ", 0);
+        }
     }
 
     // This method is click on Select Drink and select valid drink
@@ -1214,8 +1223,11 @@ public class OrderActionBase implements IOrderAction {
     }
 
     public void selectHamburgerHappyMeal() {
-        ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))),
-                "Clicked on Hamburger Happy Meals", 0);
+        commonUtils.waitForMilliseconds(2000);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))),
+                "Hamburger Happy Meals option is visible");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))),
+                "Clicked on Hamburger Happy Meals");
         ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectToyButton"))), 0);
     }
 
