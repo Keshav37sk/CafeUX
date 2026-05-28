@@ -267,4 +267,6 @@ public interface IScreenAction {
     default void clickEatInToggleButton() {}
 
     default void validateNoRMHCRoundUpForNonLinkedPayment(){}
+
+    default void validateDrinkCategories(){}
 }
