@@ -72,6 +72,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.selectLane("Lane 1");
         order.selectProduct("Quarter Pounder with Cheese");
         order.clickMakeAMeal();
+        order.selectDrink();
         order.selectBigMac();
         order.selectBigMac();
         customization.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
@@ -3034,7 +3035,7 @@ public class DTFunctional_Refactor extends BaseTest {
         mobileOrder.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
         mobileOrder.submitMobileOrderAndValidate();
         navigate.selectLane("Lane 1");       // Placing regular order #2
-        order.selectProduct("13 Cookie Tote");
+        order.selectProduct("13 Cookie Tote", "Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.selectLane("Lane 1");         // Placing regular order #3
         order.selectProduct("Hot Fudge Sundae", "Sweets");

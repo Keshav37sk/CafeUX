@@ -165,7 +165,7 @@ public class DTSM_Refactor extends BaseTest {
 		// page.navigateToOrderTakingDT();
 	}
 
-	@Test(groups = {"smoke"}, priority = 999)
+	@Test(groups = {"smoke"})
 	public void CTR_T100487_GATRT_15366_DT_Tendering_Options_Validation_Cash() {
 		LoggerHelper.setTestName("CTR-T100487 GATRT-15366 DT-Tendering Options Validation: Cash");
 		navigate.launchURL("OT");
