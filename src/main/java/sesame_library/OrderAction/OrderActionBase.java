@@ -1748,6 +1748,15 @@ public class OrderActionBase implements IOrderAction {
         }
     }
 
+    public void clickOnVoidOrder() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidOrderButton"))), "Clicked on void order button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.voidOrderButtonOnPopup"))), "Clicked on void order button on popup");
+        navigate.callManagerAuthentication("basicAuthentication");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.msgLastOrderVoided"))),
+                "Last Order Voided",
+                false, 0);
+
+    }
 }
 
 
