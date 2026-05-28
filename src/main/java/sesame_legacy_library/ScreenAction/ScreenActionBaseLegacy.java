@@ -145,26 +145,34 @@ public class ScreenActionBaseLegacy implements IScreenAction {
 
     public void receiptPopup(String yesOrNo) {
 
-        boolean isReceiptPopupVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.receiptPopUpMsg"))), 0);
-        if (!isReceiptPopupVisible) {
-            LoggerHelper.info("Receipt popup is not visible. Continuing test flow.");
-            return;
-        }
+        LoggerHelper.info("Checking for receipt popup...");
+        //adding wait since it's taking time for the pop up to appear
+        commonUtils.waitForMilliseconds(5000);
+        // Re-resolve page to ensure we're on the correct POS browser
+        this.page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
+        McdLocator receiptPopupLocator = new McdLocator(page.getByLocator(prop.getProperty("pos.receiptPopUpMsg")));
+        if (receiptPopupLocator.isVisible()) {
+            McdLocator yesButtonLocator = new McdLocator(page.getByLocator(prop.getProperty("pos.yesPopup")));
+            McdLocator noButtonLocator = new McdLocator(page.getByLocator(prop.getProperty("pos.noPopup")));
 
-        boolean isYesVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.yesPopup"))), 0);
-        boolean isNoVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.noPopup"))), 2000);
+            // Select button to click
+            McdLocator buttonToClick = yesOrNo.equalsIgnoreCase("yes") ? yesButtonLocator : noButtonLocator;
+            String buttonName = yesOrNo.equalsIgnoreCase("yes") ? "Yes" : "No";
 
-        if (!isYesVisible || !isNoVisible) {
-            LoggerHelper.warning("Receipt popup message is visible, but Yes/No options are not fully available.");
-            return;
+            if (buttonToClick.isVisible()) {
+                LoggerHelper.info("Button is visible, using normal click...");
+                ActionHelper.waitAndClick(buttonToClick, "Receipt popup - " + buttonName);
+                LoggerHelper.info("Clicked '" + buttonName + "' on receipt popup using normal click");
+            } else {
+                LoggerHelper.warning("Button not visible");
+            }
         }
-        if (yesOrNo.equalsIgnoreCase("yes")) {
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.yesPopup"))), "Receipt popup - Yes", 0);
-            LoggerHelper.info("Clicked 'Yes' on receipt popup.");
-        } else if(yesOrNo.equalsIgnoreCase("no")){
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("pos.noPopup"))), "Receipt popup - Yes", 0);
-            LoggerHelper.info("Clicked 'No' on receipt popup.");
-        }
+    }
+
+    public void storeOrderOT(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.storeOrder"))),"Store Order button in OT ",true,0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.storeOrder"))), "Store Order OT");
+        LoggerHelper.info("Clicked on Store Order button in OT");
     }
 
     public void clickEatInToggleButton(){

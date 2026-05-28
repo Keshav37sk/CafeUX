@@ -69,20 +69,21 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         }
         boolean isPosNode = baseURL != null && baseURL.toUpperCase().contains("POS");
         if (!isPosNode) {
+            // Non-POS nodes (KVS, ORB, etc.): just navigate
             page.navigate(baseURL);
-        } else if (page.getByLocator(prop.getProperty("pos.cashierLoginInfo")).isVisible()) {
-            LoggerHelper.info("POS screen is already loaded, skipping navigation for node: " + node);
         } else {
+            // POS nodes: always navigate to ensure fresh page state (even if user already logged in)
             page.navigate(baseURL);
         }
         // POS nodes: wait for loader to disappear then log in
-        if (baseURL.toUpperCase().contains("POS")) {
+        if (isPosNode) {
             Locator mcdSymbol = page.getByLocator(prop.getProperty("pos.loaderSymbol"));
             mcdSymbol.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(timeOuts));
             loginUser(node);
+            // Set the active POS node to the node we just launched
+            PlaywrightManager.getInstance().setActivePosNode(node);
         }
-        // After launching, reset page back to the active POS node so subsequent
-        // POS operations (skimPopup, managerAuth, etc.) target the correct browser
+        // After launching, update page reference to the newly active node
         page = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
         // Non-POS nodes (KVS, ORB, etc.) just navigate — no login needed
     }
@@ -103,7 +104,7 @@ public class NavigationActionBaseLegacy implements INavigationAction {
             if (nodeName.toUpperCase().contains("FC") || nodeName.toUpperCase().contains("DLV")) {
                 loginCashier("", true);
             } else {
-                String loginType = (nodeName.toUpperCase().contains("OT") ? "ot.loginType" : (nodeName.toUpperCase().contains("CS") ? "cs.loginType" : ""));
+                String loginType = (nodeName.toUpperCase().contains("OT") ? "pos.ot.loginType" : (nodeName.toUpperCase().contains("CS") ? "pos.cs.loginType" : ""));
                 loginCashier(loginType, false);
             }
             return;
@@ -197,6 +198,15 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         ActionHelper.waitAndClickOptionsTimeout(skimOkButton, "Skim OK Popup", 3000);
         LoggerHelper.info("Clicked on Skim Ok Popup");
 
+    }
+
+    public void navigateToOrderRecall(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton"))), "Order Recall Button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton"))),
+                "Clicked on order recall button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS"))), "Order Recall Button in CS", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS"))),
+                "Clicked on order recall button in CS");
     }
 
 

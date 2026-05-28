@@ -48,5 +48,12 @@ public class NavigationKeywordsLegacy {
     public void closeCashDrawer() {
         navigate.closeCashDrawer();
     }
+
+    public void recallOrder(){
+        LoggerHelper.info("Recalling Order");
+        navigate.navigateToOrderRecall();
+        LoggerHelper.pass("Order recall successful");
+
+    }
 }
 

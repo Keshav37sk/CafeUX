@@ -162,14 +162,23 @@ public class KVSActionBaseLegacy implements IKVSAction {
                 return "";
             }
 
-            // Use the comprehensive parseOrderNumber method to handle all formats
-            String parsedOrderNum = parseOrderNumber(rawText);
-            if (parsedOrderNum != null && !parsedOrderNum.trim().isEmpty()) {
-                LoggerHelper.info("Current Order Number from POS: " + parsedOrderNum);
-                return parsedOrderNum;
+            // Extract order number before parenthesis if present (e.g., "01(55)" -> "01")
+            String trimmed = rawText.trim();
+            String orderNum;
+            if (trimmed.contains("(")) {
+                orderNum = trimmed.substring(0, trimmed.indexOf('(')).trim();
+                LoggerHelper.info("Extracted Order Number (before '('): " + orderNum + " from raw text: " + rawText);
+            } else {
+                orderNum = trimmed;
+                LoggerHelper.info("Extracted Order Number (no parenthesis): " + orderNum);
             }
 
-            LoggerHelper.info("Could not parse order number from POS text: " + rawText);
+            if (!orderNum.isEmpty()) {
+                LoggerHelper.info("Current Order Number from POS: " + orderNum);
+                return orderNum;
+            }
+
+            LoggerHelper.info("Could not extract order number from POS text: " + rawText);
             return "";
         } catch (Exception ex) {
             LoggerHelper.info("Unable to read current order number from POS panel: " + ex.getMessage());
@@ -475,20 +484,41 @@ public class KVSActionBaseLegacy implements IKVSAction {
     public void validateKVSOrderId(String monitorName) {
         LoggerHelper.info("---------- Validating KVS Order ID ----------");
 
-        // Get expected order ID from POS (raw text)
-        String rawOrderText = resolveCurrentOrderIdFromPos();
-        if (rawOrderText == null || rawOrderText.trim().isEmpty()) {
-            LoggerHelper.info("⚠ Could not resolve expected order ID from POS. Skipping order ID validation.");
+        // Get raw order number from POS (without register prefix)
+        String rawOrderNumber = resolveCurrentOrderIdFromPos();
+        if (rawOrderNumber == null || rawOrderNumber.trim().isEmpty()) {
+            LoggerHelper.info("⚠ Could not resolve order number from POS. Skipping order ID validation.");
             return;
+        }
+        LoggerHelper.info("Raw Order Number (from POS): " + rawOrderNumber);
+
+        // Determine register property key based on monitor name
+        String normalizedMonitor = normalizeKvsMonitorName(monitorName == null ? "MFY1" : monitorName);
+        String registerPropertyKey;
+
+        if (normalizedMonitor.startsWith("MFY")) {
+            registerPropertyKey = "pos.MFYRegister";
+        } else if (normalizedMonitor.startsWith("FCX")) {
+            registerPropertyKey = "pos.FCXRegister";
+        } else if (normalizedMonitor.startsWith("DT")) {
+            registerPropertyKey = "pos.DTRegister";
+        } else {
+            // Default to MFY register for unknown monitors
+            registerPropertyKey = "pos.MFYRegister";
         }
 
-        // Parse the order number from raw text to handle different formats
-        String expectedOrderId = parseOrderNumber(rawOrderText);
-        if (expectedOrderId == null || expectedOrderId.trim().isEmpty()) {
-            LoggerHelper.info("⚠ Could not parse order ID from POS text: '" + rawOrderText + "'. Skipping order ID validation.");
-            return;
+        // Fetch register value from properties
+        String registerPrefix = prop.getProperty(registerPropertyKey);
+        if (registerPrefix == null || registerPrefix.trim().isEmpty()) {
+            LoggerHelper.info("⚠ Register property '" + registerPropertyKey + "' not configured. Using order number without prefix.");
+            registerPrefix = "";
+        } else {
+            LoggerHelper.info("Register Prefix (from " + registerPropertyKey + "): " + registerPrefix);
         }
-        LoggerHelper.info("Expected Order ID (from POS): " + expectedOrderId);
+
+        // Build expected order ID with register prefix
+        String expectedOrderId = registerPrefix.isEmpty() ? rawOrderNumber : registerPrefix + rawOrderNumber;
+        LoggerHelper.info("Expected Order ID (with register prefix): " + expectedOrderId);
 
         String[] orderIdLocators = new String[]{prop.getProperty("KVSNext.orderId"), prop.getProperty("KVSNext.fcxOrderId")};
 
@@ -516,7 +546,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
         actualOrderId = actualOrderId.trim();
         LoggerHelper.info("Actual Order ID (from KVS): " + actualOrderId);
 
-        // Compare order IDs - both should be in normalized 3-digit format now
+        // Compare order IDs
         if (expectedOrderId.equals(actualOrderId)) {
             LoggerHelper.info("✓ Order ID Validation: PASSED - Order ID matches (Expected: " + expectedOrderId + ", Actual: " + actualOrderId + ")");
         } else {
@@ -532,71 +562,6 @@ public class KVSActionBaseLegacy implements IKVSAction {
         return matcher.find() ? matcher.group(1) : input.trim();
     }
 
-    /**
-     * Parses order number from various text formats and normalizes to 3-digit format.
-     * Handles formats like: "Order #103", "05 (22)", "103", etc.
-     * For 2-digit numbers, adds "1" prefix to match KVS format (e.g., "05" becomes "105").
-     *
-     * @param rawText The raw text containing the order number
-     * @return The normalized order number (3-digit format), or the original text if no pattern matches
-     */
-    private String parseOrderNumber(String rawText) {
-        if (rawText == null || rawText.trim().isEmpty()) {
-            return rawText;
-        }
-
-        String trimmed = rawText.trim();
-        String orderNum = null;
-
-        // Pattern 1: "Order #103" or "Order # 103"
-        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("(?i)order\\s*#\\s*(\\d+)").matcher(trimmed);
-        if (matcher.find()) {
-            orderNum = matcher.group(1);
-            LoggerHelper.info("Parsed Order Number (Pattern: 'Order #XXX'): " + orderNum);
-        }
-        // Pattern 2: "05 (22)" - order number followed by time in parentheses (remove time)
-        else {
-            matcher = java.util.regex.Pattern.compile("^(\\d+)\\s*\\(\\d+\\)").matcher(trimmed);
-            if (matcher.find()) {
-                orderNum = matcher.group(1);
-                LoggerHelper.info("Parsed Order Number (Pattern: 'XX (YY)' - removed time): " + orderNum);
-            }
-            // Pattern 3: Just a plain number "103"
-            else if (trimmed.matches("\\d+")) {
-                orderNum = trimmed;
-                LoggerHelper.info("Parsed Order Number (Pattern: Plain number): " + orderNum);
-            }
-            // Pattern 4: Extract first number sequence from text
-            else {
-                matcher = java.util.regex.Pattern.compile("(\\d+)").matcher(trimmed);
-                if (matcher.find()) {
-                    orderNum = matcher.group(1);
-                    LoggerHelper.info("Parsed Order Number (Pattern: First number found): " + orderNum);
-                }
-            }
-        }
-
-        // If no pattern matched, return original text
-        if (orderNum == null) {
-            LoggerHelper.info("No parsing pattern matched. Using original text: " + trimmed);
-            return trimmed;
-        }
-
-        // Normalize to 3-digit format: Add "1" prefix for 2-digit numbers
-        if (orderNum.length() == 2) {
-            String normalized = "1" + orderNum;
-            LoggerHelper.info("Normalized 2-digit order number: " + orderNum + " → " + normalized + " (added '1' prefix)");
-            return normalized;
-        } else if (orderNum.length() == 1) {
-            String normalized = "10" + orderNum;
-            LoggerHelper.info("Normalized 1-digit order number: " + orderNum + " → " + normalized + " (added '10' prefix)");
-            return normalized;
-        } else {
-            // Already 3+ digits, return as-is
-            LoggerHelper.info("Order number already in correct format: " + orderNum);
-            return orderNum;
-        }
-    }
 
     /**
      * Validates the products displayed on KVS screen.

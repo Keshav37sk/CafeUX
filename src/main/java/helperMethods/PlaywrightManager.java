@@ -117,6 +117,8 @@ public class PlaywrightManager {
 				if (isLegacyMode) {
 					// Legacy mode: create 4 browser pages (FC, KVS, ORB, FCX)
 					FCpage  = new McdPage(browserManager.getBrowser());
+					DTOTpage = new McdPage(browserManager.getBrowser());
+					DTCSpage = new McdPage(browserManager.getBrowser());
 					KVSpage = new McdPage(browserManager.getBrowser());
 					Orbpage = new McdPage(browserManager.getBrowser());
 					FcxPage = new McdPage(browserManager.getBrowser());
@@ -183,9 +185,9 @@ public class PlaywrightManager {
 
         // Legacy mode: return specific page for each node
         return switch (node.trim().toUpperCase()) {
-            case "FC", "OT", "CS", "DLV" -> FCpage != null ? FCpage : page;
-            case "DTOT" -> DTOTpage != null ? DTOTpage : page;
-            case "DTCS" -> DTCSpage != null ? DTCSpage : page;
+			case "FC", "DLV" -> FCpage != null ? FCpage : page;
+			case "OT", "DTOT" -> DTOTpage != null ? DTOTpage : page;
+			case "CS", "DTCS" -> DTCSpage != null ? DTCSpage : page;
             case "ORB" -> Orbpage != null ? Orbpage : page;
             case "MFY1", "MFY2", "DTP", "DTR", "DLVP", "DLVR", "KVS" -> KVSpage != null ? KVSpage : page;
             case "FCX", "FCX1", "FCX2" -> FcxPage != null ? FcxPage : page;
