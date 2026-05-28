@@ -374,6 +374,7 @@ public class POSActionsBase {
             } else {
                 LoggerHelper.info("No existing orders found on " + node);
             }
+            closeCashDrawer();
         }
     }
 
