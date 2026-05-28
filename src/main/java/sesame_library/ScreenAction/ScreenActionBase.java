@@ -1819,4 +1819,38 @@ public class ScreenActionBase implements IScreenAction {
     public void validateNoRMHCRoundUpForNonLinkedPayment(){
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Validate RMHC Round up and edit panel are not displayed, As Exact cash button is visible", true, 0);
     }
+
+    public void validateDrinkCategories() {
+
+        String[] categories = {"Fountain", "Café", "Bottled", "Frozen"};
+
+        List<String> previousDrinks = new ArrayList<>();
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))), "Clicked Select Drink");
+
+        for (String category : categories) {
+
+            LoggerHelper.info("category: " + category);
+
+            String locatorTemplate = prop.getProperty("sesameUX.drinkCategory");
+            String locator = locatorTemplate.replace("{0}", category);
+
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(locator)), "Selected category: " + category);
+            Locator drinksLocator = page.getByLocator(prop.getProperty("sesameUX.drinkChoicesList"));
+
+            List<String> currentDrinks = drinksLocator.allInnerTexts();
+
+            LoggerHelper.info("Drinks: " + currentDrinks);
+
+            if (currentDrinks.isEmpty()) {
+                LoggerHelper.error("No drinks found for category: " + category);
+            }
+
+            if (!previousDrinks.isEmpty() && currentDrinks.equals(previousDrinks)) {
+                LoggerHelper.error("Same drinks as previous category");
+            } else {
+                LoggerHelper.info("Only selected category drinks are displayed.");
+            }
+            previousDrinks = currentDrinks;
+        }
+    }
 }

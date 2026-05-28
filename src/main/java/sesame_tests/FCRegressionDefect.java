@@ -246,4 +246,17 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "PlacingOrder"})
+    public void CTR_T104961_GATRT_17723_Validate_Drink_Filtering_By_Category_In_Select_Meal_Drink_Section() {
+        LoggerHelper.setTestName("CTR-T104961 GATRT-17723 [SES-29977] Drinks should be filtered by category in the Select Meal Drink section");
+        navigate.launchURL("FC");
+        order.selectMealWithoutChoice("Double Quarter Pounder with Cheese Meal");
+        screen.validateDrinkCategories();
+        order.selectValidDrinkForMeal("Vanilla Shake");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }
