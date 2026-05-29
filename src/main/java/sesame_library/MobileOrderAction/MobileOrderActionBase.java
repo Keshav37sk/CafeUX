@@ -271,7 +271,7 @@ public class MobileOrderActionBase implements IMobileOrderAction {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
             navigate.closeCashDrawer();
         } else {
-
+            LoggerHelper.info("Exact Cash button is not visible, proceeding without clicking it");
         }
     }
 
