@@ -370,17 +370,17 @@ public class OrderActionBase implements IOrderAction {
             ActionHelper.waitAndClickOptionsTimeout(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", "Drink"))),
                     "Clicked on Select Missing Drink label", 5000);
-        } else if("us-postmvp".equalsIgnoreCase(market)) {
-            LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
-        }  else {
-                if(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")).isVisible()){
+        } else {
+            if (!"us-postmvp".equalsIgnoreCase(market)) {
+                if (page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")).isVisible()) {
                     ActionHelper.waitAndClickOptionsTimeout(
                             new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
                             "Clicked on Select Missing Drink button", 2000);
-                }else{
+                } else {
                     LoggerHelper.info("No specific Drink selection button found, but default button is also not visible. Skipping drink selection.");
                 }
             }
+        }
         String drinkName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
                 "Selected Drink name");
         // Select default first choice
@@ -1089,14 +1089,16 @@ public class OrderActionBase implements IOrderAction {
 
     // This method is click on Select Drink and select valid drink
     public void selectValidDrinkForMeal(String drink) {
-        if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
-            ActionHelper.waitAndClickOptionsTimeout(
-                    new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
-                    "Clicked on Select Missing Drink button", 2000);
-        } else {
-            LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
+        if(!"us-postmvp".equalsIgnoreCase(market)) {
+            if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
+                ActionHelper.waitAndClickOptionsTimeout(
+                        new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                        "Clicked on Select Missing Drink button", 2000);
+            } else {
+                LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
+            }
         }
-
+        commonUtils.waitForMilliseconds(1000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
                 "Valid drink option is visible: " + drink, true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
@@ -1226,8 +1228,6 @@ public class OrderActionBase implements IOrderAction {
 
     public void selectHamburgerHappyMeal() {
         commonUtils.waitForMilliseconds(2000);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))),
-                "Hamburger Happy Meals option is visible");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.hamburgerHappyMeals"))),
                 "Clicked on Hamburger Happy Meals");
         ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectToyButton"))), 0);
