@@ -68,7 +68,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         launch.launchPos(nodeFC);
         launch.launchPos(nodeMFY1);
         order.selectProduct("", "1", "_BIG_MAC", "", "");
-        screen.validateFlexPackagingSalesPanel("1", "BYO", "EATIN", "Big Mac", "6.60", "Box BYO", "Sandwich");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "Big Mac", "6.60", "Box BYO", "Sandwich");
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
@@ -85,7 +85,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         launch.launchPos(nodeFC);
         screen.clickOnEatInToggleButton();
         order.selectProduct("", "1", "HAM_BURGER", "", "");
-        screen.validateFlexPackagingSalesPanel("1", "Reusable", "EATIN", "Hamburger", "1.90", "Box RU", "Sandwich");
+        screen.validateFlexPackagingSalesPanel("1", "Reusable", "TAKEOUT", "Hamburger", "1.90", "Box RU", "Sandwich");
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
@@ -103,7 +103,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         launch.launchPos(nodeFC);
         order.selectProduct("Desserts", "1", "APPLE_PIE", "", "");
         payment.takeOutTotalAmount();
-        screen.validateFlexPackagingSalesPanel("1", "SingleUse", "EATIN", "apple pie", "2.30", "Box SU", "Desserts");
+        screen.validateFlexPackagingSalesPanel("1", "SingleUse", "TAKEOUT", "apple pie", "2.30", "Box SU", "Desserts");
         screen.handleReceiptPopup("No");
         payment.exactCash();
         launch.launchPos(nodeMFY1);

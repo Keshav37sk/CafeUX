@@ -57,7 +57,7 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         LoggerHelper.setTestName("Legacy DT- Flex Packaging Sample Test");
         launch.launchPos(nodeOT);
         order.selectProduct("", "1", "_BIG_MAC", "", "");
-        screen.validateFlexPackagingSalesPanel("1", "BYO", "EATIN", "Big Mac", "6.60", "Box BYO", "Sandwich");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "Big Mac", "6.60", "Box BYO", "Sandwich");
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         screen.storeOrder();
@@ -65,10 +65,5 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         launch.recallOrder();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-//        kvs.validateKVSNextOrder("Big Mac", "BYO", "MFY1");
-//        kvs.serveKVSNextOrder();
-//        launch.launchPos(nodeFCX);
-//        kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
-//        kvs.serveKVSNextOrder();
     }
 }
