@@ -205,7 +205,7 @@ public class NavigationActionBase implements INavigationAction {
     public void selectLane(String laneInfo) {
         validateLaneVisibilityOnOrderTakingScreen();
         if (laneInfo.equalsIgnoreCase("Lane 1")) {
-            commonUtils.waitForMilliseconds(1000);
+            commonUtils.waitForMilliseconds(2000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.lane1"))),
                     "Clicked on lane 1");
         } else {
@@ -659,28 +659,49 @@ public class NavigationActionBase implements INavigationAction {
             launchURL("CS");
             // multipleFinalizeOrder();
             commonUtils.waitForMilliseconds(5000);
-            List<Locator> allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
-            if (allLocators.size() == 0) {
-                LoggerHelper.info("No orders found in recall Screen");
-                return;
-            }
-            for (int i = 0; i < allLocators.size(); i++) {
+            int attempts = 0;
+            final int maxAttempts = 30; // safety guard against unstable UI loops
+
+            while (attempts++ < maxAttempts) {
+                List<Locator> allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
+                if (allLocators.isEmpty()) {
+                    LoggerHelper.info("No orders found in recall Screen");
+                    break;
+                }
+
+                LoggerHelper.info("Locator Size : " + allLocators.size());
                 ActionHelper.waitAndClick(new McdLocator(allLocators.get(0)), "Clearing orders in DT Recall menu");
                 commonUtils.waitForMilliseconds(3000);
+
                 if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
                     ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
                     closeCashDrawer();
                 }
-                //allLocators = page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all();
                 if (page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton")).isVisible()) {
-                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Exact Cash button");
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Finalize Order button");
                     closeCashDrawer();
                 }
-                if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))).isVisible()){
+                if (new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))).isVisible()) {
                     ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))), "Clicked on Edit button");
                     getScreenAction().clickOrderHeaderMenuButton();
                     getOrderAction().clickOnVoidOrder();
+                    commonUtils.waitForMilliseconds(3000);
                 }
+
+                if (page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).isVisible()) {
+                    ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))), "Clicked on Continue to payment button");
+                    commonUtils.waitForMilliseconds(3000);
+                    if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
+                        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+                        closeCashDrawer();
+                    } else {
+                        LoggerHelper.info("Continue to payment button is visible but Exact Cash button is not visible. Retrying with fresh locators.");
+                    }
+                }
+            }
+
+            if (attempts > maxAttempts) {
+                LoggerHelper.info("Reached max cleanup attempts in CS recall screen. Exiting to avoid infinite retry.");
             }
         }
         // Clearing order from FC

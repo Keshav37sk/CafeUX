@@ -594,7 +594,7 @@ public class ScreenActionBase implements IScreenAction {
         LoggerHelper.info("Total multi-order items: " + count);
 
         if (count == 0) {
-            LoggerHelper.warning("No multi-order items found on screen");
+            LoggerHelper.info("No multi-order items found on screen");
             return;
         }
 
