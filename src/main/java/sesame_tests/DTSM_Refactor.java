@@ -369,7 +369,6 @@ public class DTSM_Refactor extends BaseTest {
 		mobileOrder.enterMobileCodeAndSubmitOrder("Qtr Cheese", false);
 		mobileOrder.submitMobileOrderAndValidate();
         navigate.launchURL("CS");
-		//page.navigateToOrderRecall();
 		mobileOrder.finalizeMobileOrderPaymentDT();
 		// page.navigateToOrderTakingDT();
 	}
@@ -402,7 +401,7 @@ public class DTSM_Refactor extends BaseTest {
         payment.handleHiloHalo();
         order.selectProduct("Ketchup Packet", "Other", "Lunch", "30");
         payment.confirmAndSubmitOrder(false);
-      navigate.launchURL("CS");
+        navigate.launchURL("CS");
         //page.navigateToOrderRecall();
         cleanTest();
     }

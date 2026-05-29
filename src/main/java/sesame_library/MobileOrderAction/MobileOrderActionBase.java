@@ -238,6 +238,13 @@ public class MobileOrderActionBase implements IMobileOrderAction {
 
 
     public void finalizeMobileOrderPaymentDT() {
+        commonUtils.waitForMilliseconds(1000);
+        if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+            navigate.closeCashDrawer();
+        } else {
+            LoggerHelper.info("Exact Cash button is not visible, proceeding without clicking it");
+        }
         screen.extractRecallOrderInfo();
         // Verify Order Number, Item, Tax, Total on Finalize Order Screen
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))),
@@ -260,6 +267,12 @@ public class MobileOrderActionBase implements IMobileOrderAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))),
                 "Confirm Finalize Order Button is present", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderButton"))), "Clicked on Finalize Order button");
+        if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+            navigate.closeCashDrawer();
+        } else {
+            LoggerHelper.info("Exact Cash button is not visible, proceeding without clicking it");
+        }
     }
 
     public void clickOnMyMAndSubmitOrder(String productName) {
