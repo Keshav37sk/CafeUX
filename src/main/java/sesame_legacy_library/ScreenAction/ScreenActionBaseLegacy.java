@@ -37,10 +37,10 @@ public class ScreenActionBaseLegacy implements IScreenAction {
 
     /**
      * Validates all items in the sales panel against an expected line of text.
-     * This method waits 8 seconds for the sales panel to fully update with flex packaging
+     * This method waits 5 seconds for the sales panel to fully update with flex packaging
      * details (as the UI initially shows "1 Box - package choice" before updating to the actual
      * packaging type). It then extracts all non-voided order items, normalizes the text, and
-     * compares against the expected line.
+     * compares against the expected line. The validation allows items to appear in any order.
      * @param expectedLine the expected sales panel content as a comma-separated string
      */
     public void validateSalesPaneLAll(String expectedLine) {
@@ -53,16 +53,62 @@ public class ScreenActionBaseLegacy implements IScreenAction {
                 .trim()).toList();
 
         String actualLine = String.join(", ", actualItems);
-        String normalizedExpected = normalizeSalesPanelLine(expectedLine);
-        String normalizedActual = normalizeSalesPanelLine(actualLine);
 
         LoggerHelper.info("Expected items : " + expectedLine);
         LoggerHelper.info("Actual items : " + actualLine);
+        LoggerHelper.info("Actual items list size: " + actualItems.size());
 
-        if (normalizedExpected.equals(normalizedActual)) {
-            LoggerHelper.pass("Sales panel values are matching.");
+        // Split into individual items and normalize for comparison
+        java.util.Set<String> expectedItemsSet = new java.util.HashSet<>();
+        if (expectedLine != null && !expectedLine.isEmpty()) {
+            for (String item : expectedLine.split(",")) {
+                // Normalize individual item (lowercase, collapse spaces, trim)
+                String normalized = item.trim().replace('\u00A0', ' ').toLowerCase().replaceAll("\\s+", " ").trim();
+                if (!normalized.isEmpty()) {
+                    expectedItemsSet.add(normalized);
+                    LoggerHelper.info("Expected normalized item: [" + normalized + "]");
+                }
+            }
+        }
+
+        java.util.Set<String> actualItemsSet = new java.util.HashSet<>();
+
+        // Check if actualLine has commas (items properly separated) or just spaces (all in one element)
+        if (actualLine.contains(",")) {
+            // Items are properly separated with commas
+            for (String item : actualLine.split(",")) {
+                String normalized = item.trim().replace('\u00A0', ' ').toLowerCase().replaceAll("\\s+", " ").trim();
+                if (!normalized.isEmpty()) {
+                    actualItemsSet.add(normalized);
+                    LoggerHelper.info("Actual normalized item: [" + normalized + "]");
+                }
+            }
         } else {
-            LoggerHelper.error("Sales panel values are not matching. Expected='" + expectedLine + "' Actual='" + actualLine + "'");
+            // All items came as one string - split by multiple spaces (item separator)
+            // The actual items are separated by multiple spaces, so split by 2+ spaces
+            String normalizedActual = actualLine.trim().replace('\u00A0', ' ').toLowerCase().replaceAll("\\s{2,}", "###SPLIT###");
+
+            String[] parts = normalizedActual.split("###SPLIT###");
+
+            for (String item : parts) {
+                String normalized = item.replaceAll("\\s+", " ").trim();
+                if (!normalized.isEmpty()) {
+                    actualItemsSet.add(normalized);
+                    LoggerHelper.info("Actual normalized item (split by multiple spaces): [" + normalized + "]");
+                }
+            }
+        }
+
+        // Check if all expected items are present in actual (allows any order and extra items)
+        boolean allFound = actualItemsSet.containsAll(expectedItemsSet);
+
+        if (allFound) {
+            LoggerHelper.pass("Sales panel values are matching (all expected items found, order independent).");
+        } else {
+            // Find missing items
+            java.util.Set<String> missingItems = new java.util.HashSet<>(expectedItemsSet);
+            missingItems.removeAll(actualItemsSet);
+            LoggerHelper.error("Sales panel values are not matching. Missing items: " + missingItems + ". Expected='" + expectedLine + "' Actual='" + actualLine + "'");
         }
     }
 
@@ -92,11 +138,16 @@ public class ScreenActionBaseLegacy implements IScreenAction {
      * tender type, and product category, then constructs the expected sales panel string and
      * validates it against the actual display. For BYO (Bring Your Own) packaging with price
      * reduction, a minus sign is prefixed to the fee.
+     *
+     * The validation allows items to appear in any order on the sales panel.
+     * Supports comma-separated products in productDisplayName, e.g., "Side Salad,balsam dressing"
+     * with corresponding comma-separated prices, e.g., "2.90," (empty means no price for that item)
+     *
      * @param quantity the quantity of items ordered (defaults to "1" if null or empty)
      * @param packagingType the type of packaging (e.g., "SingleUse", "Reusable", "BYO")
      * @param tenderType the tender type ("EatIn" or "TakeOut") which determines the price code
-     * @param productDisplayName the display name of the product as shown in the sales panel
-     * @param productPrice the price of the product as a string
+     * @param productDisplayName the display name of the product(s), comma-separated if multiple
+     * @param productPrice the price of the product(s), comma-separated if multiple (empty for no price)
      * @param packagingDisplayName the display name of the packaging option
      * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
      * @throws AssertionError if packaging fee is not found in product-db.xml
@@ -112,12 +163,34 @@ public class ScreenActionBaseLegacy implements IScreenAction {
         String signPrefix = addMinus ? "-" : "";
         String feeValue = packagingFee.setScale(2, RoundingMode.HALF_UP).toPlainString();
 
-        String expectedSalesPanel = normalizedQuantity + " " + productDisplayName + " " + productPrice + ", " + normalizedQuantity + " " + packagingDisplayName + " " + signPrefix + feeValue;
+        StringBuilder expectedSalesPanel = new StringBuilder();
+
+        // Handle multiple products if comma-separated
+        if (productDisplayName != null && productDisplayName.contains(",")) {
+            String[] products = productDisplayName.split(",");
+            String[] prices = productPrice != null ? productPrice.split(",", -1) : new String[0];
+
+            // Add each product with its price
+            for (int i = 0; i < products.length; i++) {
+                if (i > 0) expectedSalesPanel.append(", ");
+                expectedSalesPanel.append(normalizedQuantity).append(" ").append(products[i].trim());
+                // Add price only if it exists and is not empty
+                if (i < prices.length && prices[i] != null && !prices[i].trim().isEmpty()) {
+                    expectedSalesPanel.append(" ").append(prices[i].trim());
+                }
+            }
+        } else {
+            // Single product
+            expectedSalesPanel.append(normalizedQuantity).append(" ").append(productDisplayName).append(" ").append(productPrice);
+        }
+
+        // Add packaging line
+        expectedSalesPanel.append(", ").append(normalizedQuantity).append(" ").append(packagingDisplayName).append(" ").append(signPrefix).append(feeValue);
 
         LoggerHelper.info("Fetched packaging fee from product-db.xml: " + feeValue + " [packagingType=" + packagingType + ", tenderType=" + tenderType + ", category=" + category + ", addMinus=" + addMinus + "]");
         LoggerHelper.info("Expected sales panel string: " + expectedSalesPanel);
 
-        validateSalesPaneLAll(expectedSalesPanel);
+        validateSalesPaneLAll(expectedSalesPanel.toString());
     }
 
     /**

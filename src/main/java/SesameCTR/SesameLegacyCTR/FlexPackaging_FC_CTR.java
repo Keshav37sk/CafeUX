@@ -63,19 +63,21 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
     }
 
     @Test(groups = {"Flex"})
-    public void Flex_Sample_Test() {
+    public void Flex_Sample_Test_Salad() {
         LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test");
         launch.launchPos(nodeFC);
         launch.launchPos(nodeMFY1);
-        order.selectProduct("", "1", "_BIG_MAC", "", "");
-        screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "Big Mac", "6.60", "Box BYO", "Sandwich");
+        order.selectProduct("", "1", "Side_Salad_", "", "");
+        //if there are any extra items/multiple items on sales panel, we can specify in productDisplayName with comma separated values and price as well. If price is zero, just blank value needs to be updated.
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "Side Salad,balsam dressing", "2.90,", "Box BYO", "Sandwich");
+//      screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "Big Mac", "6.60", "Box BYO", "Sandwich");
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        kvs.validateKVSNextOrder("Big Mac", "BYO", "MFY1");
+        kvs.validateKVSNextOrder("Side Salad", "BYO", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
+        kvs.validateKVSNextOrder("Side Salad", "BYO", "FCX");
         kvs.serveKVSNextOrder();
     }
 
