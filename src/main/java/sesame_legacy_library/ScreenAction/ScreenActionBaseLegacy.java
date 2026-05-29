@@ -88,32 +88,33 @@ public class ScreenActionBaseLegacy implements IScreenAction {
 
     /**
      * Validates the sales panel display for flex packaging orders.
-     * This method fetches the packaging fee from product-db.xml based on the packaging type
-     * and tender type, then constructs the expected sales panel string and validates it against
-     * the actual display. For BYO (Bring Your Own) packaging with price reduction, a minus sign
-     * is prefixed to the fee.
+     * This method fetches the packaging fee from product-db.xml based on the packaging type,
+     * tender type, and product category, then constructs the expected sales panel string and
+     * validates it against the actual display. For BYO (Bring Your Own) packaging with price
+     * reduction, a minus sign is prefixed to the fee.
      * @param quantity the quantity of items ordered (defaults to "1" if null or empty)
      * @param packagingType the type of packaging (e.g., "SingleUse", "Reusable", "BYO")
      * @param tenderType the tender type ("EatIn" or "TakeOut") which determines the price code
      * @param productDisplayName the display name of the product as shown in the sales panel
      * @param productPrice the price of the product as a string
      * @param packagingDisplayName the display name of the packaging option
+     * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
      * @throws AssertionError if packaging fee is not found in product-db.xml
      */
-    public void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName) {
-        BigDecimal packagingFee = commonUtils.getPackagingFeePrice(packagingType, tenderType);
+    public void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName, String category) {
+        BigDecimal packagingFee = commonUtils.getPackagingFeePrice(packagingType, tenderType, category);
         if (packagingFee == null) {
-            throw new AssertionError("Packaging fee not found in product-db.xml for packagingType='" + packagingType + "', tenderType='" + tenderType + "'");
+            throw new AssertionError("Packaging fee not found in product-db.xml for packagingType='" + packagingType + "', tenderType='" + tenderType + "', category='" + category + "'");
         }
 
         String normalizedQuantity = (quantity == null || quantity.trim().isEmpty()) ? "1" : quantity.trim();
-        boolean addMinus = isByoPackaging(packagingType) && commonUtils.isPackagingFeeReduction(packagingType, tenderType);
+        boolean addMinus = isByoPackaging(packagingType) && commonUtils.isPackagingFeeReduction(packagingType, tenderType, category);
         String signPrefix = addMinus ? "-" : "";
         String feeValue = packagingFee.setScale(2, RoundingMode.HALF_UP).toPlainString();
 
         String expectedSalesPanel = normalizedQuantity + " " + productDisplayName + " " + productPrice + ", " + normalizedQuantity + " " + packagingDisplayName + " " + signPrefix + feeValue;
 
-        LoggerHelper.info("Fetched packaging fee from product-db.xml: " + feeValue + " [packagingType=" + packagingType + ", tenderType=" + tenderType + ", addMinus=" + addMinus + "]");
+        LoggerHelper.info("Fetched packaging fee from product-db.xml: " + feeValue + " [packagingType=" + packagingType + ", tenderType=" + tenderType + ", category=" + category + ", addMinus=" + addMinus + "]");
         LoggerHelper.info("Expected sales panel string: " + expectedSalesPanel);
 
         validateSalesPaneLAll(expectedSalesPanel);

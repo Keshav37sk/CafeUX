@@ -238,7 +238,7 @@ public interface IScreenAction {
 
     default void receiptPopup(String yesOrNo) {}
 
-    default void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName) {}
+    default void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName, String category) {}
 
     default void validateSmartReminderAlertForMissingChoice() {}
 

@@ -57,7 +57,7 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         LoggerHelper.setTestName("Legacy DT- Flex Packaging Sample Test");
         launch.launchPos(nodeOT);
         order.selectProduct("", "1", "_BIG_MAC", "", "");
-        screen.validateFlexPackagingSalesPanel("1", "BYO", "EATIN", "Big Mac", "6.60", "Box BYO");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "EATIN", "Big Mac", "6.60", "Box BYO", "Sandwich");
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         screen.storeOrder();

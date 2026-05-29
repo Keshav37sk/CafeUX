@@ -477,10 +477,18 @@ public class CommonUtils {
 	 * @return The packaging fee price as a BigDecimal, or null if the packaging product code
 	 *         is not configured or the price is not found in product-db.xml.
 	 */
-	public BigDecimal getPackagingFeePrice(String packagingType, String tenderType) {
-		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType);
+	/**
+	 * Retrieves packaging fee price from product-db.xml catalog based on packaging type, tender type, and category.
+	 * @param packagingType The type of packaging (e.g., "SingleUse", "Reusable", "BYO")
+	 * @param tenderType    The tender type ("EatIn" or "TakeOut")
+	 * @param category      The product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
+	 * @return The packaging fee as BigDecimal, or null if not found
+	 */
+	public BigDecimal getPackagingFeePrice(String packagingType, String tenderType, String category) {
+		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType, category);
 		if (packagingProductCode == null || packagingProductCode.isEmpty()) {
-			LoggerHelper.error("Packaging product code not configured for packagingType='" + packagingType + "'.");
+			LoggerHelper.error("Packaging product code not configured for packagingType='" + packagingType
+					+ "', category='" + category + "'.");
 			return null;
 		}
 
@@ -489,26 +497,37 @@ public class CommonUtils {
 		BigDecimal price = packagingFeePriceCache.get(key);
 		if (price == null) {
 			LoggerHelper.error("Packaging fee not found in product-db.xml for productCode='" + packagingProductCode
-					+ "', packagingType='" + packagingType + "', tenderType='" + tenderType + "'.");
+					+ "', packagingType='" + packagingType + "', tenderType='" + tenderType
+					+ "', category='" + category + "'.");
 			return null;
 		}
 		return price;
 	}
 
 	/**
+	 * @deprecated Use {@link #getPackagingFeePrice(String, String, String)} instead.
+	 * This method is kept for backward compatibility and defaults to no category.
+	 */
+	@Deprecated
+	public BigDecimal getPackagingFeePrice(String packagingType, String tenderType) {
+		return getPackagingFeePrice(packagingType, tenderType, null);
+	}
+
+	/**
 	 * Determines whether a packaging fee is configured as a price reduction.
-	 * This method checks if the pricing method for a given packaging type and tender type
+	 * This method checks if the pricing method for a given packaging type, tender type, and category
 	 * is set to "PARENT_GROSS_PRICE_REDUCTION" in the product-db.xml catalog. This indicates
 	 * that the packaging fee should be subtracted from the parent item's gross price rather
 	 * than added as a surcharge.
 	 * 
 	 * @param packagingType The type of packaging (e.g., "SINGLE_USE", "REUSABLE", "BYO").
 	 * @param tenderType    The tender type that determines the price code (e.g., "EATIN", "TAKEOUT").
+	 * @param category      The product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
 	 * @return true if the packaging fee uses PARENT_GROSS_PRICE_REDUCTION pricing method,
 	 *         false otherwise (including when product code is not configured or pricing method not found).
 	 */
-	public boolean isPackagingFeeReduction(String packagingType, String tenderType) {
-		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType);
+	public boolean isPackagingFeeReduction(String packagingType, String tenderType, String category) {
+		String packagingProductCode = resolvePackagingProductCodeFromProperties(packagingType, category);
 		if (packagingProductCode == null || packagingProductCode.isEmpty()) {
 			return false;
 		}
@@ -524,39 +543,65 @@ public class CommonUtils {
 	}
 
 	/**
-	 * Resolves the packaging product code from properties based on the packaging type.
-	 * This method normalizes the packaging type input and maps it to the corresponding
+	 * @deprecated Use {@link #isPackagingFeeReduction(String, String, String)} instead.
+	 * This method is kept for backward compatibility and defaults to no category.
+	 */
+	@Deprecated
+	public boolean isPackagingFeeReduction(String packagingType, String tenderType) {
+		return isPackagingFeeReduction(packagingType, tenderType, null);
+	}
+
+	/**
+	 * Resolves the packaging product code from properties based on the packaging type and category.
+	 * This method normalizes the packaging type and category inputs and maps them to the corresponding
 	 * property key to retrieve the product code. The mapping is as follows:
-	 * - Packaging types containing "SINGLE" → flex.packaging.singleUse.productCode
-	 * - Packaging types containing "REUSABLE" → flex.packaging.reusable.productCode
-	 * - Packaging types containing "BYO", "BRING", "OWN BOX", or "OWNBOX" → flex.packaging.byo.productCode
-	 * 
+	 * - Category-specific codes (e.g., flex.packaging.sandwich.singleUse.productCode)
+	 * - Falls back to default codes if category-specific code not found
+	 * - Packaging types containing "SINGLE" → singleUse
+	 * - Packaging types containing "REUSABLE" → reusable
+	 * - Packaging types containing "BYO", "BRING", "OWN BOX", or "OWNBOX" → byo
+	 *
 	 * @param packagingType The type of packaging to resolve. Input is normalized to uppercase
 	 *                      and checked against known packaging type keywords.
+	 * @param category      The product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts").
+	 *                      If null or empty, uses default packaging codes.
 	 * @return The product code from properties as a trimmed string, or null if:
 	 *         - prop is null
 	 *         - packagingType is null
 	 *         - packagingType doesn't match any known patterns
 	 *         - the property key is not found or is empty
 	 */
-	private String resolvePackagingProductCodeFromProperties(String packagingType) {
+	private String resolvePackagingProductCodeFromProperties(String packagingType, String category) {
 		if (prop == null || packagingType == null) {
 			return null;
 		}
 
 		String normalized = packagingType.trim().toUpperCase(Locale.ROOT);
-		String key;
+		String packagingTypeSuffix;
 		if (normalized.contains("SINGLE")) {
-			key = "flex.packaging.singleUse.productCode";
+			packagingTypeSuffix = "singleUse";
 		} else if (normalized.contains("REUSABLE")) {
-			key = "flex.packaging.reusable.productCode";
+			packagingTypeSuffix = "reusable";
 		} else if (normalized.contains("BYO") || normalized.contains("BRING") || normalized.contains("OWN BOX")
 				|| normalized.contains("OWNBOX")) {
-			key = "flex.packaging.byo.productCode";
+			packagingTypeSuffix = "byo";
 		} else {
 			return null;
 		}
 
+		// Try category-specific code first
+		String key = null;
+		if (category != null && !category.trim().isEmpty()) {
+			String normalizedCategory = category.trim().toLowerCase(Locale.ROOT);
+			key = "flex.packaging." + normalizedCategory + "." + packagingTypeSuffix + ".productCode";
+			String code = prop.getProperty(key);
+			if (code != null && !code.trim().isEmpty()) {
+				return code.trim();
+			}
+		}
+
+		// Fall back to default packaging code
+		key = "flex.packaging." + packagingTypeSuffix + ".productCode";
 		String code = prop.getProperty(key);
 		if (code == null || code.trim().isEmpty()) {
 			LoggerHelper.error("Missing property key for packaging code: " + key);
