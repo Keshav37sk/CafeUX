@@ -370,8 +370,6 @@ public class OrderActionBase implements IOrderAction {
             ActionHelper.waitAndClickOptionsTimeout(
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", "Drink"))),
                     "Clicked on Select Missing Drink label", 5000);
-//        } else if("us-postmvp".equalsIgnoreCase(market)) {
-//            LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
         } else {
             if (!"us-postmvp".equalsIgnoreCase(market)) {
                 if (page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")).isVisible()) {
