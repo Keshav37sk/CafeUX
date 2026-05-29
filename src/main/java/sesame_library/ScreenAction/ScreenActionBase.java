@@ -1856,10 +1856,11 @@ public class ScreenActionBase implements IScreenAction {
 
     public void validateDrinksWithoutSize() {
         selectCategory("Drinks");
-        Locator drinksSection = page.getByLocator("#menu-group-header-drinks");
 
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(drinksSection), "Confirm Drinks section is visible", true, 0);
-        Locator drinkNames = drinksSection.locator("[data-cy^='button_product']");
+        Locator drinksSection = page.getByLocator("sesameUX.drinkSection");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSection"))), "Confirm Drinks section is visible", true, 0);
+
+        Locator drinkNames = drinksSection.locator("sesameUX.drinkNames");
 
         int count = drinkNames.count();
         String[] sizes = {"Small", "Medium", "Large"};
