@@ -33,10 +33,10 @@ public class ScreenKeywordsLegacy {
 
     }
 
-    public void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName) {
+    public void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName, String category) {
         LoggerHelper.info("Starting: Validate Flex Packaging on Sales panel (Legacy)");
         screen.validateFlexPackagingSalesPanel(quantity, packagingType, tenderType,
-                productDisplayName, productPrice, packagingDisplayName);
+                productDisplayName, productPrice, packagingDisplayName, category);
         LoggerHelper.pass("Flex Packaging validated successfully");
     }
 
