@@ -1853,4 +1853,31 @@ public class ScreenActionBase implements IScreenAction {
             previousDrinks = currentDrinks;
         }
     }
+
+    public void validateDrinksWithoutSize() {
+        selectCategory("Drinks");
+        Locator drinksSection = page.getByLocator("#menu-group-header-drinks");
+
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(drinksSection), "Confirm Drinks section is visible", true, 0);
+        Locator drinkNames = drinksSection.locator("[data-cy^='button_product']");
+
+        int count = drinkNames.count();
+        String[] sizes = {"Small", "Medium", "Large"};
+
+        for (int i = 0; i < count; i++) {
+            String drinkText = drinkNames.nth(i).innerText().trim();
+            boolean hasSize = false;
+            for (String size : sizes) {
+                if (drinkText.toLowerCase().contains(size.toLowerCase())) {
+                    hasSize = true;
+                    break;
+                }
+            }
+            if (!hasSize) {
+                LoggerHelper.info("Valid drink without size: " + drinkText);
+            }
+        }
+        LoggerHelper.info("Validation completed for drinks without size in name");
+    }
+
 }

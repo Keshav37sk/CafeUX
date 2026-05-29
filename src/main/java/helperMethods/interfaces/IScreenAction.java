@@ -271,4 +271,6 @@ public interface IScreenAction {
     default void validateDrinkCategories(){}
 
     default void storeOrderOT(){}
+
+    default void validateDrinksWithoutSize(){}
 }

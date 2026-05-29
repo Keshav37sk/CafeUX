@@ -259,4 +259,17 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
+    public void CTR_T106135_GATRT_17727_Validate_Drinks_Without_Size_Is_Displaying_On_Menu_Page_On_POS() {
+        LoggerHelper.setTestName("CTR-T106135 GATRT-17727 [SES-28421]- Next - Validate if Drinks without size is displaying on menu page on POS");
+        navigate.launchURL("FC");
+        screen.validateDrinksWithoutSize();
+        order.selectProduct("Coke");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
 }
