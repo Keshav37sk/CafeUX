@@ -91,4 +91,6 @@ public interface ICustomizationAction {
    default void validateMealItemsWithSizes(){}
 
     default void validateDecrementQuantityStepperForProduct(String property){}
+
+   default void validateCustomizationGetsReplaced(String itemOrMeal, String previousCustomizationType, String previousCustomizationTypeOnSalesPanel, String newCustomizationType, String newCustomizationTypeOnSalesPanel, String[] customizationOptions){}
 }
