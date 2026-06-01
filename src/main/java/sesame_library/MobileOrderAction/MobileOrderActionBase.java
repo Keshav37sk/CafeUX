@@ -219,7 +219,7 @@ public class MobileOrderActionBase implements IMobileOrderAction {
         ActionHelper.waitForSpecifiedVisibility(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.recallCurrentMobileOrder", shortCode))),
                 "Confirm mobile order code " + shortCode + " is present in Confirm Order Section", true, 0);
-        String customerName = "Test";
+        String customerName = "Test T.";
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.mobileCustomerName", customerName))),
                 "Confirm Mobile Order Customer Name is displayed on Confirm Order Screen", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.taxAmountMobileOrder"))),
