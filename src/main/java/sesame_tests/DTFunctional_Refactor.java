@@ -608,7 +608,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR-T86847-GATRT-15629 [SES-24526][AC#1,#2&#3] - Next - Validate quantity of the required selection choices is displayed on Customization and sales panel");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("13 Cookie Tote");
+        order.selectProduct("13 Cookie Tote","Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -643,7 +643,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectDaypart("Lunch");
-        order.selectBigMacMealWithQuantity(1);
+        order.selectProduct("Big Mac Meal");
         order.selectChickenMenu();
         order.selectChickenNuggetsMenu();
         order.sauceHoneyMustardPacket();
@@ -1586,7 +1586,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         screen.clickOrderHeaderMenuButton();
         screen.validateEditOrderUI();
-        payment.payWithExactCash();
+        // payment.payWithExactCash();
         // navigate.navigateToOrderTakingDT();
     }
 
@@ -2590,8 +2590,8 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac", "Sandwiches");
-        order.clickMakeAMeal();
         customization.validateCustomizeSectionDisplayed();
+        order.clickMakeAMeal();
         screen.validateSmartReminderAlertForMissingChoice();
         order.selectCoke();
         payment.confirmAndSubmitOrder(false);

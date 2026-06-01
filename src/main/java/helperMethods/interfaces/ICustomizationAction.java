@@ -113,4 +113,6 @@ public interface ICustomizationAction {
     default void customizeOnGrillFloatingScreen(java.util.Map<String, String> ingredientActions, java.util.Map<String, String> grillInstructionActions) {}
 
     default void selectGrillItemsFromFloatingScreen(String... grillItems) {}
+
+   default void validateCustomizationGetsReplaced(String itemOrMeal, String previousCustomizationType, String previousCustomizationTypeOnSalesPanel, String newCustomizationType, String newCustomizationTypeOnSalesPanel, String[] customizationOptions){}
 }

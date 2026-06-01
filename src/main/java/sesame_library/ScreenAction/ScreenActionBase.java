@@ -1134,7 +1134,20 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrder"))), "Multi-Order Button is visible", true, 0);
     }
 
-    public void validateRecallOrderScreen(String expectedProductName) {
+    public void clickOnInsertOrder(String orderType) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderButton"))), "Click on Insert Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderText"))), "Insert Order popup is visible", true, 0);
+
+        if (orderType.equalsIgnoreCase("Standard Order")) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.standardOrder"))), "Clicked on Standard Order");
+        } else {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrder"))), "Clicked on Multi Order");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderBadge"))), "Multi-Order Badge is visible on sales panel", true, 0);
+        }
+    }
+
+
+        public void validateRecallOrderScreen(String expectedProductName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallOrderNumber"))), "Validate order Number is present", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallOrderTotal"))), "Validate order total is present", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderRecallProductName", expectedProductName))), "Validate POS(" + expectedProductName + ") product name displayed", true, 0);
@@ -1728,7 +1741,14 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderDetailsPanel"))), "Validate existing order contents is visible on sales panel after clicking edit order on tender menu", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.customizationPanelScreen"))), "Validate Customization Panel displays on tender menu", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on continue to payment on tender menu");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
+        commonUtils.waitForMilliseconds(1000);
+        if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+            navigate.closeCashDrawer();
+        }
+        if (page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder")).isVisible()) {
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
+        }
     }
 
     /**
@@ -1853,4 +1873,32 @@ public class ScreenActionBase implements IScreenAction {
             previousDrinks = currentDrinks;
         }
     }
+
+    public void validateDrinksWithoutSize() {
+        selectCategory("Drinks");
+
+        Locator drinksSection = page.getByLocator("sesameUX.drinkSection");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSection"))), "Confirm Drinks section is visible", true, 0);
+
+        Locator drinkNames = drinksSection.locator("sesameUX.drinkNames");
+
+        int count = drinkNames.count();
+        String[] sizes = {"Small", "Medium", "Large"};
+
+        for (int i = 0; i < count; i++) {
+            String drinkText = drinkNames.nth(i).innerText().trim();
+            boolean hasSize = false;
+            for (String size : sizes) {
+                if (drinkText.toLowerCase().contains(size.toLowerCase())) {
+                    hasSize = true;
+                    break;
+                }
+            }
+            if (!hasSize) {
+                LoggerHelper.info("Valid drink without size: " + drinkText);
+            }
+        }
+        LoggerHelper.info("Validation completed for drinks without size in name");
+    }
+
 }

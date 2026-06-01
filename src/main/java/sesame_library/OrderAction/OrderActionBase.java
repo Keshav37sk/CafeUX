@@ -371,14 +371,12 @@ public class OrderActionBase implements IOrderAction {
                     new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", "Drink"))),
                     "Clicked on Select Missing Drink label", 5000);
         } else {
-            if (!"us-postmvp".equalsIgnoreCase(market)) {
-                if (page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")).isVisible()) {
-                    ActionHelper.waitAndClickOptionsTimeout(
-                            new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
-                            "Clicked on Select Missing Drink button", 2000);
-                } else {
-                    LoggerHelper.info("No specific Drink selection button found, but default button is also not visible. Skipping drink selection.");
-                }
+            if (page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")).isVisible()) {
+                ActionHelper.waitAndClickOptionsTimeout(
+                        new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                        "Clicked on Select Missing Drink button", 2000);
+            } else {
+                LoggerHelper.info("No specific Drink selection button found, but default button is also not visible. Skipping drink selection.");
             }
         }
         String drinkName = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultFirstChoice"))),
@@ -1089,14 +1087,12 @@ public class OrderActionBase implements IOrderAction {
 
     // This method is click on Select Drink and select valid drink
     public void selectValidDrinkForMeal(String drink) {
-        if(!"us-postmvp".equalsIgnoreCase(market)) {
-            if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
-                ActionHelper.waitAndClickOptionsTimeout(
-                        new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
-                        "Clicked on Select Missing Drink button", 2000);
-            } else {
-                LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
-            }
+        if ((new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton")))).isVisible()) {
+            ActionHelper.waitAndClickOptionsTimeout(
+                    new McdLocator(page.getByLocator(prop.getProperty("sesameUX.defaultSelectChoiceOptionButton"))),
+                    "Clicked on Select Missing Drink button", 2000);
+        } else {
+            LoggerHelper.info("No specific Drink selection button found, and default button is also not visible.");
         }
         commonUtils.waitForMilliseconds(1000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.validDrinkOption", drink))),
@@ -1186,17 +1182,20 @@ public class OrderActionBase implements IOrderAction {
     }
 
    public void selectHappyMealDrink(String drinkName, String drinkType) {
-        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUx.drinkSelectionMsg"))).isVisible()) {
-            ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionMsg"))),
-                    "Clicked on choose your Drink", 0);
+        commonUtils.waitForMilliseconds(2000);
+        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionMsg"))).isVisible()) {
+            LoggerHelper.info("inside If");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionMsg"))),
+                    "Clicked on choose your Drink");
         }
+       commonUtils.waitForMilliseconds(2000);
        if(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionButton"))).isVisible()) {
-           ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionButton"))),
-                   "Clicked on choose your Drink button", 0);
+           ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.drinkSelectionButton"))),
+                   "Clicked on choose your Drink button");
        }
 
-       ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
-               "Clicked on happy meal drinkType : " + drinkType);
+       ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
+               "Clicked on happy meal drinkType : " + drinkType,true,0);
        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUx.happyMealDrinkType", drinkType))),
                "Clicked on happy meal drinkType : " + drinkType);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.happyMealDrinkChoice", drinkName))),
@@ -1635,7 +1634,10 @@ public class OrderActionBase implements IOrderAction {
 
     public void makeMeal() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink");
+        commonUtils.waitForMilliseconds(3000);
+        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink");
+        }
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Clicked on Coke in Meal Selection");
     }
 

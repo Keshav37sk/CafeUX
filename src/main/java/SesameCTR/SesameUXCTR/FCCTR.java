@@ -73,7 +73,6 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateTakeOutButton();//BBI-T9000
         PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PROMOTION.validateAndClickRemovePromotionButtonWhenPromotionIsApplied();// BBI-T9363
-        //TODO: BBI-T9002
         PROMOTION.validateSalesPanelWhenPromotionIsRemovedViaTenderScreen(); // BBI-T9621
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
         SCREEN.validateCustomerReceipt(); // BBI-T8982
@@ -200,6 +199,19 @@ public class FCCTR extends BaseTestController {
         PAYMENT.validateManagerMeal(); // BBI-T9005
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
         SCREEN.validatePreviousOrders(); // BBI-T9451
+    }
+
+    @Test(groups = {"functional"})
+    public void CTR_T107796_GATRT_17094_Validate_AllowNoAndAddCustomizationsToDirectlyReplaceLightCustomizationApplied() {
+        LoggerHelper.setTestName("CTR_T107796 GATRT-17094-[SES-31596]-FC_[SNext][NA][GLO]Validate Allow No and ADD customizations to directly replace LIGHT customization applied");
+        NAVIGATE.validateFCHomeScreen(nodeFC); //BBI-T9318
+        ORDER.orderAnySingleSandwich();//BBI-T8988
+        CUSTOMIZATION.validateGrillCustomizationScreenWithLightOptionsForSandwich();// BBI-T9032
+        CUSTOMIZATION.validateGrillCustomizationScreenWithNoOptionsForSandwich();// BBI-T9018, BBI-T9525
+        CUSTOMIZATION.validateGrillCustomizeSandwichToAddOneCompositionItem();// BBI-T8993, BBI-T9525
+        PAYMENT.validateTakeOutButton();//BBI-T9000
+        PAYMENT.validateAndSelectContinueToPayment(false);//BBI-T9001
+        PAYMENT.validateAndTenderWithExactCash();//BBI-T9015
     }
 
 }
