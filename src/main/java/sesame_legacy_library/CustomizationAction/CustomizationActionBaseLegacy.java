@@ -55,13 +55,7 @@ public class CustomizationActionBaseLegacy implements ICustomizationAction {
             if (!selected) {
                 LoggerHelper.error("Failed to select customization option from floating screen: " + option);
             } else {
-                // validate on sales panel
-                String trimmed = option;
-                while (trimmed != null && trimmed.matches("(?i)^(Substitute|SUB|Sub)\\s+.*")) {
-                    int firstSpaceIndex = trimmed.indexOf(' ');
-                    if (firstSpaceIndex != -1) trimmed = trimmed.substring(firstSpaceIndex + 1).trim(); else break;
-                }
-
+                LoggerHelper.pass("Selected customization option from floating screen: " + option);
             }
         }
     }
