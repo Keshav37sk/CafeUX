@@ -410,5 +410,10 @@ public class OrderActionBaseLegacy implements IOrderAction {
 
     @Override
     public void selectBigMacMealWithQuantity(int quantity){}
+
+    public void selectSaladChoice(String choice){
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.choice", choice))), "Select Choice");
+        LoggerHelper.info("Choice for salad selected successfully");
+    }
 }
 
