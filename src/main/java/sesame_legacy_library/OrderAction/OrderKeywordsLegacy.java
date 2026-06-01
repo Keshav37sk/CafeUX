@@ -78,5 +78,10 @@ public class OrderKeywordsLegacy {
         LoggerHelper.pass("Product selected: " + product);
     }
 
-}
+    public void selectSaladChoice(String choice){
+        LoggerHelper.info("Selecting Salad Choice: " + choice);
+        order.selectSaladChoice(choice);
+        LoggerHelper.pass("Salad choice selected: " + choice);
+    }
 
+}
