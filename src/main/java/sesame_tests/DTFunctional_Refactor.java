@@ -561,7 +561,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.productQuantity("10");
         order.selectBigMac();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         navigate.callManagerAuthentication("authenticationHALOHILO");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
@@ -1181,7 +1181,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         mobileOrder.clickEnterMobileOrLoyaltyCodeButton();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         mobileOrder.closeLoyaltyCodePopup();
         order.selectProduct("Big Mac");
         payment.confirmAndSubmitOrder(false);
@@ -2439,7 +2439,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         mobileOrder.clickEnterMobileOrLoyaltyCodeButton();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         mobileOrder.validateRecalledMobileOrder();
         screen.closeLoyaltyCodePopupFromTenderScreen();
         order.selectProduct("Big Mac", "Sandwiches");
@@ -2516,7 +2516,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         order.selectBigMac();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         order.selectProduct("Quarter Pounder with Cheese");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
