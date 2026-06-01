@@ -1,0 +1,39 @@
+{
+    "Order-1": {
+        "product-1": {
+            "name": "Big Mac",
+            "quantity": 1,
+            "size": "Medium",
+            "category": "Lunch",
+            "choice-1": {
+                "name": "Coke"
+            },
+            "customization": {
+                "size": "NO",
+                "name": "American Cheese"
+            }
+        },
+        "product-2": {
+            "name": "Vanilla Cone",
+            "quantity": 1,
+            "category": "Dessert"
+        },
+        "product-3": {
+            "name": "Latte",
+            "quantity": 1,
+            "category": "McCafe",
+            "flavour": {    
+                "name": "Caramel flavour"
+            },
+            "temp": {
+                "name": "Cold temperature"
+            }
+        },
+        "product-4": {
+            "name": "Egg McMuffin",
+            "quantity": 1,
+            "category": "Breakfast"
+        }
+    }
+
+}

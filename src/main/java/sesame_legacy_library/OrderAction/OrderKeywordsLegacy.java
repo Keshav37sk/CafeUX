@@ -78,5 +78,17 @@ public class OrderKeywordsLegacy {
         LoggerHelper.pass("Product selected: " + product);
     }
 
+    public  void  selectCODButton(String codType){
+        LoggerHelper.info("Selecting COD: " + codType);
+        order.selectCOD(codType);
+        LoggerHelper.pass("COD selected: " + codType);
+    }
+
+    public void selectStoreOrder() {
+        LoggerHelper.info("Storing Order");
+        order.storeOrder();
+        LoggerHelper.pass("Order Stored");
+    }
+
 }
 

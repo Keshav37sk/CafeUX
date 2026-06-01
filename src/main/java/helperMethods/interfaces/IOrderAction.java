@@ -253,5 +253,9 @@ public interface IOrderAction {
     default void validateProductCountConsistencyBetweenDayparts(String daypart1, String daypart2) {}
 
     default void clickOnVoidOrder(){}
+
+    default void  storeOrder(){ }
+
+    default void selectCOD(String codType){ }
 }
 
