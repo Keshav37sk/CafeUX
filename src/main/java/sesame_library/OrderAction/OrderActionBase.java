@@ -1634,7 +1634,10 @@ public class OrderActionBase implements IOrderAction {
 
     public void makeMeal() {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.makeAMeal"))), "Clicked on Make A Meal");
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink");
+        commonUtils.waitForMilliseconds(3000);
+        if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink");
+        }
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Clicked on Coke in Meal Selection");
     }
 
