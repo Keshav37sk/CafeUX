@@ -139,7 +139,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
     }
     public String resolveCurrentOrderIdFromPos() {
         try {
-            McdPage posPage = PlaywrightManager.getInstance().getPageForNode("FC");
+            McdPage posPage = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
             if (posPage == null) {
                 posPage = PlaywrightManager.getInstance().getPage();
             }
@@ -331,7 +331,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
      */
     public String getRouteInfoFromSalesPanel() {
         try {
-            McdPage posPage = PlaywrightManager.getInstance().getPageForNode("FC");
+            McdPage posPage = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
             if (posPage == null) {
                 posPage = PlaywrightManager.getInstance().getPage();
             }

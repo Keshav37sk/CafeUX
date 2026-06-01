@@ -12,7 +12,8 @@ import org.testng.annotations.*;
  * route through ComponentRegistry to legacy factory implementations.
  */
 public class FlexPackaging_DT_CTR extends BaseTestController {
-
+    String nodeDTR;
+    String nodeDTP;
     CommonUtils commonUtils = new CommonUtils(prop);
     @Override
     protected String getMarket() {
@@ -50,6 +51,8 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
     @BeforeTest(alwaysRun = true)
     public void setupTestData() {
         super.loadTestData();
+        nodeDTR = prop.getProperty("data.nodeDTR");
+        nodeDTP = prop.getProperty("data.nodeDTP");
     }
 
     @Test(groups = {"FlexDT"})
@@ -57,7 +60,7 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         LoggerHelper.setTestName("Legacy DT- Flex Packaging Sample Test");
         launch.launchPos(nodeOT);
         order.selectProduct("", "1", "_BIG_MAC", "", "");
-        screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "Big Mac", "6.60", "Box BYO", "Sandwich");
+        screen.validateFlexPackagingSalesPanel("1", "Reusable", "TAKEOUT", "Big Mac", "6.60", "Box RU", "Sandwich");
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         screen.storeOrder();
@@ -65,5 +68,13 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         launch.recallOrder();
         screen.handleReceiptPopup("No");
         payment.exactCash();
+        launch.launchPos("DTR");
+        kvs.validateKVSNextOrder("Big Mac", "Reusable", "DTR");
+        kvs.serveOrder("DTR");
+        launch.launchPos("DTP");
+        kvs.validateKVSNextOrder("Big Mac", "Reusable", "DTP");
+        kvs.serveOrder("DTP");
+
+
     }
 }
