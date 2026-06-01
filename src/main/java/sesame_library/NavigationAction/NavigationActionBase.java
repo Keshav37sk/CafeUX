@@ -703,6 +703,11 @@ public class NavigationActionBase implements INavigationAction {
             if (attempts > maxAttempts) {
                 LoggerHelper.info("Reached max cleanup attempts in CS recall screen. Exiting to avoid infinite retry.");
             }
+
+            if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+                closeCashDrawer();
+            }
         }
         // Clearing order from FC
         if (node.equalsIgnoreCase("FC")) {
