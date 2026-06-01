@@ -8,6 +8,7 @@ import helperMethods.TestSessionData;
 import helperMethods.interfaces.INavigationAction;
 import org.testng.annotations.*;
 import org.testng.SkipException;
+import sesame_legacy_library.CustomizationAction.CustomizationKeywordsLegacy;
 import sesame_legacy_library.KVSAction.KVSKeywordsLegacy;
 import sesame_legacy_library.NavigationAction.NavigationKeywordsLegacy;
 import sesame_legacy_library.OrderAction.OrderKeywordsLegacy;
@@ -68,6 +69,7 @@ public abstract class BaseTestController {
     protected ScreenKeywordsLegacy screen;
     protected PaymentKeywordsLegacy payment;
     protected KVSKeywordsLegacy kvs;
+    protected CustomizationKeywordsLegacy customization;
     /**
      * Setup environment before test suite execution
      * - Loads properties
@@ -104,6 +106,7 @@ public abstract class BaseTestController {
             screen = new ScreenKeywordsLegacy(prop, market);
             payment = new PaymentKeywordsLegacy(prop, market);
             kvs = new KVSKeywordsLegacy(prop, market);
+            customization = new CustomizationKeywordsLegacy(prop, market);
 
             // Initialize BBI Controllers
             NAVIGATE = new NavigationKeywords(prop, market);
