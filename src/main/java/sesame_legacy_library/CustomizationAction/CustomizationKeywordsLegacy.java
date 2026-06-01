@@ -121,8 +121,9 @@ public class CustomizationKeywordsLegacy {
      * @param grillInstructionActions grill item name → ONLY / UP / DOWN
      *                                (pass {@code null} or empty map to skip the Grill tab)
      */
-    public void customizeOnGrillScreen( String ingredientActions,
-                                       String grillInstructionActions) {
+    public void customizeOnGrillScreen(
+            java.util.Map<String, String> ingredientActions,
+            java.util.Map<String, String> grillInstructionActions) {
         LoggerHelper.info("Full grill floating screen customization");
         customizationAction.customizeOnGrillFloatingScreen(ingredientActions, grillInstructionActions);
         LoggerHelper.pass("✓ Grill floating screen customization completed");

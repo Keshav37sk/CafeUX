@@ -110,7 +110,7 @@ public interface ICustomizationAction {
 
     default void clickClearOnGrillScreen() {}
 
-    default void customizeOnGrillFloatingScreen(String ingredientActions, String grillInstructionActions) {}
+    default void customizeOnGrillFloatingScreen(java.util.Map<String, String> ingredientActions, java.util.Map<String, String> grillInstructionActions) {}
 
     default void selectGrillItemsFromFloatingScreen(String... grillItems) {}
 }
