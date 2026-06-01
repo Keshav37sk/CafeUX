@@ -411,8 +411,13 @@ public class OrderActionBaseLegacy implements IOrderAction {
     @Override
     public void selectBigMacMealWithQuantity(int quantity){}
 
-    public void selectSaladChoice(String choice){
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.choice", choice))), "Select Choice");
+    @Override
+    public void selectSaladChoice(String choice) {
+        if (choice == null || choice.trim().isEmpty()) {
+            LoggerHelper.warning("Salad choice is null/empty; skipping selection.");
+            return;
+        }
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.choice", choice.trim()))), "Select Choice");
         LoggerHelper.info("Choice for salad selected successfully");
     }
 }
