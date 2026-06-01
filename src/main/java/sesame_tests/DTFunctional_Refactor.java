@@ -1586,7 +1586,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         screen.clickOrderHeaderMenuButton();
         screen.validateEditOrderUI();
-        payment.payWithExactCash();
+        // payment.payWithExactCash();
         // navigate.navigateToOrderTakingDT();
     }
 
@@ -2590,8 +2590,8 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac", "Sandwiches");
-        order.clickMakeAMeal();
         customization.validateCustomizeSectionDisplayed();
+        order.clickMakeAMeal();
         screen.validateSmartReminderAlertForMissingChoice();
         order.selectCoke();
         payment.confirmAndSubmitOrder(false);
