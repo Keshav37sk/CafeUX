@@ -1134,7 +1134,20 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrder"))), "Multi-Order Button is visible", true, 0);
     }
 
-    public void validateRecallOrderScreen(String expectedProductName) {
+    public void clickOnInsertOrder(String orderType) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderButton"))), "Click on Insert Order button");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.insertOrderText"))), "Insert Order popup is visible", true, 0);
+
+        if (orderType.equalsIgnoreCase("Standard Order")) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.standardOrder"))), "Clicked on Standard Order");
+        } else {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrder"))), "Clicked on Multi Order");
+            ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.multiOrderBadge"))), "Multi-Order Badge is visible on sales panel", true, 0);
+        }
+    }
+
+
+        public void validateRecallOrderScreen(String expectedProductName) {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallOrderNumber"))), "Validate order Number is present", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.orderRecallOrderTotal"))), "Validate order total is present", true, 0);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.orderRecallProductName", expectedProductName))), "Validate POS(" + expectedProductName + ") product name displayed", true, 0);
