@@ -681,7 +681,9 @@ public class PaymentActionBase implements IPaymentAction {
      * Waits for the visibility of the elements corresponding to the RMHC donation prompt and sales panel text, and asserts their presence.
      */
     public void validateRMHCDonationPromptAndOptions() {
-        validateRMHCRoundUpOption();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC is visible", true,
+                0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC is clicked");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))), "Confirm RMHC donation is displayed on sales panel for recalled order", true, 0);
     }
 
