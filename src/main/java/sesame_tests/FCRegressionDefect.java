@@ -272,7 +272,7 @@ public class FCRegressionDefect extends BaseTest {
 
     @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
     public void CTR_T87633_GATRT_17712_Validate_Promo_Flow_For_Items_With_Quantity_Greater_Than_One() {
-        LoggerHelper.setTestName("CTR-T87633 - GATRT-17712 :[SES-28287][[AC#1,AC#2,AC#3]Validate Promo Flow for Items with Quantity Greater than One");
+        LoggerHelper.setTestName("CTR-T87633 - GATRT-17712 :[SES-28287][AC#1,AC#2,AC#3]Validate Promo Flow for Items with Quantity Greater than One");
         navigate.launchURL("FC");
         order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
