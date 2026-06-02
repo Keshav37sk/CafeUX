@@ -369,7 +369,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T86850 GATRT-15630 [SES-24526][AC#1] - Next - Validate choice suggestions alert is displayed for Desert item");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("1 Cookie");
+        order.selectProduct("1 Cookie","Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -1196,7 +1196,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR-T86449 GATRT-15603 [SES-24503][AC#1]-Validates that an alert is displayed with a suggestive choice - smart reminder logic for missing dessert item.");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("1 Cookie");
+        order.selectProduct("1 Cookie","Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
