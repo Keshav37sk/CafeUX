@@ -529,7 +529,8 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
                 LoggerHelper.info("Found order ID on monitor: " + actualOrderId);
 
-                if (actualOrderId != null && actualOrderId.trim().equals(expectedOrderId)) {
+                if (actualOrderId != null && actualOrderId.trim().equals(expectedOrderId)) {
+
                     LoggerHelper.info("Order match found! Expected: " + expectedOrderId + ", Actual: " + actualOrderId);
                     return true;
                 }
@@ -808,7 +809,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
      */
     private void validatePackagingType(String packagingType) {
         try {
-            switch (packagingType) {
+            switch (packagingType.toUpperCase()) {
                 case "BYO" -> validatePackagingIcon("BYO", "KVSNext.packagingBYO", "B", "Bring Your Own");
                 case "REUSABLE" -> validatePackagingIcon("REUSABLE", "KVSNext.packagingReusable", "R", "REUSABLE");
                 case "SINGLE_USE", "SINGLEUSE" -> {
