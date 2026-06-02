@@ -1416,6 +1416,7 @@ public class ScreenActionBase implements IScreenAction {
         int attempt = 0;
 
         navigate.navigateToOrderRecall();
+        navigate.closeCashDrawer(); // Ensure cash drawer is closed before attempting to clear orders
         List<Locator> recallOrders = new ArrayList<>(
                 page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all()
         );
@@ -1424,6 +1425,7 @@ public class ScreenActionBase implements IScreenAction {
             attempt++;
             clearSingleRecallOrder(recallOrders.get(0), zeroTotal);
             navigate.navigateToOrderRecall();
+            navigate.closeCashDrawer();
             recallOrders = new ArrayList<>(
                     page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton")).all()
             );
@@ -1446,7 +1448,7 @@ public class ScreenActionBase implements IScreenAction {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),"Clicked on Exact Cash button");
             navigate.closeCashDrawer();
             //ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
-            boolean zeroTotalVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
+            boolean zeroTotalVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 0);
             ActionHelper.booleanAssertEquals(zeroTotalVisible, "Validate total is zeroed out after completing payment for recalled order");
         }
 
