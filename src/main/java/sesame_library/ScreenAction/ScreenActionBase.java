@@ -1448,7 +1448,7 @@ public class ScreenActionBase implements IScreenAction {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))),"Clicked on Exact Cash button");
             navigate.closeCashDrawer();
             //ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 10000);
-            boolean zeroTotalVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 0);
+            boolean zeroTotalVisible = ActionHelper.checkForElementVisibility(new McdLocator(page.getByText(zeroTotal)), 1000);
             ActionHelper.booleanAssertEquals(zeroTotalVisible, "Validate total is zeroed out after completing payment for recalled order");
         }
 
