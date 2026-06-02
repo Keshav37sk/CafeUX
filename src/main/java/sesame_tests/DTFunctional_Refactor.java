@@ -2,6 +2,7 @@ package sesame_tests;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.*;
 
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -3124,6 +3125,42 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
+    }
+
+    @Test(timeOut = 300000, groups = {"Promo"})
+    public void CTR_T104520_GATRT_16219_Validate_Promo_Item_Functionality_With_$0_Item() {
+        LoggerHelper.setTestName("CTR-T104520_GATRT_16219_Validate promo item functionality with $0 item");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "", "1");
+        order.selectProduct("Bacon Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Coffee Stirrer", "Other", "", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Big Mac");
+        order.validateSelectedPromoItemOnSalesPanel("1");
+        order.promotionItemOnSalesPanel("1", "Big Mac");
+        order.validatePromoPriceTag();
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Hamburger");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Bacon Quarter Pounder with Cheese");
+        navigate.callManagerAuthentication("authenticationPromoOrder");
+        order.validatePromoItemWithZeroPricePopup();
+        navigate.launchURL("OT");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Hamburger");
+        payment.confirmAndSubmitOrder(false);
+        payment.validateSubmitOrderStatusOnPopup();
+        navigate.launchURL("CS");
+        //page.navigateToOrderRecall();
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+        // page.navigateToOrderTakingDT();
     }
 }
 
