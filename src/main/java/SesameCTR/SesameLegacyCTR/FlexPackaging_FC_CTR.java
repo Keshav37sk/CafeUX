@@ -92,7 +92,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.handleReceiptPopup("No");
         payment.exactCash();
         // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
-        kvs.validateMFYOrder("Apple Pie", "SINGLEUSE", "MFY1");
+        kvs.validateMFYOrder("Hamburger", "REUSABLE", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Hamburger", "R", "FCX");
