@@ -45,7 +45,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
         }
         getRouteInfoFromSalesPanel();
         String normalizedMonitor = normalizeKvsMonitorName(monitorName);
-        if ("FCX1".equals(normalizedMonitor) || "FCX2".equals(normalizedMonitor) || "MFY1".equals(normalizedMonitor) || "MFY2".equals(normalizedMonitor) || "DTR".equals(normalizedMonitor) || "DTP".equals(normalizedMonitor)) {
+        if ("FCX1".equals(normalizedMonitor) || "FCX2".equals(normalizedMonitor) || "MFY1".equals(normalizedMonitor) || "MFY2".equals(normalizedMonitor) || "DTR".equals(normalizedMonitor) || "DTP".equals(normalizedMonitor) || "DLV".equals(normalizedMonitor)) {
             kvsValidation(nodeName, normalizedMonitor, status);
             return;
         }
@@ -65,6 +65,9 @@ public class KVSActionBaseLegacy implements IKVSAction {
         }
         if ("FCX2".equals(normalizedMonitor)) {
             return "FCX2";
+        }
+        if ("DLV".equals(normalizedMonitor)) {
+            return "DLV";
         }
         return normalizedMonitor;
     }
@@ -111,7 +114,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kvs.timerVisibilityOnCell"))), "Confirm product timer is visible", true, 0);
         LoggerHelper.info("✓ Timer Validation: PASSED");
 
-        String expectedStatusLocator = ("DTR".equalsIgnoreCase(monitorName) || "DTP".equalsIgnoreCase(monitorName)) ? prop.getProperty("kvs.orderCompleteStatus") : commonUtils.replaceParamValues("kvs.orderStatus", status);
+        String expectedStatusLocator = ("DTR".equalsIgnoreCase(monitorName) || "DTP".equalsIgnoreCase(monitorName) || "DLV".equalsIgnoreCase(monitorName)) ? prop.getProperty("kvs.orderCompleteStatus") : commonUtils.replaceParamValues("kvs.orderStatus", status);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(expectedStatusLocator)), "Confirm KVS Order Status is Visible", true, 0);
         LoggerHelper.info("✓ Order Status Validation: PASSED (Expected Status: " + status + ")");
         LoggerHelper.info("========== KVS Validation Complete ==========");
@@ -190,6 +193,8 @@ public class KVSActionBaseLegacy implements IKVSAction {
             return ("FCX1".equalsIgnoreCase(monitorName) || "FCX2".equalsIgnoreCase(monitorName) || "MFY1".equalsIgnoreCase(monitorName) || "MFY2".equalsIgnoreCase(monitorName)) ? "R01" : "";
         } else if ("OT".equalsIgnoreCase(nodeName)) {
             return ("DTR".equalsIgnoreCase(monitorName) || "DTP".equalsIgnoreCase(monitorName) || "MFY1".equalsIgnoreCase(monitorName)) ? "R12" : "";
+        } else if ("DLV".equalsIgnoreCase(nodeName)) {
+            return ("DLV".equalsIgnoreCase(monitorName) || "DLVR".equalsIgnoreCase(monitorName)) ? "R1020" : "";
         } else {
             LoggerHelper.error("Not Found KVS Id for monitor/node: " + monitorName + "/" + nodeName);
             return "";
@@ -411,6 +416,8 @@ public class KVSActionBaseLegacy implements IKVSAction {
             resolvedPage = PlaywrightManager.getInstance().getPageForNode("FCX");
         } else if ("MFY2".equals(normalizedMonitor)) {
             resolvedPage = PlaywrightManager.getInstance().getPageForNode("MFY2");
+        } else if ("DLV".equals(normalizedMonitor)) {
+            resolvedPage = PlaywrightManager.getInstance().getPageForNode("DLV");
         } else {
             resolvedPage = PlaywrightManager.getInstance().getPageForNode("MFY1");
             if (resolvedPage == null) {
@@ -431,6 +438,10 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
     private void waitForKvsNextContent(String normalizedMonitor) {
         int maxWaitMs = normalizedMonitor.startsWith("FCX") ? 45000 : 20000;
+        // DLV monitors may need extended wait time similar to FCX
+        if ("DLV".equals(normalizedMonitor)) {
+            maxWaitMs = 30000;
+        }
         long start = System.currentTimeMillis();
         String[] readyLocators = new String[]{prop.getProperty("KVSNext.orderId"), prop.getProperty("KVSNext.productName"), prop.getProperty("KVSNext.fcxHeaderBag"), prop.getProperty("KVSNext.fcxFooterStatusPaid")};
 
@@ -502,6 +513,8 @@ public class KVSActionBaseLegacy implements IKVSAction {
             registerPropertyKey = "pos.FCXRegister";
         } else if (normalizedMonitor.startsWith("DT")) {
             registerPropertyKey = "pos.DTRegister";
+        } else if (normalizedMonitor.startsWith("DLV")) {
+            registerPropertyKey = "pos.DLVRegister";
         } else {
             // Default to MFY register for unknown monitors
             registerPropertyKey = "pos.MFYRegister";
