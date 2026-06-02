@@ -203,12 +203,10 @@ public class FCRegressionDefect extends BaseTest {
         screen.clickOrderHeaderMenuButton();
         order.clickPromoItemsButton();
         order.validatePromoItemModel(4);
-        order.selectAndValidatePromoItem("Hamburger");
-        order.selectAndValidatePromoItem("Cheeseburger");
+        order.selectItemsForPromo("Cheeseburger", "Hamburger");
         screen.clickOrderHeaderMenuButton();
         order.clickPromoItemsButton();
-        order.selectAndValidatePromoItem("Hamburger");
-        order.selectAndValidatePromoItem("Cheeseburger");
+        order.selectItemsForPromo("Cheeseburger", "Hamburger");
         promotion.promotionNotApplied("1", "Hamburger");
         promotion.promotionNotApplied("1", "Cheeseburger");
         payment.selectTakeout();
