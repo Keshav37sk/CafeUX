@@ -40,6 +40,7 @@ public class PaymentActionBase implements IPaymentAction {
     String totalValueOfOrder;
     IScreenAction screen;
     INavigationAction navigate;
+    String market;
 
     /**
      * Constructs a new PaymentActionBase instance.
@@ -53,6 +54,7 @@ public class PaymentActionBase implements IPaymentAction {
         this.commonUtils = new CommonUtils(prop);
         this.screen = ScreenActionFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
+        this.market = market;
     }
 
     /**
@@ -405,7 +407,7 @@ public class PaymentActionBase implements IPaymentAction {
         commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible() && !"us-postmvp".equalsIgnoreCase(market)) {
             page.reload();
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         }
