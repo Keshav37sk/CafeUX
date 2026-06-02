@@ -529,7 +529,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
                 LoggerHelper.info("Found order ID on monitor: " + actualOrderId);
 
-                if (actualOrderId != null && actualOrderId.contains(orderNumber)) {
+                if (actualOrderId != null && actualOrderId.trim().equals(expectedOrderId)) {
                     LoggerHelper.info("Order match found! Expected: " + expectedOrderId + ", Actual: " + actualOrderId);
                     return true;
                 }
