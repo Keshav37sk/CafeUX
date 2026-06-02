@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="DT cashless testcases">
+<suite name="FC cashless testcases">
+    <parameter name="market" value="us-postmvp" />
     <listeners>
         <listener class-name="testNG.RetryListener"></listener>
     </listeners>
-    <test name="DT cashless testcases">
+    <test name="FC cashless testcases">
         <groups>
             <run>
                 <include name="Cashless" />
@@ -11,7 +12,7 @@
         </groups>
 
         <classes>
-            <class name="sesame_tests.DTCashlessTestcases" />
+            <class name="sesame_tests.FCCashlessTestcases" />
         </classes>
     </test>
 </suite>
