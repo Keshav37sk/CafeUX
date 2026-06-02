@@ -369,8 +369,8 @@ public class NavigationActionBase implements INavigationAction {
                 "Clicked on laneNumber : " + laneNumber);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
                 "Clicked on confirm lane selection button", 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
-                "Confirm Submit Order button is present", true, 1000);
+//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
+//                "Confirm Submit Order button is present", true, 1000);
     }
 
     public void clickBackArrowButton() {

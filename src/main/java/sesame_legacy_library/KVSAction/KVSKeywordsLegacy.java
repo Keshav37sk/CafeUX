@@ -155,5 +155,24 @@ public class KVSKeywordsLegacy {
         LoggerHelper.pass("Validated KVS Next order successfully");
     }
 
+    /**
+     * Validates MFY monitor order with load balancing support.
+     * Checks multiple MFY monitors based on properties configuration to find and validate the order.
+     * If load balancing is enabled, it will:
+     * 1. Read the order number from POS sales panel
+     * 2. Check each MFY monitor (MFY1, MFY2, etc.) based on configuration
+     * 3. Validate the order on the monitor where it's found
+     * 4. Then you can serve the order
+     *
+     * @param expectedProducts Comma-separated list of expected product names (e.g., "Big Mac,Fries")
+     * @param expectedPackaging Expected packaging type: "BYO" (Bring Your Own), "REUSABLE", or "SINGLE_USE"
+     * @param baseMonitorName Base monitor name (e.g., "MFY1") - used as starting point or if load balancing is disabled
+     */
+    public void validateMFYOrder(String expectedProducts, String expectedPackaging, String baseMonitorName){
+        LoggerHelper.info("Validating MFY Order with Load Balancing - Products: " + expectedProducts + ", Packaging: " + expectedPackaging + ", Base Monitor: " + baseMonitorName);
+        kvsAction.validateMFYOrderWithLoadBalancing(expectedProducts, expectedPackaging, baseMonitorName);
+        LoggerHelper.pass("Validated MFY order successfully with load balancing");
+    }
+
 }
 
