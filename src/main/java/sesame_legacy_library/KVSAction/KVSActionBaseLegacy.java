@@ -379,6 +379,178 @@ public class KVSActionBaseLegacy implements IKVSAction {
     }
 
     /**
+     * Validates MFY monitor order with load balancing support.
+     * Checks if load balancing is enabled and validates across multiple MFY monitors.
+     * If order is not found on first monitor, tries subsequent monitors based on configuration.
+     *
+     * @param expectedProducts  Comma-separated list of expected product names
+     * @param expectedPackaging Expected packaging type: "BYO", "REUSABLE", or "SINGLE_USE"
+     * @param monitorName       Base monitor name (e.g., "MFY", "MFY1")
+     */
+    public void validateMFYOrderWithLoadBalancing(String expectedProducts, String expectedPackaging, String monitorName) {
+        LoggerHelper.info("========== KVS Next Order Validation with Load Balancing ==========");
+
+        // Check if load balancing is enabled
+        String loadBalancingEnabled = prop.getProperty("kvs.loadbalancing.enabled");
+        boolean isLoadBalancingEnabled = "true".equalsIgnoreCase(loadBalancingEnabled);
+
+        if (!isLoadBalancingEnabled) {
+            LoggerHelper.info("Load balancing is disabled. Using standard validation.");
+            validateKVSNext(expectedProducts, expectedPackaging, monitorName);
+            return;
+        }
+
+        // Get monitor count from properties (default to 1 if not configured or invalid)
+        String monitorsCountStr = prop.getProperty("kvs.loadbalancing.monitorsCount");
+        int monitorsCount;
+        if (monitorsCountStr != null && !monitorsCountStr.trim().isEmpty()) {
+            try {
+                monitorsCount = Integer.parseInt(monitorsCountStr.trim());
+                LoggerHelper.info("Monitor count from properties: " + monitorsCount);
+            } catch (NumberFormatException e) {
+                LoggerHelper.info("Invalid monitorsCount value: " + monitorsCountStr + ". Using default: 1 (single monitor)");
+                monitorsCount = 1;
+            }
+        } else {
+            LoggerHelper.info("No monitorsCount configured. Using default: 1 (single monitor)");
+            monitorsCount = 1;
+        }
+
+        // Get monitor names from properties
+        String monitorsProperty = prop.getProperty("kvs.loadbalancing.monitors");
+        String[] monitors = null;
+        if (monitorsProperty != null && !monitorsProperty.trim().isEmpty()) {
+            monitors = monitorsProperty.split(",");
+        } else {
+            // Default monitors based on count
+            monitors = new String[monitorsCount];
+            for (int i = 0; i < monitorsCount; i++) {
+                monitors[i] = "MFY" + (i + 1);
+            }
+        }
+
+        LoggerHelper.info("Load balancing enabled with " + monitorsCount + " monitors: " + String.join(", ", monitors));
+
+        // Get order number from POS sales panel
+        String orderNumber = resolveCurrentOrderIdFromPos();
+        if (orderNumber == null || orderNumber.trim().isEmpty()) {
+            LoggerHelper.error("Cannot proceed with load balancing validation - order number not found");
+            return;
+        }
+
+        LoggerHelper.info("Order Number from POS: " + orderNumber);
+
+        // Loop through monitors to find the order
+        for (int i = 0; i < monitors.length; i++) {
+            String currentMonitor = monitors[i].trim();
+            LoggerHelper.info("Checking monitor " + (i + 1) + "/" + monitors.length + ": " + currentMonitor);
+
+            try {
+                // Launch the monitor
+                NavigationActionBaseLegacy navAction = new NavigationActionBaseLegacy(prop, "");
+                navAction.launchURL(currentMonitor);
+
+                // Switch to the correct page
+                String normalizedMonitor = normalizeKvsMonitorName(currentMonitor);
+                switchToMonitorPage(normalizedMonitor);
+                waitForKvsNextContent(normalizedMonitor);
+                commonUtils.waitForMilliseconds(2000);
+
+                // Check if order is present on this monitor
+                boolean orderPresent = isOrderPresentOnMonitor(orderNumber, normalizedMonitor);
+
+                if (orderPresent) {
+                    LoggerHelper.info("✓ Order found on monitor: " + currentMonitor);
+
+                    // Validate the order
+                    validateKVSNext(expectedProducts, expectedPackaging, currentMonitor);
+                    LoggerHelper.info("Order validated successfully on " + currentMonitor);
+                    return; // Exit after successful validation
+
+                } else {
+                    LoggerHelper.info("Order not found on monitor: " + currentMonitor + ". Checking next monitor...");
+                }
+
+            } catch (Exception e) {
+                LoggerHelper.error("Error while checking monitor " + currentMonitor + ": " + e.getMessage());
+                if (i == monitors.length - 1) {
+                    throw new RuntimeException("Order not found on any configured monitor", e);
+                }
+            }
+        }
+
+        LoggerHelper.error("✗ Order not found on any of the configured monitors: " + String.join(", ", monitors));
+        throw new RuntimeException("Order " + orderNumber + " not found on any monitor");
+    }
+
+    /**
+     * Checks if the order is present on the current monitor.
+     *
+     * @param orderNumber The order number to search for
+     * @param monitorName The normalized monitor name
+     * @return true if order is present, false otherwise
+     */
+    private boolean isOrderPresentOnMonitor(String orderNumber, String monitorName) {
+        try {
+            LoggerHelper.info("Searching for order " + orderNumber + " on monitor " + monitorName);
+
+            // Determine register property key based on monitor name
+            String registerPropertyKey;
+            if (monitorName.startsWith("MFY")) {
+                registerPropertyKey = "pos.MFYRegister";
+            } else if (monitorName.startsWith("FCX")) {
+                registerPropertyKey = "pos.FCXRegister";
+            } else if (monitorName.startsWith("DT")) {
+                registerPropertyKey = "pos.DTRegister";
+            } else {
+                registerPropertyKey = "pos.MFYRegister";
+            }
+
+            // Fetch register value from properties
+            String registerPrefix = prop.getProperty(registerPropertyKey);
+            if (registerPrefix == null || registerPrefix.trim().isEmpty()) {
+                registerPrefix = "";
+            }
+
+            // Build expected order ID with register prefix
+            String expectedOrderId = registerPrefix.isEmpty() ? orderNumber : registerPrefix + orderNumber;
+            LoggerHelper.info("Looking for order ID: " + expectedOrderId + " on monitor: " + monitorName);
+
+            // Check for order ID on KVS screen
+            String[] orderIdLocators = new String[]{prop.getProperty("KVSNext.orderId"), prop.getProperty("KVSNext.fcxOrderId")};
+
+            for (String locator : orderIdLocators) {
+                if (locator == null || locator.trim().isEmpty()) {
+                    continue;
+                }
+
+                McdLocator orderIdElement = new McdLocator(page.getByLocator(locator).first());
+                if (!ActionHelper.checkForElementVisibility(orderIdElement, 5000)) {
+                    continue;
+                }
+
+                String actualOrderIdText = ActionHelper.getText(orderIdElement, "KVS Order Number");
+                String actualOrderId = extractFirstNumber(actualOrderIdText);
+
+                LoggerHelper.info("Found order ID on monitor: " + actualOrderId);
+
+                if (actualOrderId != null && actualOrderId.trim().equals(expectedOrderId)) {
+
+                    LoggerHelper.info("Order match found! Expected: " + expectedOrderId + ", Actual: " + actualOrderId);
+                    return true;
+                }
+            }
+
+            LoggerHelper.info("Order not found on monitor " + monitorName);
+            return false;
+
+        } catch (Exception e) {
+            LoggerHelper.info("Exception while checking for order on monitor " + monitorName + ": " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
      * Validates the KVS Next order screen for products, packaging type, and order number.
      * Adds monitor-specific checks for FCX (Bag/Collect header and Paid status).
      *
@@ -650,7 +822,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
      */
     private void validatePackagingType(String packagingType) {
         try {
-            switch (packagingType) {
+            switch (packagingType.toUpperCase()) {
                 case "BYO" -> validatePackagingIcon("BYO", "KVSNext.packagingBYO", "B", "Bring Your Own");
                 case "REUSABLE" -> validatePackagingIcon("REUSABLE", "KVSNext.packagingReusable", "R", "REUSABLE");
                 case "SINGLE_USE", "SINGLEUSE" -> {

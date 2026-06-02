@@ -66,7 +66,6 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
     public void Flex_Sample_Test_Salad() {
         LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test");
         launch.launchPos(nodeFC);
-        launch.launchPos(nodeMFY1);
         order.selectProduct("", "1", "Side_Salad_", "", "");
         //if there are any extra items/multiple items on sales panel, we can specify in productDisplayName with comma separated values and price as well. If price is zero, just blank value needs to be updated.
         screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "Side Salad,balsam dressing", "2.90,", "Box BYO", "Sandwich");
@@ -74,7 +73,8 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        kvs.validateKVSNextOrder("Side Salad", "BYO", "MFY1");
+        // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
+        kvs.validateMFYOrder("Side Salad", "BYO", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Side Salad", "BYO", "FCX");
@@ -91,11 +91,12 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        launch.launchPos(nodeMFY1);
-        kvs.validateKVSNextOrder("Hamburger", "R", "MFY1");
+        // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
+        kvs.validateMFYOrder("Hamburger", "REUSABLE", "MFY1");
+
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("Hamburger", "R", "FCX");
+        kvs.validateKVSNextOrder("Hamburger", "REUSABLE", "FCX");
         kvs.serveKVSNextOrder();
     }
 
@@ -108,8 +109,8 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.validateFlexPackagingSalesPanel("1", "SingleUse", "TAKEOUT", "apple pie", "2.30", "Box SU", "Desserts");
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        launch.launchPos(nodeMFY1);
-        kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "MFY1");
+        // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
+        kvs.validateMFYOrder("Apple Pie", "SINGLEUSE", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "FCX");
@@ -126,8 +127,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        launch.launchPos(nodeMFY1);
-        kvs.validateKVSNextOrder("Crisp Chk Salad", "BYO", "MFY1");
+        kvs.validateMFYOrder("Crisp Chk Salad", "BYO", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Crisp Chk Salad", "BYO", "FCX");
@@ -159,7 +159,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.handleReceiptPopup("No");
         payment.exactCash();
         launch.launchPos(nodeMFY1);
-        kvs.validateKVSNextOrder("Big Mac", "BYO", "MFY1");
+        kvs.validateMFYOrder("Big Mac", "BYO", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
