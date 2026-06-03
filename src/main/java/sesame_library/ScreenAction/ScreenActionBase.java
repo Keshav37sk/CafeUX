@@ -1913,8 +1913,10 @@ public class ScreenActionBase implements IScreenAction {
 
         if (side.equalsIgnoreCase("LEFT")) {
             locatorKey = "sesameUX.blurredAreaLeft";
-        } else {
+        } else if (side.equalsIgnoreCase("RIGHT")) {
             locatorKey = "sesameUX.blurredAreaRight";
+        } else {
+            throw new IllegalArgumentException("Invalid side: " + side);
         }
 
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(locatorKey))), "Clicked on blurred area: " + side);
