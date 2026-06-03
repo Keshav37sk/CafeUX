@@ -493,7 +493,7 @@ public class POSActionBaseLegacy {
 
     private String resolveCurrentOrderIdFromPos() {
         try {
-            McdPage posPage = PlaywrightManager.getInstance().getPageForNode("FC");
+            McdPage posPage = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
             if (posPage == null) {
                 posPage = PlaywrightManager.getInstance().getPage();
             }

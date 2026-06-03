@@ -142,7 +142,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
     }
     public String resolveCurrentOrderIdFromPos() {
         try {
-            McdPage posPage = PlaywrightManager.getInstance().getPageForNode("FC");
+            McdPage posPage = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
             if (posPage == null) {
                 posPage = PlaywrightManager.getInstance().getPage();
             }
@@ -336,7 +336,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
      */
     public String getRouteInfoFromSalesPanel() {
         try {
-            McdPage posPage = PlaywrightManager.getInstance().getPageForNode("FC");
+            McdPage posPage = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
             if (posPage == null) {
                 posPage = PlaywrightManager.getInstance().getPage();
             }
@@ -387,7 +387,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
      * @param expectedPackaging Expected packaging type: "BYO", "REUSABLE", or "SINGLE_USE"
      * @param monitorName       Base monitor name (e.g., "MFY", "MFY1")
      */
-    public void validateMFYOrderWithLoadBalancing(String expectedProducts, String expectedPackaging, String monitorName) {
+    public void validateMFYOrderWithLoadBalancing(String expectedProducts, String expectedPackaging, String monitorName, String sourceNodeName) {
         LoggerHelper.info("========== KVS Next Order Validation with Load Balancing ==========");
 
         // Check if load balancing is enabled
@@ -457,13 +457,13 @@ public class KVSActionBaseLegacy implements IKVSAction {
                 commonUtils.waitForMilliseconds(2000);
 
                 // Check if order is present on this monitor
-                boolean orderPresent = isOrderPresentOnMonitor(orderNumber, normalizedMonitor);
+                boolean orderPresent = isOrderPresentOnMonitor(orderNumber, normalizedMonitor, sourceNodeName);
 
                 if (orderPresent) {
                     LoggerHelper.info("✓ Order found on monitor: " + currentMonitor);
 
                     // Validate the order
-                    validateKVSNext(expectedProducts, expectedPackaging, currentMonitor);
+                    validateKVSNextForSourceNode(expectedProducts, expectedPackaging, currentMonitor, sourceNodeName);
                     LoggerHelper.info("Order validated successfully on " + currentMonitor);
                     return; // Exit after successful validation
 
@@ -490,26 +490,15 @@ public class KVSActionBaseLegacy implements IKVSAction {
      * @param monitorName The normalized monitor name
      * @return true if order is present, false otherwise
      */
-    private boolean isOrderPresentOnMonitor(String orderNumber, String monitorName) {
+    private boolean isOrderPresentOnMonitor(String orderNumber, String monitorName, String sourceNodeName) {
         try {
             LoggerHelper.info("Searching for order " + orderNumber + " on monitor " + monitorName);
 
-            // Determine register property key based on monitor name
-            String registerPropertyKey;
-            if (monitorName.startsWith("MFY")) {
-                registerPropertyKey = "pos.MFYRegister";
-            } else if (monitorName.startsWith("FCX")) {
-                registerPropertyKey = "pos.FCXRegister";
-            } else if (monitorName.startsWith("DT")) {
-                registerPropertyKey = "pos.DTRegister";
-            } else {
-                registerPropertyKey = "pos.MFYRegister";
-            }
-
-            // Fetch register value from properties
-            String registerPrefix = prop.getProperty(registerPropertyKey);
-            if (registerPrefix == null || registerPrefix.trim().isEmpty()) {
-                registerPrefix = "";
+            // Prefix must come from source node (FC/OT/CS), not MFY monitor.
+            String registerPrefix = getRegisterPrefixFromSourceNode(sourceNodeName);
+            if (registerPrefix == null) {
+                LoggerHelper.error("Source node is required for MFY order validation. Received: " + sourceNodeName);
+                return false;
             }
 
             // Build expected order ID with register prefix
@@ -550,6 +539,37 @@ public class KVSActionBaseLegacy implements IKVSAction {
         }
     }
 
+    private String getRegisterPrefixFromSourceNode(String sourceNodeName) {
+        if (sourceNodeName == null || sourceNodeName.trim().isEmpty()) {
+            return null;
+        }
+
+        String nodeUpper = sourceNodeName.trim().toUpperCase();
+        if (nodeUpper.contains("OT")) {
+            String registerPrefix = prop.getProperty("pos.DTRegister");
+            LoggerHelper.info("Using explicit source node '" + sourceNodeName + "' -> DTRegister prefix: " + registerPrefix);
+            return registerPrefix;
+        }
+        if (nodeUpper.contains("CS")) {
+            String registerPrefix = prop.getProperty("pos.CSRegister");
+            LoggerHelper.info("Using explicit source node '" + sourceNodeName + "' -> CSRegister prefix: " + registerPrefix);
+            return registerPrefix;
+        }
+        if (nodeUpper.contains("FC")) {
+            String registerPrefix = prop.getProperty("pos.FCXRegister");
+            LoggerHelper.info("Using explicit source node '" + sourceNodeName + "' -> FCXRegister prefix: " + registerPrefix);
+            return registerPrefix;
+        }
+        if (nodeUpper.contains("DLV")) {
+            String registerPrefix = prop.getProperty("pos.DLVRegister");
+            LoggerHelper.info("Using explicit source node '" + sourceNodeName + "' -> DLVRegister prefix: " + registerPrefix);
+            return registerPrefix;
+        }
+
+        LoggerHelper.info("Unknown explicit source node: " + sourceNodeName);
+        return null;
+    }
+
     /**
      * Validates the KVS Next order screen for products, packaging type, and order number.
      * Adds monitor-specific checks for FCX (Bag/Collect header and Paid status).
@@ -577,6 +597,22 @@ public class KVSActionBaseLegacy implements IKVSAction {
         validateKVSPackaging(expectedPackaging);
 
         // Apply monitor-specific checks only where behavior differs.
+        validateKVSNextMonitorSpecifics(normalizedMonitor);
+
+        LoggerHelper.info("========== KVS Next Order Validation Complete ==========");
+    }
+
+    private void validateKVSNextForSourceNode(String expectedProducts, String expectedPackaging, String monitorName, String sourceNodeName) {
+        LoggerHelper.info("========== KVS Next Order Validation ==========");
+
+        String normalizedMonitor = normalizeKvsMonitorName(monitorName == null ? "MFY1" : monitorName);
+        switchToMonitorPage(normalizedMonitor);
+        waitForKvsNextContent(normalizedMonitor);
+
+        commonUtils.waitForMilliseconds(2000);
+        validateKVSOrderId(normalizedMonitor, sourceNodeName);
+        validateKVSProducts(expectedProducts, normalizedMonitor);
+        validateKVSPackaging(expectedPackaging);
         validateKVSNextMonitorSpecifics(normalizedMonitor);
 
         LoggerHelper.info("========== KVS Next Order Validation Complete ==========");
@@ -665,6 +701,10 @@ public class KVSActionBaseLegacy implements IKVSAction {
     }
 
     public void validateKVSOrderId(String monitorName) {
+        validateKVSOrderId(monitorName, null);
+    }
+
+    public void validateKVSOrderId(String monitorName, String sourceNodeName) {
         LoggerHelper.info("---------- Validating KVS Order ID ----------");
 
         // Get raw order number from POS (without register prefix)
@@ -675,30 +715,32 @@ public class KVSActionBaseLegacy implements IKVSAction {
         }
         LoggerHelper.info("Raw Order Number (from POS): " + rawOrderNumber);
 
-        // Determine register property key based on monitor name
-        String normalizedMonitor = normalizeKvsMonitorName(monitorName == null ? "MFY1" : monitorName);
-        String registerPropertyKey;
-
-        if (normalizedMonitor.startsWith("MFY")) {
-            registerPropertyKey = "pos.MFYRegister";
-        } else if (normalizedMonitor.startsWith("FCX")) {
-            registerPropertyKey = "pos.FCXRegister";
-        } else if (normalizedMonitor.startsWith("DT")) {
-            registerPropertyKey = "pos.DTRegister";
-        } else if (normalizedMonitor.startsWith("DLV")) {
-            registerPropertyKey = "pos.DLVRegister";
+        String registerPrefix = getRegisterPrefixFromSourceNode(sourceNodeName);
+        if (registerPrefix != null && !registerPrefix.trim().isEmpty()) {
+            LoggerHelper.info("Register Prefix (from source node " + sourceNodeName + "): " + registerPrefix);
         } else {
-            // Default to MFY register for unknown monitors
-            registerPropertyKey = "pos.MFYRegister";
-        }
+            // Fallback for non-MFY/source-node unaware paths
+            String normalizedMonitor = normalizeKvsMonitorName(monitorName == null ? "MFY1" : monitorName);
+            String registerPropertyKey;
+            if (normalizedMonitor.startsWith("MFY")) {
+                registerPropertyKey = "pos.MFYRegister";
+            } else if (normalizedMonitor.startsWith("FCX")) {
+                registerPropertyKey = "pos.FCXRegister";
+            } else if (normalizedMonitor.startsWith("DT")) {
+                registerPropertyKey = "pos.DTRegister";
+            } else if (normalizedMonitor.startsWith("DLV")) {
+                registerPropertyKey = "pos.DLVRegister";
+            } else {
+                registerPropertyKey = "pos.MFYRegister";
+            }
 
-        // Fetch register value from properties
-        String registerPrefix = prop.getProperty(registerPropertyKey);
-        if (registerPrefix == null || registerPrefix.trim().isEmpty()) {
-            LoggerHelper.info("⚠ Register property '" + registerPropertyKey + "' not configured. Using order number without prefix.");
-            registerPrefix = "";
-        } else {
-            LoggerHelper.info("Register Prefix (from " + registerPropertyKey + "): " + registerPrefix);
+            registerPrefix = prop.getProperty(registerPropertyKey);
+            if (registerPrefix == null || registerPrefix.trim().isEmpty()) {
+                LoggerHelper.info("⚠ Register property '" + registerPropertyKey + "' not configured. Using order number without prefix.");
+                registerPrefix = "";
+            } else {
+                LoggerHelper.info("Register Prefix (from " + registerPropertyKey + "): " + registerPrefix);
+            }
         }
 
         // Build expected order ID with register prefix
