@@ -6,7 +6,7 @@ import org.testng.annotations.Test;
 public class FCRegressionDefect extends BaseTest {
     @Override
     protected String getMarket() {
-        return "US";
+        return "US-PostMVP";
     }
 
     @Override
@@ -266,6 +266,21 @@ public class FCRegressionDefect extends BaseTest {
         navigate.launchURL("FC");
         screen.validateDrinksWithoutSize();
         order.selectProduct("Coke");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
+    public void CTR_T106492_GATRT_17731_Validate_Panels_Close_When_Clicking_On_Blurred_Area() {
+        LoggerHelper.setTestName("CTR-106492 GATRT-17731 Validate panels close when clicking on blurred area");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        screen.clickOrderHeaderMenuButton();
+        screen.clickOnBlurredArea("RIGHT");
+        screen.clickSideNavMenuButton();
+        screen.clickOnBlurredArea("LEFT");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();

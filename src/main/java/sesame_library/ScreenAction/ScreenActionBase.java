@@ -1903,4 +1903,22 @@ public class ScreenActionBase implements IScreenAction {
         LoggerHelper.info("Validation completed for drinks without size in name");
     }
 
+    public void clickSideNavMenuButton(){
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Confirm side nav menu button", true, 0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Clicked on side nav menu");
+    }
+
+    public void clickOnBlurredArea(String side) {
+        String locatorKey;
+
+        if (side.equalsIgnoreCase("LEFT")) {
+            locatorKey = "sesameUX.blurredAreaLeft";
+        } else {
+            locatorKey = "sesameUX.blurredAreaRight";
+        }
+
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(locatorKey))), "Clicked on blurred area: " + side);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Confirm panel closed successfully", true, 0);
+
+    }
 }

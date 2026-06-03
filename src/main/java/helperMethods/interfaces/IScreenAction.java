@@ -273,4 +273,8 @@ public interface IScreenAction {
     default void storeOrderOT(){}
 
     default void validateDrinksWithoutSize(){}
+
+    default void clickSideNavMenuButton(){}
+
+    default void clickOnBlurredArea(String side){}
 }
