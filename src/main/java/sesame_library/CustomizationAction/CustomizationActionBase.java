@@ -154,8 +154,9 @@ public class CustomizationActionBase implements ICustomizationAction {
         LoggerHelper.info("Validating condiments on Current Item Display Panel");
 
         // Validate Current Item Display Panel is visible
+        commonUtils.waitForMilliseconds(1000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.currentItemDisplayPanel"))),
-                "Current Item Display Panel is visible", true, 5000);
+                "Current Item Display Panel is visible", true, 3000);
         LoggerHelper.info("✓ Current Item Display Panel is visible");
 
         // Validate each condiment appears with customization type (e.g., "EXTRA Mac
