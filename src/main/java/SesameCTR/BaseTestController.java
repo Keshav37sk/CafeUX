@@ -63,6 +63,7 @@ public abstract class BaseTestController {
     protected String nodeMFY2 ;
     protected String nodeFCX;
     protected String nodeORB;
+    protected String nodeDLV;
     //Legacy components
     protected NavigationKeywordsLegacy launch;
     protected OrderKeywordsLegacy order;
@@ -138,6 +139,7 @@ public abstract class BaseTestController {
         nodeMFY2 = prop.getProperty("data.nodeMFY2");
         nodeFCX = prop.getProperty("data.nodeFCX");
         nodeORB = prop.getProperty("data.nodeORB");
+        nodeDLV = prop.getProperty("data.nodeDLV");
         LoggerHelper.info("BaseTestController initialized for market: " + market);
         // nodeFCX assignment removed from base; should be set in test class if needed
         // Add more common test data here if needed

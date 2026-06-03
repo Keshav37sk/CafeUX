@@ -34,6 +34,7 @@ public class PlaywrightManager {
     protected McdPage Orbpage;
     protected McdPage KVSpage;
     protected McdPage FcxPage;
+    protected McdPage DLVPage;
 
     private boolean sessionStarted = false;
     private boolean isLegacyMode = false;
@@ -122,6 +123,7 @@ public class PlaywrightManager {
 					KVSpage = new McdPage(browserManager.getBrowser());
 					Orbpage = new McdPage(browserManager.getBrowser());
 					FcxPage = new McdPage(browserManager.getBrowser());
+                    DLVPage = new McdPage(browserManager.getBrowser());
 					page = FCpage; // Set main page to FC page for fallback compatibility
 					log.info("Created 4 browser pages for Legacy mode");
 				} else {
@@ -131,6 +133,7 @@ public class PlaywrightManager {
 					KVSpage = null;
 					Orbpage = null;
 					FcxPage = null;
+                    DLVPage = null;
 					log.info("Created 1 browser page for SesameUX mode");
 				}
 
@@ -185,10 +188,11 @@ public class PlaywrightManager {
 
         // Legacy mode: return specific page for each node
         return switch (node.trim().toUpperCase()) {
-			case "FC", "DLV" -> FCpage != null ? FCpage : page;
+			case "FC" -> FCpage != null ? FCpage : page;
 			case "OT", "DTOT" -> DTOTpage != null ? DTOTpage : page;
 			case "CS", "DTCS" -> DTCSpage != null ? DTCSpage : page;
             case "ORB" -> Orbpage != null ? Orbpage : page;
+            case "DLV" -> DLVPage != null ? DLVPage : page;
             case "MFY1", "MFY2", "DTP", "DTR", "DLVP", "DLVR", "KVS" -> KVSpage != null ? KVSpage : page;
             case "FCX", "FCX1", "FCX2" -> FcxPage != null ? FcxPage : page;
             default -> page;
