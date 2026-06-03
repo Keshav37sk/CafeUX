@@ -34,6 +34,7 @@ public class CustomizationActionBase implements ICustomizationAction {
     protected Properties prop;
     private final CommonUtils commonUtils;
     private final IOrderAction orderAction;
+    String market;
 
     helperMethods.interfaces.INavigationAction navigate;
     IPromotionAction promotion;
@@ -53,6 +54,7 @@ public class CustomizationActionBase implements ICustomizationAction {
         this.orderAction = OrderActionFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
         this.promotion = PromotionActionFactory.getInstance(prop, market);
+        this.market = market;
     }
 
     public void selectCustomization(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
@@ -432,7 +434,7 @@ public class CustomizationActionBase implements ICustomizationAction {
         }
 
         // 6. Validate Show More button functionality (if enabled)
-        if (validateShowMore) {
+        if (validateShowMore && !"us-postmvp".equalsIgnoreCase(market)) {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
                     "Show More button is visible", true, 3000);
             LoggerHelper.info("✓ Show More button is visible");
@@ -490,6 +492,8 @@ public class CustomizationActionBase implements ICustomizationAction {
             } else {
                 LoggerHelper.info("⚠ Grill Items remain the same after clicking Show More (may be at end of list)");
             }
+        } else if ("us-postmvp".equalsIgnoreCase(market)) {
+            LoggerHelper.info("⚠ Show More button validation skipped because functionality is not applicable for " + market);
         } else {
             LoggerHelper.info("⚠ Show More button validation skipped (validateShowMore = false)");
         }
