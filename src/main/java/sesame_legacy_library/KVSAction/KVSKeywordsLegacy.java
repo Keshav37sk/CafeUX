@@ -168,9 +168,9 @@ public class KVSKeywordsLegacy {
      * @param expectedPackaging Expected packaging type: "BYO" (Bring Your Own), "REUSABLE", or "SINGLE_USE"
      * @param baseMonitorName Base monitor name (e.g., "MFY1") - used as starting point or if load balancing is disabled
      */
-    public void validateMFYOrder(String expectedProducts, String expectedPackaging, String baseMonitorName){
-        LoggerHelper.info("Validating MFY Order with Load Balancing - Products: " + expectedProducts + ", Packaging: " + expectedPackaging + ", Base Monitor: " + baseMonitorName);
-        kvsAction.validateMFYOrderWithLoadBalancing(expectedProducts, expectedPackaging, baseMonitorName);
+    public void validateMFYOrder(String expectedProducts, String expectedPackaging, String baseMonitorName, String sourceNodeName){
+        LoggerHelper.info("Validating MFY Order with Load Balancing - Products: " + expectedProducts + ", Packaging: " + expectedPackaging + ", Base Monitor: " + baseMonitorName + ", Source Node: " + sourceNodeName);
+        kvsAction.validateMFYOrderWithLoadBalancing(expectedProducts, expectedPackaging, baseMonitorName, sourceNodeName);
         LoggerHelper.pass("Validated MFY order successfully with load balancing");
     }
 

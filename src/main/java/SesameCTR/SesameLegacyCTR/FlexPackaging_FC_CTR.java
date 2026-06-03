@@ -74,7 +74,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.handleReceiptPopup("No");
         payment.exactCash();
         // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
-        kvs.validateMFYOrder("Side Salad", "BYO", "MFY1");
+        kvs.validateMFYOrder("Side Salad", "BYO", "MFY1", "FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Side Salad", "BYO", "FCX");
@@ -92,7 +92,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.handleReceiptPopup("No");
         payment.exactCash();
         // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
-        kvs.validateMFYOrder("Hamburger", "REUSABLE", "MFY1");
+        kvs.validateMFYOrder("Hamburger", "REUSABLE", "MFY1", "FC");
 
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
@@ -110,7 +110,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.handleReceiptPopup("No");
         payment.exactCash();
         // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
-        kvs.validateMFYOrder("Apple Pie", "SINGLEUSE", "MFY1");
+        kvs.validateMFYOrder("Apple Pie", "SINGLEUSE", "MFY1", "FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "FCX");
@@ -127,7 +127,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        kvs.validateMFYOrder("Crisp Chk Salad", "BYO", "MFY1");
+        kvs.validateMFYOrder("Crisp Chk Salad", "BYO", "MFY1", "FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Crisp Chk Salad", "BYO", "FCX");
@@ -159,7 +159,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.handleReceiptPopup("No");
         payment.exactCash();
         launch.launchPos(nodeMFY1);
-        kvs.validateMFYOrder("Big Mac", "BYO", "MFY1");
+        kvs.validateMFYOrder("Big Mac", "BYO", "MFY1", "FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");

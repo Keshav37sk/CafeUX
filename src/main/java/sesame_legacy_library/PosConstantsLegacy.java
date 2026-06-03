@@ -27,11 +27,11 @@ public class PosConstantsLegacy {
     }
 
     public String servePayload(String monitor) {
-        if ("dtp".equalsIgnoreCase(monitor) || "dlvr".equalsIgnoreCase(monitor)) {
-            return String.format("{ \"key\": \"runnerServe\", \"nodename\": \"%s\" }", node);
+        if ("dtr".equalsIgnoreCase(monitor) || "dlvr".equalsIgnoreCase(monitor)) {
+            return String.format("{ \"key\": \"runnerserve\", \"nodename\": \"%s\" }", node);
         } else if ("fcx".equalsIgnoreCase(monitor)) {
             return String.format("{ \"key\": \"serve\", \"nodename\": \"%s\" }", node);
-        } else if ("dtr".equalsIgnoreCase(monitor)) {
+        } else if ("dtp".equalsIgnoreCase(monitor)) {
             return String.format("{ \"key\": \"serve\", \"nodename\": \"%s\" }", node);
         } else {
             return String.format("{ \"key\": \"serve\", \"nodename\": \"%s\" }", node);
