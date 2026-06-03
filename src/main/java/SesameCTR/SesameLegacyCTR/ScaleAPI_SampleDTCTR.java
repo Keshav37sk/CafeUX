@@ -12,7 +12,6 @@ import org.testng.annotations.Test;
  * route through ComponentRegistry to legacy factory implementations.
  */
 public class ScaleAPI_SampleDTCTR extends BaseTestController {
-    String nodeFC;
     String nodeOT;
     String nodeCS;
 
@@ -40,7 +39,6 @@ public class ScaleAPI_SampleDTCTR extends BaseTestController {
     @BeforeTest(alwaysRun = true)
     public void setupTestData() {
         super.loadTestData();
-        nodeFC = prop.getProperty("data.nodeFC");
         nodeOT = prop.getProperty("data.nodeOT");
         nodeCS = prop.getProperty("data.nodeCS");
     }

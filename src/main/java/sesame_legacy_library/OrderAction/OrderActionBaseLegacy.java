@@ -141,15 +141,9 @@ public class OrderActionBaseLegacy implements IOrderAction {
         }
     }
 
-
-    public void storeOrder() {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.storeOrder"))), "Store Order Button");
-        LoggerHelper.info("Clicked on Store Order button");
-    }
-
     public void selectCOD(String codType) {
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.cod", codType ))), "Store Order Button");
-        LoggerHelper.info("Clicked on Store Order button");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.cod", codType ))), "COD Button");
+        LoggerHelper.info("Clicked on COD button");
     }
 
     @Override
