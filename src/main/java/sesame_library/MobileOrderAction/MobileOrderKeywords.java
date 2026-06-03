@@ -143,6 +143,31 @@ public class MobileOrderKeywords {
         mobileOrderActionBase.injectMobileOrder("storeOrder","ProdInfo.xml");
         LoggerHelper.pass("Completed : Mobile order injection completed successfully");
     }
+
+    /**
+     * Test Case: BBI-T9412 - UX - POS - Badge "Offer" icon
+     * - **[BBI-T9412](https://mcd-tools.atlassian.net/jira/software/projects/BBI/apps/3feb7ced-1450-4676-aded-099c99bf534b/2baaeb69-15ac-4955-8eb6-e346aa1567aa#/v2/testCase/BBI-T9412)**
+     * This test case validates the "Offer" badge icon functionality on mobile order recall.
+     * It ensures that:
+     * The "Offer" badge icon is displayed when a mobile order with offers is recalled
+     */
+    public void ValidateRewardBadgeOfferIconOnMobileOrderRecall(){
+        LoggerHelper.info("Starting test case: BBI-T9412 - UX - POS - Badge 'Offer' icon - Validate Reward Badge Offer Icon On Mobile Order Recall");
+        mobileOrderActionBase.ValidateRewardBadgeOfferIconOnMobileOrderRecall();
+        LoggerHelper.pass("Test case BBI-T9412 - UX - POS - Badge 'Offer' icon - Validate Reward Badge Offer Icon On Mobile Order Recall passed successfully");
+    }
+
+    /**
+     * Injects a predefined mobile order into the POS system for testing purposes.
+     * This method simulates a mobile order that has been placed through the McDonald's mobile app
+     * and is ready to be processed at the store.
+     */
+    public void injectMobileOrderForOffers(){
+        LoggerHelper.info("Starting : Inject Mobile Order");
+        mobileOrderActionBase.injectMobileOrder("storeOrder","CTR_T107787_ProdInfo.xml");
+        mobileOrderActionBase.enterMobileCodeAndSubmitOrder(prop.getProperty("data.vanillaCone"), false);
+        LoggerHelper.pass("Completed : Mobile order injection completed successfully");
+    }
 }
 
 

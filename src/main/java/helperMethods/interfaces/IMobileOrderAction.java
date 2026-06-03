@@ -57,5 +57,7 @@ public interface IMobileOrderAction {
     default void clickOnLoyaltyMobileOrderOverlay() {}
 
     default void clickOnMobileCodeOnLoyaltyModel() {}
+
+    default void ValidateRewardBadgeOfferIconOnMobileOrderRecall(){}
 }
 

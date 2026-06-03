@@ -1,0 +1,47 @@
+<ProdInfo>
+    <Header Command="0" Version="2"/>
+    <Channel name="GMA_PICKUP" pointOfDistribution="PICKUP" priceCode="TAKEOUT" restaurantFulfillmentFlow="DRIVETHRU" associatedCustomerID="22840000001596230"/>
+    <Order channelOrigin="McDonaldsMobile" orderSrc="1" podName="FOE0019" localOrderKey="373e97bf-b692-493c-8405-838dfd5a9eaa" shortCode="SQ87" longCode="GG17OL" customerType="1" dcsId="22840000001596230" customerId="81601745" customerNickname="" customerFirstName="uoo7be30jl3z/nb9bNXs5w==" customerLastName="t3EpRSWqdZHcu+W9FAe7tg==" TINNumber="" TINName="" TINAddress="" TINPostalCode="" TINEmail="" isLoyaltyParticipant="true" dyOptin="false" orderType="Pickup" paymentType="1" vendor="" vendorOrderID="" tableServiceId="" tableServiceZoneId="" tableId="" discountType="1" discountId="0" status="128" type="1" taxMode="0" transactionKind="0" totalAmount="0" totalTax="0.00" storeId="5153" businessDate="20260602" saleDate="20260602" saleTime="103405" pod="1" remPod="1" major="-1" minor="-1" trackStatus="0" greeting="" crossedBoundary="False" multipleMenuType="true" checkInData="0000099059010001" hashDcsId="80bbadc96bfe7326291857f662cca0deb88981ecff1f9177a04be0f9dbe44978" profanityDetectedOrCustomerOptedOut="N" customerNameCryptoId="6">
+        <Item index="1" qtyPromo="1">
+            <product unitPrice="0.00" upCharge="0.00" basePrice="1.00" code="366" qty="1"/>
+            <PromotionApplied promotionId="15062727" discountAmount="1.00" offerId="1519656849" promotionCounter="1" eligible="true" originalPrice="1.00" discountType="PROMO">
+                <Actions>
+                    <Action name="SetItemPromo" newValue="1" oldValue="0"/>
+                </Actions>
+            </PromotionApplied>
+        </Item>
+        <Promotions>
+            <Promotion id="15062727" promotionCounter="1" discountType="" discountAmount="0.0" offerId="1519656849" exclusive="0" promotionXml="PFByb21vdGlvbiBpZD0iMTUwNjI3MjciIGV4Y2x1c2l2ZT0iZmFsc2UiIHByaW9yaXR5PSIwIiBhZHZlcnRpc2FibGU9ImZhbHNlIiBhbGxvd2VkUXR5PSIxIiByZWRlbXB0aW9uTW9kZT0iTWFudWFsIiBzaG93SW5kaXZpZHVhbFByaWNlcz0idHJ1ZSIgdXNlRGlzY291bnRlZFByaWNlRm9yU2FsZURpc2NvdW50PSJmYWxzZSIgaWdub3JlRVZNT25UT0xEPSJmYWxzZSIgaWdub3JlRGlzY291bnRlZEl0ZW1zPSJmYWxzZSIgRU9MVkVuaGFuY2VkTG9naWM9ImZhbHNlIj48Q29uZGl0aW9ucz48UHJvZHVjdFNldCBjb2Rlcz0iMzY2IiBxdHk9IjEiIG1pblF0eT0iMSIgZWxpZ2libGU9InRydWUiIGFsaWFzPSJJdGVtIHRvIGRpc2NvdW50IiBzYW1lQ29kZT0iZmFsc2UiIGFueVByb2R1Y3Q9ImZhbHNlIiBtaW5Vbml0UHJpY2U9IjAiIG1heFVuaXRQcmljZT0iMCIgaW5jbHVkZU1hdGNoZXM9ImZhbHNlIiBzb3J0PSJNb3N0RXhwZW5zaXZlRmlyc3QiIC8+PEZ1bGZpbGxtZW50VHlwZSB0eXBlPSJQaWNrdXAiIC8+PG9yPjxhbmQ+PERheU9mV2VlayBkYXlzPSJNb25kYXkiIC8+PEhvdXJPZkRheSBmcm9tPSIwMDowMCIgdG89IjIzOjU5IiAvPjwvYW5kPjxhbmQ+PERheU9mV2VlayBkYXlzPSJUdWVzZGF5IiAvPjxIb3VyT2ZEYXkgZnJvbT0iMDA6MDAiIHRvPSIyMzo1OSIgLz48L2FuZD48YW5kPjxEYXlPZldlZWsgZGF5cz0iV2VkbmVzZGF5IiAvPjxIb3VyT2ZEYXkgZnJvbT0iMDA6MDAiIHRvPSIyMzo1OSIgLz48L2FuZD48YW5kPjxEYXlPZldlZWsgZGF5cz0iVGh1cnNkYXkiIC8+PEhvdXJPZkRheSBmcm9tPSIwMDowMCIgdG89IjIzOjU5IiAvPjwvYW5kPjxhbmQ+PERheU9mV2VlayBkYXlzPSJGcmlkYXkiIC8+PEhvdXJPZkRheSBmcm9tPSIwMDowMCIgdG89IjIzOjU5IiAvPjwvYW5kPjxhbmQ+PERheU9mV2VlayBkYXlzPSJTYXR1cmRheSIgLz48SG91ck9mRGF5IGZyb209IjAwOjAwIiB0bz0iMjM6NTkiIC8+PC9hbmQ+PGFuZD48RGF5T2ZXZWVrIGRheXM9IlN1bmRheSIgLz48SG91ck9mRGF5IGZyb209IjAwOjAwIiB0bz0iMjM6NTkiIC8+PC9hbmQ+PC9vcj48RGF0ZSBmcm9tPSIyMDI2LTAxLTA2IiB0bz0iMjAyNi0xMi0zMSIgLz48L0NvbmRpdGlvbnM+PFB1bmNoQ2FyZENvbmRpdGlvbnMgLz48QWN0aW9ucz48U2V0SXRlbVByaWNlIGl0ZW09Ikl0ZW0gdG8gZGlzY291bnQiIHByaWNlPSIwLjAwIiBkaXNjb3VudExpbWl0PSIwIiAvPjwvQWN0aW9ucz48TGFuZ3VhZ2VzPjxMYW5ndWFnZSBjb2RlPSJlcy1VUyIgbmFtZT0iU3BhbmlzaCAoVW5pdGVkIFN0YXRlcykiPjxOYW1lPkhlbGFkbyBkZSBWYWluaWxsYSBlbiBDb25vIE1URTIwMjY8L05hbWU+PFNob3J0RGVzY3JpcHRpb24+fjwvU2hvcnREZXNjcmlwdGlvbj48TG9uZ0Rlc2NyaXB0aW9uPkVzdGEgb2ZlcnRhIGVzdMOhIGRlc3RpbmFkYSBhIHNlciB1c2FkYSBzb2xhbWVudGUgcG9yIGVsIGRlc3RpbmF0YXJpbyBkZSBsYSBtaXNtYSB5IGVzdGEgY3VlbnRhIE15TWNEb25hbGQncyBSZXdhcmRzIG5vIHB1ZWRlIHNlciByZXByb2R1Y2lkYSwgdHJhbnNmZXJpZGEgbmkgdXNhZGEgcG9yIG5pbmd1bmEgb3RyYSBwZXJzb25hLiBWw6FsaWRhIHNvbGFtZW50ZSBlbiBNY0RvbmFsZCdzIGxvY2FsZXMgcGFydGljaXBhbnRlcyBkZSBFc3RhZG9zIFVuaWRvcyBxdWUgcGFydGljaXBlbiBlbiBlbCBwcm9ncmFtYSBNeU1jRG9uYWxkJ3MgUmV3YXJkcy4gTm8gdsOhbGlkYSBjb24gbGEgY29tcHJhIGRlIHVuYSB0YXJqZXRhIEFyY2ggQ2FyZC4gTMOtbWl0ZSBkZSB1bmEgb2ZlcnRhIHBvciBwZXJzb25hIHkgcG9yIHZpc2l0YS4gVsOhbGlkYSBjdWFuZG8gc2Ugc2lydmUgZWwgcHJvZHVjdG8uIFNlIGRlYmVuIGNvbXByYXIgdG9kb3MgbG9zIHByb2R1Y3RvcyBwYXJhIGNhbGlmaWNhciBwYXJhIGVzdGEgb2ZlcnRhLiBQdWVkZSBhcGxpY2Fyc2UgaW1wdWVzdG9zLiBNY0RvbmFsZCdzIHNlIHJlc2VydmEgZWwgZGVyZWNobyBkZSBkZXNjb250aW51YXIgZXN0YSBvZmVydGEgZW4gY3VhbHF1aWVyIG1vbWVudG8uIMKpIDIwMjMgTWNEb25hbGQnczwvTG9uZ0Rlc2NyaXB0aW9uPjxJbWFnZU5hbWU+dmNlLTk3MDU3ZDYyNWY5MTkxZWE1MmM0NGNlYjQ2NGE3ZDYzMDBjZTYzN2M2MWYxNmJhNmMxNWUwZTRjNGVjNTk2NDMucG5nPC9JbWFnZU5hbWU+PC9MYW5ndWFnZT48TGFuZ3VhZ2UgY29kZT0iZW4tVVMiIG5hbWU9IkVuZ2xpc2ggKFVuaXRlZCBTdGF0ZXMpIj48TmFtZT5WYW5pbGxhIENvbmUgTVRFMjAyNjwvTmFtZT48U2hvcnREZXNjcmlwdGlvbj5+PC9TaG9ydERlc2NyaXB0aW9uPjxMb25nRGVzY3JpcHRpb24+VGhpcyBvZmZlciBpcyBpbnRlbmRlZCBvbmx5IGZvciB1c2UgYnkgdGhlIHJlY2lwaWVudCBvZiB0aGUgb2ZmZXIgYW5kIHRoaXMgTXlNY0RvbmFsZCdzIFJld2FyZHMgYWNjb3VudCBhbmQgY2Fubm90IGJlIHJlcHJvZHVjZWQsIHRyYW5zZmVycmVkIG9yIHVzZWQgYnkgYW55b25lIGVsc2UuIFZhbGlkIG9ubHkgYXQgcGFydGljaXBhdGluZyBVLlMuIE1jRG9uYWxkJ3MgaW4gdGhlIGxvY2FsIGFyZWEgcGFydGljaXBhdGluZyBpbiBNeU1jRG9uYWxkJ3MgUmV3YXJkcy4gTm90IHZhbGlkIHdpdGggcHVyY2hhc2Ugb2YgYW4gQXJjaCBDYXJkLiBMaW1pdCBvbmUgb2ZmZXIgcGVyIHBlcnNvbiBwZXIgdmlzaXQuIFZhbGlkIHdoZW4gcHJvZHVjdCBzZXJ2ZWQuIE11c3QgcHVyY2hhc2UgYWxsIGl0ZW1zIHRvIHF1YWxpZnkgZm9yIHRoaXMgb2ZmZXIuIFRheCBtYXkgYXBwbHkuIE1jRG9uYWxkJ3MgcmVzZXJ2ZXMgdGhlIHJpZ2h0IHRvIGRpc2NvbnRpbnVlIHRoaXMgb2ZmZXIgYXQgYW55IHRpbWUuIMKpIDIwMjMgTWNEb25hbGQnczwvTG9uZ0Rlc2NyaXB0aW9uPjxJbWFnZU5hbWU+dmNlLTk3MDU3ZDYyNWY5MTkxZWE1MmM0NGNlYjQ2NGE3ZDYzMDBjZTYzN2M2MWYxNmJhNmMxNWUwZTRjNGVjNTk2NDMucG5nPC9JbWFnZU5hbWU+PC9MYW5ndWFnZT48L0xhbmd1YWdlcz48L1Byb21vdGlvbj4="/>
+        </Promotions>
+        <Offers offerId="1519656849" override="false" applied="true" clearAfterOverride="false" promotionId="15062727" promotionCounter="1" tagId="" customerId="81601745" customerType="1" offerType="REWARD" sequence="0" dcsId="22840000001596230" dynamicWorkflow="false"/>
+    </Order>
+    <CategoryHours>
+        <CategoryHour categoryId="1">
+            <Weekday name="Sunday" enabled="true" startTime="04:00" endTime="10:59"/>
+            <Weekday name="Monday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Tuesday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Wednesday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Thursday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Friday" enabled="true" startTime="04:00" endTime="10:29"/>
+            <Weekday name="Saturday" enabled="true" startTime="04:00" endTime="10:59"/>
+        </CategoryHour>
+        <CategoryHour categoryId="2">
+            <Weekday name="Sunday" enabled="true" startTime="11:00" endTime="16:59"/>
+            <Weekday name="Monday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Tuesday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Wednesday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Thursday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Friday" enabled="true" startTime="10:30" endTime="16:59"/>
+            <Weekday name="Saturday" enabled="true" startTime="11:00" endTime="16:59"/>
+        </CategoryHour>
+        <CategoryHour categoryId="3">
+            <Weekday name="Sunday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Monday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Tuesday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Wednesday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Thursday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Friday" enabled="true" startTime="17:00" endTime="21:00"/>
+            <Weekday name="Saturday" enabled="true" startTime="17:00" endTime="21:00"/>
+        </CategoryHour>
+    </CategoryHours>
+</ProdInfo>
