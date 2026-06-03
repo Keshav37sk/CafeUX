@@ -255,5 +255,7 @@ public interface IOrderAction {
     default void clickOnVoidOrder(){}
 
     default void selectSaladChoice(String choice) {}
+
+    default void selectItemsForPromo(String... itemNames){}
 }
 
