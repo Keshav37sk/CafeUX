@@ -449,7 +449,7 @@ public class MobileOrderActionBase implements IMobileOrderAction {
                 "Clicked on mobile order code " + shortCode);
     }
 
-    public void ValidateRewardBadgeOfferIconOnMobileOrderRecall(){
+    public void validateRewardBadgeOfferIconOnMobileOrderRecall(){
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rewardTag"))), "Confirm reward tag is displaying on mobile recall screen", true, 0);
     }
 

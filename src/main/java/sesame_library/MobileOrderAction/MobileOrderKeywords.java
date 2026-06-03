@@ -151,9 +151,9 @@ public class MobileOrderKeywords {
      * It ensures that:
      * The "Offer" badge icon is displayed when a mobile order with offers is recalled
      */
-    public void ValidateRewardBadgeOfferIconOnMobileOrderRecall(){
+    public void validateRewardBadgeOfferIconOnMobileOrderRecall(){
         LoggerHelper.info("Starting test case: BBI-T9412 - UX - POS - Badge 'Offer' icon - Validate Reward Badge Offer Icon On Mobile Order Recall");
-        mobileOrderActionBase.ValidateRewardBadgeOfferIconOnMobileOrderRecall();
+        mobileOrderActionBase.validateRewardBadgeOfferIconOnMobileOrderRecall();
         LoggerHelper.pass("Test case BBI-T9412 - UX - POS - Badge 'Offer' icon - Validate Reward Badge Offer Icon On Mobile Order Recall passed successfully");
     }
 
