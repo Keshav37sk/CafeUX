@@ -8,7 +8,7 @@ import sesame_library.POSActionsFactory;
 public class FCCashlessTestcases extends BaseTest {
     @Override
     protected String getMarket() {
-        return "US";
+        return "US-PostMVP";
     }
 
     @Override
