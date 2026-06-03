@@ -141,7 +141,7 @@ public class NavigationActionBaseLegacy implements INavigationAction {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.numpad3"))), "Numpad 3 Button");
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.returnID("enter"))), "Enter Button");
         LoggerHelper.info("Clicked on 'Enter' button");
-        if (isFrontCounter || ("cs.loginType".equals(loginTypeProperty) && loginTypeProperty.length() > 0)) {
+        if (isFrontCounter || ("pos.cs.loginType".equals(loginTypeProperty) && loginTypeProperty.length() > 0)) {
             commonUtils.waitForMilliseconds(3000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("fc.managerMenuNumpadEnter"))), "Numpad Enter");
             LoggerHelper.info("Clicked on 'Numpad Enter' button");

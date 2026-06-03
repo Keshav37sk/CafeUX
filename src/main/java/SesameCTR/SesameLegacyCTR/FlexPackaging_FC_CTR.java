@@ -165,4 +165,23 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
         kvs.serveKVSNextOrder();
     }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98661_GATRT_17995_Validate_end_to_end_scenario_on_Front_Counter_when_packaging_fee_is_enabled_for_the_product() {
+        LoggerHelper.setTestName("CTR_T98661_GATRT_17995_Validate_end_to_end_scenario_on_Front_Counter_when_packaging_fee_is_enabled_for_the_product");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "_BIG_MAC", "", "");
+        customization.selectGrillItem("Onion", "PLUS");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "BIG MAC", "6.60", "Box BYO", "Sandwich");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("Big Mac", "BYO", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+
 }
