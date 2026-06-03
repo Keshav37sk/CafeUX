@@ -66,7 +66,6 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
     public void Flex_Sample_Test_Salad() {
         LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test");
         launch.launchPos(nodeFC);
-        launch.launchPos(nodeMFY1);
         order.selectProduct("", "1", "Side_Salad_", "", "");
         //if there are any extra items/multiple items on sales panel, we can specify in productDisplayName with comma separated values and price as well. If price is zero, just blank value needs to be updated.
         screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "Side Salad,balsam dressing", "2.90,", "Box BYO", "Sandwich");
@@ -74,7 +73,8 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        kvs.validateKVSNextOrder("Side Salad", "BYO", "MFY1");
+        // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
+        kvs.validateMFYOrder("Side Salad", "BYO", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Side Salad", "BYO", "FCX");
@@ -91,11 +91,12 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         payment.takeOutTotalAmount();
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        launch.launchPos(nodeMFY1);
-        kvs.validateKVSNextOrder("Hamburger", "R", "MFY1");
+        // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
+        kvs.validateMFYOrder("Hamburger", "REUSABLE", "MFY1");
+
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("Hamburger", "R", "FCX");
+        kvs.validateKVSNextOrder("Hamburger", "REUSABLE", "FCX");
         kvs.serveKVSNextOrder();
     }
 
@@ -108,11 +109,60 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         screen.validateFlexPackagingSalesPanel("1", "SingleUse", "TAKEOUT", "apple pie", "2.30", "Box SU", "Desserts");
         screen.handleReceiptPopup("No");
         payment.exactCash();
-        launch.launchPos(nodeMFY1);
-        kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "MFY1");
+        // Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
+        kvs.validateMFYOrder("Apple Pie", "SINGLEUSE", "MFY1");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
         kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98682_GATRT_18017_Validate_end_to_end_scenario_for_BYO_packaging_fee_for_Salad() {
+        LoggerHelper.setTestName("CTR_T98682_GATRT_18017_Validate_end_to_end_scenario_for_BYO_packaging_fee_for_Salad");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "_SALAD", "", "Chk_Salad_Cri");
+        order.selectSaladChoice("No_Dressing");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "EATIN", "Crisp Chk Salad, No Dressing",  "6.20", "BOX BYO", "Sandwich");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        kvs.validateMFYOrder("Crisp Chk Salad", "BYO", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Crisp Chk Salad", "BYO", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98676_GATRT_18011_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_Medium_Latte_with_Tax_Configuration() {
+        LoggerHelper.setTestName("CTR_T98676_GATRT_18011_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_Medium_Latte_with_Tax_Configuration");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "FANTA", "", "");
+        payment.takeOutTotalAmount();
+        screen.validateFlexPackagingSalesPanel("1", "SingleUse", "EATIN", "M FANTA", "3.70", "M DRINK SU","Drinks");
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeDLV);
+        kvs.validateKVSNextOrder("M Fanta", "SINGLEUSE", "DLV");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98673_GATRT_18008_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_Medium_Bigmac_with_Tax_Configuration() {
+        LoggerHelper.setTestName("CTR_T98673_GATRT_18008_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_Medium_Bigmac_with_Tax_Configuration");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "_BIG_MAC", "", "");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "BIG MAC", "6.60", "Box BYO", "Sandwich");
+        customization.selectGrillItem("Big Mac Sauce", "ONLY");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("Big Mac", "BYO", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
         kvs.serveKVSNextOrder();
     }
 }

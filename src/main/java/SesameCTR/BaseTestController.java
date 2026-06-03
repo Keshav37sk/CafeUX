@@ -8,6 +8,7 @@ import helperMethods.TestSessionData;
 import helperMethods.interfaces.INavigationAction;
 import org.testng.annotations.*;
 import org.testng.SkipException;
+import sesame_legacy_library.CustomizationAction.CustomizationKeywordsLegacy;
 import sesame_legacy_library.KVSAction.KVSKeywordsLegacy;
 import sesame_legacy_library.NavigationAction.NavigationKeywordsLegacy;
 import sesame_legacy_library.OrderAction.OrderKeywordsLegacy;
@@ -62,12 +63,14 @@ public abstract class BaseTestController {
     protected String nodeMFY2 ;
     protected String nodeFCX;
     protected String nodeORB;
+    protected String nodeDLV;
     //Legacy components
     protected NavigationKeywordsLegacy launch;
     protected OrderKeywordsLegacy order;
     protected ScreenKeywordsLegacy screen;
     protected PaymentKeywordsLegacy payment;
     protected KVSKeywordsLegacy kvs;
+    protected CustomizationKeywordsLegacy customization;
     /**
      * Setup environment before test suite execution
      * - Loads properties
@@ -104,6 +107,7 @@ public abstract class BaseTestController {
             screen = new ScreenKeywordsLegacy(prop, market);
             payment = new PaymentKeywordsLegacy(prop, market);
             kvs = new KVSKeywordsLegacy(prop, market);
+            customization = new CustomizationKeywordsLegacy(prop, market);
 
             // Initialize BBI Controllers
             NAVIGATE = new NavigationKeywords(prop, market);
@@ -135,6 +139,7 @@ public abstract class BaseTestController {
         nodeMFY2 = prop.getProperty("data.nodeMFY2");
         nodeFCX = prop.getProperty("data.nodeFCX");
         nodeORB = prop.getProperty("data.nodeORB");
+        nodeDLV = prop.getProperty("data.nodeDLV");
         LoggerHelper.info("BaseTestController initialized for market: " + market);
         // nodeFCX assignment removed from base; should be set in test class if needed
         // Add more common test data here if needed

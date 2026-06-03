@@ -220,4 +220,45 @@ public class CustomizationKeywords {
         LoggerHelper.pass("Test Case BBI-T9474 - Validate Product Remains Selected After Decreasing Quantity & Customization: PASSED");
     }
 
+
+    /*
+     * * - **[BBI-T9032](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9032)**
+     * * Validates the grill customization screen for sandwiches when the "Light" option is selected, ensuring that all relevant customization options are displayed correctly and function as expected.
+     * This test case focuses on verifying that when the "Light" option is selected on the grill customization screen for sandwiches, the appropriate customization options are presented to the user,
+     * allowing them to customize their sandwich orders according to their preferences while using the "Light" customization option.
+     */
+
+    public void validateGrillCustomizationScreenWithLightOptionsForSandwich() {
+        LoggerHelper.info("Starting test case: BBI-T9032 - Validate Grill Customization Screen with Light options for Sandwich");
+        customization.validateCustomizationPanel("Light", false, true, true, true);
+        customization.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce", "Diced Onions");
+        LoggerHelper.pass("Test case BBI-T9032 - Validate Grill Customization Screen with Light options for Sandwich passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9018](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9018)**
+     * * Validates the grill customization screen for sandwiches when the "No" option is selected, ensuring that all relevant customization options are displayed correctly and function as expected.
+     * This test case focuses on verifying that when the "No" option is selected on the grill customization screen for sandwiches,
+     * the appropriate customization options are presented to the user, allowing them to customize their sandwich orders according to their preferences while using the "No" customization option.
+     */
+    public void validateGrillCustomizationScreenWithNoOptionsForSandwich() {
+        LoggerHelper.info("Starting test case: BBI-T9018 &  BBI-T9525 - Validate Grill Customization Screen with No options for Sandwich");
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        validateGrillCustomizationAutomaticallyChangesWhenNewGrillInstructionIsPickedForSandwich("Item", "Light", "LIGHT", "No", "NO", "Mac Sauce", "Diced Onions");// BBI-T9525
+        LoggerHelper.pass("Test case BBI-T9018 &  BBI-T9525 - Validate Grill Customization Screen with No options for Sandwich passed successfully");
+    }
+
+    /**
+     * * - **[BBI-T9525](https://mcd-tools.atlassian.net/projects/BBI?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCase/BBI-T9525)**
+     * * Validates that when a new grill instruction is picked for a sandwich, the grill customization automatically changes to reflect the new instruction, ensuring that the previous customization gets removed and replaced with the new one.
+     * This test case focuses on verifying that when a user selects a new grill instruction for a sandwich, the grill customization options automatically update to reflect the new instruction, and any previous customizations are removed to ensure that the order reflects the most recent selection accurately.
+     */
+    public void validateGrillCustomizationAutomaticallyChangesWhenNewGrillInstructionIsPickedForSandwich(String itemOrMeal, String previousCustomizationType, String previousCustomizationTypeOnSalesPanel, String newCustomizationType, String newCustomizationTypeOnSalesPanel, String... customizationOptions) {
+        LoggerHelper.info("Starting test case: BBI-T9525 - Validate the Grill Customization Automatically Changes when a New Grill Instruction is Picked for Sandwich");
+        customization.validateCustomizationGetsReplaced(itemOrMeal, previousCustomizationType, previousCustomizationTypeOnSalesPanel, newCustomizationType, newCustomizationTypeOnSalesPanel, customizationOptions);
+        LoggerHelper.pass("Test case BBI-T9525 - Validate the Grill Customization Automatically Changes when a New Grill Instruction is Picked for Sandwich passed successfully");
+    }
+
+
+
 }

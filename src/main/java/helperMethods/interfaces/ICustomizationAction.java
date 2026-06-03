@@ -91,4 +91,28 @@ public interface ICustomizationAction {
    default void validateMealItemsWithSizes(){}
 
     default void validateDecrementQuantityStepperForProduct(String property){}
+
+    default void selectCustomizationFromFloatingScreen(String customizationType , String... customizationOptions){}
+
+    default void selectIngredientActionOnGrillScreen(String ingredientName, String action) {}
+
+    default void clickGrillTabOnFloatingScreen() {}
+
+    default void clickPlainTabOnFloatingScreen() {}
+
+    default void selectGrillInstructionAction(String grillInstruction, String action) {}
+
+    default void validateGrillPanelIngredients(String... expectedIngredients) {}
+
+    default void clickDoneOnGrillScreen() {}
+
+    default void clickCancelOnGrillScreen() {}
+
+    default void clickClearOnGrillScreen() {}
+
+    default void customizeOnGrillFloatingScreen(java.util.Map<String, String> ingredientActions, java.util.Map<String, String> grillInstructionActions) {}
+
+    default void selectGrillItemsFromFloatingScreen(String... grillItems) {}
+
+   default void validateCustomizationGetsReplaced(String itemOrMeal, String previousCustomizationType, String previousCustomizationTypeOnSalesPanel, String newCustomizationType, String newCustomizationTypeOnSalesPanel, String[] customizationOptions){}
 }

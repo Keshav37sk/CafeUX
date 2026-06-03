@@ -154,6 +154,7 @@ public class FCFunctional_Refactor extends BaseTest {
     public void CTR_T86836_GATRT_15628_Verify_ShowMore_Add_GrillComponent() {
         LoggerHelper.setTestName("CTR-T86836_GATRT-15628_[SES-25993][AC#14][FC Order]Grill Customization-: Validate toggling between grilling instruction pages using Show More button");
         navigate.launchURL("FC");
+        order.selectCategory("McCafé");
         order.selectProduct("Premium Roast Coffee");
         customization.validateCustomizationPanel("Add", true, false, true, false); // true = validate Show More button
         customization.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
@@ -1073,10 +1074,11 @@ public class FCFunctional_Refactor extends BaseTest {
     public void CTR_T102496_GATRT_16185_Validate_Missing_Item_not_Duplicated() {
         LoggerHelper.setTestName("CTR-T102496 - GATRT-16185 [SES-30173]FC Order: Validate missing item is not duplicated");
         navigate.launchURL("FC");
+        order.selectCategory("Happy Meal");
         order.selectMealWithoutChoice("Cheeseburger Happy Meal");
         screen.validateMissingItemsAreUnique();
         order.selectToyButton();
-        order.selectHappyMealDrinks("DASANI Bottled Water","bottled");
+        order.selectValidDrinkForMeal("Coke");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();

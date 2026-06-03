@@ -2,6 +2,7 @@ package sesame_tests;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.*;
 
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -369,7 +370,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T86850 GATRT-15630 [SES-24526][AC#1] - Next - Validate choice suggestions alert is displayed for Desert item");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("1 Cookie");
+        order.selectProduct("1 Cookie","Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -561,7 +562,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.productQuantity("10");
         order.selectBigMac();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         navigate.callManagerAuthentication("authenticationHALOHILO");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
@@ -608,7 +609,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR-T86847-GATRT-15629 [SES-24526][AC#1,#2&#3] - Next - Validate quantity of the required selection choices is displayed on Customization and sales panel");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("13 Cookie Tote");
+        order.selectProduct("13 Cookie Tote","Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -643,7 +644,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectDaypart("Lunch");
-        order.selectBigMacMealWithQuantity(1);
+        order.selectProduct("Big Mac Meal");
         order.selectChickenMenu();
         order.selectChickenNuggetsMenu();
         order.sauceHoneyMustardPacket();
@@ -1181,7 +1182,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         mobileOrder.clickEnterMobileOrLoyaltyCodeButton();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         mobileOrder.closeLoyaltyCodePopup();
         order.selectProduct("Big Mac");
         payment.confirmAndSubmitOrder(false);
@@ -1196,7 +1197,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR-T86449 GATRT-15603 [SES-24503][AC#1]-Validates that an alert is displayed with a suggestive choice - smart reminder logic for missing dessert item.");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("1 Cookie");
+        order.selectProduct("1 Cookie","Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -1586,7 +1587,7 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         screen.clickOrderHeaderMenuButton();
         screen.validateEditOrderUI();
-        payment.payWithExactCash();
+        // payment.payWithExactCash();
         // navigate.navigateToOrderTakingDT();
     }
 
@@ -2439,7 +2440,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         mobileOrder.clickEnterMobileOrLoyaltyCodeButton();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         mobileOrder.validateRecalledMobileOrder();
         screen.closeLoyaltyCodePopupFromTenderScreen();
         order.selectProduct("Big Mac", "Sandwiches");
@@ -2516,7 +2517,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         order.selectBigMac();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         order.selectProduct("Quarter Pounder with Cheese");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
@@ -2590,8 +2591,8 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac", "Sandwiches");
-        order.clickMakeAMeal();
         customization.validateCustomizeSectionDisplayed();
+        order.clickMakeAMeal();
         screen.validateSmartReminderAlertForMissingChoice();
         order.selectCoke();
         payment.confirmAndSubmitOrder(false);
@@ -3124,6 +3125,42 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
+    }
+
+    @Test(timeOut = 300000, groups = {"Promo"})
+    public void CTR_T104520_GATRT_16219_Validate_Promo_Item_Functionality_With_$0_Item() {
+        LoggerHelper.setTestName("CTR-T104520_GATRT_16219_Validate promo item functionality with $0 item");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "", "1");
+        order.selectProduct("Bacon Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Coffee Stirrer", "Other", "", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Big Mac");
+        order.validateSelectedPromoItemOnSalesPanel("1");
+        order.promotionItemOnSalesPanel("1", "Big Mac");
+        order.validatePromoPriceTag();
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Hamburger");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Bacon Quarter Pounder with Cheese");
+        navigate.callManagerAuthentication("authenticationPromoOrder");
+        order.validatePromoItemWithZeroPricePopup();
+        navigate.launchURL("OT");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.selectAndValidatePromoItem("Hamburger");
+        payment.confirmAndSubmitOrder(false);
+        payment.validateSubmitOrderStatusOnPopup();
+        navigate.launchURL("CS");
+        //page.navigateToOrderRecall();
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+        // page.navigateToOrderTakingDT();
     }
 }
 

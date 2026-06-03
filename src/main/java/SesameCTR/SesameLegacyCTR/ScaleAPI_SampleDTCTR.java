@@ -54,7 +54,7 @@ public class ScaleAPI_SampleDTCTR extends BaseTestController {
          order.selectProduct("Drink","","_Milk","","");
          order.selectProduct("Dessert_Dessert2","","Vanilla_Cone","","");
          payment.takeOutTotalAmount();
-         order.selectStoreOrder();
+         screen.storeOrder();
 
          launch.launchPos(nodeCS);
          launch.recallOrder();
@@ -72,8 +72,7 @@ public class ScaleAPI_SampleDTCTR extends BaseTestController {
         order.selectProduct("Dessert_Dessert2","","Vanilla_Cone","","");
         order.selectProduct("Breakfst_Breakfst2","2","Egg_McMuffin_1", "", "");
         payment.takeOutTotalAmount();
-        order.selectStoreOrder();
-
+        screen.storeOrder();
         launch.launchPos(nodeCS);
         launch.recallOrder();
         payment.exactCash();

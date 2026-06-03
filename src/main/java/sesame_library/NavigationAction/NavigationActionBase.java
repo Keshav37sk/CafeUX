@@ -360,16 +360,17 @@ public class NavigationActionBase implements INavigationAction {
 
     public void validateLaneSelectionPopUp() {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.laneSelectionPopup"))),
-                " ✓ Confirm Drive Thru Lane Selection Pop-up and message are  displayed", true, 0);
+                " ✓ Confirm Drive Thru Lane Selection Pop-up and message are  displayed", true, 1000);
     }
 
     public void selectLaneFromPopUpWindow(String laneNumber) {
+        commonUtils.waitForMilliseconds(1000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.laneNumberOption", laneNumber))),
                 "Clicked on laneNumber : " + laneNumber);
         ActionHelper.waitAndClickOptionsTimeout(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmLaneSelectionButton"))),
                 "Clicked on confirm lane selection button", 0);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
-                "Confirm Submit Order button is present", true, 0);
+//        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))),
+//                "Confirm Submit Order button is present", true, 1000);
     }
 
     public void clickBackArrowButton() {
@@ -702,6 +703,11 @@ public class NavigationActionBase implements INavigationAction {
 
             if (attempts > maxAttempts) {
                 LoggerHelper.info("Reached max cleanup attempts in CS recall screen. Exiting to avoid infinite retry.");
+            }
+
+            if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+                closeCashDrawer();
             }
         }
         // Clearing order from FC

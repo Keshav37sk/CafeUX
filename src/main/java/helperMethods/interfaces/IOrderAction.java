@@ -254,7 +254,7 @@ public interface IOrderAction {
 
     default void clickOnVoidOrder(){}
 
-    default void  storeOrder(){ }
+    default void selectSaladChoice(String choice) {}
 
     default void selectCOD(String codType){ }
 }

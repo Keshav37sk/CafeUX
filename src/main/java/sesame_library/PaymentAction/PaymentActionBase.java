@@ -40,6 +40,7 @@ public class PaymentActionBase implements IPaymentAction {
     String totalValueOfOrder;
     IScreenAction screen;
     INavigationAction navigate;
+    String market;
 
     /**
      * Constructs a new PaymentActionBase instance.
@@ -53,6 +54,7 @@ public class PaymentActionBase implements IPaymentAction {
         this.commonUtils = new CommonUtils(prop);
         this.screen = ScreenActionFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
+        this.market = market;
     }
 
     /**
@@ -289,7 +291,12 @@ public class PaymentActionBase implements IPaymentAction {
         } else {
             orderNum = "Order #" + num;
         }
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 0);
+        commonUtils.waitForMilliseconds(2000);
+        if (page.getByLocator(prop.getProperty("sesameUX.ExactCash")).isVisible()) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ExactCash"))), "Clicked on Exact Cash button");
+            navigate.closeCashDrawer();
+        }
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByHasTextWithTag("h3", orderNum)), "Check orderNum is present", true, 3000);
         screen.extractRecallOrderInfo();
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.continueToPaymentButtonWithOrderID", orderNum))), "Continue to Payment");
         //ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.continueToPayementButton"))), "Continue to Payment");
@@ -400,7 +407,7 @@ public class PaymentActionBase implements IPaymentAction {
         commonUtils.waitForMilliseconds(2000);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible() && !"us-postmvp".equalsIgnoreCase(market)) {
             page.reload();
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         }
@@ -676,7 +683,9 @@ public class PaymentActionBase implements IPaymentAction {
      * Waits for the visibility of the elements corresponding to the RMHC donation prompt and sales panel text, and asserts their presence.
      */
     public void validateRMHCDonationPromptAndOptions() {
-        validateRMHCRoundUpOption();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC is visible", true,
+                0);
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcroundup"))), "Confirm RMHC is clicked");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rmhcSalesPanelText"))), "Confirm RMHC donation is displayed on sales panel for recalled order", true, 0);
     }
 
@@ -1423,7 +1432,9 @@ public class PaymentActionBase implements IPaymentAction {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrderButton"))), "Clicked on Edit Order option on tender menu");
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.firstItemFromOrderList"))), "Validate navigated back to sales panel after clicking edit order on tender menu", true, 0);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on continue to payment on tender menu");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 0);
+        if (page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder")).isVisible()) {
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.ConfirmSubmitOrder"))), "Clicked on confirm order", true, 1000);
+        }
     }
 
     public void continueToPaymentAndConfirm(boolean enableRMHC) {

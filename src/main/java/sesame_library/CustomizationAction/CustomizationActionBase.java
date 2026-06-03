@@ -34,6 +34,7 @@ public class CustomizationActionBase implements ICustomizationAction {
     protected Properties prop;
     private final CommonUtils commonUtils;
     private final IOrderAction orderAction;
+    String market;
 
     helperMethods.interfaces.INavigationAction navigate;
     IPromotionAction promotion;
@@ -53,6 +54,7 @@ public class CustomizationActionBase implements ICustomizationAction {
         this.orderAction = OrderActionFactory.getInstance(prop, market);
         this.navigate = NavigationActionFactory.getInstance(prop, market);
         this.promotion = PromotionActionFactory.getInstance(prop, market);
+        this.market = market;
     }
 
     public void selectCustomization(String itemOrMeal, String customizationType, String customizationTypeOnSalesPanel, String... customizationOptions) {
@@ -432,7 +434,7 @@ public class CustomizationActionBase implements ICustomizationAction {
         }
 
         // 6. Validate Show More button functionality (if enabled)
-        if (validateShowMore) {
+        if (validateShowMore && !"us-postmvp".equalsIgnoreCase(market)) {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.showMoreButton"))),
                     "Show More button is visible", true, 3000);
             LoggerHelper.info("✓ Show More button is visible");
@@ -490,6 +492,8 @@ public class CustomizationActionBase implements ICustomizationAction {
             } else {
                 LoggerHelper.info("⚠ Grill Items remain the same after clicking Show More (may be at end of list)");
             }
+        } else if ("us-postmvp".equalsIgnoreCase(market)) {
+            LoggerHelper.info("⚠ Show More button validation skipped because functionality is not applicable for " + market);
         } else {
             LoggerHelper.info("⚠ Show More button validation skipped (validateShowMore = false)");
         }
@@ -990,6 +994,73 @@ public class CustomizationActionBase implements ICustomizationAction {
                 "Clicked on product on sales panel : " + productName);
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.SelectSecondProductForCustomizationSalesPanel", productName))),
                 "Clicked on product on sales panel : " + productName);
+    }
+
+    /**
+     * Validates that when a customization gets replaced with another customization, the previous customization is removed from both Sales Panel and Current Item Display, and the new customization is visible in both places.
+     *
+     * @param itemOrMeal                            Indicates whether the customization is for an "item" or a "meal"
+     * @param previousCustomizationType             The type of the previous customization (e.g., "Add", "No", "Light", "Only", "Sub")
+     * @param previousCustomizationTypeOnSalesPanel The text that represents the previous customization type on the sales panel (e.g., "Added", "No", "Light", "Only", "Substituted")
+     * @param newCustomizationType                  The type of the new customization to apply (e.g., "Add", "No", "Light", "Only", "Sub")
+     * @param newCustomizationTypeOnSalesPanel      The text that represents the new customization type on the sales panel (e.g., "Added", "No", "Light", "Only", "Substituted")
+     * @param customizationOptions                  Varargs list of customization options that are being replaced (e.g., "Pickle", "Onion"). These should match the options defined in the property file for validation.
+     */
+    public void validateCustomizationGetsReplaced(String itemOrMeal, String previousCustomizationType, String previousCustomizationTypeOnSalesPanel, String newCustomizationType, String newCustomizationTypeOnSalesPanel, String... customizationOptions) {
+        if (customizationOptions == null || customizationOptions.length == 0) {
+            LoggerHelper.error("No customization options were provided for replacement validation");
+            return;
+        }
+
+        LoggerHelper.info("Applying baseline customization type '" + previousCustomizationTypeOnSalesPanel + "' for options: "
+                + Arrays.toString(customizationOptions));
+        selectCustomization(itemOrMeal, previousCustomizationType, previousCustomizationTypeOnSalesPanel, customizationOptions);
+
+        LoggerHelper.info("Applying replacement customization type '" + newCustomizationTypeOnSalesPanel + "' for options: "
+                + Arrays.toString(customizationOptions));
+        selectCustomization(itemOrMeal, newCustomizationType, newCustomizationTypeOnSalesPanel, customizationOptions);
+
+        String currentItemLocatorKey = itemOrMeal.equalsIgnoreCase("meal")
+                ? "sesameUX.mealCondimentOnCurrentItemDisplay"
+                : "sesameUX.itemCondimentOnCurrentItemDisplay";
+
+        for (String customizationOption : customizationOptions) {
+            String trimmedOption = customizationOption;
+            while (trimmedOption.matches("(?i)^(Substitute|SUB|Sub)\\s+.*")) {
+                int firstSpaceIndex = trimmedOption.indexOf(' ');
+                if (firstSpaceIndex != -1) {
+                    trimmedOption = trimmedOption.substring(firstSpaceIndex + 1).trim();
+                } else {
+                    break;
+                }
+            }
+
+            String previousValue = previousCustomizationTypeOnSalesPanel + " " + trimmedOption;
+            String replacementValue = newCustomizationTypeOnSalesPanel + " " + trimmedOption;
+
+            LoggerHelper.info("Validating previous customization is removed from Sales Panel: " + previousValue);
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", previousValue))),
+                    "Previous customization should be removed from Sales Panel", false, 0);
+
+            LoggerHelper.info("Validating new customization is visible in Sales Panel: " + replacementValue);
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.customizedCondimentsOnSalesPanel", replacementValue))),
+                    "Replacement customization should be visible in Sales Panel", true, 0);
+
+            LoggerHelper.info("Validating previous customization is removed from Current Item Display: " + previousValue);
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues(currentItemLocatorKey, previousValue))),
+                    "Previous customization should be removed from Current Item Display", false, 0);
+
+            LoggerHelper.info("Validating new customization is visible in Current Item Display: " + replacementValue);
+            ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues(currentItemLocatorKey, replacementValue))),
+                    "Replacement customization should be visible in Current Item Display", true, 0);
+
+            LoggerHelper.pass("Customization replacement validated successfully: '" + previousValue + "' replaced with '" + replacementValue + "'");
+        }
+
     }
 
 }
