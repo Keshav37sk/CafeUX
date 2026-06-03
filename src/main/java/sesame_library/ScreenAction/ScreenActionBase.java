@@ -1918,7 +1918,7 @@ public class ScreenActionBase implements IScreenAction {
         }
 
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(locatorKey))), "Clicked on blurred area: " + side);
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.sideNavMenuButton"))), "Confirm panel closed successfully", true, 0);
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakfastMenu"))), "Confirm panel closed successfully", true, 0);
 
     }
 }
