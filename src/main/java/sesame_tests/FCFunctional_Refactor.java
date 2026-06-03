@@ -1074,10 +1074,11 @@ public class FCFunctional_Refactor extends BaseTest {
     public void CTR_T102496_GATRT_16185_Validate_Missing_Item_not_Duplicated() {
         LoggerHelper.setTestName("CTR-T102496 - GATRT-16185 [SES-30173]FC Order: Validate missing item is not duplicated");
         navigate.launchURL("FC");
+        order.selectCategory("Happy Meal");
         order.selectMealWithoutChoice("Cheeseburger Happy Meal");
         screen.validateMissingItemsAreUnique();
         order.selectToyButton();
-        order.selectHappyMealDrinks("DASANI Bottled Water","bottled");
+        order.selectValidDrinkForMeal("Coke");
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();

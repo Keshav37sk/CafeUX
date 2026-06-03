@@ -133,4 +133,36 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateKVSNextOrder("Crisp Chk Salad", "BYO", "FCX");
         kvs.serveKVSNextOrder();
     }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98676_GATRT_18011_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_Medium_Latte_with_Tax_Configuration() {
+        LoggerHelper.setTestName("CTR_T98676_GATRT_18011_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_Medium_Latte_with_Tax_Configuration");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "FANTA", "", "");
+        payment.takeOutTotalAmount();
+        screen.validateFlexPackagingSalesPanel("1", "SingleUse", "EATIN", "M FANTA", "3.70", "M DRINK SU","Drinks");
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeDLV);
+        kvs.validateKVSNextOrder("M Fanta", "SINGLEUSE", "DLV");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(groups = {"Flex"})
+    public void CTR_T98673_GATRT_18008_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_Medium_Bigmac_with_Tax_Configuration() {
+        LoggerHelper.setTestName("CTR_T98673_GATRT_18008_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_Medium_Bigmac_with_Tax_Configuration");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "_BIG_MAC", "", "");
+        screen.validateFlexPackagingSalesPanel("1", "BYO", "TAKEOUT", "BIG MAC", "6.60", "Box BYO", "Sandwich");
+        customization.selectGrillItem("Big Mac Sauce", "ONLY");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("Big Mac", "BYO", "MFY1");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Big Mac", "BYO", "FCX");
+        kvs.serveKVSNextOrder();
+    }
 }
