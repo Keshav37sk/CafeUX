@@ -7,17 +7,7 @@ import helperMethods.ActionHelper;
 import helperMethods.CommonUtils;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
-
 import java.util.Properties;
-
-
-import actions.McdLocator;
-import actions.McdPage;
-import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.options.WaitForSelectorState;
-import helperMethods.ActionHelper;
-
-
 
 /**
  * Base class for Kiosk navigation operations.
@@ -42,7 +32,6 @@ public class KioskNavigationBase {
         String kioskUrl = prop.getProperty("kiosk.url");
         LoggerHelper.info("Navigating to Kiosk home: " + kioskUrl);
         page.navigate(kioskUrl);
-        // Set browser viewport to Kiosk portrait layout (1080x1920)
         Page playwrightPage = page.getByLocator("html").page();
         playwrightPage.setViewportSize(700, 900);
         LoggerHelper.info("Browser viewport set to 700x900 for Kiosk portrait layout");
