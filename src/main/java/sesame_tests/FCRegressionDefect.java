@@ -6,7 +6,7 @@ import org.testng.annotations.Test;
 public class FCRegressionDefect extends BaseTest {
     @Override
     protected String getMarket() {
-        return "US";
+        return "US-PostMVP";
     }
 
     @Override
@@ -203,12 +203,10 @@ public class FCRegressionDefect extends BaseTest {
         screen.clickOrderHeaderMenuButton();
         order.clickPromoItemsButton();
         order.validatePromoItemModel(4);
-        order.selectAndValidatePromoItem("Hamburger");
-        order.selectAndValidatePromoItem("Cheeseburger");
+        order.selectItemsForPromo("Cheeseburger", "Hamburger");
         screen.clickOrderHeaderMenuButton();
         order.clickPromoItemsButton();
-        order.selectAndValidatePromoItem("Hamburger");
-        order.selectAndValidatePromoItem("Cheeseburger");
+        order.selectItemsForPromo("Cheeseburger", "Hamburger");
         promotion.promotionNotApplied("1", "Hamburger");
         promotion.promotionNotApplied("1", "Cheeseburger");
         payment.selectTakeout();
@@ -272,4 +270,36 @@ public class FCRegressionDefect extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
+    public void CTR_T106492_GATRT_17731_Validate_Panels_Close_When_Clicking_On_Blurred_Area() {
+        LoggerHelper.setTestName("CTR-106492 GATRT-17731 Validate panels close when clicking on blurred area");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        screen.clickOrderHeaderMenuButton();
+        screen.clickOnBlurredArea("RIGHT");
+        screen.clickSideNavMenuButton();
+        screen.clickOnBlurredArea("LEFT");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Promo"})
+    public void CTR_T87633_GATRT_17712_Validate_Promo_Flow_For_Items_With_Quantity_Greater_Than_One() {
+        LoggerHelper.setTestName("CTR-T87633 - GATRT-17712 :[SES-28287][AC#1,AC#2,AC#3]Validate Promo Flow for Items with Quantity Greater than One");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Hamburger", "Sandwiches", "Lunch", "1");
+        order.selectProduct("Quarter Pounder with Cheese", "Sandwiches", "Lunch", "1");
+        screen.clickOrderHeaderMenuButton();
+        order.clickPromoItemsButton();
+        order.validatePromoItemModel(3);
+        order.selectItemsForPromo("Big Mac", "Hamburger");
+        payment.selectTakeout();
+        screen.validatePromoPopupMessage();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }

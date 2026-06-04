@@ -1773,6 +1773,19 @@ public class OrderActionBase implements IOrderAction {
                 false, 0);
 
     }
+
+    public void selectItemsForPromo(String... itemNames) {
+        if (itemNames == null || itemNames.length == 0) {
+            LoggerHelper.error("No items provided to select for promo");
+            return;
+        }
+
+        for (String name : itemNames) {
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.selectPromoItem", name))), "Select item for promo: " + name);
+        }
+
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.confirmPromoItemSelectionButton"))), "Clicked on Confirm Selection");
+    }
 }
 
 

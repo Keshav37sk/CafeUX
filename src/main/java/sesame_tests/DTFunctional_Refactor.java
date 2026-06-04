@@ -237,7 +237,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR-T86835_GATRT-15627_[SES-25993][AC#14][DT Order]Grill Customization-: Validate toggling between grilling instruction pages using Show More button");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("Premium Roast Coffee");
+        order.selectProduct("Premium Roast Coffee","McCafé");
         customization.validateCustomizationPanel("Add", true, false, true, false);
         customization.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
         payment.confirmAndSubmitOrder(false);
@@ -778,7 +778,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Quarter Pounder with Cheese");
         customization.selectCustomization("Item", "Add", "EXTRA", "American Cheese", "Pickle");
         customization.selectCustomization("Item", "Light", "LIGHT", "Mac Sauce");
-        order.selectProduct("Vanilla Shake");
+        order.selectProduct("Vanilla Shake","Sweets");
         customization.selectCustomization("Item", "Add", "EXTRA", "Whipped Cream");
         customization.selectCustomization("Item", "Add", "ADD", "Pink Whipped Cream");
         order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
@@ -1756,7 +1756,7 @@ public class DTFunctional_Refactor extends BaseTest {
 		order.selectProduct("Big Mac", "Sandwiches");
 		order.makeMeal();
 		order.clearSelectedChoice();
-		order.selectProduct("Coke");
+		order.selectProduct("Coke","Drinks");
         customization.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
         order.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
         customization.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
@@ -2649,7 +2649,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Big Mac", "Sandwiches");
         order.makeMeal();
         order.clearSelectedChoice();
-        order.selectProduct("Coke");
+        order.selectProduct("Coke","Drinks");
         customization.selectDrinkSizeAndValidateOnSalesPanel("Medium", "Medium", "Coke");
         order.validateOrderLineItems(Arrays.asList("Big Mac", "Medium Coke", "Medium French Fries"));
         payment.confirmAndSubmitOrder(false);
@@ -2659,7 +2659,7 @@ public class DTFunctional_Refactor extends BaseTest {
         screen.clickOrderHeaderMenuButton();
         screen.clickEditOrderButton();
         order.removeMealItemFromChoice("Medium Coke");
-        order.selectProduct("Sprite");
+        order.selectProduct("Sprite", "Drinks");
         payment.continueToPaymentAndConfirm(false);
 //        navigate.navigateToOrderTakingDT();
     }

@@ -154,8 +154,9 @@ public class CustomizationActionBase implements ICustomizationAction {
         LoggerHelper.info("Validating condiments on Current Item Display Panel");
 
         // Validate Current Item Display Panel is visible
+        commonUtils.waitForMilliseconds(1000);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.currentItemDisplayPanel"))),
-                "Current Item Display Panel is visible", true, 5000);
+                "Current Item Display Panel is visible", true, 3000);
         LoggerHelper.info("✓ Current Item Display Panel is visible");
 
         // Validate each condiment appears with customization type (e.g., "EXTRA Mac
@@ -602,9 +603,10 @@ public class CustomizationActionBase implements ICustomizationAction {
     // If we need to customize Meal, first we need to select Sandwich and then only
     // Customization options will be visible. Hence added this method.
     public void selectProductFromCustomizationPanel(String productName) {
-        ActionHelper.waitAndClickOptionsTimeout(
+        commonUtils.waitForMilliseconds(1000);
+        ActionHelper.waitAndClick(
                 new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.productOnCustomizePanel", productName))),
-                "Clicked on " + productName + " on customization panel", 0);
+                "Clicked on " + productName + " on customization panel");
         // Not adding any validation to check if Customization panel is visible or not
         // as it is covered in validateCustomizationPanel
     }
