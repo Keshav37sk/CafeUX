@@ -1,5 +1,4 @@
 package kiosk_library.OrderAction;
-
 import java.util.Properties;
 
 /**

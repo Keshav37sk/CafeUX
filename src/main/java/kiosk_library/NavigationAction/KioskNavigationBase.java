@@ -1,5 +1,4 @@
 package kiosk_library.NavigationAction;
-
 import actions.McdLocator;
 import actions.McdPage;
 import com.microsoft.playwright.Page;

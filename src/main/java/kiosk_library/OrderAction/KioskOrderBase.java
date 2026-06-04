@@ -1,5 +1,4 @@
 package kiosk_library.OrderAction;
-
 import actions.McdLocator;
 import actions.McdPage;
 import helperMethods.ActionHelper;
@@ -127,10 +126,8 @@ public class KioskOrderBase {
     public void validateShowPriceForProduct(String productName, String expectedPrice) {
         LoggerHelper.info("Validating Show Price for product: " + productName + " with expected price: " + expectedPrice);
         String searchText = productName + " " + expectedPrice;
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(searchText)),
-                "Confirm price for " + productName + " is visible on order summary", true, 0);
-        String actualText = ActionHelper.getText(new McdLocator(page.getByText(searchText)),
-                "Price for " + productName + " on order summary").trim();
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByText(searchText)), "Confirm price for " + productName + " is visible on order summary", true, 0);
+        String actualText = ActionHelper.getText(new McdLocator(page.getByText(searchText)), "Price for " + productName + " on order summary").trim();
         LoggerHelper.info("Validating Show Price: Expected [" + expectedPrice + "] vs Actual [" + actualText + "]");
         if (actualText.contains(expectedPrice)) {
             LoggerHelper.info("Price validation PASSED for " + productName);
@@ -151,7 +148,7 @@ public class KioskOrderBase {
         LoggerHelper.info("Clicking View Details for: " + productDetails);
         String locator = "xpath=//*[@role='button'][contains(@aria-label,'" + productDetails + "')]";
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(locator)), "Clicked on View Details: " + productDetails);
-        commonUtils.waitForMilliseconds(5000);
+        commonUtils.waitForMilliseconds(3000);
     }
 
     /**
@@ -203,5 +200,22 @@ public class KioskOrderBase {
     public void validateThankYouDisplayed() {
         LoggerHelper.info("Asserting Thank You label is displayed");ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kiosk.thankYouLabel"))), "Thank You label is visible - Thank You", true, 0);
         LoggerHelper.info("Validation PASSED: Thank You label is displayed");
+    }
+
+    /**
+     * Enters a table number on the Dine In table number entry screen.
+     * Clicks each digit button individually, then clicks Continue.
+     *
+     * @param tableNumber - The table number to enter (e.g. "10")
+     */
+    public void enterTableNumber(String tableNumber) {
+        LoggerHelper.info("Entering table number: " + tableNumber);
+        for (char digit : tableNumber.toCharArray()) {
+            String locator = "xpath=//*[@role='button'][@aria-label='" + digit + "']";
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(locator)), "Clicked digit: " + digit);
+        }
+        String continueLocator = "xpath=//*[@role='button'][contains(@aria-label,'Continue')]";
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(continueLocator)), "Clicked Continue after entering table number");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("kiosk.paymentInstructionsLabel"))), "Payment instructions label is visible - Please follow the payment instructions displayed on the integrated terminal", true, 0);
     }
 }

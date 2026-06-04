@@ -1,5 +1,4 @@
 package kiosk_tests;
-
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
