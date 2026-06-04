@@ -196,4 +196,22 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
+	@Test(groups = {"Flex"})
+	public void CTR_T98678_GATRT_18017_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_CheesBurger() {
+		LoggerHelper.setTestName("CTR_T98678_GATRT_18017_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_CheesBurger");
+		launch.launchPos(nodeFC);
+		order.selectProduct("", "1", "CHEESE_BURGER_", "", "");
+		customization.selectGrillItem("Ketchup", "ONLY");
+		payment.takeOutTotalAmount();
+		screen.validateFlexPackagingSalesPanel("1", "SingleUse", "TAKEOUT", "Cheeseburger",  "2.30", "BOX SU", "Sandwich");
+		screen.handleReceiptPopup("No");
+		payment.exactCash();
+		launch.launchPos(nodeMFY1);
+		kvs.validateMFYOrder("Cheeseburger", "SINGLEUSE", "MFY1","FC");
+		kvs.serveKVSNextOrder();
+		launch.launchPos(nodeFCX);
+		kvs.validateKVSNextOrder("Cheeseburger", "SINGLEUSE", "FCX");
+		kvs.serveKVSNextOrder();
+	}
+
 }
