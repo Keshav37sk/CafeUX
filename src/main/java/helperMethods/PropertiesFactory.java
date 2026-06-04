@@ -30,6 +30,9 @@ public class PropertiesFactory {
         if (market != null && market.toLowerCase().contains("legacy")) {
             return CONFIG_BASE_PATH + "global_legacy.properties";
         }
+        if (market != null && market.toLowerCase().contains("kiosk")) {
+            return CONFIG_BASE_PATH + "global_kiosk.properties";
+        }
         return CONFIG_BASE_PATH + "global.properties";
     }
 

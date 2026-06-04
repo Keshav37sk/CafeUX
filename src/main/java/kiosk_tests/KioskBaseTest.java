@@ -3,8 +3,6 @@ package kiosk_tests;
 import helperMethods.LoggerHelper;
 import helperMethods.PlaywrightManager;
 import helperMethods.PropertiesFactory;
-import kiosk_library.KioskActionsBase;
-import kiosk_library.KioskActionsFactory;
 import kiosk_library.NavigationAction.KioskNavigationBase;
 import kiosk_library.NavigationAction.KioskNavigationFactory;
 import kiosk_library.OrderAction.KioskOrderBase;
@@ -25,20 +23,20 @@ import java.util.Properties;
  */
 public abstract class KioskBaseTest {
     protected Properties prop = new Properties();
-    protected KioskActionsBase kiosk;
+    protected KioskOrderBase kiosk;
     protected KioskNavigationBase kioskNavigation;
-    protected KioskOrderBase kioskOrder;
+    protected kiosk_library.OrderAction.KioskOrderBase kioskOrder;
 
     @BeforeSuite(alwaysRun = true)
     @Parameters({ "market" })
-    public void setupEnv(@Optional("US") String market) {
+    public void setupEnv(@Optional("KIOSK") String market) {
         try {
             LoggerHelper.info("Setting up Kiosk test environment");
             prop = PropertiesFactory.loadProperties(market);
 
             PlaywrightManager.getInstance().startPlaywrightSession(market);
 
-            kiosk = KioskActionsFactory.getInstance(prop);
+            kiosk = KioskOrderFactory.getInstance(prop);
             kioskNavigation = KioskNavigationFactory.getInstance(prop);
             kioskOrder = KioskOrderFactory.getInstance(prop);
 

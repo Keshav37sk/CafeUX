@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suite name="Kiosk Smoke Suite">
-    <parameter name="market" value="US" />
+    <parameter name="market" value="KIOSK" />
     <listeners>
         <listener class-name="testNG.RetryListener"></listener>
     </listeners>
