@@ -53,7 +53,7 @@ public class KioskOrderBase {
      */
     public void selectMealOption(String mealName) {
         LoggerHelper.info("Selecting meal option: " + mealName);
-        String locator = "xpath=//*[@role='button'][contains(@aria-label,'" + mealName + "')]";
+        String locator = "text=" + mealName;
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(locator)), "Clicked on meal option: " + mealName);
     }
 
