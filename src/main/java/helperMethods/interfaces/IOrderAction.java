@@ -257,5 +257,7 @@ public interface IOrderAction {
     default void selectSaladChoice(String choice) {}
 
     default void selectItemsForPromo(String... itemNames){}
+
+    default void selectCOD(String codType){ }
 }
 

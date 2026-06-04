@@ -141,6 +141,10 @@ public class OrderActionBaseLegacy implements IOrderAction {
         }
     }
 
+    public void selectCOD(String codType) {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.cod", codType ))), "COD Button");
+        LoggerHelper.info("Clicked on COD button");
+    }
 
     @Override
     public void selectCategory(String category) {
