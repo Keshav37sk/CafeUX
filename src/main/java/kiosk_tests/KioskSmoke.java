@@ -20,7 +20,7 @@ public class KioskSmoke extends KioskBaseTest {
     }
 
     @Test(timeOut = 300000, groups = { "smoke" })
-    public void shouldCompleteBurgerOrderAsGuest() {
+    public void shouldCompleteBurgerMealOrderAsGuest() {
         LoggerHelper.setTestName("Guest user should be able to place an order for a burger meal and complete checkout successfully");
         kioskNavigation.navigateToHome();
         kioskNavigation.clickStartOrder();
@@ -42,7 +42,7 @@ public class KioskSmoke extends KioskBaseTest {
     }
 
     @Test(timeOut = 300000, groups = { "smoke" })
-    public void shouldCompleteBurgerOrderAsDineIn() {
+    public void shouldCompleteBurgerMealOrderAsDineIn() {
         LoggerHelper.setTestName("Guest user should be able to place a Dine In order for a burger meal and complete checkout successfully");
         kioskNavigation.navigateToHome();
         kioskNavigation.clickStartOrder();
