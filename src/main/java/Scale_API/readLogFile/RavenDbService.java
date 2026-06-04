@@ -2,6 +2,7 @@ package Scale_API.readLogFile;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import helperMethods.LoggerHelper;
 
 import java.io.IOException;
 import java.net.URI;
@@ -42,9 +43,6 @@ public class RavenDbService {
      * @throws InterruptedException if the request is interrupted
      */
     public JsonNode fetchByOrderKey(String orderKey) throws IOException, InterruptedException {
-        System.out.println("=== Fetching from RavenDB ===");
-        System.out.println("Database: " + DATABASE_NAME);
-        System.out.println("OrderKey: " + orderKey);
         
         // Build RQL query to find documents by OrderKey
         String rqlQuery = String.format("from @all_docs where OrderKey = '%s'", orderKey);
@@ -66,9 +64,9 @@ public class RavenDbService {
         // before returning results, preventing stale/previous-order data from being returned.
         String queryUrl = String.format("%s/databases/%s/queries?query=%s&allowStale=false", 
                 RAVENDB_BASE_URL, DATABASE_NAME, encodedQuery);
-        
-        System.out.println("Query URL: " + queryUrl);
-        System.out.println("RQL Query: " + rqlQuery);
+
+//        LoggerHelper.info("Query URL: " + queryUrl);
+//        LoggerHelper.info("RQL Query: " + rqlQuery);
         
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(queryUrl))
@@ -79,14 +77,12 @@ public class RavenDbService {
         
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
         
-        System.out.println("Response Status: " + response.statusCode());
-        
         if (response.statusCode() == 200) {
             JsonNode resultJson = objectMapper.readTree(response.body());
-            System.out.println("Query executed successfully");
+            LoggerHelper.info("Query executed successfully");
             return resultJson;
         } else {
-            System.err.println("Error response from RavenDB: " + response.body());
+            LoggerHelper.info("Error response from RavenDB: " + response.body());
             return null;
         }
     }
@@ -103,9 +99,9 @@ public class RavenDbService {
         String encodedId = URLEncoder.encode(documentId, StandardCharsets.UTF_8);
         String documentUrl = String.format("%s/databases/%s/docs?id=%s", 
                 RAVENDB_BASE_URL, DATABASE_NAME, encodedId);
-        
-        System.out.println("Fetching document: " + documentId);
-        System.out.println("URL: " + documentUrl);
+
+        LoggerHelper.info("Fetching document: " + documentId);
+        LoggerHelper.info("URL: " + documentUrl);
         
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(documentUrl))
@@ -118,10 +114,10 @@ public class RavenDbService {
         
         if (response.statusCode() == 200) {
             JsonNode documentJson = objectMapper.readTree(response.body());
-            System.out.println("Document fetched successfully");
+            LoggerHelper.info("Document fetched successfully");
             return documentJson;
         } else {
-            System.err.println("Error fetching document: " + response.statusCode());
+            LoggerHelper.info("Error fetching document: " + response.statusCode());
             return null;
         }
     }
@@ -156,13 +152,12 @@ public class RavenDbService {
             if (results.isArray() && results.size() > 0) {
                 // Store the first matching document into a JSON object
                 JsonNode storedJsonObject = results.get(0);
-                System.out.println("\nStored JSON Object for OrderKey '" + orderKey + "':");
-                System.out.println(storedJsonObject.toPrettyString());
+                LoggerHelper.info("\nStored JSON Object for OrderKey '" + orderKey + "':");
+                LoggerHelper.info(storedJsonObject.toPrettyString());
                 return storedJsonObject;
             }
         }
-        
-        System.out.println("No document found for OrderKey: " + orderKey);
+
         return null;
     }
     
@@ -186,8 +181,8 @@ public class RavenDbService {
                 }
             }
         }
-        
-        System.out.println("Found " + documents.size() + " document(s) for OrderKey: " + orderKey);
+
+        LoggerHelper.info("Found " + documents.size() + " document(s) for OrderKey: " + orderKey);
         return documents;
     }
 }

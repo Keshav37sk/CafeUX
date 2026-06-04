@@ -52,17 +52,14 @@ public class ReadSalesPanelLive {
         while (true) {
             Object itemCount = rawPage.evaluate("document.querySelectorAll('div.order-item').length");
             if (itemCount != null && Integer.parseInt(itemCount.toString()) > 0) {
-                System.out.println("✅ Sales panel loaded after " + elapsed + "s");
                 test.info("✅ Sales panel loaded after <b>" + elapsed + "s</b>");
                 break;
             }
-            System.out.println("⏳ Waiting for POS sales panel... (" + elapsed + "s elapsed)");
             Thread.sleep(POLL_INTERVAL_MS);
             elapsed += POLL_INTERVAL_MS / 1000;
         }
         Object jsResult  = rawPage.evaluate(buildSalesPanelScript());
         String panelJson = jsResult != null ? jsResult.toString() : "[]";
-        System.out.println("Sales panel (raw JSON): " + panelJson);
         JSONArray items = new JSONArray(panelJson);
         test.info("<b>Sales Panel (raw JSON from POS):</b>"
                 + "<pre style='font-size:11px;white-space:pre-wrap'>" + panelJson + "</pre>");

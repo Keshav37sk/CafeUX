@@ -1,6 +1,7 @@
 package Scale_API.readLogFile;
 import com.aventstack.extentreports.ExtentTest;
 import com.fasterxml.jackson.databind.JsonNode;
+import helperMethods.LoggerHelper;
 
 import java.util.*;
 
@@ -129,13 +130,11 @@ public class JsonComparator {
         test.fail("❌ <b>Mismatch:</b> " + path
                 + "<br>Expected ➜ <b>" + expected + "</b>"
                 + "<br>Actual   ➜ <b>" + actual + "</b>");
-        System.out.printf("❌ Mismatch at: %s%n   Expected : %s%n   Actual   : %s%n", path, expected, actual);
     }
 
     private static void reportMatch(String path, Object value, ExtentTest test) {
         if (path == null || path.isEmpty()) return;
         test.pass("✅ Match: <b>" + path + "</b> = " + value);
-        System.out.println("✅ Match: " + path + " = " + value);
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -180,13 +179,13 @@ public class JsonComparator {
         if (!node1.equals(node2)) {
             reportMismatchConsole(path, node1, node2);
         } else if (path != null && !path.isEmpty()) {
-            System.out.println("✅ Match: " + path + " = " + node1);
+            LoggerHelper.info("✅ Match: " + path + " = " + node1);
         }
     }
 
     private static void reportMismatchConsole(String path, Object expected, Object actual) {
         mismatchFound = true;
-        System.out.printf("❌ Mismatch at: %s%n   Expected : %s%n   Actual   : %s%n", path, expected, actual);
+        LoggerHelper.info("❌ Mismatch at: " +path+ ", Expected : " +expected+ ", Actual : "+ actual);
     }
 
     // ─────────────────────────────────────────────────────────────────────────

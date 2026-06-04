@@ -17,6 +17,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import helperMethods.LoggerHelper;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -151,7 +152,7 @@ public class ScaleIntegrationFlow {
                 }
             }
         } catch (Exception e) {
-            System.err.println("Error reading log file: " + e.getMessage());
+            LoggerHelper.error("Error reading log file: " + e.getMessage());
         }
         return lastMatch;
     }
@@ -177,7 +178,7 @@ public class ScaleIntegrationFlow {
                 }
             }
         } catch (Exception e) {
-            System.err.println("Error reading log file: " + e.getMessage());
+            LoggerHelper.error("Error reading log file: " + e.getMessage());
         }
         return matchingOrderKeyMatch != null ? matchingOrderKeyMatch : lastMatch;
     }
@@ -235,8 +236,6 @@ public class ScaleIntegrationFlow {
         File latestLogFile       = getPreferredDebugLogFileWithPayload(latestDateFolder);
         LAST_DEBUG_LOG_FILE = latestLogFile.getAbsolutePath();
 
-        System.out.println("Using log file: " + latestLogFile.getAbsolutePath());
-
         // Extract both payloads from the log
         String outgoingPayload = extractPayload(
             getLatestOccurrence(latestLogFile.getAbsolutePath(), "Payload for sending to OuiCheck is:"));
@@ -267,10 +266,7 @@ public class ScaleIntegrationFlow {
         // Store for retrieval via System.getProperty()
         System.setProperty(PROP_OUTGOING, outgoingPayload);
         System.setProperty(PROP_INCOMING, incomingPayload);
-        System.out.println("Payload for sending to OuiCheck: " + outgoingPayload);
-        System.out.println("Payload received at TestEndPointOne: " + incomingPayload);
 
-        System.out.println("Latest Order Key: " + orderKey);
         return orderKey;
     }
 
@@ -280,7 +276,7 @@ public class ScaleIntegrationFlow {
             return new ObjectMapper().readTree(payload)
                     .path("Order").path("POSOrderKey").asText(null);
         } catch (Exception e) {
-            System.err.println("Could not parse POSOrderKey from payload: " + e.getMessage());
+            LoggerHelper.error("Could not parse POSOrderKey from payload: " + e.getMessage());
             return null;
         }
     }
@@ -297,7 +293,7 @@ public class ScaleIntegrationFlow {
         try {
             return new ObjectMapper().readTree(payload);
         } catch (Exception e) {
-            System.err.println("Failed to parse JSON payload: " + e.getMessage());
+            LoggerHelper.error("Failed to parse JSON payload: " + e.getMessage());
             return null;
         }
     }
@@ -311,13 +307,13 @@ public class ScaleIntegrationFlow {
      * and prints the response to the console.
      */
     public static void OuiCheckAPI(String payload) {
-        System.out.println("\n====== OuiCheck API Call ======");
+//         OuiCheck API Call
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
                 .body(payload)
                 .when().post(OUICHECK_URL)
                 .then().extract().response();
-        System.out.println("Response: " + response.asString());
+        LoggerHelper.info("Response: " + response.asString());
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -343,19 +339,18 @@ public class ScaleIntegrationFlow {
      * @return JSONArray of parent items with nested children; empty array on error.
      */
     public static JSONArray readSalesPanelFromPOS(String posUrl) {
-        System.out.println("\nReading live sales panel from: " + posUrl);
         
         // First, check if a pre-captured sales panel JSON file exists
         File capturedFile = new File(REPORTS_DIR + "/../sales-panel-captured.json");
         if (capturedFile.exists()) {
             try {
-                System.out.println("Found pre-captured sales panel file: " + capturedFile.getAbsolutePath());
+                LoggerHelper.info("Found pre-captured sales panel file: " + capturedFile.getAbsolutePath());
                 String jsonContent = new String(java.nio.file.Files.readAllBytes(capturedFile.toPath()));
                 JSONArray salesPanel = new JSONArray(jsonContent);
-                System.out.println("✅ Sales panel loaded from pre-captured file (" + salesPanel.length() + " items)");
+                LoggerHelper.info("✅ Sales panel loaded from pre-captured file (" + salesPanel.length() + " items)");
                 return salesPanel;
             } catch (Exception e) {
-                System.err.println("⚠ Error reading pre-captured file, falling back to Playwright: " + e.getMessage());
+                LoggerHelper.error("⚠ Error reading pre-captured file, falling back to Playwright: " + e.getMessage());
             }
         }
         
@@ -369,7 +364,7 @@ public class ScaleIntegrationFlow {
             if (Files.exists(Path.of(CHROMIUM_PATH))) {
                 launchOptions.setExecutablePath(Path.of(CHROMIUM_PATH));
             } else {
-                System.out.println("[WARN] Chromium path not found, using Playwright default browser.");
+                LoggerHelper.info("[WARN] Chromium path not found, using Playwright default browser.");
             }
 
             try (Browser browser = playwright.chromium().launch(launchOptions)) {
@@ -384,24 +379,23 @@ public class ScaleIntegrationFlow {
                                     .setState(WaitForSelectorState.HIDDEN)
                                     .setTimeout(120_000));
                 } catch (Exception e) {
-                    System.out.println("[WARN] Loader spinner wait timed out — proceeding anyway");
+                    LoggerHelper.error("[WARN] Loader spinner wait timed out — proceeding anyway");
                 }
 
                 Object result = page.evaluate(buildSalesPanelExtractionScript());
                 String jsonStr = result != null ? result.toString() : "[]";
-                System.out.println("Sales panel (raw JSON): " + jsonStr);
 
                 JSONArray panel = new JSONArray(jsonStr);
                 if (panel.length() > 0) {
                     return panel;
                 }
 
-                System.out.println("[WARN] Browser extraction returned empty sales panel, trying log fallback.");
+                LoggerHelper.info("[WARN] Browser extraction returned empty sales panel, trying log fallback.");
                 return readSalesPanelFromLatestLogFallback();
             }
 
         } catch (Exception e) {
-            System.err.println("ERROR reading sales panel from POS: " + e.getMessage());
+            LoggerHelper.error("ERROR reading sales panel from POS: " + e.getMessage());
             return readSalesPanelFromLatestLogFallback();
         }
     }
@@ -421,13 +415,13 @@ public class ScaleIntegrationFlow {
 
             String uiLine = getLatestOccurrence(logFile, "[InternalRefreshSalesPanel] Sending Message");
             if (uiLine == null) {
-                System.out.println("[WARN] No InternalRefreshSalesPanel message found in log fallback.");
+                LoggerHelper.info("[WARN] No InternalRefreshSalesPanel message found in log fallback.");
                 return new JSONArray();
             }
 
             int jsonStart = uiLine.indexOf("{");
             if (jsonStart < 0) {
-                System.out.println("[WARN] Could not find JSON body in sales panel log line.");
+                LoggerHelper.info("[WARN] Could not find JSON body in sales panel log line.");
                 return new JSONArray();
             }
 
@@ -477,10 +471,10 @@ public class ScaleIntegrationFlow {
                 result.put(parent);
             }
 
-            System.out.println("✅ Sales panel loaded from debug log fallback (" + result.length() + " items)");
+            LoggerHelper.info("✅ Sales panel loaded from debug log fallback (" + result.length() + " items)");
             return result;
         } catch (Exception e) {
-            System.err.println("[WARN] Sales panel log fallback failed: " + e.getMessage());
+            LoggerHelper.error("[WARN] Sales panel log fallback failed: " + e.getMessage());
             return new JSONArray();
         }
     }
@@ -745,7 +739,6 @@ public class ScaleIntegrationFlow {
         new File(REPORTS_DIR).mkdirs();
         String timestamp  = new SimpleDateFormat("dd_MMM_yyyy_HH_mm_ss_SSS").format(new Date());
         String reportPath = REPORTS_DIR + "\\us_scaleIntegration_SalesPanelVsLog_" + timestamp + ".html";
-        System.out.println("\nGenerating ExtentReport: " + reportPath);
 
         ExtentReports extent = ExtentManager.createInstance(reportPath);
         ExtentTest    test   = extent.createTest("Scale Integration — US · Sales Panel vs Log");
@@ -769,7 +762,6 @@ public class ScaleIntegrationFlow {
         reportSection9_OuiCheckAPI(test, ouiCheckPayload);
 
         extent.flush();
-        System.out.println("✅ ExtentReport saved → " + reportPath);
         return reportPath;
     }
 
@@ -1139,41 +1131,41 @@ public class ScaleIntegrationFlow {
      */
     public static void main(String[] args) {
         try {
-            System.out.println("\n========== STEP 1: READING LOGS ==========\n");
+//            STEP 1: READING LOGS
             String orderKey        = runLogReader();
             String outgoingPayload = System.getProperty(PROP_OUTGOING);
             String incomingPayload = System.getProperty(PROP_INCOMING);
 
-            System.out.println("\n========== STEP 2: COMPARE OUTGOING vs INCOMING ==========\n");
+//             STEP 2: COMPARE OUTGOING vs INCOMING
             JsonNode outgoingJson = getPayloadJson(outgoingPayload);
             JsonNode incomingJson = getPayloadJson(incomingPayload);
             boolean payloadsMatch = Scale_API.readLogFile.JsonComparator.compareConsole(outgoingJson, incomingJson);
-            System.out.println(payloadsMatch
+            LoggerHelper.info(payloadsMatch
                     ? "✅ PASS: Payloads MATCH"
                     : "❌ FAIL: Payload mismatch — check console output above");
 
-            System.out.println("\n========== STEP 3: FETCH FROM RAVEN DB ==========\n");
+//            STEP 3: FETCH FROM RAVEN DB
             JsonNode ravenPayload = fetchRavenPayloadWithRetry(orderKey);
 
-            System.out.println("\n========== STEP 4: COMPARE OUTGOING vs RAVEN DB ==========\n");
+//             STEP 4: COMPARE OUTGOING vs RAVEN DB
             boolean ravenMatch = Scale_API.readLogFile.JsonComparator.compareConsole(outgoingJson, ravenPayload);
-            System.out.println(ravenMatch
+            LoggerHelper.info(ravenMatch
                     ? "✅ PASS: Outgoing payload and RavenDB MATCH"
                     : "❌ FAIL: RavenDB mismatch — check console output above");
 
-            System.out.println("\n========== STEP 5: OUICHECK API CALL ==========\n");
+//            STEP 5: OUICHECK API CALL
             OuiCheckAPI(outgoingPayload);
 
-            System.out.println("\n========== STEP 6: READ SALES PANEL FROM POS ==========\n");
+//             STEP 6: READ SALES PANEL FROM POS
             JSONArray salesPanelItems = readSalesPanelFromPOS(POS_URL);
 
-            System.out.println("\n========== STEP 7: GENERATE HTML REPORT ==========\n");
+//             STEP 7: GENERATE HTML REPORT
             String reportPath = generateExtentReport(
                     outgoingPayload, incomingPayload, orderKey, ravenPayload, salesPanelItems);
-            System.out.println("✅ Report generated → " + reportPath);
+            LoggerHelper.info("✅ Report generated → " + reportPath);
 
         } catch (Exception e) {
-            System.err.println("❌ ERROR: " + e.getMessage());
+            LoggerHelper.error("❌ ERROR: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -1193,14 +1185,12 @@ public class ScaleIntegrationFlow {
                 JsonNode firstDoc    = result.get("Results").get(0);
                 String   returnedKey = firstDoc.path("OrderKey").asText("");
                 if (orderKey.equals(returnedKey)) {
-                    System.out.println("✅ RavenDB data fetched (attempt " + attempt + ")");
+                    LoggerHelper.info("✅ RavenDB data fetched (attempt " + attempt + ")");
                     return firstDoc.get("Payload");
                 }
-                System.out.printf("⚠️ Attempt %d/%d: stale key=%s (expected %s) — retrying...%n",
-                        attempt, maxRetries, returnedKey, orderKey);
+                LoggerHelper.info("⚠️ Attempt "+attempt+ ": stale key="+maxRetries+ "(expected "+returnedKey+") — retrying..."+orderKey);
             } else {
-                System.out.printf("⏳ Attempt %d/%d: no document yet for %s — retrying...%n",
-                        attempt, maxRetries, orderKey);
+                LoggerHelper.info("⏳ Attempt "+attempt+ ": no document yet for " +maxRetries+ "— retrying..."+orderKey);
             }
             Thread.sleep(retryDelayMs);
         }
