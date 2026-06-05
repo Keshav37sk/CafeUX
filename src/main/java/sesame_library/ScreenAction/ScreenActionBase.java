@@ -409,7 +409,7 @@ public class ScreenActionBase implements IScreenAction {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))),
                     "Edit order button is visible on order recall screen", true, 0);
         } else {
-            LoggerHelper.error("Neither Recall Order Status nor Edit Order button is visible on order recall screen");
+            LoggerHelper.info("Neither Recall Order Status nor Edit Order button is visible on order recall screen");
         }
 
     }
