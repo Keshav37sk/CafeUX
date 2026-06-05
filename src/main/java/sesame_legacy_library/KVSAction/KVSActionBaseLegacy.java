@@ -887,11 +887,11 @@ public class KVSActionBaseLegacy implements IKVSAction {
         
         try {
             // Get all grill modifiers and ingredient texts
-            com.microsoft.playwright.Locator modifierElements = page.getByLocator(grillModifierLocator);
-            com.microsoft.playwright.Locator ingredientElements = page.getByLocator(grillTextLocator);
+            McdLocator modifierElements = new McdLocator(page.getByLocator(grillModifierLocator));
+            McdLocator ingredientElements = new McdLocator(page.getByLocator(grillTextLocator));
             
-            int modifierCount = modifierElements.count();
-            int ingredientCount = ingredientElements.count();
+            int modifierCount = modifierElements.getLocator().count();
+            int ingredientCount = ingredientElements.getLocator().count();
             
             LoggerHelper.info("Found " + modifierCount + " grill modifier(s) and " + ingredientCount + " ingredient(s) on KVS");
             
@@ -904,7 +904,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
             boolean found = false;
             
             for (int i = 0; i < ingredientCount; i++) {
-                String actualIngredient = ingredientElements.nth(i).textContent().trim();
+                String actualIngredient = ingredientElements.getLocator().nth(i).textContent().trim();
                 
                 // Check if this ingredient matches
                 if (actualIngredient.equalsIgnoreCase(expectedIngredient)) {
@@ -913,7 +913,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
                     // Now check if there's a corresponding modifier
                     // The modifier should be at the same index or nearby
                     if (i < modifierCount) {
-                        String actualModifier = modifierElements.nth(i).textContent().trim();
+                        String actualModifier = modifierElements.getLocator().nth(i).textContent().trim();
                         LoggerHelper.info("Checking modifier at index " + i + ": '" + actualModifier + "'");
                         
                         if (actualModifier.equalsIgnoreCase(expectedModifier)) {
@@ -931,8 +931,8 @@ public class KVSActionBaseLegacy implements IKVSAction {
                 // Fallback: log all found items for debugging
                 LoggerHelper.info("Grill items found on KVS:");
                 for (int i = 0; i < Math.min(modifierCount, ingredientCount); i++) {
-                    String mod = i < modifierCount ? modifierElements.nth(i).textContent().trim() : "N/A";
-                    String ing = i < ingredientCount ? ingredientElements.nth(i).textContent().trim() : "N/A";
+                    String mod = i < modifierCount ? modifierElements.getLocator().nth(i).textContent().trim() : "N/A";
+                    String ing = i < ingredientCount ? ingredientElements.getLocator().nth(i).textContent().trim() : "N/A";
                     LoggerHelper.info("  [" + i + "] " + mod + " " + ing);
                 }
                 LoggerHelper.error("✗ Grill Item Validation: FAILED - Expected '" + expectedModifier + " " + expectedIngredient + "' not found");
