@@ -1774,8 +1774,8 @@ public class DTFunctional_Refactor extends BaseTest {
 	}
 
     @Test(timeOut = 300000, groups = {"Screen1"})
-    public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
-        LoggerHelper.setTestName("CTR-T86473_GATRT-15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
+    public void CTR_T86437_GATRT_15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
+        LoggerHelper.setTestName("CTR-T86437_GATRT-15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectDaypart("Lunch");
@@ -3168,7 +3168,6 @@ public class DTFunctional_Refactor extends BaseTest {
     @Test(timeOut = 300000, groups = {"Screen1"})
     public void CTR_T86262_GATRT_15585_Validate_Clearing_Preset_Quantity_on_Order_Menu() {
         LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23510] [AC#5]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Order Menu button");
-        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.productQuantity("7");

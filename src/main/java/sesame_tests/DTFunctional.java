@@ -948,7 +948,7 @@ public class DTFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"Grill"})
-    public void CTR_T102537_Selecting_Add_During_Grilling_Should_Not_Shift_Cursor_Back_To_No() {
+    public void CTR_T102537_GATRT_15821_Selecting_Add_During_Grilling_Should_Not_Shift_Cursor_Back_To_No() {
         LoggerHelper.setTestName("CTR-T102537 ,GATRT 15821 [SES-30148] - Selecting Add during grilling should not shift the cursor back to No");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
@@ -967,8 +967,8 @@ public class DTFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"Customization1"})
-    public void CTR_T8612_Validate_crew_member_is_able_to_update_product_quantity_using_Customization_Panel() {
-        LoggerHelper.setTestName("CTR_T8612_GATRT-15577_Validate crew member is able to update product quantity using Customization Panel");
+    public void CTR_T86182_GATRT_15577_Validate_crew_member_is_able_to_update_product_quantity_using_Customization_Panel() {
+        LoggerHelper.setTestName("CTR_T86182_GATRT-15577_Validate crew member is able to update product quantity using Customization Panel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
@@ -1063,7 +1063,7 @@ public class DTFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"Screen"})
-    public void CTR_T86456_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order() {
+    public void CTR_T86456_GATRT_15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order() {
         LoggerHelper.setTestName("CTR_T86456_GATRT-15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order()");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
@@ -1980,8 +1980,8 @@ public class DTFunctional {
 	}
 
     @Test(timeOut = 300000, groups = {"Screen1"})
-    public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
-        LoggerHelper.setTestName("CTR-T86473_GATRT-15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
+    public void CTR_T86437_GATRT_15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
+        LoggerHelper.setTestName("CTR-T86437_GATRT-15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
