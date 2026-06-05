@@ -2468,7 +2468,7 @@ public class DTFunctional_Refactor extends BaseTest {
         // navigate.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = { "Mobile1" })
+    @Test(timeOut = 300000, groups = { "Mobile" })
     public void CTR_T100309_GATRT_16174_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
         LoggerHelper.setTestName("CTR-T100309 GATRT-16174 [SES-29376] - Offer details and available items should be displayed on OT staging area when order has offer and all available items");
         mobileOrder.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
