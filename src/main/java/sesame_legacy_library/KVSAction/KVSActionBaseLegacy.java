@@ -789,16 +789,6 @@ public class KVSActionBaseLegacy implements IKVSAction {
         return matcher.find() ? matcher.group(1) : input.trim();
     }
 
-
-    /**
-     * Validates the products displayed on KVS screen.
-     *
-     * @param expectedProducts Comma-separated list of expected product names (e.g., "Big Mac,Fries")
-     */
-    public void validateKVSProducts(String expectedProducts) {
-        validateKVSProducts(expectedProducts, "MFY1");
-    }
-
     public void validateKVSProducts(String expectedProducts, String monitorName) {
         LoggerHelper.info("---------- Validating KVS Products ----------");
 
@@ -816,7 +806,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
             // Check if this is a grill customization (starts with Only, Plus, No, etc.)
             boolean isGrillItem = isGrillCustomization(productName);
-            
+
             if (isGrillItem) {
                 // For grill items, check in grill/sub-item text locators
                 LoggerHelper.info("Detected grill customization: " + productName);
@@ -827,15 +817,12 @@ public class KVSActionBaseLegacy implements IKVSAction {
             }
         }
     }
-    
+
     /**
      * Validates a regular product (non-grill item) on KVS.
      */
     private void validateRegularProduct(String productName) {
-        String[] productLocators = new String[]{
-            prop.getProperty("KVSNext.productName"), 
-            prop.getProperty("KVSNext.fcxProductName")
-        };
+        String[] productLocators = new String[]{prop.getProperty("KVSNext.productName"), prop.getProperty("KVSNext.fcxProductName")};
 
         String actualProductText = null;
         for (String locator : productLocators) {
@@ -858,7 +845,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
             LoggerHelper.error("✗ Product Validation: FAILED - Expected '" + productName + "' but found '" + actualProductText + "'");
         }
     }
-    
+
     /**
      * Validates a grill customization item on KVS.
      * Validates BOTH the grill modifier (ONLY, PLUS, NO, etc.) AND the ingredient name.
@@ -867,55 +854,54 @@ public class KVSActionBaseLegacy implements IKVSAction {
     private void validateGrillItem(String grillItemName) {
         String grillTextLocator = prop.getProperty("KVSNext.grillItemText");
         String grillModifierLocator = prop.getProperty("KVSNext.grillItemModifier");
-        
+
         if (grillTextLocator == null || grillTextLocator.trim().isEmpty()) {
             LoggerHelper.info("⚠ Property 'KVSNext.grillItemText' not configured. Skipping grill item validation.");
             return;
         }
-        
+
         if (grillModifierLocator == null || grillModifierLocator.trim().isEmpty()) {
             LoggerHelper.info("⚠ Property 'KVSNext.grillItemModifier' not configured. Skipping grill modifier validation.");
             return;
         }
-        
+
         // Extract expected modifier and ingredient from the full name
         String expectedModifier = extractGrillModifier(grillItemName);
-        String expectedIngredient = grillItemName.trim()
-            .replaceFirst("(?i)^(only|plus|no|extra|light|add|remove|sub|without)\\s+", "");
-        
+        String expectedIngredient = grillItemName.trim().replaceFirst("(?i)^(only|plus|no|extra|light|add|remove|sub|without)\\s+", "");
+
         LoggerHelper.info("Validating grill item: '" + grillItemName + "' (modifier: '" + expectedModifier + "', ingredient: '" + expectedIngredient + "')");
-        
+
         try {
             // Get all grill modifiers and ingredient texts
             McdLocator modifierElements = new McdLocator(page.getByLocator(grillModifierLocator));
             McdLocator ingredientElements = new McdLocator(page.getByLocator(grillTextLocator));
-            
+
             int modifierCount = modifierElements.getLocator().count();
             int ingredientCount = ingredientElements.getLocator().count();
-            
+
             LoggerHelper.info("Found " + modifierCount + " grill modifier(s) and " + ingredientCount + " ingredient(s) on KVS");
-            
+
             if (modifierCount == 0 || ingredientCount == 0) {
                 LoggerHelper.error("✗ Grill Item Validation: FAILED - No grill items found on KVS");
                 return;
             }
-            
+
             // Try to find a matching modifier-ingredient pair
             boolean found = false;
-            
+
             for (int i = 0; i < ingredientCount; i++) {
                 String actualIngredient = ingredientElements.getLocator().nth(i).textContent().trim();
-                
+
                 // Check if this ingredient matches
                 if (actualIngredient.equalsIgnoreCase(expectedIngredient)) {
                     LoggerHelper.info("Found matching ingredient at index " + i + ": '" + actualIngredient + "'");
-                    
+
                     // Now check if there's a corresponding modifier
                     // The modifier should be at the same index or nearby
                     if (i < modifierCount) {
                         String actualModifier = modifierElements.getLocator().nth(i).textContent().trim();
                         LoggerHelper.info("Checking modifier at index " + i + ": '" + actualModifier + "'");
-                        
+
                         if (actualModifier.equalsIgnoreCase(expectedModifier)) {
                             LoggerHelper.info("✓ Grill Item Validation: PASSED - Found '" + actualModifier + " " + actualIngredient + "' (expected: " + grillItemName + ")");
                             found = true;
@@ -926,7 +912,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
                     }
                 }
             }
-            
+
             if (!found) {
                 // Fallback: log all found items for debugging
                 LoggerHelper.info("Grill items found on KVS:");
@@ -937,7 +923,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
                 }
                 LoggerHelper.error("✗ Grill Item Validation: FAILED - Expected '" + expectedModifier + " " + expectedIngredient + "' not found");
             }
-            
+
         } catch (Exception ex) {
             LoggerHelper.error("Error validating grill item: " + ex.getMessage());
             ex.printStackTrace();
@@ -952,9 +938,8 @@ public class KVSActionBaseLegacy implements IKVSAction {
         if (grillItemName == null || grillItemName.trim().isEmpty()) {
             return "";
         }
-        
         String normalized = grillItemName.trim().toLowerCase();
-        
+
         if (normalized.startsWith("only ")) return "ONLY";
         if (normalized.startsWith("plus ")) return "PLUS";
         if (normalized.startsWith("no ")) return "NO";
@@ -964,7 +949,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
         if (normalized.startsWith("remove ")) return "REMOVE";
         if (normalized.startsWith("sub ")) return "SUB";
         if (normalized.startsWith("without ")) return "WITHOUT";
-        
+
         return "";
     }
     

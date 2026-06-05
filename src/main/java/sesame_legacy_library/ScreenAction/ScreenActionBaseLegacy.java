@@ -142,19 +142,16 @@ public class ScreenActionBaseLegacy implements IScreenAction {
      * Adds expected items for a category to the internal list.
      * This method allows building expectations incrementally without managing strings in test code.
      *
-     * @param quantity the quantity of items (defaults to "1" if null or empty)
-     * @param productDisplayName comma-separated product names (e.g., "Big Mac" or "x6 Nuggets,Mayo Dip")
-     * @param productPrice comma-separated prices (use empty for free items, e.g., "4.00," for nuggets + free mayo)
-     * @param packagingType packaging type (e.g., "SingleUse", "Reusable", "BYO")
-     * @param tenderType tender type ("TAKEOUT" or "EATIN")
+     * @param quantity             the quantity of items (defaults to "1" if null or empty)
+     * @param productDisplayName   comma-separated product names (e.g., "Big Mac" or "x6 Nuggets,Mayo Dip")
+     * @param productPrice         comma-separated prices (use empty for free items, e.g., "4.00," for nuggets + free mayo)
+     * @param packagingType        packaging type (e.g., "SingleUse", "Reusable", "BYO")
+     * @param tenderType           tender type ("TAKEOUT" or "EATIN")
      * @param packagingDisplayName the display name for packaging (e.g., "BOX SU", "M DRINK SU")
-     * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
+     * @param category             the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
      */
-    public void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice,
-                                                  String packagingType, String tenderType, 
-                                                  String packagingDisplayName, String category) {
-        String expected = generateExpectedWithPackaging(quantity, productDisplayName, productPrice,
-                packagingType, tenderType, packagingDisplayName, category);
+    public void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice, String packagingType, String tenderType, String packagingDisplayName, String category) {
+        String expected = generateExpectedWithPackaging(quantity, productDisplayName, productPrice, packagingType, tenderType, packagingDisplayName, category);
         expectedItemsList.add(expected);
     }
 
@@ -168,17 +165,17 @@ public class ScreenActionBaseLegacy implements IScreenAction {
             LoggerHelper.error("No expected items accumulated. Call generateExpectedProdWithPackaging() first.");
             return;
         }
-        
+
         // Combine all accumulated expectations
         String combinedExpected = String.join(", ", expectedItemsList);
         LoggerHelper.info("Combined expected items: " + combinedExpected);
-        
+
         // Read actual sales panel
         String actualItems = readActualSalesPanelItems();
-        
+
         // Validate
         validateSalesPanel(combinedExpected, actualItems);
-        
+
         // Clear the list for next validation
         expectedItemsList.clear();
     }
@@ -188,24 +185,22 @@ public class ScreenActionBaseLegacy implements IScreenAction {
      * This is a convenience method that combines product expectations and packaging expectations
      * for a single category in one call.
      *
-     * @param quantity the quantity of items (defaults to "1" if null or empty)
-     * @param productDisplayName comma-separated product names (e.g., "Big Mac" or "x6 Nuggets,Mayo Dip")
-     * @param productPrice comma-separated prices (use empty for free items, e.g., "4.00," for nuggets + free mayo)
-     * @param packagingType packaging type (e.g., "SingleUse", "Reusable", "BYO")
-     * @param tenderType tender type ("TAKEOUT" or "EATIN")
+     * @param quantity             the quantity of items (defaults to "1" if null or empty)
+     * @param productDisplayName   comma-separated product names (e.g., "Big Mac" or "x6 Nuggets,Mayo Dip")
+     * @param productPrice         comma-separated prices (use empty for free items, e.g., "4.00," for nuggets + free mayo)
+     * @param packagingType        packaging type (e.g., "SingleUse", "Reusable", "BYO")
+     * @param tenderType           tender type ("TAKEOUT" or "EATIN")
      * @param packagingDisplayName the display name for packaging (e.g., "BOX SU", "M DRINK SU")
-     * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
+     * @param category             the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
      * @return expected string including products and packaging fee (e.g., "1 Big Mac 6.60, 1 BOX SU 1.03")
      */
-    public String generateExpectedWithPackaging(String quantity, String productDisplayName, String productPrice,
-                                                String packagingType, String tenderType, 
-                                                String packagingDisplayName, String category) {
+    public String generateExpectedWithPackaging(String quantity, String productDisplayName, String productPrice, String packagingType, String tenderType, String packagingDisplayName, String category) {
         // Generate product expectations
         String products = generateExpectedProducts(quantity, productDisplayName, productPrice);
-        
+
         // Generate packaging expectations
         String packaging = generateExpectedPackaging(quantity, packagingType, tenderType, packagingDisplayName, category);
-        
+
         // Combine and return
         return products + ", " + packaging;
     }
@@ -215,9 +210,9 @@ public class ScreenActionBaseLegacy implements IScreenAction {
      * This method builds the product portion of the expected string without packaging fees.
      * Detects grill customizations (Only, Plus, No, etc.) and prefixes them with * instead of quantity.
      *
-     * @param quantity the quantity of items (defaults to "1" if null or empty)
+     * @param quantity           the quantity of items (defaults to "1" if null or empty)
      * @param productDisplayName comma-separated product names (e.g., "Big Mac,Only Big Mac Sauce")
-     * @param productPrice comma-separated prices (use empty for free items, e.g., "6.60,")
+     * @param productPrice       comma-separated prices (use empty for free items, e.g., "6.60,")
      * @return expected string for products (e.g., "1 Big Mac 6.60, *Only Big Mac Sauce")
      */
     public String generateExpectedProducts(String quantity, String productDisplayName, String productPrice) {
@@ -229,9 +224,9 @@ public class ScreenActionBaseLegacy implements IScreenAction {
 
         for (int i = 0; i < products.length; i++) {
             if (i > 0) expectedProducts.append(", ");
-            
+
             String productName = products[i].trim();
-            
+
             // Check if this is a grill customization (starts with Only, Plus, No, Extra, Light, etc.)
             if (isGrillCustomization(productName)) {
                 // Grill customizations are prefixed with * on the sales panel
@@ -240,7 +235,7 @@ public class ScreenActionBaseLegacy implements IScreenAction {
                 // Regular products are prefixed with quantity
                 expectedProducts.append(normalizedQuantity).append(" ").append(productName);
             }
-            
+
             // Add price only if it exists and is not empty
             if (i < prices.length && prices[i] != null && !prices[i].trim().isEmpty()) {
                 expectedProducts.append(" ").append(prices[i].trim());
@@ -249,7 +244,7 @@ public class ScreenActionBaseLegacy implements IScreenAction {
 
         return expectedProducts.toString();
     }
-    
+
     /**
      * Determines if a product name is a grill customization instruction.
      * Grill customizations typically start with: Only, Plus, No, Extra, Light, Add, Remove, etc.
@@ -262,30 +257,22 @@ public class ScreenActionBaseLegacy implements IScreenAction {
         if (productName == null || productName.isEmpty()) {
             return false;
         }
-        
+
         String normalized = productName.trim().toLowerCase();
-        
+
         // Check for common grill customization prefixes
-        return normalized.startsWith("only ") ||
-               normalized.startsWith("plus ") ||
-               normalized.startsWith("no ") ||
-               normalized.startsWith("extra ") ||
-               normalized.startsWith("light ") ||
-               normalized.startsWith("add ") ||
-               normalized.startsWith("remove ") ||
-               normalized.startsWith("sub ") ||
-               normalized.startsWith("without ");
+        return normalized.startsWith("only ") || normalized.startsWith("plus ") || normalized.startsWith("no ") || normalized.startsWith("extra ") || normalized.startsWith("light ") || normalized.startsWith("add ") || normalized.startsWith("remove ") || normalized.startsWith("sub ") || normalized.startsWith("without ");
     }
 
     /**
      * Generates expected sales panel string for packaging fee based on category.
      * Fetches the packaging fee from product-db.xml and formats it with the packaging display name.
      *
-     * @param quantity the quantity of items (defaults to "1" if null or empty)
-     * @param packagingType packaging type (e.g., "SingleUse", "Reusable", "BYO")
-     * @param tenderType tender type ("TAKEOUT" or "EATIN")
+     * @param quantity             the quantity of items (defaults to "1" if null or empty)
+     * @param packagingType        packaging type (e.g., "SingleUse", "Reusable", "BYO")
+     * @param tenderType           tender type ("TAKEOUT" or "EATIN")
      * @param packagingDisplayName the display name for packaging (e.g., "BOX SU", "M DRINK SU")
-     * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
+     * @param category             the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
      * @return expected string for packaging fee (e.g., "1 BOX SU 1.03" or "1 BOX BYO -0.50")
      */
     public String generateExpectedPackaging(String quantity, String packagingType, String tenderType, String packagingDisplayName, String category) {
@@ -294,17 +281,14 @@ public class ScreenActionBaseLegacy implements IScreenAction {
 
         BigDecimal packagingFee = commonUtils.getPackagingFeePrice(packagingType, tenderType, cat);
         if (packagingFee == null) {
-            throw new AssertionError("Packaging fee not found in product-db.xml for packagingType='" + packagingType +
-                    "', tenderType='" + tenderType + "', category='" + cat + "'");
+            throw new AssertionError("Packaging fee not found in product-db.xml for packagingType='" + packagingType + "', tenderType='" + tenderType + "', category='" + cat + "'");
         }
 
         boolean addMinus = isByoPackaging(packagingType) && commonUtils.isPackagingFeeReduction(packagingType, tenderType, cat);
         String signPrefix = addMinus ? "-" : "";
         String feeValue = packagingFee.setScale(2, RoundingMode.HALF_UP).toPlainString();
 
-        LoggerHelper.info("Fetched packaging fee from product-db.xml: " + feeValue +
-                " [packagingType=" + packagingType + ", tenderType=" + tenderType +
-                ", category=" + cat + ", addMinus=" + addMinus + "]");
+        LoggerHelper.info("Fetched packaging fee from product-db.xml: " + feeValue + " [packagingType=" + packagingType + ", tenderType=" + tenderType + ", category=" + cat + ", addMinus=" + addMinus + "]");
 
         return normalizedQuantity + " " + packagingDisplayName.trim() + " " + signPrefix + feeValue;
     }

@@ -37,12 +37,9 @@ public class ScreenKeywordsLegacy {
      * Adds expected items for a category without requiring string assignment in test.
      * Call this method once per category, then call validateSalesPanel() to validate.
      */
-    public void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice,
-                                                  String packagingType, String tenderType, 
-                                                  String packagingDisplayName, String category) {
+    public void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice, String packagingType, String tenderType, String packagingDisplayName, String category) {
         LoggerHelper.info("Adding expected category: " + category);
-         screen.generateExpectedProdWithPackaging(quantity, productDisplayName, productPrice,
-                packagingType, tenderType, packagingDisplayName, category);
+        screen.generateExpectedProdWithPackaging(quantity, productDisplayName, productPrice, packagingType, tenderType, packagingDisplayName, category);
     }
 
     /**
