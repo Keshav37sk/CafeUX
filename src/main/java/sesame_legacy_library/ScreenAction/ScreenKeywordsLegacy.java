@@ -41,7 +41,7 @@ public class ScreenKeywordsLegacy {
                                                   String packagingType, String tenderType, 
                                                   String packagingDisplayName, String category) {
         LoggerHelper.info("Adding expected category: " + category);
-        ((ScreenActionBaseLegacy) screen).generateExpectedProdWithPackaging(quantity, productDisplayName, productPrice,
+         screen.generateExpectedProdWithPackaging(quantity, productDisplayName, productPrice,
                 packagingType, tenderType, packagingDisplayName, category);
     }
 
@@ -51,7 +51,7 @@ public class ScreenKeywordsLegacy {
      */
     public void validateSalesPanel() {
         LoggerHelper.info("Validating accumulated sales panel items...");
-        ((ScreenActionBaseLegacy) screen).validateAccumulatedSalesPanelItems();
+         screen.validateAccumulatedSalesPanelItems();
         LoggerHelper.pass("Sales panel validated successfully");
     }
 

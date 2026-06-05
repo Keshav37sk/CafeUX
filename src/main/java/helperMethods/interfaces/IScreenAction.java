@@ -277,4 +277,8 @@ public interface IScreenAction {
     default void clickSideNavMenuButton(){}
 
     default void clickOnBlurredArea(String side){}
+
+    default void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice, String packagingType, String tenderType, String packagingDisplayName, String category) {}
+
+    default void validateAccumulatedSalesPanelItems(){}
 }
