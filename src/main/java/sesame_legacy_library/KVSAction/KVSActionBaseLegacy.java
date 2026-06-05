@@ -789,16 +789,6 @@ public class KVSActionBaseLegacy implements IKVSAction {
         return matcher.find() ? matcher.group(1) : input.trim();
     }
 
-
-    /**
-     * Validates the products displayed on KVS screen.
-     *
-     * @param expectedProducts Comma-separated list of expected product names (e.g., "Big Mac,Fries")
-     */
-    public void validateKVSProducts(String expectedProducts) {
-        validateKVSProducts(expectedProducts, "MFY1");
-    }
-
     public void validateKVSProducts(String expectedProducts, String monitorName) {
         LoggerHelper.info("---------- Validating KVS Products ----------");
 
@@ -814,29 +804,179 @@ public class KVSActionBaseLegacy implements IKVSAction {
             String productName = product.trim();
             LoggerHelper.info("Checking for product: " + productName);
 
-            String[] productLocators = new String[]{prop.getProperty("KVSNext.productName"), prop.getProperty("KVSNext.fcxProductName")};
+            // Check if this is a grill customization (starts with Only, Plus, No, etc.)
+            boolean isGrillItem = isGrillCustomization(productName);
 
-            String actualProductText = null;
-            for (String locator : productLocators) {
-                if (locator == null || locator.trim().isEmpty()) {
-                    continue;
-                }
-                McdLocator productElement = new McdLocator(page.getByLocator(locator).first());
-                if (!ActionHelper.checkForElementVisibility(productElement, 3000)) {
-                    continue;
-                }
-                actualProductText = ActionHelper.getText(productElement, "Product Name on KVS");
-                if (actualProductText != null && !actualProductText.trim().isEmpty()) {
-                    break;
-                }
-            }
-
-            if (actualProductText != null && actualProductText.contains(productName)) {
-                LoggerHelper.info("✓ Product Validation: PASSED - " + productName + " found on KVS");
+            if (isGrillItem) {
+                // For grill items, check in grill/sub-item text locators
+                LoggerHelper.info("Detected grill customization: " + productName);
+                validateGrillItem(productName);
             } else {
-                LoggerHelper.error("✗ Product Validation: FAILED - Expected '" + productName + "' but found '" + actualProductText + "'");
+                // For regular products, check in product name locators
+                validateRegularProduct(productName);
             }
         }
+    }
+
+    /**
+     * Validates a regular product (non-grill item) on KVS.
+     */
+    private void validateRegularProduct(String productName) {
+        String[] productLocators = new String[]{prop.getProperty("KVSNext.productName"), prop.getProperty("KVSNext.fcxProductName")};
+
+        String actualProductText = null;
+        for (String locator : productLocators) {
+            if (locator == null || locator.trim().isEmpty()) {
+                continue;
+            }
+            McdLocator productElement = new McdLocator(page.getByLocator(locator).first());
+            if (!ActionHelper.checkForElementVisibility(productElement, 3000)) {
+                continue;
+            }
+            actualProductText = ActionHelper.getText(productElement, "Product Name on KVS");
+            if (actualProductText != null && !actualProductText.trim().isEmpty()) {
+                break;
+            }
+        }
+
+        if (actualProductText != null && actualProductText.toLowerCase().contains(productName.toLowerCase())) {
+            LoggerHelper.info("✓ Product Validation: PASSED - " + productName + " found on KVS");
+        } else {
+            LoggerHelper.error("✗ Product Validation: FAILED - Expected '" + productName + "' but found '" + actualProductText + "'");
+        }
+    }
+
+    /**
+     * Validates a grill customization item on KVS.
+     * Validates BOTH the grill modifier (ONLY, PLUS, NO, etc.) AND the ingredient name.
+     * The KVS displays these as separate elements that need to be matched together.
+     */
+    private void validateGrillItem(String grillItemName) {
+        String grillTextLocator = prop.getProperty("KVSNext.grillItemText");
+        String grillModifierLocator = prop.getProperty("KVSNext.grillItemModifier");
+
+        if (grillTextLocator == null || grillTextLocator.trim().isEmpty()) {
+            LoggerHelper.info("⚠ Property 'KVSNext.grillItemText' not configured. Skipping grill item validation.");
+            return;
+        }
+
+        if (grillModifierLocator == null || grillModifierLocator.trim().isEmpty()) {
+            LoggerHelper.info("⚠ Property 'KVSNext.grillItemModifier' not configured. Skipping grill modifier validation.");
+            return;
+        }
+
+        // Extract expected modifier and ingredient from the full name
+        String expectedModifier = extractGrillModifier(grillItemName);
+        String expectedIngredient = grillItemName.trim().replaceFirst("(?i)^(only|plus|no|extra|light|add|remove|sub|without)\\s+", "");
+
+        LoggerHelper.info("Validating grill item: '" + grillItemName + "' (modifier: '" + expectedModifier + "', ingredient: '" + expectedIngredient + "')");
+
+        try {
+            // Get all grill modifiers and ingredient texts
+            McdLocator modifierElements = new McdLocator(page.getByLocator(grillModifierLocator));
+            McdLocator ingredientElements = new McdLocator(page.getByLocator(grillTextLocator));
+
+            int modifierCount = modifierElements.getLocator().count();
+            int ingredientCount = ingredientElements.getLocator().count();
+
+            LoggerHelper.info("Found " + modifierCount + " grill modifier(s) and " + ingredientCount + " ingredient(s) on KVS");
+
+            if (modifierCount == 0 || ingredientCount == 0) {
+                LoggerHelper.error("✗ Grill Item Validation: FAILED - No grill items found on KVS");
+                return;
+            }
+
+            // Try to find a matching modifier-ingredient pair
+            boolean found = false;
+
+            for (int i = 0; i < ingredientCount; i++) {
+                String actualIngredient = ingredientElements.getLocator().nth(i).textContent().trim();
+
+                // Check if this ingredient matches
+                if (actualIngredient.equalsIgnoreCase(expectedIngredient)) {
+                    LoggerHelper.info("Found matching ingredient at index " + i + ": '" + actualIngredient + "'");
+
+                    // Now check if there's a corresponding modifier
+                    // The modifier should be at the same index or nearby
+                    if (i < modifierCount) {
+                        String actualModifier = modifierElements.getLocator().nth(i).textContent().trim();
+                        LoggerHelper.info("Checking modifier at index " + i + ": '" + actualModifier + "'");
+
+                        if (actualModifier.equalsIgnoreCase(expectedModifier)) {
+                            LoggerHelper.info("✓ Grill Item Validation: PASSED - Found '" + actualModifier + " " + actualIngredient + "' (expected: " + grillItemName + ")");
+                            found = true;
+                            break;
+                        } else {
+                            LoggerHelper.info("Modifier mismatch: expected '" + expectedModifier + "', found '" + actualModifier + "'");
+                        }
+                    }
+                }
+            }
+
+            if (!found) {
+                // Fallback: log all found items for debugging
+                LoggerHelper.info("Grill items found on KVS:");
+                for (int i = 0; i < Math.min(modifierCount, ingredientCount); i++) {
+                    String mod = i < modifierCount ? modifierElements.getLocator().nth(i).textContent().trim() : "N/A";
+                    String ing = i < ingredientCount ? ingredientElements.getLocator().nth(i).textContent().trim() : "N/A";
+                    LoggerHelper.info("  [" + i + "] " + mod + " " + ing);
+                }
+                LoggerHelper.error("✗ Grill Item Validation: FAILED - Expected '" + expectedModifier + " " + expectedIngredient + "' not found");
+            }
+
+        } catch (Exception ex) {
+            LoggerHelper.error("Error validating grill item: " + ex.getMessage());
+            ex.printStackTrace();
+        }
+    }
+    
+    /**
+     * Extracts the grill modifier from the full grill item name.
+     * E.g., "Only Big Mac Sauce" -> "ONLY", "Plus Onion" -> "PLUS"
+     */
+    private String extractGrillModifier(String grillItemName) {
+        if (grillItemName == null || grillItemName.trim().isEmpty()) {
+            return "";
+        }
+        String normalized = grillItemName.trim().toLowerCase();
+
+        if (normalized.startsWith("only ")) return "ONLY";
+        if (normalized.startsWith("plus ")) return "PLUS";
+        if (normalized.startsWith("no ")) return "NO";
+        if (normalized.startsWith("extra ")) return "EXTRA";
+        if (normalized.startsWith("light ")) return "LIGHT";
+        if (normalized.startsWith("add ")) return "ADD";
+        if (normalized.startsWith("remove ")) return "REMOVE";
+        if (normalized.startsWith("sub ")) return "SUB";
+        if (normalized.startsWith("without ")) return "WITHOUT";
+
+        return "";
+    }
+    
+    /**
+     * Determines if a product name is a grill customization instruction.
+     * Grill customizations typically start with: Only, Plus, No, Extra, Light, Add, Remove, etc.
+     *
+     * @param productName the product name to check
+     * @return true if it's a grill customization, false otherwise
+     */
+    private boolean isGrillCustomization(String productName) {
+        if (productName == null || productName.isEmpty()) {
+            return false;
+        }
+        
+        String normalized = productName.trim().toLowerCase();
+        
+        // Check for common grill customization prefixes
+        return normalized.startsWith("only ") ||
+               normalized.startsWith("plus ") ||
+               normalized.startsWith("no ") ||
+               normalized.startsWith("extra ") ||
+               normalized.startsWith("light ") ||
+               normalized.startsWith("add ") ||
+               normalized.startsWith("remove ") ||
+               normalized.startsWith("sub ") ||
+               normalized.startsWith("without ");
     }
 
     /**

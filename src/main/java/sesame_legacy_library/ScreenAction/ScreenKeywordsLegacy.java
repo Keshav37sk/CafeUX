@@ -33,11 +33,23 @@ public class ScreenKeywordsLegacy {
 
     }
 
-    public void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName, String category) {
-        LoggerHelper.info("Starting: Validate Flex Packaging on Sales panel (Legacy)");
-        screen.validateFlexPackagingSalesPanel(quantity, packagingType, tenderType,
-                productDisplayName, productPrice, packagingDisplayName, category);
-        LoggerHelper.pass("Flex Packaging validated successfully");
+    /**
+     * Adds expected items for a category without requiring string assignment in test.
+     * Call this method once per category, then call validateSalesPanel() to validate.
+     */
+    public void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice, String packagingType, String tenderType, String packagingDisplayName, String category) {
+        LoggerHelper.info("Adding expected category: " + category);
+        screen.generateExpectedProdWithPackaging(quantity, productDisplayName, productPrice, packagingType, tenderType, packagingDisplayName, category);
+    }
+
+    /**
+     * Validates the sales panel against all accumulated expected items.
+     * Reads actual sales panel, compares with expectations, and clears the internal list.
+     */
+    public void validateSalesPanel() {
+        LoggerHelper.info("Validating accumulated sales panel items...");
+         screen.validateAccumulatedSalesPanelItems();
+        LoggerHelper.pass("Sales panel validated successfully");
     }
 
     public void smartReminder() {
