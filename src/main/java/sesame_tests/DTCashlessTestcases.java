@@ -26,8 +26,8 @@ public class DTCashlessTestcases extends BaseTest {
 
 
     @Test(groups = {"Cashless", "Smoke"})
-    public void CTR_T86124_GATRT_17702_DT_ValidateCardPayment() {
-        LoggerHelper.setTestName("CTR-T86124 GATRT-17702 [SES-20925] - Next - POS DT - Validate Card Payment: Debit/Credit");
+    public void CTR_T86124_CTR_T86197_CTR_T86919_GATRT_17702_DT_ValidateCardPayment() {
+        LoggerHelper.setTestName("CTR-T86124, CTR-T86919 and CTR-T86197 GATRT-17702 [SES-20925] - Next - POS DT - Validate Card Payment: Debit/Credit");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac");
@@ -54,8 +54,8 @@ public class DTCashlessTestcases extends BaseTest {
     }
 
     @Test(groups = {"Cashless", "Smoke"})
-    public void CTR_T86125_GATRT_17703_Validate_Card_Payment() {
-        LoggerHelper.setTestName("CTR-T86125 - GATRT-17703 : [SES-20925] - Next - POS DT - Validate Card Payment: Gift Card");
+    public void CTR_T86125_CTR_T86758_GATRT_17703_Validate_Card_Payment() {
+        LoggerHelper.setTestName("CTR-T86125 and CTR-T86758- GATRT-17703 : [SES-20925] - Next - POS DT - Validate Card Payment: Gift Card");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectProduct("Giftcard $10", "Other");
