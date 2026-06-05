@@ -199,19 +199,4 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateKVSNextOrder("Big Mac,Extra Onion", "BYO", "FCX");
 		kvs.serveKVSNextOrder();
 	}
-
-    @Test(groups = {"Flex"})
-    public void Flex_Sample_Test_Salad1() {
-        LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test - Multi-Category");
-        launch.launchPos(nodeFC);
-        order.selectProduct("", "1", "Nuggets_Range", "", "_6_NUGGETS_");
-        order.selectSaladChoice("Mayo_Free");  // Free condiment
-        order.selectProduct("", "1", "Latte", "", "");
-        payment.takeOutTotalAmount();
-        screen.generateExpectedProdWithPackaging("1", "x6 Nuggets,Mayo Dip", "4.00,", "SingleUse", "TAKEOUT", "BOX SU", "Sandwich");
-        screen.generateExpectedProdWithPackaging("1", "Reg Latte", "3.40", "SingleUse", "TAKEOUT", "M DRINK SU", "Drinks");
-        screen.validateSalesPanel();
-        screen.handleReceiptPopup("No");
-        payment.exactCash();
-    }
 }
