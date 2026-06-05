@@ -496,7 +496,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T85917 GATRT-15569 [SES-20925] DT - Validate Edit Non-Paid Order through Order Recall screen");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectBigMac();
+        order.selectProduct("Big Mac");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         screen.orderRecallScreenUIValidation();
@@ -1263,7 +1263,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T102620 GATRT-16189 [SES-27134]- Next - POS DT - Should store order and go back on 'back click'");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectBigMac();
+        order.selectProduct("Big Mac");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         //navigate.navigateToOrderRecall();
@@ -1369,11 +1369,14 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Hamburger");
         order.selectProduct("Cheeseburger");
         order.selectProduct("Quarter Pounder with Cheese");
+        order.selectProduct("Egg McMuffin", "Sandwiches");
         order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         order.selectProductFromOrderItemList("Hamburger");
         order.voidItem("Hamburger");
         order.selectProductFromOrderItemList("Cheeseburger");
+        order.voidItem("Cheeseburger");
+        order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
         navigate.validateRemoveItemWithManagerAuth();
         order.validateSalesPanelWithVoidItems();
         payment.confirmAndSubmitOrder(false);
@@ -2758,10 +2761,13 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         order.selectProduct("Cheeseburger", "Sandwiches");
         order.selectProduct("Coke", "Drinks");
+        order.selectProduct("Egg McMuffin", "Sandwiches");
         order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
         order.voidItem("Quarter Pounder with Cheese");
+        order.selectProductFromOrderItemList("Cheeseburger");
+        order.voidItem("Cheeseburger");
         navigate.validateRemoveItemWithManagerAuth();
         order.validateSalesPanelWithVoidItems();
         payment.confirmAndSubmitOrder(false);

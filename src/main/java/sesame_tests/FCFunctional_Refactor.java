@@ -977,6 +977,7 @@ public class FCFunctional_Refactor extends BaseTest {
         order.selectProduct("Cheeseburger", "Sandwiches", "", "1");
         order.voidItem("Cheeseburger");
         order.voidItem("Big Mac");
+        order.voidItem("Hamburger");
         screen.validateRemoveItemWithManagerAuth();
         order.validateSalesPanelWithVoidItems();
         payment.eatInOrder("20");
