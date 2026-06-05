@@ -52,9 +52,9 @@ public class DTFunctional {
     }
 
 	@Test(timeOut = 300000, groups = { "Screen" }, priority = -1)
-	public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+	public void CTR_T86351_GATRT_15592_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
 		LoggerHelper.setTestName(
-				"CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+				"CTR-T86351- GATRT-15592 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.validatePreviousOrderComponentNotDisplayed();

@@ -1,6 +1,8 @@
 package sesame_tests;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.*;
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
 
 
 import java.util.Arrays;
@@ -33,9 +35,9 @@ public class DTFunctional_Refactor extends BaseTest {
     // ============================================================
 
     @Test(timeOut = 300000, groups = {"Screen"}, priority = -1)
-    public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+    public void CTR_T86351_GATRT_15592_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
         LoggerHelper.setTestName(
-                "CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+                "CTR-T86351- GATRT-15592 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
         navigate.launchURL("OT");
         screen.validatePreviousOrderComponentNotDisplayed();
     }
@@ -3161,6 +3163,17 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
         // page.navigateToOrderTakingDT();
+    }
+
+    @Test(timeOut = 300000, groups = {"Screen1"})
+    public void CTR_T86262_GATRT_15585_Validate_Clearing_Preset_Quantity_on_Order_Menu() {
+        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23510] [AC#5]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Order Menu button");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.productQuantity("7");
+        navigate.navigateToOrderTakingDT();
+        screen.validatePreselectedQuantityCleared(false);
     }
 }
 
