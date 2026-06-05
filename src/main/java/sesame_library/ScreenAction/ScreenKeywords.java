@@ -227,7 +227,7 @@ public class ScreenKeywords {
      */
     public void validateItemsOnBagOnOrderRecall(){
         LoggerHelper.info("Starting test case: BBI-T9417 - UX POS - Validate Order information");
-        screen.validateItemsOnBagOnOrderRecall("Qtr Cheese");
+        screen.validateItemsOnBagOnOrderRecall(prop.getProperty("data.qtrPounderCheese"));
         LoggerHelper.pass("Test case BBI-T9417 - UX POS - Validate Order information passed successfully");
     }
 }

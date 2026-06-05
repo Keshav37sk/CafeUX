@@ -184,6 +184,7 @@ public class OrderKeywords {
 	public void validateHappyMealOrder() {
 		LoggerHelper.info("Starting test case: BBI-T9323 - Validate Happy Meal Order");
 		order.missingItemAlertForHappyMeal();
+		order.selectToyButton();
 		customization.validateCustomizationScreenForHappyMealToy();
 		customization.validateCustomizationScreenForHappyMealDrink();
 		order.selectHappyMealDrink(prop.getProperty("data.coke"), prop.getProperty("data.fountain"));
