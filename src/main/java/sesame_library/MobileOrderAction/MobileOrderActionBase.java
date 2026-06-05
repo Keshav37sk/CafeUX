@@ -453,5 +453,9 @@ public class MobileOrderActionBase implements IMobileOrderAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.rewardTag"))), "Confirm reward tag is displaying on mobile recall screen", true, 0);
     }
 
+    public void validateOrderCompletedMessage() {
+        ActionHelper.validateContinuouslyIfElementPresent(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.finalizeOrderCompletedMsg"))), "Validate Order # Completed message should be displayed", 5000);
+    }
+
 }
 
