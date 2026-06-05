@@ -409,7 +409,7 @@ public class ScreenActionBase implements IScreenAction {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.editOrder"))),
                     "Edit order button is visible on order recall screen", true, 0);
         } else {
-            LoggerHelper.error("Neither Recall Order Status nor Edit Order button is visible on order recall screen");
+            LoggerHelper.info("Neither Recall Order Status nor Edit Order button is visible on order recall screen");
         }
 
     }
@@ -1922,5 +1922,14 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty(locatorKey))), "Clicked on blurred area: " + side);
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakfastMenu"))), "Confirm panel closed successfully", true, 0);
 
+    }
+
+    public void validateGrayedOutCondiments(String condimentName) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.addGrayedOutCondiments", condimentName))),
+                "Grayed out product is displayed on sales panel" + condimentName, true, 0);
+        ActionHelper.booleanAssertEquals(
+                commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.addGrayedOutCondiments", condimentName), "cursor", "not-allowed"),
+                "Product is grayed out and not clickable on sales panel");
     }
 }

@@ -281,4 +281,6 @@ public interface IScreenAction {
     default void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice, String packagingType, String tenderType, String packagingDisplayName, String category) {}
 
     default void validateAccumulatedSalesPanelItems(){}
+
+    default void validateGrayedOutCondiments(String condimentName){}
 }
