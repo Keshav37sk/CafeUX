@@ -33,9 +33,9 @@ public class DTFunctional_Refactor extends BaseTest {
     // ============================================================
 
     @Test(timeOut = 300000, groups = {"Screen"}, priority = -1)
-    public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+    public void CTR_T86351_GATRT_15592_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
         LoggerHelper.setTestName(
-                "CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+                "CTR-T86351- GATRT-15592 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
         navigate.launchURL("OT");
         screen.validatePreviousOrderComponentNotDisplayed();
     }
@@ -1775,8 +1775,8 @@ public class DTFunctional_Refactor extends BaseTest {
 	}
 
     @Test(timeOut = 300000, groups = {"Screen1"})
-    public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
-        LoggerHelper.setTestName("CTR-T86473_GATRT-15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
+    public void CTR_T86437_GATRT_15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
+        LoggerHelper.setTestName("CTR-T86437_GATRT-15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectDaypart("Lunch");
@@ -2203,8 +2203,8 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Mobile"})
-    public void CTR_T86196_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() {
-        LoggerHelper.setTestName("CTR-T86196_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
+    public void CTR_T87116_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() {
+        LoggerHelper.setTestName("CTR-T87116_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
         mobileOrder.injectMobileOrder("storeOrder", "ProdInfo.xml");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
@@ -3167,6 +3167,16 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
         // page.navigateToOrderTakingDT();
+    }
+
+    @Test(timeOut = 300000, groups = {"Screen1"})
+    public void CTR_T86262_GATRT_15585_Validate_Clearing_Preset_Quantity_on_Order_Menu() {
+        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23510] [AC#5]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Order Menu button");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.productQuantity("7");
+        navigate.navigateToOrderTakingDT();
+        screen.validatePreselectedQuantityCleared(false);
     }
 }
 
