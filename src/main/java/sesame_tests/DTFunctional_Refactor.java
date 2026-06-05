@@ -1,8 +1,6 @@
 package sesame_tests;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.*;
-import sesame_library.POSActionsBase;
-import sesame_library.POSActionsFactory;
 
 
 import java.util.Arrays;
