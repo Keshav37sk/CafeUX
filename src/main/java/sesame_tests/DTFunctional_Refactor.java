@@ -2200,8 +2200,8 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Mobile"})
-    public void CTR_T86196_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() {
-        LoggerHelper.setTestName("CTR-T86196_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
+    public void CTR_T87116_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() {
+        LoggerHelper.setTestName("CTR-T87116_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
         mobileOrder.injectMobileOrder("storeOrder", "ProdInfo.xml");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
