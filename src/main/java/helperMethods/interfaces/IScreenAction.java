@@ -277,4 +277,6 @@ public interface IScreenAction {
     default void clickSideNavMenuButton(){}
 
     default void clickOnBlurredArea(String side){}
+
+    default void validateGrayedOutCondiments(String productName){}
 }

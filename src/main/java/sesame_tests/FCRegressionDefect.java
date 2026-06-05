@@ -302,4 +302,19 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect","Customization"})
+    public void CTR_T106133_GATRT_17725_Validate_Grill_Customization_Work_Properly_When_Some_Items_Are_In_Outage() {
+        LoggerHelper.setTestName("CTR-T106133 - GATRT-17725 Validate if Grill Customizations work properly when some items are in Outage");
+        navigate.launchURL("FC");
+        screen.validateGrayedOutProduct("McCrispy Meal");
+        order.selectProduct("Big Mac", "Sandwiches");
+        customization.selectCustomization("Item", "Add", "EXTRA", "Pickle");
+        screen.validateGrayedOutCondiments("Tartar Sauce");
+        customization.validateCustomizationOptionsOnCustomizationPanel();
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }

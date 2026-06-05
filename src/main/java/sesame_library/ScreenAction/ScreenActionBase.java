@@ -1923,4 +1923,13 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.breakfastMenu"))), "Confirm panel closed successfully", true, 0);
 
     }
+
+    public void validateGrayedOutCondiments(String productName) {
+        ActionHelper.waitForSpecifiedVisibility(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("sesameUX.addGrayedOutCondiments", productName))),
+                "Grayed out product is displayed on sales panel" + productName, true, 0);
+        ActionHelper.booleanAssertEquals(
+                commonUtils.validateCssProperty(page, commonUtils.replaceParamValues("sesameUX.addGrayedOutCondiments", productName), "cursor", "not-allowed"),
+                "Product is grayed out and not clickable on sales panel");
+    }
 }
