@@ -27,6 +27,9 @@ public class ScreenActionBaseLegacy implements IScreenAction {
     protected McdPage page;
     protected Properties prop;
     protected CommonUtils commonUtils;
+    
+    // Internal list to accumulate expected items
+    private java.util.List<String> expectedItemsList = new java.util.ArrayList<>();
 
     public ScreenActionBaseLegacy(Properties prop, String market) {
         LOGGER.info("Initializing ScreenActionBaseLegacy");
@@ -36,27 +39,43 @@ public class ScreenActionBaseLegacy implements IScreenAction {
     }
 
     /**
-     * Validates all items in the sales panel against an expected line of text.
+     * Reads actual items from the sales panel and returns as a raw string.
      * This method waits 5 seconds for the sales panel to fully update with flex packaging
      * details (as the UI initially shows "1 Box - package choice" before updating to the actual
-     * packaging type). It then extracts all non-voided order items, normalizes the text, and
-     * compares against the expected line. The validation allows items to appear in any order.
-     * @param expectedLine the expected sales panel content as a comma-separated string
+     * packaging type).
+     *
+     * @return raw sales panel items joined with commas
      */
-    public void validateSalesPaneLAll(String expectedLine) {
-        // On Sales panel once we select the product, it is taking few seconds to update the flex packaging fee details. Initially it shows as 1 Box- package choice.
-        // After few seconds it updates the default package say SingleUnit, Reusable or BYO. This wait is needed.
+    public String readActualSalesPanelItems() {
+        // Wait for sales panel to update with flex packaging fee details
+        // Initially shows "1 Box - package choice", then updates to actual packaging type (SingleUse, Reusable, BYO)
         commonUtils.waitForMilliseconds(5000);
+        
         Locator items = page.getByLocator(".order-panel .order-item:not(.void-line)");
-        List<String> actualItems = items.allTextContents().stream().map(text -> text.toLowerCase().replaceAll("\\s+", " ") // normalize spaces
-                .replaceAll("/\\w+", "") // remove /md, /lg etc
-                .trim()).toList();
+        List<String> actualItems = items.allTextContents().stream()
+                .map(text -> text.toLowerCase()
+                        .replaceAll("\\s+", " ")  // normalize spaces
+                        .replaceAll("/\\w+", "")  // remove /md, /lg etc
+                        .trim())
+                .toList();
 
         String actualLine = String.join(", ", actualItems);
+        LoggerHelper.info("Actual sales panel items (raw): " + actualLine);
+        return actualLine;
+    }
+
+    /**
+     * Validates actual sales panel items against expected items.
+     * The validation is order-independent - items can appear in any order.
+     *
+     * @param expectedLine the expected sales panel content as comma-separated string
+     * @param actualLine the actual sales panel content (from readActualSalesPanelItems)
+     */
+    public void validateSalesPanel(String expectedLine, String actualLine) {
+
 
         LoggerHelper.info("Expected items : " + expectedLine);
         LoggerHelper.info("Actual items : " + actualLine);
-        LoggerHelper.info("Actual items list size: " + actualItems.size());
 
         // Split into individual items and normalize for comparison
         java.util.Set<String> expectedItemsSet = new java.util.HashSet<>();
@@ -73,28 +92,23 @@ public class ScreenActionBaseLegacy implements IScreenAction {
 
         java.util.Set<String> actualItemsSet = new java.util.HashSet<>();
 
-        // Check if actualLine has commas (items properly separated) or just spaces (all in one element)
-        if (actualLine.contains(",")) {
-            // Items are properly separated with commas
-            for (String item : actualLine.split(",")) {
-                String normalized = item.trim().replace('\u00A0', ' ').toLowerCase().replaceAll("\\s+", " ").trim();
-                if (!normalized.isEmpty()) {
-                    actualItemsSet.add(normalized);
-                    LoggerHelper.info("Actual normalized item: [" + normalized + "]");
-                }
-            }
-        } else {
-            // All items came as one string - split by multiple spaces (item separator)
-            // The actual items are separated by multiple spaces, so split by 2+ spaces
-            String normalizedActual = actualLine.trim().replace('\u00A0', ' ').toLowerCase().replaceAll("\\s{2,}", "###SPLIT###");
-
-            String[] parts = normalizedActual.split("###SPLIT###");
-
-            for (String item : parts) {
+        // Split by commas first (separates different order lines), then by multiple spaces (separates items within a line)
+        // The POS UI groups items on the same line with multiple spaces, and separates lines with commas
+        String[] lines = actualLine.split(",");
+        
+        for (String line : lines) {
+            // Each line may contain multiple items separated by multiple spaces (2+ spaces)
+            String normalizedLine = line.trim().replace('\u00A0', ' ').toLowerCase();
+            
+            // Split by 2 or more spaces to separate individual items on the same line
+            String[] itemsInLine = normalizedLine.split("\\s{2,}");
+            
+            for (String item : itemsInLine) {
+                // Collapse any remaining multiple spaces within an item to single space
                 String normalized = item.replaceAll("\\s+", " ").trim();
                 if (!normalized.isEmpty()) {
                     actualItemsSet.add(normalized);
-                    LoggerHelper.info("Actual normalized item (split by multiple spaces): [" + normalized + "]");
+                    LoggerHelper.info("Actual normalized item: [" + normalized + "]");
                 }
             }
         }
@@ -113,84 +127,186 @@ public class ScreenActionBaseLegacy implements IScreenAction {
     }
 
     /**
-     * Normalizes sales panel text for comparison.
-     * Performs the following normalizations:
-     * - Replaces non-breaking spaces (U+00A0) with regular spaces
-     * - Converts to lowercase
-     * - Removes commas (to ignore delimiter differences)
-     * - Collapses multiple spaces into single spaces
-     * - Trims leading and trailing whitespace
-     * @param value the text to normalize
-     * @return normalized text, or empty string if input is null
+     * Convenience method that reads actual sales panel and validates against expected.
+     * Combines readActualSalesPanelItems() and validateSalesPanel() in one call.
+     *
+     * @param expectedLine the expected sales panel content as comma-separated string
      */
-    private String normalizeSalesPanelLine(String value) {
-        if (value == null) {
-            return "";
-        }
-        return value.replace('\u00A0', ' ')     // normalize non-breaking space from UI text
-                .toLowerCase().replace(",", " ")         // ignore delimiter differences in UI rendering
-                .replaceAll("\\s+", " ").trim();
+    public void validateSalesPaneLAll(String expectedLine) {
+        String actualLine = readActualSalesPanelItems();
+        validateSalesPanel(expectedLine, actualLine);
+    }
+
+
+    /**
+     * Adds expected items for a category to the internal list.
+     * This method allows building expectations incrementally without managing strings in test code.
+     *
+     * @param quantity the quantity of items (defaults to "1" if null or empty)
+     * @param productDisplayName comma-separated product names (e.g., "Big Mac" or "x6 Nuggets,Mayo Dip")
+     * @param productPrice comma-separated prices (use empty for free items, e.g., "4.00," for nuggets + free mayo)
+     * @param packagingType packaging type (e.g., "SingleUse", "Reusable", "BYO")
+     * @param tenderType tender type ("TAKEOUT" or "EATIN")
+     * @param packagingDisplayName the display name for packaging (e.g., "BOX SU", "M DRINK SU")
+     * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
+     */
+    public void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice,
+                                                  String packagingType, String tenderType, 
+                                                  String packagingDisplayName, String category) {
+        String expected = generateExpectedWithPackaging(quantity, productDisplayName, productPrice,
+                packagingType, tenderType, packagingDisplayName, category);
+        expectedItemsList.add(expected);
     }
 
     /**
-     * Validates the sales panel display for flex packaging orders.
-     * This method fetches the packaging fee from product-db.xml based on the packaging type,
-     * tender type, and product category, then constructs the expected sales panel string and
-     * validates it against the actual display. For BYO (Bring Your Own) packaging with price
-     * reduction, a minus sign is prefixed to the fee.
-     *
-     * The validation allows items to appear in any order on the sales panel.
-     * Supports comma-separated products in productDisplayName, e.g., "Side Salad,balsam dressing"
-     * with corresponding comma-separated prices, e.g., "2.90," (empty means no price for that item)
-     *
-     * @param quantity the quantity of items ordered (defaults to "1" if null or empty)
-     * @param packagingType the type of packaging (e.g., "SingleUse", "Reusable", "BYO")
-     * @param tenderType the tender type ("EatIn" or "TakeOut") which determines the price code
-     * @param productDisplayName the display name of the product(s), comma-separated if multiple
-     * @param productPrice the price of the product(s), comma-separated if multiple (empty for no price)
-     * @param packagingDisplayName the display name of the packaging option
-     * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
-     * @throws AssertionError if packaging fee is not found in product-db.xml
+     * Validates the sales panel against all accumulated expected items.
+     * This method reads the actual sales panel, compares with accumulated expectations,
+     * and then clears the internal list for the next validation.
      */
-    public void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName, String category) {
-        BigDecimal packagingFee = commonUtils.getPackagingFeePrice(packagingType, tenderType, category);
-        if (packagingFee == null) {
-            throw new AssertionError("Packaging fee not found in product-db.xml for packagingType='" + packagingType + "', tenderType='" + tenderType + "', category='" + category + "'");
+    public void validateAccumulatedSalesPanelItems() {
+        if (expectedItemsList.isEmpty()) {
+            LoggerHelper.error("No expected items accumulated. Call generateExpectedProdWithPackaging() first.");
+            return;
+        }
+        
+        // Combine all accumulated expectations
+        String combinedExpected = String.join(", ", expectedItemsList);
+        LoggerHelper.info("Combined expected items: " + combinedExpected);
+        
+        // Read actual sales panel
+        String actualItems = readActualSalesPanelItems();
+        
+        // Validate
+        validateSalesPanel(combinedExpected, actualItems);
+        
+        // Clear the list for next validation
+        expectedItemsList.clear();
+    }
+
+    /**
+     * Generates expected sales panel string for products with their packaging fee.
+     * This is a convenience method that combines product expectations and packaging expectations
+     * for a single category in one call.
+     *
+     * @param quantity the quantity of items (defaults to "1" if null or empty)
+     * @param productDisplayName comma-separated product names (e.g., "Big Mac" or "x6 Nuggets,Mayo Dip")
+     * @param productPrice comma-separated prices (use empty for free items, e.g., "4.00," for nuggets + free mayo)
+     * @param packagingType packaging type (e.g., "SingleUse", "Reusable", "BYO")
+     * @param tenderType tender type ("TAKEOUT" or "EATIN")
+     * @param packagingDisplayName the display name for packaging (e.g., "BOX SU", "M DRINK SU")
+     * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
+     * @return expected string including products and packaging fee (e.g., "1 Big Mac 6.60, 1 BOX SU 1.03")
+     */
+    public String generateExpectedWithPackaging(String quantity, String productDisplayName, String productPrice,
+                                                String packagingType, String tenderType, 
+                                                String packagingDisplayName, String category) {
+        // Generate product expectations
+        String products = generateExpectedProducts(quantity, productDisplayName, productPrice);
+        
+        // Generate packaging expectations
+        String packaging = generateExpectedPackaging(quantity, packagingType, tenderType, packagingDisplayName, category);
+        
+        // Combine and return
+        return products + ", " + packaging;
+    }
+
+    /**
+     * Generates expected product string for validation.
+     * This method builds the product portion of the expected string without packaging fees.
+     * Detects grill customizations (Only, Plus, No, etc.) and prefixes them with * instead of quantity.
+     *
+     * @param quantity the quantity of items (defaults to "1" if null or empty)
+     * @param productDisplayName comma-separated product names (e.g., "Big Mac,Only Big Mac Sauce")
+     * @param productPrice comma-separated prices (use empty for free items, e.g., "6.60,")
+     * @return expected string for products (e.g., "1 Big Mac 6.60, *Only Big Mac Sauce")
+     */
+    public String generateExpectedProducts(String quantity, String productDisplayName, String productPrice) {
+        String normalizedQuantity = (quantity == null || quantity.trim().isEmpty()) ? "1" : quantity.trim();
+        StringBuilder expectedProducts = new StringBuilder();
+
+        String[] products = productDisplayName != null ? productDisplayName.split(",") : new String[0];
+        String[] prices = productPrice != null ? productPrice.split(",", -1) : new String[0];
+
+        for (int i = 0; i < products.length; i++) {
+            if (i > 0) expectedProducts.append(", ");
+            
+            String productName = products[i].trim();
+            
+            // Check if this is a grill customization (starts with Only, Plus, No, Extra, Light, etc.)
+            if (isGrillCustomization(productName)) {
+                // Grill customizations are prefixed with * on the sales panel
+                expectedProducts.append("*").append(productName);
+            } else {
+                // Regular products are prefixed with quantity
+                expectedProducts.append(normalizedQuantity).append(" ").append(productName);
+            }
+            
+            // Add price only if it exists and is not empty
+            if (i < prices.length && prices[i] != null && !prices[i].trim().isEmpty()) {
+                expectedProducts.append(" ").append(prices[i].trim());
+            }
         }
 
+        return expectedProducts.toString();
+    }
+    
+    /**
+     * Determines if a product name is a grill customization instruction.
+     * Grill customizations typically start with: Only, Plus, No, Extra, Light, Add, Remove, etc.
+     * These appear with an asterisk (*) prefix on the sales panel instead of a quantity.
+     *
+     * @param productName the product name to check
+     * @return true if it's a grill customization, false otherwise
+     */
+    private boolean isGrillCustomization(String productName) {
+        if (productName == null || productName.isEmpty()) {
+            return false;
+        }
+        
+        String normalized = productName.trim().toLowerCase();
+        
+        // Check for common grill customization prefixes
+        return normalized.startsWith("only ") ||
+               normalized.startsWith("plus ") ||
+               normalized.startsWith("no ") ||
+               normalized.startsWith("extra ") ||
+               normalized.startsWith("light ") ||
+               normalized.startsWith("add ") ||
+               normalized.startsWith("remove ") ||
+               normalized.startsWith("sub ") ||
+               normalized.startsWith("without ");
+    }
+
+    /**
+     * Generates expected sales panel string for packaging fee based on category.
+     * Fetches the packaging fee from product-db.xml and formats it with the packaging display name.
+     *
+     * @param quantity the quantity of items (defaults to "1" if null or empty)
+     * @param packagingType packaging type (e.g., "SingleUse", "Reusable", "BYO")
+     * @param tenderType tender type ("TAKEOUT" or "EATIN")
+     * @param packagingDisplayName the display name for packaging (e.g., "BOX SU", "M DRINK SU")
+     * @param category the product category (e.g., "Sandwich", "Drinks", "Fries", "Desserts")
+     * @return expected string for packaging fee (e.g., "1 BOX SU 1.03" or "1 BOX BYO -0.50")
+     */
+    public String generateExpectedPackaging(String quantity, String packagingType, String tenderType, String packagingDisplayName, String category) {
         String normalizedQuantity = (quantity == null || quantity.trim().isEmpty()) ? "1" : quantity.trim();
-        boolean addMinus = isByoPackaging(packagingType) && commonUtils.isPackagingFeeReduction(packagingType, tenderType, category);
+        String cat = category.trim();
+
+        BigDecimal packagingFee = commonUtils.getPackagingFeePrice(packagingType, tenderType, cat);
+        if (packagingFee == null) {
+            throw new AssertionError("Packaging fee not found in product-db.xml for packagingType='" + packagingType +
+                    "', tenderType='" + tenderType + "', category='" + cat + "'");
+        }
+
+        boolean addMinus = isByoPackaging(packagingType) && commonUtils.isPackagingFeeReduction(packagingType, tenderType, cat);
         String signPrefix = addMinus ? "-" : "";
         String feeValue = packagingFee.setScale(2, RoundingMode.HALF_UP).toPlainString();
 
-        StringBuilder expectedSalesPanel = new StringBuilder();
+        LoggerHelper.info("Fetched packaging fee from product-db.xml: " + feeValue +
+                " [packagingType=" + packagingType + ", tenderType=" + tenderType +
+                ", category=" + cat + ", addMinus=" + addMinus + "]");
 
-        // Handle multiple products if comma-separated
-        if (productDisplayName != null && productDisplayName.contains(",")) {
-            String[] products = productDisplayName.split(",");
-            String[] prices = productPrice != null ? productPrice.split(",", -1) : new String[0];
-
-            // Add each product with its price
-            for (int i = 0; i < products.length; i++) {
-                if (i > 0) expectedSalesPanel.append(", ");
-                expectedSalesPanel.append(normalizedQuantity).append(" ").append(products[i].trim());
-                // Add price only if it exists and is not empty
-                if (i < prices.length && prices[i] != null && !prices[i].trim().isEmpty()) {
-                    expectedSalesPanel.append(" ").append(prices[i].trim());
-                }
-            }
-        } else {
-            // Single product
-            expectedSalesPanel.append(normalizedQuantity).append(" ").append(productDisplayName).append(" ").append(productPrice);
-        }
-
-        // Add packaging line
-        expectedSalesPanel.append(", ").append(normalizedQuantity).append(" ").append(packagingDisplayName).append(" ").append(signPrefix).append(feeValue);
-
-        LoggerHelper.info("Fetched packaging fee from product-db.xml: " + feeValue + " [packagingType=" + packagingType + ", tenderType=" + tenderType + ", category=" + category + ", addMinus=" + addMinus + "]");
-        LoggerHelper.info("Expected sales panel string: " + expectedSalesPanel);
-
-        validateSalesPaneLAll(expectedSalesPanel.toString());
+        return normalizedQuantity + " " + packagingDisplayName.trim() + " " + signPrefix + feeValue;
     }
 
     /**
@@ -278,4 +394,5 @@ public class ScreenActionBaseLegacy implements IScreenAction {
     public String currentOrderNumber() {
         return null;
     }
+
 }
