@@ -218,4 +218,26 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX");
 		kvs.serveKVSNextOrder();
 	}
+
+    @Test(groups = { "Flex" })
+    public void CTR_T98692_GATRT_18027_Validate_end_to_end_scenario_for_single_packaging_fee_validate_UI_STLD_Cash_xml_customer_receipt_KVS() {
+        LoggerHelper.setTestName(
+                "CTR_T98692_GATRT_18027_Validate_end_to_end_scenario_for_single_packaging_fee_validate_UI_STLD_Cash_xml_customer_receipt_KVS");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "Nuggets_Range", "", "_6_NUGGETS_");
+        order.selectSaladChoice("Mayo_Free");
+        order.selectProduct("", "1", "Latte", "", "");
+        payment.takeOutTotalAmount();
+        screen.generateExpectedProdWithPackaging("1", "x6 Nuggets, Mayo Dip", "4.00,", "SINGLEUSE", "TAKEOUT", "Box SU", "Sandwich");
+        screen.generateExpectedProdWithPackaging("1", "Reg Latte", "3.40,", "SINGLEUSE", "TAKEOUT", "M Drink SU", "Drinks");
+        screen.validateSalesPanel();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("x6 Nuggets", "SINGLEUSE", "MFY1", "FC");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("x6 Nuggets", "SINGLEUSE", "FCX");
+        kvs.serveKVSNextOrder();
+    }
 }
