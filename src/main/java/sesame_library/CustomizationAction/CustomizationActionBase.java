@@ -855,7 +855,7 @@ public class CustomizationActionBase implements ICustomizationAction {
         int expectedQuantity = Integer.parseInt(expectedNewQty);
         int steps = Math.abs(expectedQuantity - currentQuantity);
 
-        LoggerHelper.info("currentQuantity  " +currentQuantity + "expectedQuantity " +expectedQuantity + "Steps " + steps);
+        LoggerHelper.info(String.format("currentQuantity=%d expectedQuantity=%d steps=%d", currentQuantity, expectedQuantity, steps));
 
         if (steps == 0) return; // Already at expected quantity
         for (int i = 0; i < steps; i++) {
