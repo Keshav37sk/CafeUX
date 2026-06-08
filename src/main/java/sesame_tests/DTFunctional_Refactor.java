@@ -33,9 +33,9 @@ public class DTFunctional_Refactor extends BaseTest {
     // ============================================================
 
     @Test(timeOut = 300000, groups = {"Screen"}, priority = -1)
-    public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+    public void CTR_T86351_GATRT_15592_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
         LoggerHelper.setTestName(
-                "CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+                "CTR-T86351- GATRT-15592 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
         navigate.launchURL("OT");
         screen.validatePreviousOrderComponentNotDisplayed();
     }
@@ -496,7 +496,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T85917 GATRT-15569 [SES-20925] DT - Validate Edit Non-Paid Order through Order Recall screen");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectBigMac();
+        order.selectProduct("Big Mac");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         screen.orderRecallScreenUIValidation();
@@ -835,7 +835,7 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Grill"})
-    public void CTR_T102537_Selecting_Add_During_Grilling_Should_Not_Shift_Cursor_Back_To_No() {
+    public void CTR_T102537_GATRT_15821_Selecting_Add_During_Grilling_Should_Not_Shift_Cursor_Back_To_No() {
         LoggerHelper.setTestName("CTR-T102537 ,GATRT 15821 [SES-30148] - Selecting Add during grilling should not shift the cursor back to No");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
@@ -851,8 +851,8 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Customization1"})
-    public void CTR_T8612_Validate_crew_member_is_able_to_update_product_quantity_using_Customization_Panel() {
-        LoggerHelper.setTestName("CTR_T8612_GATRT-15577_Validate crew member is able to update product quantity using Customization Panel");
+    public void CTR_T86182_GATRT_15577_Validate_crew_member_is_able_to_update_product_quantity_using_Customization_Panel() {
+        LoggerHelper.setTestName("CTR_T86182_GATRT-15577_Validate crew member is able to update product quantity using Customization Panel");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectProduct("Vanilla Shake", "Sweets");
@@ -936,8 +936,8 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Screen"})
-    public void CTR_T86456_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order() {
-        LoggerHelper.setTestName("CTR_T86456_GATRT-15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order()");
+    public void CTR_T86194_GATRT_15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order() {
+        LoggerHelper.setTestName("CTR_T86194_GATRT-15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order()");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         screen.quantitySelector();
@@ -1133,7 +1133,7 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Popup"})
-    public void CTR_T85120_DT_Validate_UI_Preferences_Disable_Show_Images() {
+    public void CTR_T85120_GATRT_15564_DT_Validate_UI_Preferences_Disable_Show_Images() {
         LoggerHelper.setTestName("CTR-T85120,GATRT-15564 ,[SES-21287] - Next - POS DT - Validate UI Preferences: Disable Show Images");
         navigate.launchURL("OT");
         navigate.navigateToPagePreferences();
@@ -1249,7 +1249,7 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Screen"},priority = 1)
-    public void CTR_T86186_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_Preselected_Quantity_Input() {
+    public void CTR_T86186_GATRT_15578_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_Preselected_Quantity_Input() {
         LoggerHelper.setTestName(
                 "CTR-T86186_GATRT-15578_[SES-23510]_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_Preselected Quantity Input");
         navigate.launchURL("OT");
@@ -1263,7 +1263,7 @@ public class DTFunctional_Refactor extends BaseTest {
         LoggerHelper.setTestName("CTR-T102620 GATRT-16189 [SES-27134]- Next - POS DT - Should store order and go back on 'back click'");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectBigMac();
+        order.selectProduct("Big Mac");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         //navigate.navigateToOrderRecall();
@@ -1330,7 +1330,7 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Screen"})
-    public void CTR_T100312_Edit_Order_Button_On_DT_Cashier_Tender_Screen_Returns_To_Order_Taking() {
+    public void CTR_T100312_GATRT_16176_Edit_Order_Button_On_DT_Cashier_Tender_Screen_Returns_To_Order_Taking() {
         LoggerHelper.setTestName(
                 "CTR-T100312 [SES-29850] GATRT-16176 When edit order button is selected on DT cashier tender screen it should return to order taking screen");
         navigate.launchURL("OT");
@@ -1369,11 +1369,14 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Hamburger");
         order.selectProduct("Cheeseburger");
         order.selectProduct("Quarter Pounder with Cheese");
+        order.selectProduct("Egg McMuffin", "Sandwiches");
         order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         order.selectProductFromOrderItemList("Hamburger");
         order.voidItem("Hamburger");
         order.selectProductFromOrderItemList("Cheeseburger");
+        order.voidItem("Cheeseburger");
+        order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
         navigate.validateRemoveItemWithManagerAuth();
         order.validateSalesPanelWithVoidItems();
         payment.confirmAndSubmitOrder(false);
@@ -1772,8 +1775,8 @@ public class DTFunctional_Refactor extends BaseTest {
 	}
 
     @Test(timeOut = 300000, groups = {"Screen1"})
-    public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
-        LoggerHelper.setTestName("CTR-T86473_GATRT-15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
+    public void CTR_T86437_GATRT_15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
+        LoggerHelper.setTestName("CTR-T86437_GATRT-15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectDaypart("Lunch");
@@ -2200,8 +2203,8 @@ public class DTFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Mobile"})
-    public void CTR_T86196_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() {
-        LoggerHelper.setTestName("CTR-T86196_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
+    public void CTR_T87116_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() {
+        LoggerHelper.setTestName("CTR-T87116_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
         mobileOrder.injectMobileOrder("storeOrder", "ProdInfo.xml");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
@@ -2468,7 +2471,7 @@ public class DTFunctional_Refactor extends BaseTest {
         // navigate.navigateToOrderTakingDT();
     }
 
-    @Test(timeOut = 300000, groups = { "Mobile1" })
+    @Test(timeOut = 300000, groups = { "Mobile" })
     public void CTR_T100309_GATRT_16174_DT_OfferDetails_Should_Display_When_Injected_Order_WithOffer()  {
         LoggerHelper.setTestName("CTR-T100309 GATRT-16174 [SES-29376] - Offer details and available items should be displayed on OT staging area when order has offer and all available items");
         mobileOrder.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
@@ -2758,10 +2761,13 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         order.selectProduct("Cheeseburger", "Sandwiches");
         order.selectProduct("Coke", "Drinks");
+        order.selectProduct("Egg McMuffin", "Sandwiches");
         order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
         order.voidItem("Quarter Pounder with Cheese");
+        order.selectProductFromOrderItemList("Cheeseburger");
+        order.voidItem("Cheeseburger");
         navigate.validateRemoveItemWithManagerAuth();
         order.validateSalesPanelWithVoidItems();
         payment.confirmAndSubmitOrder(false);
@@ -3161,6 +3167,16 @@ public class DTFunctional_Refactor extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
         // page.navigateToOrderTakingDT();
+    }
+
+    @Test(timeOut = 300000, groups = {"Screen1"})
+    public void CTR_T86262_GATRT_15585_Validate_Clearing_Preset_Quantity_on_Order_Menu() {
+        LoggerHelper.setTestName("CTR-T86262- GATRT-15585 - [SES-23510] [AC#5]- Next - POS DT - Validate crew member is able to clear preselected quantity by clicking Order Menu button");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.productQuantity("7");
+        navigate.navigateToOrderTakingDT();
+        screen.validatePreselectedQuantityCleared(false);
     }
 }
 

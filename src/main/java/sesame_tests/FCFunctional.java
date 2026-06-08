@@ -389,7 +389,7 @@ public class FCFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"Screen"})
-    public void CTR_T85119_Verify_ButtonIncrementChoice() {
+    public void CTR_T87349_Verify_ButtonIncrementChoice() {
         LoggerHelper.setTestName("[SES-26979]_CTR-T87349_GATRT-15793_Validate UI Preferences: Button Increment Choice");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("FC");

@@ -329,7 +329,7 @@ public class FCFunctional_Refactor extends BaseTest {
     }
 
     @Test(timeOut = 300000, groups = {"Screen"}, priority = 1000)
-    public void CTR_T85119_Verify_ButtonIncrementChoice() {
+    public void CTR_T87349_GATRT_15793_Verify_ButtonIncrementChoice() {
         LoggerHelper.setTestName("[SES-26979]_CTR-T87349_GATRT-15793_Validate UI Preferences: Button Increment Choice");
         navigate.launchURL("FC");
         order.select10pcNuggetsMeal();
@@ -977,6 +977,7 @@ public class FCFunctional_Refactor extends BaseTest {
         order.selectProduct("Cheeseburger", "Sandwiches", "", "1");
         order.voidItem("Cheeseburger");
         order.voidItem("Big Mac");
+        order.voidItem("Hamburger");
         screen.validateRemoveItemWithManagerAuth();
         order.validateSalesPanelWithVoidItems();
         payment.eatInOrder("20");

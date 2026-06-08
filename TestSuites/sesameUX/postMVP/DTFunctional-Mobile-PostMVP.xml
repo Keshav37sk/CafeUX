@@ -4,16 +4,16 @@
 	<listeners>
 		<listener class-name="testNG.RetryListener"></listener>
 	</listeners>
-	<test name="DT Halo Hilo Payment">
+	<test name="DT Mobile Order Injection">
 		<groups>
 			<run>
-				<include name="Halohilo" />
-				<include name="Payment" />
+				<include name="Mobile" />
 			</run>
 		</groups>
 		<classes>
-			<class name="sesame_tests.DTFunctional" />
+			<class name="sesame_tests.DTFunctional_Refactor" />
 		</classes>
 	</test>
+
 </suite>
 
