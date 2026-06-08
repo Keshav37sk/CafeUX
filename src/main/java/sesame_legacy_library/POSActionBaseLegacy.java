@@ -491,7 +491,7 @@ public class POSActionBaseLegacy {
         throw new IllegalStateException("No configured property key found for: " + String.join(", ", keys));
     }
 
-    private String resolveCurrentOrderIdFromPos() {
+    public String resolveCurrentOrderIdFromPos() {
         try {
             McdPage posPage = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
             if (posPage == null) {

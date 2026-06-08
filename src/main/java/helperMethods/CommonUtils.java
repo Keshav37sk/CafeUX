@@ -58,12 +58,12 @@ public class CommonUtils {
 	 */
 	private static String getStoreDbPath() {
 		if (staticProp != null) {
-			String path = staticProp.getProperty("pos.data.storedb.path");
+			String path = staticProp.getProperty("pos.store-db.path");
 			if (path != null && !path.trim().isEmpty()) {
 				return path.trim();
 			}
 		}
-		LoggerHelper.error("pos.data.storedb.path property is not configured in properties file");
+		LoggerHelper.error("pos.store-db.path property is not configured in properties file");
 		return null;
 	}
 
@@ -74,12 +74,12 @@ public class CommonUtils {
 	 */
 	private static String getNamesDbPath() {
 		if (staticProp != null) {
-			String path = staticProp.getProperty("pos.data.namesdb.path");
+			String path = staticProp.getProperty("pos.names-db.path");
 			if (path != null && !path.trim().isEmpty()) {
 				return path.trim();
 			}
 		}
-		LoggerHelper.error("pos.data.namesdb.path property is not configured in properties file");
+		LoggerHelper.error("pos.names-db.path property is not configured in properties file");
 		return null;
 	}
 
@@ -90,12 +90,12 @@ public class CommonUtils {
 	 */
 	private static String getProductDbPath() {
 		if (staticProp != null) {
-			String path = staticProp.getProperty("pos.data.productdb.path");
+			String path = staticProp.getProperty("pos.product-db.path");
 			if (path != null && !path.trim().isEmpty()) {
 				return path.trim();
 			}
 		}
-		LoggerHelper.error("pos.data.productdb.path property is not configured in properties file");
+		LoggerHelper.error("pos.product-db.path property is not configured in properties file");
 		return null;
 	}
 
@@ -778,14 +778,6 @@ public class CommonUtils {
 		return productCode + "|" + priceCode;
 	}
 
-	private String resolvePriceCode(String tenderType) {
-		String normalized = tenderType == null ? "" : tenderType.trim().toUpperCase(Locale.ROOT);
-		if ("EATIN".equals(normalized) || "EAT_IN".equals(normalized) || "EAT IN".equals(normalized)) {
-			return "EATIN";
-		}
-		return "TAKEOUT";
-	}
-
 	/**
 	 * Fetches the value of the 'port' parameter from store-db.xml under
 	 * <Adaptor type="foe.xmlrpc" startonload="true"> and <Section name="main">.
@@ -938,4 +930,553 @@ public class CommonUtils {
 	public BigDecimal calculatePrice(BigDecimal value) {
 		return value.setScale(2, RoundingMode.HALF_UP);
 	}
+
+	/**
+	 * Calculates the tax amount for a product with packaging based on product name and packaging type.
+	 * The product price is automatically read from product-db.xml.
+	 * This method performs the following steps:
+	 * 1. Fetches the product code from names-db.xml using the product name
+	 * 2. Reads product-db.xml to get the product price and tax information (tax code, entry, rule)
+	 * 3. Reads store-db.xml to get the tax percentage for the tax ID
+	 * 4. Applies the tax formula: (tax% / 100) / (1 + tax% / 100)
+	 * 5. Calculates the base amount based on packaging type:
+	 * - BYO: productPrice - packagingAmount
+	 * - SingleUse/Reusable: productPrice + packagingFee
+	 * 6. Multiplies the tax factor by the base amount to get the final tax amount
+	 *
+	 * @param productName   The product name to look up in names-db.xml (e.g., "Big Mac", "Side Salad")
+	 * @param packagingType The packaging type ("BYO", "SingleUse", or "Reusable")
+	 * @param tenderType    The tender type ("EATIN" or "TAKEOUT") to determine packaging fee and price code
+	 * @param category      The product category (e.g., "Sandwich", "Drinks") for packaging fee lookup
+	 * @return The calculated tax amount as BigDecimal (rounded to 2 decimal places), or null if calculation fails
+	 */
+	public BigDecimal calculateTaxWithPackaging(String productName, String packagingType, String tenderType, String category) {
+		try {
+			LoggerHelper.info("Calculating tax for productName=" + productName + ", packagingType=" + packagingType + ", tenderType=" + tenderType + ", category=" + category);
+
+			// Step 1: Fetch product code from names-db.xml using product name
+			String productCode = getProductCodeByDTName(productName);
+			if (productCode == null || productCode.trim().isEmpty()) {
+				LoggerHelper.error("Could not find product code for product name: " + productName);
+				return null;
+			}
+			LoggerHelper.info("Product code from names-db.xml: " + productCode + " for product name: " + productName);
+
+			// Step 2: Read product information (price and tax info) from product-db.xml
+			BigDecimal productPrice = getProductPriceFromProductDb(productCode, tenderType);
+			if (productPrice == null) {
+				LoggerHelper.error("Could not find product price for product code: " + productCode);
+				return null;
+			}
+
+			String taxEntry = getTaxEntryFromProductDb(productCode, tenderType);
+			LoggerHelper.info("Product price from product-db.xml: " + productPrice);
+			LoggerHelper.info("Tax entry from product-db.xml: " + taxEntry);
+
+			// Step 3: Read tax percentage from store-db.xml
+			BigDecimal taxPercentage = getTaxPercentageFromStoreDb(taxEntry);
+			if (taxPercentage == null) {
+				LoggerHelper.error("Could not find tax percentage for tax ID: " + taxEntry);
+				return null;
+			}
+
+			LoggerHelper.info("Tax percentage from store-db.xml: " + taxPercentage + "%");
+
+			// Step 4: Apply the tax formula: (tax% / 100) / (1 + tax% / 100)
+			BigDecimal taxPercent = taxPercentage.divide(new BigDecimal("100"), 10, RoundingMode.HALF_UP);
+			BigDecimal taxFactor = taxPercent.divide(BigDecimal.ONE.add(taxPercent), 10, RoundingMode.HALF_UP);
+
+			LoggerHelper.info("Tax factor calculated: " + taxFactor);
+
+			// Step 5: Calculate base amount based on packaging type
+			BigDecimal baseAmount;
+			BigDecimal packagingAmount = getPackagingFeePrice(packagingType, tenderType, category);
+
+			if (packagingAmount == null) {
+				LoggerHelper.error("Could not find packaging fee for packagingType=" + packagingType + ", tenderType=" + tenderType + ", category=" + category);
+				return null;
+			}
+
+			if (isByoPackaging(packagingType)) {
+				// BYO: productPrice - packagingAmount
+				baseAmount = productPrice.subtract(packagingAmount);
+				LoggerHelper.info("BYO packaging: baseAmount = productPrice - packagingAmount = " + productPrice + " - " + packagingAmount + " = " + baseAmount);
+			} else {
+				// SingleUse or Reusable: productPrice + packagingFee
+				baseAmount = productPrice.add(packagingAmount);
+				LoggerHelper.info("SingleUse/Reusable packaging: baseAmount = productPrice + packagingFee = " + productPrice + " + " + packagingAmount + " = " + baseAmount);
+			}
+
+			// Step 6: Calculate final tax amount
+			BigDecimal taxAmount = taxFactor.multiply(baseAmount).setScale(2, RoundingMode.HALF_UP);
+
+			LoggerHelper.info("Final tax amount calculated: " + taxAmount + " (taxFactor=" + taxFactor + " * baseAmount=" + baseAmount + ")");
+
+			return taxAmount;
+
+		} catch (Exception e) {
+			LoggerHelper.error("Error calculating tax: " + e.getMessage());
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	/**
+	 * Retrieves product information (price and tax details) from product-db.xml for a given product code.
+	 *
+	 * @param productCode The product code to search for (e.g., "2037")
+	 * @param tenderType  The tender type to determine which price to fetch ("EATIN" or "TAKEOUT")
+	 * @return BigDecimal price, or null if not found
+	 */
+	private BigDecimal getProductPriceFromProductDb(String productCode, String tenderType) {
+		String productDbPath = prop.getProperty("pos.product-db.path");
+		if (productDbPath == null || productDbPath.trim().isEmpty()) {
+			LoggerHelper.error("Property 'pos.product-db.path' not configured");
+			return null;
+		}
+
+		File productDbFile = new File(productDbPath.trim());
+		if (!productDbFile.exists()) {
+			LoggerHelper.error("product-db.xml not found at: " + productDbPath);
+			return null;
+		}
+
+		try {
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(productDbFile);
+			doc.getDocumentElement().normalize();
+
+			// Try both uppercase and lowercase product tags
+			NodeList productNodes = doc.getElementsByTagName("Product");
+			if (productNodes.getLength() == 0) {
+				productNodes = doc.getElementsByTagName("product");
+			}
+
+			for (int i = 0; i < productNodes.getLength(); i++) {
+				Node node = productNodes.item(i);
+				if (node.getNodeType() != Node.ELEMENT_NODE) {
+					continue;
+				}
+
+				Element product = (Element) node;
+
+				// Try both uppercase and lowercase ProductCode
+				String code = getDirectChildText(product, "ProductCode");
+				if (code == null || code.trim().isEmpty()) {
+					code = getDirectChildText(product, "productcode");
+				}
+
+				if (productCode.equals(code)) {
+					LoggerHelper.info("Found product " + productCode + " in product-db.xml");
+
+					// Get price based on tender type (priceCode)
+					String priceCode = resolvePriceCode(tenderType);
+					BigDecimal price = getProductPriceFromXml(product, priceCode);
+					if (price == null) {
+						LoggerHelper.error("Could not find price for product code " + productCode + " with priceCode " + priceCode);
+						return null;
+					}
+
+					return price;
+				}
+			}
+
+			LoggerHelper.error("Product code not found in product-db.xml: " + productCode);
+			return null;
+
+		} catch (Exception e) {
+			LoggerHelper.error("Error reading product-db.xml: " + e.getMessage());
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	/**
+	 * Retrieves tax entry ID from product-db.xml for a given product code.
+	 *
+	 * @param productCode The product code to search for (e.g., "2037")
+	 * @param tenderType  The tender type to determine which price code to use ("EATIN" or "TAKEOUT")
+	 * @return Tax entry ID as String, or "1" as default if not found
+	 */
+	private String getTaxEntryFromProductDb(String productCode, String tenderType) {
+		String productDbPath = prop.getProperty("pos.product-db.path");
+		if (productDbPath == null || productDbPath.trim().isEmpty()) {
+			LoggerHelper.error("Property 'pos.product-db.path' not configured");
+			return "1";
+		}
+
+		File productDbFile = new File(productDbPath.trim());
+		if (!productDbFile.exists()) {
+			LoggerHelper.error("product-db.xml not found at: " + productDbPath);
+			return "1";
+		}
+
+		try {
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(productDbFile);
+			doc.getDocumentElement().normalize();
+
+			// Try both uppercase and lowercase product tags
+			NodeList productNodes = doc.getElementsByTagName("Product");
+			if (productNodes.getLength() == 0) {
+				productNodes = doc.getElementsByTagName("product");
+			}
+
+			for (int i = 0; i < productNodes.getLength(); i++) {
+				Node node = productNodes.item(i);
+				if (node.getNodeType() != Node.ELEMENT_NODE) {
+					continue;
+				}
+
+				Element product = (Element) node;
+
+				// Try both uppercase and lowercase ProductCode
+				String code = getDirectChildText(product, "ProductCode");
+				if (code == null || code.trim().isEmpty()) {
+					code = getDirectChildText(product, "productcode");
+				}
+
+				if (productCode.equals(code)) {
+					LoggerHelper.info("Found product " + productCode + " in product-db.xml for tax lookup");
+
+					// Get price code
+					String priceCode = resolvePriceCode(tenderType);
+
+					// Get tax information - try multiple approaches
+					String taxEntry = getTaxEntryFromProduct(product, priceCode);
+
+					if (taxEntry == null || taxEntry.trim().isEmpty()) {
+						LoggerHelper.warning("No tax information found in product-db.xml for product code: " + productCode + ". Using default tax entry: 1");
+						return "1";
+					}
+
+					LoggerHelper.info("Tax entry: " + taxEntry);
+					return taxEntry;
+				}
+			}
+
+			LoggerHelper.error("Product code not found in product-db.xml: " + productCode);
+			return "1";
+
+		} catch (Exception e) {
+			LoggerHelper.error("Error reading product-db.xml: " + e.getMessage());
+			e.printStackTrace();
+			return "1";
+		}
+	}
+
+	/**
+	 * Extracts tax entry from a product element, trying multiple locations.
+	 */
+	private String getTaxEntryFromProduct(Element product, String priceCode) {
+		String taxEntry = null;
+
+		// Approach 1: Tax as direct child of PriceTag (uppercase)
+		Element priceTag = getFirstDirectChildElement(product, "PriceTag");
+		if (priceTag != null) {
+			Element tax = getFirstDirectChildElement(priceTag, "Tax");
+			if (tax != null) {
+				taxEntry = extractTaxEntryFromElement(tax);
+				if (taxEntry != null) {
+					LoggerHelper.info("Found tax info in PriceTag/Tax (uppercase)");
+					return taxEntry;
+				}
+			}
+		}
+
+		// Approach 2: tax as direct child of pricetag (lowercase)
+		priceTag = getFirstDirectChildElement(product, "pricetag");
+		if (priceTag != null) {
+			Element tax = getFirstDirectChildElement(priceTag, "tax");
+			if (tax != null) {
+				taxEntry = extractTaxEntryFromElement(tax);
+				if (taxEntry != null) {
+					LoggerHelper.info("Found tax info in pricetag/tax (lowercase)");
+					return taxEntry;
+				}
+			}
+		}
+
+		// Approach 3: tax inside pricing elements
+		taxEntry = getTaxEntryFromPricingElements(product, priceCode);
+		if (taxEntry != null) {
+			return taxEntry;
+		}
+		return null;
+	}
+
+	/**
+	 * Extracts tax entry from a tax element's attributes.
+	 */
+	private String extractTaxEntryFromElement(Element taxElement) {
+		String entry = taxElement.getAttribute("entry");
+
+		// If attributes are empty, try text content
+		if ((entry == null || entry.trim().isEmpty()) && taxElement.getTextContent() != null) {
+			entry = taxElement.getTextContent().trim();
+		}
+
+		// Only return if we have a valid entry
+		if (entry != null && !entry.trim().isEmpty()) {
+			return entry.trim();
+		}
+		return null;
+	}
+
+	/**
+	 * Searches for tax entry inside pricing elements.
+	 */
+	private String getTaxEntryFromPricingElements(Element product, String priceCode) {
+		// Try uppercase PriceList first
+		Element priceList = getFirstDirectChildElement(product, "PriceList");
+		if (priceList == null) {
+			priceList = getFirstDirectChildElement(product, "pricelist");
+		}
+
+		if (priceList == null) {
+			return null;
+		}
+
+		// Try uppercase then lowercase pricing tags
+		NodeList pricingNodes = priceList.getElementsByTagName("Pricing");
+		if (pricingNodes.getLength() == 0) {
+			pricingNodes = priceList.getElementsByTagName("pricing");
+		}
+
+		for (int i = 0; i < pricingNodes.getLength(); i++) {
+			Node pricingNode = pricingNodes.item(i);
+			if (pricingNode.getNodeType() != Node.ELEMENT_NODE) {
+				continue;
+			}
+
+			Element pricing = (Element) pricingNode;
+			String currentPriceCode = pricing.getAttribute("priceCode");
+
+			// Check first pricing element or matching priceCode
+			if (i == 0 || currentPriceCode.equalsIgnoreCase(priceCode)) {
+				// Try uppercase Tax first
+				Element tax = getFirstDirectChildElement(pricing, "Tax");
+				if (tax == null) {
+					tax = getFirstDirectChildElement(pricing, "tax");
+				}
+
+				if (tax != null) {
+					String taxEntry = extractTaxEntryFromElement(tax);
+					if (taxEntry != null) {
+						return taxEntry;
+					}
+				}
+				// If matched priceCode but no tax, stop searching
+				if (currentPriceCode.equalsIgnoreCase(priceCode)) {
+					break;
+				}
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Extracts the product price from the Product element based on priceCode.
+	 */
+	private BigDecimal getProductPriceFromXml(Element product, String priceCode) {
+		// Try uppercase PriceList first
+		Element priceList = getFirstDirectChildElement(product, "PriceList");
+		if (priceList == null) {
+			priceList = getFirstDirectChildElement(product, "pricelist");
+		}
+
+		if (priceList == null) {
+			return null;
+		}
+		// Try uppercase Pricing first
+		NodeList pricingNodes = priceList.getElementsByTagName("Pricing");
+		if (pricingNodes.getLength() == 0) {
+			pricingNodes = priceList.getElementsByTagName("pricing");
+		}
+
+		for (int i = 0; i < pricingNodes.getLength(); i++) {
+			Node pricingNode = pricingNodes.item(i);
+			if (pricingNode.getNodeType() != Node.ELEMENT_NODE) {
+				continue;
+			}
+
+			Element pricingElement = (Element) pricingNode;
+			String code = pricingElement.getAttribute("priceCode");
+
+			if (priceCode.equalsIgnoreCase(code)) {
+				// Try uppercase Price first
+				String priceValue = getDirectChildText(pricingElement, "Price");
+				if (priceValue == null || priceValue.isEmpty()) {
+					priceValue = getDirectChildText(pricingElement, "price");
+				}
+
+				if (priceValue != null && !priceValue.isEmpty()) {
+					try {
+						return new BigDecimal(priceValue.trim());
+					} catch (NumberFormatException e) {
+						LoggerHelper.error("Invalid price format: " + priceValue);
+						return null;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Resolves the price code to use based on tender type.
+	 */
+	private String resolvePriceCode(String tenderType) {
+		if (tenderType == null || tenderType.trim().isEmpty()) {
+			return "TAKEOUT";
+		}
+		String normalized = tenderType.trim().toUpperCase();
+
+		switch (normalized) {
+			case "EATIN":
+			case "EAT_IN":
+			case "DINE_IN":
+				return "EATIN";
+			case "TAKEOUT":
+			case "TAKE_OUT":
+			case "PICKUP":
+				return "TAKEOUT";
+			default:
+				LoggerHelper.warning("Unknown tender type: " + tenderType + ", defaulting to TAKEOUT");
+				return "TAKEOUT";
+		}
+	}
+
+	/**
+	 * Retrieves tax percentage from store-db.xml for a given tax ID.
+	 */
+	private BigDecimal getTaxPercentageFromStoreDb(String taxId) {
+		String storeDbPath = prop.getProperty("pos.store-db.path");
+		if (storeDbPath == null || storeDbPath.trim().isEmpty()) {
+			LoggerHelper.error("Property 'pos.store-db.path' not configured");
+			return null;
+		}
+
+		File storeDbFile = new File(storeDbPath.trim());
+		if (!storeDbFile.exists()) {
+			LoggerHelper.error("store-db.xml not found at: " + storeDbPath);
+			return null;
+		}
+
+		try {
+			DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+			Document doc = dBuilder.parse(storeDbFile);
+			doc.getDocumentElement().normalize();
+
+			// Try multiple tag names for tax entries
+			NodeList taxNodes = doc.getElementsByTagName("TaxType");
+			if (taxNodes.getLength() == 0) {
+				taxNodes = doc.getElementsByTagName("taxtype");
+			}
+
+			// Second try: Tax (old format)
+			if (taxNodes.getLength() == 0) {
+				taxNodes = doc.getElementsByTagName("Tax");
+			}
+			if (taxNodes.getLength() == 0) {
+				taxNodes = doc.getElementsByTagName("tax");
+			}
+
+			for (int i = 0; i < taxNodes.getLength(); i++) {
+				Node node = taxNodes.item(i);
+				if (node.getNodeType() != Node.ELEMENT_NODE) {
+					continue;
+				}
+
+				Element taxElement = (Element) node;
+				String id = null;
+				String percentageStr = null;
+
+				// Try to get TaxId and TaxRate from child elements (new format)
+				String taxIdFromChild = getDirectChildText(taxElement, "TaxId");
+				if (taxIdFromChild == null || taxIdFromChild.trim().isEmpty()) {
+					taxIdFromChild = getDirectChildText(taxElement, "taxid");
+				}
+
+				if (taxIdFromChild != null && !taxIdFromChild.trim().isEmpty()) {
+					// New format: TaxId and TaxRate are child elements
+					id = taxIdFromChild;
+
+					// Get TaxRate from child element
+					percentageStr = getDirectChildText(taxElement, "TaxRate");
+					if (percentageStr == null || percentageStr.trim().isEmpty()) {
+						percentageStr = getDirectChildText(taxElement, "taxrate");
+					}
+					if (percentageStr == null || percentageStr.trim().isEmpty()) {
+						percentageStr = getDirectChildText(taxElement, "TaxPercentage");
+					}
+				} else {
+					// Old format: try attributes
+					id = taxElement.getAttribute("taxid");
+					if (id == null || id.trim().isEmpty()) {
+						id = taxElement.getAttribute("taxId");
+					}
+					if (id == null || id.trim().isEmpty()) {
+						id = taxElement.getAttribute("id");
+					}
+					if (id == null || id.trim().isEmpty()) {
+						id = taxElement.getAttribute("entry");
+					}
+
+					// Try multiple attribute names for percentage
+					percentageStr = taxElement.getAttribute("percentage");
+					if (percentageStr == null || percentageStr.trim().isEmpty()) {
+						percentageStr = taxElement.getAttribute("rate");
+					}
+					if (percentageStr == null || percentageStr.trim().isEmpty()) {
+						percentageStr = taxElement.getAttribute("value");
+					}
+				}
+
+				// Trim both values for comparison
+				String trimmedId = (id != null) ? id.trim() : "";
+				String trimmedTaxId = (taxId != null) ? taxId.trim() : "";
+
+				if (trimmedTaxId.equals(trimmedId)) {
+					if (percentageStr != null && !percentageStr.trim().isEmpty()) {
+						LoggerHelper.info("Found tax rate in store-db.xml: " + percentageStr + "% for tax ID: " + taxId);
+						return new BigDecimal(percentageStr.trim());
+					} else {
+						LoggerHelper.error("Tax element found for ID " + taxId + " but no rate/percentage value");
+					}
+				}
+			}
+
+			LoggerHelper.error("Tax ID not found in store-db.xml: " + taxId);
+			LoggerHelper.info("Total tax elements found in store-db.xml: " + taxNodes.getLength());
+
+			return null;
+
+		} catch (Exception e) {
+			LoggerHelper.error("Error reading store-db.xml: " + e.getMessage());
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	/**
+	 * Determines if the packaging type is BYO (Bring Your Own).
+	 * Checks if the packaging type string contains any of the BYO-related keywords:
+	 * "BYO", "BRING", "OWN BOX", or "OWNBOX" (case-insensitive).
+	 *
+	 * @param packagingType the packaging type string to check
+	 * @return true if the packaging type is BYO-related, false otherwise
+	 */
+	public boolean isByoPackaging(String packagingType) {
+		if (packagingType == null) {
+			return false;
+		}
+		String normalized = packagingType.trim().toUpperCase();
+		return normalized.contains("BYO") || normalized.contains("BRING") || normalized.contains("OWN BOX") || normalized.contains("OWNBOX");
+	}
+
 }
