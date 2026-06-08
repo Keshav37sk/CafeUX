@@ -145,7 +145,7 @@ public class DTRegressionDefect extends BaseTest {
 
     @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Customization"})
     public void SES_34308_GATRT_17754_Validate_Previously_Selected_Light_Drink_Customization_Is_Removed_And_Not_Visible_After_Changing_Drink_Size() {
-        LoggerHelper.setTestName("GATRT-17754 SES-34308 | [B33989]Previously selected Light drink customization is removed and not visible after changing drink size from Medium to Large.");
+        LoggerHelper.setTestName("GATRT-17754 SES-34308 | [B33989] Previously selected Light drink customization is removed and not visible after changing drink size from Medium to Large.");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
         order.selectProduct("Coke", "Drinks");
