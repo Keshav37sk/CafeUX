@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 public class DTRegressionDefect extends BaseTest {
     @Override
     protected String getMarket() {
-        return "US";
+        return "US-PostMVP";
     }
 
     @Override
@@ -140,6 +140,22 @@ public class DTRegressionDefect extends BaseTest {
         screen.clickEditOrderButton();
         payment.validateRMHCDonationOnSalesPanel();
         payment.continueToPaymentCS();
+        payment.payWithExactCash();
+    }
+
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Customization"})
+    public void SES_34308_GATRT_17754_Validate_Previously_Selected_Light_Drink_Customization_Is_Removed_And_Not_Visible_After_Changing_Drink_Size() {
+        LoggerHelper.setTestName("GATRT-17754 SES-34308 | [B33989]Previously selected Light drink customization is removed and not visible after changing drink size from Medium to Large.");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Coke", "Drinks");
+        order.validateDrinkSizeChanged("Medium Coke");
+        customization.selectCustomization("Item", "Light", "LIGHT", "Ice");
+        customization.selectDrinkSizeAndValidateOnSalesPanel("Large", "Large", "Coke");
+        order.validateDrinkSizeChanged("Large Coke");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
     }
 
