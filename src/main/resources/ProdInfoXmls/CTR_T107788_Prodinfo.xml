@@ -1,18 +1,18 @@
 <ProdInfo>
     <Header Command="0" Version="2"/>
     <Channel name="GMA_PICKUP" pointOfDistribution="PICKUP" priceCode="TAKEOUT" restaurantFulfillmentFlow="DRIVETHRU" associatedCustomerID="22840000000768082"/>
-    <Order channelOrigin="McDonaldsMobile" orderSrc="1" podName="FOE0019" localOrderKey="81d9f5e6-b76b-4817-a4d9-7a8c6f306e6e" shortCode="{shortCode}" longCode="VE41KB" customerType="1" dcsId="22840000000768082" customerId="80773604" customerNickname="" customerFirstName="+LnbOpjgS3LZbNoLr6lwDQ==" customerLastName="CGAfEyBDvNc2UZWRmkslLQ==" TINNumber="" TINName="" TINAddress="" TINPostalCode="" TINEmail="" isLoyaltyParticipant="true" dyOptin="false" orderType="Pickup" paymentType="1" vendor="" vendorOrderID="" tableServiceId="" tableServiceZoneId="" tableId="" discountType="1" discountId="0" status="128" type="1" taxMode="0" transactionKind="0" totalAmount="6.00" totalTax="0.51" storeId="5153" businessDate="{currentDate}" saleDate="{currentDate}" saleTime="154450" pod="1" remPod="1" major="-1" minor="-1" trackStatus="0" greeting="" crossedBoundary="False" multipleMenuType="true" checkInData="0000099059010001" hashDcsId="e3e2887f063ffa889c2221474290daa5b816bfa4837988239a8d4399952c4b39" profanityDetectedOrCustomerOptedOut="N" customerNameCryptoId="6">
+    <Order channelOrigin="McDonaldsMobile" orderSrc="1" podName="FOE0019" localOrderKey="81d9f5e6-b76b-4817-a4d9-7a8c6f306e6e" shortCode="{shortCode}" longCode="VE41KB" customerType="1" dcsId="22840000000768082" customerId="80773604" customerNickname="" customerFirstName="+LnbOpjgS3LZbNoLr6lwDQ==" customerLastName="CGAfEyBDvNc2UZWRmkslLQ==" TINNumber="" TINName="" TINAddress="" TINPostalCode="" TINEmail="" isLoyaltyParticipant="true" dyOptin="false" orderType="Pickup" paymentType="1" vendor="" vendorOrderID="" tableServiceId="" tableServiceZoneId="" tableId="" discountType="1" discountId="0" status="128" type="1" taxMode="0" transactionKind="0" totalAmount="6.31" totalTax="0.52" storeId="99059" businessDate="{currentDate}" saleDate="{currentDate}" saleTime="154450" pod="1" remPod="1" major="-1" minor="-1" trackStatus="0" greeting="" crossedBoundary="False" multipleMenuType="true" checkInData="0000099059010001" hashDcsId="e3e2887f063ffa889c2221474290daa5b816bfa4837988239a8d4399952c4b39" profanityDetectedOrCustomerOptedOut="N" customerNameCryptoId="6">
         <Item index="1">
-            <product unitPrice="3.00" upCharge="0.00" basePrice="5.29" code="5" qty="1"/>
-            <PromotionApplied promotionId="15078284" discountAmount="2.29" offerId="1518580015" promotionCounter="1" eligible="true" originalPrice="5.29" discountType="PRICE">
+            <product unitPrice="3.00" upCharge="0.00" basePrice="5.79" code="5" qty="1"/>
+            <PromotionApplied promotionId="15078284" discountAmount="2.79" offerId="1518580015" promotionCounter="1" eligible="true" originalPrice="5.79" discountType="PRICE">
                 <Actions>
                     <Action name="SetItemPrice" newValue="3.00" oldValue=""/>
                 </Actions>
             </PromotionApplied>
         </Item>
         <Item index="2">
-            <product unitPrice="3.00" upCharge="0.00" basePrice="5.29" code="5" qty="1"/>
-            <PromotionApplied promotionId="15078284" discountAmount="2.29" offerId="1518580015" promotionCounter="1" eligible="true" originalPrice="5.29" discountType="PRICE">
+            <product unitPrice="3.00" upCharge="0.00" basePrice="5.79" code="5" qty="1"/>
+            <PromotionApplied promotionId="15078284" discountAmount="2.79" offerId="1518580015" promotionCounter="1" eligible="true" originalPrice="5.79" discountType="PRICE">
                 <Actions>
                     <Action name="SetItemPrice" newValue="3.00" oldValue=""/>
                 </Actions>

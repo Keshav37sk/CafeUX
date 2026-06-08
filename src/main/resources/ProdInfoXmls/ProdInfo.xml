@@ -40,8 +40,8 @@
         taxMode="0"
         transactionKind="0"
         totalAmount="5.79"
-        totalTax="0.49"
-        storeId="5153"
+        totalTax="0.52"
+        storeId="99059"
         businessDate="{currentDate}"
         saleDate="{currentDate}"
         saleTime="170506"
@@ -60,7 +60,7 @@
         <Item index="1">
             <product unitPrice="5.79" upCharge="0.00" basePrice="5.79" code="7" qty="1"/>
         </Item>
-        <Tender code="0" qty="1" value="6.28" isDonation="false">
+        <Tender code="0" qty="1" value="6.32" isDonation="false">
             <cashless
                 cardProv="Visa"
                 cardNum="Test"
