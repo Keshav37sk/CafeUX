@@ -89,4 +89,50 @@ public class OrderKeywordsLegacy {
         LoggerHelper.pass("COD selected: " + codType);
     }
 
+    /**
+     * Make-A-Meal — evmType + product only.
+     */
+    public void makeMeal(String evmType, String product) {
+        LoggerHelper.info("makeAMeal → evmType=" + evmType + ", product=" + product);
+        order.makeAMeal(evmType, product);
+        LoggerHelper.pass("makeAMeal complete");
+    }
+
+    /**
+     * Make-A-Meal — with sideChoice only (most common 3-param case), no sideItem or productType.
+     * e.g. makeAMeal("EVM", "MED_FRIES_EVM", "Medium_Coke_Zero_")
+     */
+    public void makeMeal(String evmType, String product, String sideChoice) {
+        LoggerHelper.info("makeAMeal → evmType=" + evmType + ", product=" + product + ", sideChoice=" + sideChoice);
+        order.makeAMeal(evmType, product, sideChoice);
+        LoggerHelper.pass("makeAMeal complete");
+    }
+
+    /**
+     * Make-A-Meal — with sideItem + sideChoice, no productType.
+     * e.g. makeAMeal("EVM", "MED_FRIES_EVM", "Ketchup", "Medium_Coke_Zero_")
+     */
+    public void makeMeal(String evmType, String product, String sideItem, String sideChoice) {
+        LoggerHelper.info("makeAMeal → evmType=" + evmType + ", product=" + product
+                + ", sideItem=" + sideItem + ", sideChoice=" + sideChoice);
+        order.makeAMeal(evmType, product, sideItem, sideChoice);
+        LoggerHelper.pass("makeAMeal complete");
+    }
+
+    /**
+     * Make-A-Meal — full call with all parameters.
+     * e.g. makeAMeal("EVM", "MED_FRIES_EVM", "Ketchup", "Medium_Coke_Zero_", "Primary")
+     * @param evmType     EVM size/type (e.g. "EVM")
+     * @param product     First product (e.g. "MED_FRIES_EVM")
+     * @param sideItem    Side item/sauce (e.g. "Ketchup"). {@code null} to skip.
+     * @param sideChoice  Second product / drink (e.g. "Medium_Coke_Zero_"). {@code null} to skip.
+     * @param productType Floating screen type for sideChoice. {@code null} to skip.
+     */
+    public void makeMeal(String evmType, String product, String sideItem, String sideChoice, String productType) {
+        LoggerHelper.info("makeAMeal → evmType=" + evmType + ", product=" + product
+                + ", sideItem=" + sideItem + ", sideChoice=" + sideChoice + ", productType=" + productType);
+        order.makeAMeal(evmType, product, sideItem, sideChoice, productType);
+        LoggerHelper.pass("makeAMeal complete");
+    }
+
 }
