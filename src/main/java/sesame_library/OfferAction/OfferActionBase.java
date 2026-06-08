@@ -2,12 +2,9 @@ package sesame_library.OfferAction;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.tomakehurst.wiremock.WireMockServer;
+import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import helperMethods.LoggerHelper;
-import org.mockserver.client.MockServerClient;
-import org.mockserver.integration.ClientAndServer;
-import org.mockserver.model.HttpRequest;
-import org.mockserver.model.HttpResponse;
-import org.mockserver.model.MediaType;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,10 +16,12 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static com.github.tomakehurst.wiremock.client.WireMock.*;
+
 /**
- * Manages the creation and activation of offer mocks for testing using MockServer.
- * This is the Java translation of cypost's OfferActions.ts, using the standard
- * Java MockServer library to serve mock responses for loyalty/offer endpoints.
+ * Manages the creation and activation of offer mocks for testing using WireMock.
+ * This is the Java translation of cypost's OfferActions.ts, using WireMock
+ * to serve mock responses for loyalty/offer endpoints.
  */
 public class OfferActionBase {
 
@@ -30,8 +29,7 @@ public class OfferActionBase {
     private static final int MAX_START_ATTEMPTS = 3;
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
-    private ClientAndServer mockServer;
-    private MockServerClient mockServerClient;
+    private WireMockServer wireMockServer;
 
     private String lastOfferCustomerName;
     private String lastOfferCustomerLastName;
@@ -59,12 +57,12 @@ public class OfferActionBase {
     private final Random random = new Random();
 
     /**
-     * Enables the offer mock by configuring MockServer expectations based on the provided data.
+     * Enables the offer mock by configuring WireMock stubs based on the provided data.
      *
      * @param offerMock The object containing all data for the offer mock.
      */
     public void enableOfferMockFor(OfferMockData offerMock) {
-        LoggerHelper.info("Offer Actions: Setting up mock server expectations");
+        LoggerHelper.info("Offer Actions: Setting up WireMock stubs");
 
         cardType = randomArrayElement(new String[]{"Visa", "MasterCard"});
         cardLastFour = generateNumericString(4);
@@ -83,22 +81,25 @@ public class OfferActionBase {
 
         resetMockExpectations();
         configureExpectations(offerMock, tokens);
-        LoggerHelper.info("Offer Actions: Mock server expectations configured successfully");
+        LoggerHelper.info("Offer Actions: WireMock stubs configured successfully");
     }
 
     /**
-     * Starts the MockServer instance with retry logic.
+     * Starts the WireMock server instance with retry logic.
      */
     public void startMockServer() {
         for (int attempt = 1; attempt <= MAX_START_ATTEMPTS; attempt++) {
             try {
-                LoggerHelper.info("Attempting to start mock server (Attempt " + attempt + "/" + MAX_START_ATTEMPTS + ")");
-                mockServer = ClientAndServer.startClientAndServer(MOCK_SERVER_PORT);
-                mockServerClient = new MockServerClient("localhost", MOCK_SERVER_PORT);
-                LoggerHelper.info("Mock server is running on port " + MOCK_SERVER_PORT);
+                LoggerHelper.info("Attempting to start WireMock server (Attempt " + attempt + "/" + MAX_START_ATTEMPTS + ")");
+                wireMockServer = new WireMockServer(WireMockConfiguration.wireMockConfig().port(MOCK_SERVER_PORT));
+                wireMockServer.start();
+                LoggerHelper.info("WireMock server is running on port " + MOCK_SERVER_PORT);
                 return;
             } catch (Exception e) {
-                LoggerHelper.error("Mock server start failed: " + e.getMessage());
+                LoggerHelper.error("WireMock server start failed: " + e.getMessage());
+                if (wireMockServer != null && wireMockServer.isRunning()) {
+                    wireMockServer.stop();
+                }
                 if (attempt < MAX_START_ATTEMPTS) {
                     LoggerHelper.info("Retrying... (" + (MAX_START_ATTEMPTS - attempt) + " attempts left)");
                     try {
@@ -109,17 +110,17 @@ public class OfferActionBase {
                 }
             }
         }
-        throw new RuntimeException("Mock server failed to start after " + MAX_START_ATTEMPTS + " attempts.");
+        throw new RuntimeException("WireMock server failed to start after " + MAX_START_ATTEMPTS + " attempts.");
     }
 
     /**
-     * Stops the MockServer instance.
+     * Stops the WireMock server instance.
      */
     public void stopMockServer() {
-        LoggerHelper.info("Stopping mock server...");
-        if (mockServer != null && mockServer.isRunning()) {
-            mockServer.stop();
-            LoggerHelper.info("Mock server stopped successfully.");
+        LoggerHelper.info("Stopping WireMock server...");
+        if (wireMockServer != null && wireMockServer.isRunning()) {
+            wireMockServer.stop();
+            LoggerHelper.info("WireMock server stopped successfully.");
         }
     }
 
@@ -187,9 +188,9 @@ public class OfferActionBase {
     // ==================== Private Methods ====================
 
     private void resetMockExpectations() {
-        if (mockServerClient != null) {
-            mockServerClient.reset();
-            LoggerHelper.info("Offer Actions: Mock server expectations reset");
+        if (wireMockServer != null) {
+            wireMockServer.resetAll();
+            LoggerHelper.info("Offer Actions: WireMock stubs reset");
         }
     }
 
@@ -208,30 +209,20 @@ public class OfferActionBase {
 
     private void configureDealStackExpectation(OfferMockData offerMock, List<Integer> tokens) {
         String responseBody = buildDealStackResponse(offerMock, tokens);
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("GET")
-                        .withPath("/customerByCode")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(get(urlPathEqualTo("/customerByCode"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     private void configureLoginExpectation() {
         String responseBody = "{\"confirmed\":true,\"sessionId\":\"c87319f6f1035c20bb042853ec074c64\"}";
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("POST")
-                        .withPath("/login")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(post(urlPathEqualTo("/login"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     private void configureRandomOfferExpectation() {
@@ -240,117 +231,77 @@ public class OfferActionBase {
                 + "\"lastName\":\"King\",\"dcsId\":\"1234\",\"selectedOffer\":{\"Id\":154,\"type\":\"OFFER\","
                 + "\"PromotionId\":125,\"PromotionXml\":\"<Promotion id=\\\"125\\\" exclusive=\\\"false\\\"/>\","
                 + "\"Selected\":true},\"tagId\":\"AAAA\"}}";
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("GET")
-                        .withPath("/customerByRandomCode")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(get(urlPathEqualTo("/customerByRandomCode"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     private void configureRedeemOffersExpectation() {
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("POST")
-                        .withPath("/redeemOffers")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody("{\"confirmed\":true}")
-        );
+        wireMockServer.stubFor(post(urlPathEqualTo("/redeemOffers"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody("{\"confirmed\":true}")));
     }
 
     private void configureExchangePointsExpectation(OfferMockData offerMock, List<Integer> tokens) {
         String responseBody = buildExchangePointsResponse(offerMock, tokens);
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("POST")
-                        .withPath("/ExchangePoints")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(post(urlPathEqualTo("/ExchangePoints"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     private void configureLinkedPaymentExpectation(OfferMockData offerMock) {
         String responseBody = buildLinkedPaymentResponse(offerMock);
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("POST")
-                        .withPath("/{storeId}/executeLinkedPayment")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(post(urlPathMatching(".*/executeLinkedPayment"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     private void configureCancelLinkedPaymentExpectation() {
         String responseBody = "{\"status\":{\"code\":20000,\"type\":\"Success\",\"message\":\"The call was successful.\"}}";
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("POST")
-                        .withPath("/{storeId}/cancelLinkedPayment")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(post(urlPathMatching(".*/cancelLinkedPayment"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     private void configureRefundLinkedPaymentExpectation() {
         String responseBody = "{\"status\":{\"code\":20000,\"type\":\"Success\",\"message\":\"The call was successful.\"}}";
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("POST")
-                        .withPath("/{storeId}/RefundLinkedPayment")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(post(urlPathMatching(".*/RefundLinkedPayment"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     private void configureFlybuyGatewayExpectation() {
         String responseBody = "{\"data\":[{\"presence_id\":\"3031323334353637\","
                 + "\"mac_address\":\"f5:ad:e1:2b:66:f2\",\"presence_level\":0.0576,"
                 + "\"presence_pct\":28,\"present\":true,\"area\":\"1\"}]}";
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("GET")
-                        .withPath("/api/v1/locators")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(get(urlPathEqualTo("/api/v1/locators"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     private void configureEcpGenericExpectation(OfferMockData offerMock) {
         String ecpPayload = buildEcpGenericPayload(offerMock);
         String base64Encoded = Base64.getEncoder().encodeToString(ecpPayload.getBytes(StandardCharsets.UTF_8));
         String responseBody = "{\"Success\":true,\"Payload\":\"" + base64Encoded + "\"}";
-        mockServerClient.when(
-                HttpRequest.request()
-                        .withMethod("POST")
-                        .withPath("/RestaurantRequest")
-        ).respond(
-                HttpResponse.response()
-                        .withStatusCode(200)
-                        .withContentType(MediaType.APPLICATION_JSON)
-                        .withBody(responseBody)
-        );
+        wireMockServer.stubFor(post(urlPathEqualTo("/RestaurantRequest"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(responseBody)));
     }
 
     // ==================== Response Builders ====================
