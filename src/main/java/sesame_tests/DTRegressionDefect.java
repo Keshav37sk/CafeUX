@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 public class DTRegressionDefect extends BaseTest {
     @Override
     protected String getMarket() {
-        return "US-PostMVP";
+        return "US";
     }
 
     @Override
