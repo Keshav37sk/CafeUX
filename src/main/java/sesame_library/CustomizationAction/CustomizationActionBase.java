@@ -855,6 +855,8 @@ public class CustomizationActionBase implements ICustomizationAction {
         int expectedQuantity = Integer.parseInt(expectedNewQty);
         int steps = Math.abs(expectedQuantity - currentQuantity);
 
+        LoggerHelper.info(String.format("currentQuantity=%d expectedQuantity=%d steps=%d", currentQuantity, expectedQuantity, steps));
+
         if (steps == 0) return; // Already at expected quantity
         for (int i = 0; i < steps; i++) {
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues(stepperLocatorKey, product))),
@@ -863,11 +865,14 @@ public class CustomizationActionBase implements ICustomizationAction {
     }
 
     public void validateProductCountUpdated(String product, String expectedQuantity) {
+        commonUtils.waitForMilliseconds(3000);
         //To validate on customize panel
         String quantityLocator = ActionHelper.getText(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.quantityStepperArea"))),
                 "Current quantity for product: " + product).trim();
+        LoggerHelper.info("Quantity stepper value " +quantityLocator);
         int actualNewQty = Integer.parseInt(quantityLocator);
         if (actualNewQty == Integer.parseInt(expectedQuantity)) {
+            commonUtils.waitForMilliseconds(2000);
             LoggerHelper.info("✓ Quantity for product '" + product + "' is correct on Customize panel" + quantityLocator);
         } else {
             LoggerHelper.error("✗ Quantity for product '" + product + "' is incorrect on Customize panel. Expected: " + expectedQuantity + ", Actual: " + quantityLocator);
