@@ -207,14 +207,15 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		order.selectProduct("", "1", "CHEESE_BURGER_", "", "");
 		customization.selectGrillItem("Ketchup", "ONLY");
 		payment.takeOutTotalAmount();
-		screen.validateFlexPackagingSalesPanel("1", "SingleUse", "TAKEOUT", "Cheeseburger",  "2.30", "BOX SU", "Sandwich");
+		screen.generateExpectedProdWithPackaging("1", "Cheeseburger,ONLY Ketchup", "2.30", "SingleUse",  "TAKEOUT", "BOX SU", "Sandwich");
+		screen.validateSalesPanel();
 		screen.handleReceiptPopup("No");
 		payment.exactCash();
 		launch.launchPos(nodeMFY1);
-		kvs.validateMFYOrder("Cheeseburger", "SINGLEUSE", "MFY1","FC");
+		kvs.validateMFYOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "MFY1","FC");
 		kvs.serveKVSNextOrder();
 		launch.launchPos(nodeFCX);
-		kvs.validateKVSNextOrder("Cheeseburger", "SINGLEUSE", "FCX");
+		kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX");
 		kvs.serveKVSNextOrder();
 	}
 }
