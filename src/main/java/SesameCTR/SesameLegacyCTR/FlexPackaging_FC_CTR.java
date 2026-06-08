@@ -66,19 +66,21 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 	public void Flex_Sample_Test_Salad() {
 		LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test");
 		launch.launchPos(nodeFC);
-//		order.selectProduct("", "1", "Side_Salad_", "", "");
-//		// if there are any extra items/multiple items on sales panel, we can specify in productDisplayName with comma separated values and price as well. If price is zero, just blank value needs to be updated.
-//		screen.generateExpectedProdWithPackaging("1", "Side Salad,balsam dressing", "2.90,", "BYO", "TAKEOUT", "Box BYO", "Sandwich");
-        order.selectProduct("", "1", "Nuggets_Range", "", "_6_NUGGETS_");
-        order.selectSaladChoice("Mayo_Free");  // Free condiment
-        order.selectProduct("", "1", "Latte", "", "");
-        payment.takeOutTotalAmount();
-        screen.generateExpectedProdWithPackaging("1", "x6 Nuggets,Mayo Dip", "4.00,", "SingleUse", "TAKEOUT", "BOX SU", "Sandwich");
-        screen.generateExpectedProdWithPackaging("1", "Reg Latte", "3.40", "SingleUse", "TAKEOUT", "M DRINK SU", "Drinks");
+		order.selectProduct("", "1", "Side_Salad_", "", "");
+		// if there are any extra items/multiple items on sales panel, we can specify in productDisplayName with comma separated values and price as well. If price is zero, just blank value needs to be updated.
+		screen.generateExpectedProdWithPackaging("1", "Side Salad,balsam dressing", "2.90,", "BYO", "TAKEOUT", "Box BYO", "Sandwich");
+//        order.selectProduct("", "1", "Nuggets_Range", "", "_6_NUGGETS_");
+//        order.selectSaladChoice("Mayo_Free");  // Free condiment
+//        order.selectProduct("", "1", "Latte", "", "");
+//        screen.generateExpectedProdWithPackaging("1", "x6 Nuggets,Mayo Dip", "4.00,", "SingleUse", "TAKEOUT", "BOX SU", "Sandwich");
+//        screen.generateExpectedProdWithPackaging("1", "Reg Latte", "3.40", "SingleUse", "TAKEOUT", "M DRINK SU", "Drinks");
         screen.validateSalesPanel();
+        screen.calculateTaxWithPackaging("Side Salad", "BYO", "TAKEOUT", "Sandwich");
         payment.takeOutTotalAmount();
-        screen.handleReceiptPopup("No");
+        screen.handleReceiptPopup("Yes");
 		payment.exactCash();
+		screen.reprintReceipt();
+		screen.validateTax();
 		// Use MFY load balancing validation - will check MFY1, MFY2, etc. based on properties
 //		kvs.validateMFYOrder("Side Salad", "BYO", "MFY1", "FC");
 //		kvs.serveKVSNextOrder();

@@ -71,10 +71,10 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         payment.exactCash();
         kvs.validateMFYOrder("Big Mac", "REUSABLE", "MFY1", "OT");
         kvs.serveKVSNextOrder();
-        launch.launchPos("DTR");
+        launch.launchPos(nodeDTR);
         kvs.validateKVSNextOrder("Big Mac", "Reusable", "DTR");
         kvs.serveOrder("DTR");
-        launch.launchPos("DTP");
+        launch.launchPos(nodeDTP);
         kvs.validateKVSNextOrder("Big Mac", "Reusable", "DTP");
         kvs.serveOrder("DTP");
 
