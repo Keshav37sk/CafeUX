@@ -52,9 +52,9 @@ public class DTFunctional {
     }
 
 	@Test(timeOut = 300000, groups = { "Screen" }, priority = -1)
-	public void CTR_T86262_GATRT_15585_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
+	public void CTR_T86351_GATRT_15592_Validate_PreviousOrder_notToBeDisplayed_ifOrderNotPlacedForBusinessDay() {
 		LoggerHelper.setTestName(
-				"CTR-T86262- GATRT-15585 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
+				"CTR-T86351- GATRT-15592 - [SES-23998] POS DT - Validate Previous Order component not be displayed when order not placed since the lab is opened for that particular business day");
 		POSActionsBase page = POSActionsFactory.getInstance(prop, market);
 		page.launchURL("OT");
 		page.validatePreviousOrderComponentNotDisplayed();
@@ -948,7 +948,7 @@ public class DTFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"Grill"})
-    public void CTR_T102537_Selecting_Add_During_Grilling_Should_Not_Shift_Cursor_Back_To_No() {
+    public void CTR_T102537_GATRT_15821_Selecting_Add_During_Grilling_Should_Not_Shift_Cursor_Back_To_No() {
         LoggerHelper.setTestName("CTR-T102537 ,GATRT 15821 [SES-30148] - Selecting Add during grilling should not shift the cursor back to No");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
@@ -967,8 +967,8 @@ public class DTFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"Customization1"})
-    public void CTR_T8612_Validate_crew_member_is_able_to_update_product_quantity_using_Customization_Panel() {
-        LoggerHelper.setTestName("CTR_T8612_GATRT-15577_Validate crew member is able to update product quantity using Customization Panel");
+    public void CTR_T86182_GATRT_15577_Validate_crew_member_is_able_to_update_product_quantity_using_Customization_Panel() {
+        LoggerHelper.setTestName("CTR_T86182_GATRT-15577_Validate crew member is able to update product quantity using Customization Panel");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
@@ -1063,7 +1063,7 @@ public class DTFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"Screen"})
-    public void CTR_T86456_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order() {
+    public void CTR_T86456_GATRT_15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order() {
         LoggerHelper.setTestName("CTR_T86456_GATRT-15581_Validate_crew_member_is_able_to_clear_preselected_quantity_by_clicking_MyM_Mobile_Order()");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
@@ -1980,8 +1980,8 @@ public class DTFunctional {
 	}
 
     @Test(timeOut = 300000, groups = {"Screen1"})
-    public void CTR_T86473_GATRT_15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
-        LoggerHelper.setTestName("CTR-T86473_GATRT-15613_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
+    public void CTR_T86437_GATRT_15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page() {
+        LoggerHelper.setTestName("CTR-T86437_GATRT-15597_POS_DT_Validate_that_clicking_on_the_meal_header_navigates_to_bundle_review_page");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.launchURL("OT");
         page.selectLane("Lane 1");
@@ -2471,8 +2471,8 @@ public class DTFunctional {
     }
 
     @Test(timeOut = 300000, groups = {"Mobile"})
-    public void CTR_T86196_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() {
-        LoggerHelper.setTestName("CTR-T86196_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
+    public void CTR_T87116_GATRT_15718_Validate_completing_mobile_order_as_Multi_order() {
+        LoggerHelper.setTestName("CTR-T87116_GATRT-15718_[SES-25965]_Validate completing mobile order as Multi-order");
         POSActionsBase page = POSActionsFactory.getInstance(prop, market);
         page.injectMobileOrder("storeOrder", "ProdInfo.xml");
         page.launchURL("OT");
@@ -3482,5 +3482,19 @@ public class DTFunctional {
         page.launchURL("CS");
         page.selectContinueToPaymentDT();
         page.payWithExactCash();
+    }
+
+    @Test(groups = {"Mobile"})
+    public void CTR_T87167_GATRT_15739_Verify_Finalize_Order_Marks_Order_Completed() {
+        LoggerHelper.setTestName("CTR-T87167 - GATRT-15739 : [SES-25946] Verify that tapping Finalize Order in the dialog marks the order as completed.");
+        POSActionsBase page = POSActionsFactory.getInstance(prop, market);
+        page.injectMobileOrder("storeOrder","ProdInfo_CTR_T104378.xml");
+        page.launchURL("OT");
+        page.selectLane("Lane 1");
+        page.enterMobileCodeAndSubmitOrder("S Root Beer", false);
+        page.submitMobileOrderAndValidate();
+        page.launchURL("CS");
+        page.finalizeMobileOrderPaymentDT();
+        page.validateOrderCompletedMessage();
     }
 }

@@ -184,7 +184,7 @@ public class POSActionBaseLegacy {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.size", size.trim()))), "Select Meal Size");
         LoggerHelper.info("Meal size selected: " + size);
 
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.product", product.trim()))), "Select item");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", product.trim()))), "Select item");
         LoggerHelper.info("Product selected: " + product);
 
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.drink", drink.trim()))), "Select Drink");
@@ -258,7 +258,7 @@ public class POSActionBaseLegacy {
             }
         }
         commonUtils.waitForMilliseconds(500);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.product", product))), "Select item");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", product))), "Select item");
         LoggerHelper.info("Product selected successfully");
 
         if (choiceQty != null && !choiceQty.trim().isEmpty()) {
@@ -491,7 +491,7 @@ public class POSActionBaseLegacy {
         throw new IllegalStateException("No configured property key found for: " + String.join(", ", keys));
     }
 
-    private String resolveCurrentOrderIdFromPos() {
+    public String resolveCurrentOrderIdFromPos() {
         try {
             McdPage posPage = PlaywrightManager.getInstance().getPageForNode(PlaywrightManager.getInstance().getActivePosNode());
             if (posPage == null) {

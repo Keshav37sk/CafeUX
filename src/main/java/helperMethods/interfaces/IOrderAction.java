@@ -259,5 +259,13 @@ public interface IOrderAction {
     default void selectItemsForPromo(String... itemNames){}
 
     default void selectCOD(String codType){ }
+
+    default void makeAMeal(String evmType, String product) {}
+
+    default void makeAMeal(String evmType, String product, String sideChoice) {}
+
+    default void makeAMeal(String evmType, String product, String sideItem, String sideChoice) {}
+
+    default void makeAMeal(String evmType, String product, String sideItem, String sideChoice, String productType) {}
 }
 

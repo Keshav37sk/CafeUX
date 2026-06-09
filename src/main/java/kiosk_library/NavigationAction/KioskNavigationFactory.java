@@ -1,5 +1,4 @@
 package kiosk_library.NavigationAction;
-
 import java.util.Properties;
 
 /**

@@ -33,11 +33,23 @@ public class ScreenKeywordsLegacy {
 
     }
 
-    public void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName, String category) {
-        LoggerHelper.info("Starting: Validate Flex Packaging on Sales panel (Legacy)");
-        screen.validateFlexPackagingSalesPanel(quantity, packagingType, tenderType,
-                productDisplayName, productPrice, packagingDisplayName, category);
-        LoggerHelper.pass("Flex Packaging validated successfully");
+    /**
+     * Adds expected items for a category without requiring string assignment in test.
+     * Call this method once per category, then call validateSalesPanel() to validate.
+     */
+    public void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice, String packagingType, String tenderType, String packagingDisplayName, String category) {
+        LoggerHelper.info("Adding expected category: " + category);
+        screen.generateExpectedProdWithPackaging(quantity, productDisplayName, productPrice, packagingType, tenderType, packagingDisplayName, category);
+    }
+
+    /**
+     * Validates the sales panel against all accumulated expected items.
+     * Reads actual sales panel, compares with expectations, and clears the internal list.
+     */
+    public void validateSalesPanel() {
+        LoggerHelper.info("Validating sales panel items...");
+         screen.validateAccumulatedSalesPanelItems();
+        LoggerHelper.pass("Sales panel validated successfully");
     }
 
     public void smartReminder() {
@@ -63,5 +75,30 @@ public class ScreenKeywordsLegacy {
         screen.storeOrderOT();
         LoggerHelper.pass("Store Order OT validated successfully");
     }
+
+    public void reprintReceipt(){
+        LoggerHelper.info("Starting: Reprint Receipt (Legacy)");
+        screen.generateReprintReceipt();
+        LoggerHelper.pass("Reprint Receipt generated successfully");
+    }
+
+    /**
+     * Calculates and stores the expected tax for validation.
+     */
+    public void calculateTaxWithPackaging(String productName, String packagingType, String tenderType, String category) {
+        LoggerHelper.info("Starting: Calculate Tax (Legacy)");
+        screen.calculateTaxWithPackaging(productName, packagingType, tenderType, category);
+    }
+
+    /**
+     * Validates the expected tax against actual tax from receipt.
+     */
+    public void validateTax() {
+        LoggerHelper.info("Starting: Validate Tax (Legacy)");
+        screen.validateTax();
+        LoggerHelper.pass("Tax validated successfully");
+    }
+
+
 }
 

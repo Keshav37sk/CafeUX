@@ -238,8 +238,6 @@ public interface IScreenAction {
 
     default void receiptPopup(String yesOrNo) {}
 
-    default void validateFlexPackagingSalesPanel(String quantity, String packagingType, String tenderType, String productDisplayName, String productPrice, String packagingDisplayName, String category) {}
-
     default void validateSmartReminderAlertForMissingChoice() {}
 
     default void validateEditOrderUI() {}
@@ -277,4 +275,18 @@ public interface IScreenAction {
     default void clickSideNavMenuButton(){}
 
     default void clickOnBlurredArea(String side){}
+
+    default void generateExpectedProdWithPackaging(String quantity, String productDisplayName, String productPrice, String packagingType, String tenderType, String packagingDisplayName, String category) {}
+
+    default void validateAccumulatedSalesPanelItems(){}
+
+    default void validateGrayedOutCondiments(String condimentName){}
+
+    default void generateReprintReceipt(){}
+
+    default void calculateTaxWithPackaging(String productName, String packagingType, String tenderType, String category){}
+
+    default void validateTax(){}
 }
+
+

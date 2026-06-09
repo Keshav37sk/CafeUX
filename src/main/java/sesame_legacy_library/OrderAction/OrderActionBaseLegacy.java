@@ -47,7 +47,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.size", size.trim()))), "Select Meal Size");
         LoggerHelper.info("Meal size selected: " + size);
 
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.product", product.trim()))), "Select item");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", product.trim()))), "Select item");
         LoggerHelper.info("Product selected: " + product);
 
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.drink", drink.trim()))), "Select Drink");
@@ -85,7 +85,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
             }
         }
         commonUtils.waitForMilliseconds(500);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.product", product))), "Select item");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", product))), "Select item");
         LoggerHelper.info("Product selected successfully");
 
         if (choiceQty != null && !choiceQty.trim().isEmpty()) {
@@ -124,7 +124,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
             }
         }
         commonUtils.waitForMilliseconds(500);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.product", product))), "Select item");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", product))), "Select item");
         LoggerHelper.info("Product selected successfully");
 
         if (choiceQty != null && !choiceQty.trim().isEmpty()) {
@@ -144,6 +144,119 @@ public class OrderActionBaseLegacy implements IOrderAction {
     public void selectCOD(String codType) {
         ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.cod", codType ))), "COD Button");
         LoggerHelper.info("Clicked on COD button");
+    }
+    /**
+     * Make-A-Meal — evmType + product only (no sideItem, no sideChoice, no productType).
+     * e.g. makeAMeal("EVM", "MED_FRIES_EVM")
+     */
+    @Override
+    public void makeAMeal(String evmType, String product) {
+        makeAMeal(evmType, product, null, null, null);
+    }
+
+    /**
+     * Make-A-Meal — with sideChoice only (most common 3-param case), no sideItem or productType.
+     * e.g. makeAMeal("EVM", "MED_FRIES_EVM", "Medium_Coke_Zero_")
+     */
+    @Override
+    public void makeAMeal(String evmType, String product, String sideChoice) {
+        makeAMeal(evmType, product, null, sideChoice, null);
+    }
+
+    /**
+     * Make-A-Meal — with sideItem + sideChoice, no productType.
+     * e.g. makeAMeal("EVM", "MED_FRIES_EVM", "Ketchup", "Medium_Coke_Zero_")
+     */
+    @Override
+    public void makeAMeal(String evmType, String product, String sideItem, String sideChoice) {
+        makeAMeal(evmType, product, sideItem, sideChoice, null);
+    }
+
+    /**
+     * Make-A-Meal — full call with all parameters.
+     *
+     * @param evmType     EVM size/type (e.g. "EVM")
+     * @param product     First product (e.g. "MED_FRIES_EVM")
+     * @param sideItem    sideItem/sauce (e.g. "Ketchup"). {@code null} to skip.
+     * @param sideChoice  Second product / drink (e.g. "Medium_Coke_Zero_"). {@code null} to skip.
+     * @param productType Floating screen type for sideChoice (e.g. "Primary"). {@code null} to skip.
+     */
+    @Override
+    public void makeAMeal(String evmType, String product, String sideItem, String sideChoice, String productType) {
+        // Select EVM type
+        String evmKey = evmType.trim().replace(" ", "_");
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.evmMeal", evmKey))),
+                "Select EVM type: " + evmType);
+        LoggerHelper.info("EVM type selected: " + evmType);
+        commonUtils.waitForMilliseconds(500);
+
+        // Select first product
+        String product1Key = product.trim().replace(" ", "_");
+        ActionHelper.waitAndClick(
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", product1Key))),
+                "Select product: " + product);
+        LoggerHelper.info("Product selected: " + product);
+        commonUtils.waitForMilliseconds(2000);
+
+        if (sideItem != null && !sideItem.trim().isEmpty()) {
+            String dipKey = sideItem.trim().replace(" ", "_");
+            ActionHelper.waitAndClick(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.sideItem", dipKey))),
+                    "Select sideItem: " + sideItem);
+            LoggerHelper.info("sideItem selected: " + sideItem);
+        } else {
+            LoggerHelper.info("No sideItem required — makeAMeal flow complete");
+        }
+
+        // Select side choice (second product / drink) — optional
+        if (sideChoice != null && !sideChoice.trim().isEmpty()) {
+            String evmSide = sideChoice.trim().replace(" ", "_");
+            ActionHelper.waitAndClick(
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.evmDrink", evmSide))),
+                    "Select sideChoice: " + sideChoice);
+            LoggerHelper.info("sideChoice selected: " + sideChoice);
+            commonUtils.waitForMilliseconds(500);
+        } else {
+            LoggerHelper.info("No sideChoice provided — skipping");
+        }
+        // Extra wait before floating screen check
+        commonUtils.waitForMilliseconds(500);
+
+        // Handle floating screen for sideChoice if visible
+        boolean floatingScreenVisible = ActionHelper.checkForElementVisibility(
+                new McdLocator(page.getByLocator(prop.getProperty("pos.floatingScreenTab"))), 3000);
+
+        if (floatingScreenVisible) {
+            LoggerHelper.info("Floating screen detected after sideChoice selection");
+            if (productType != null && !productType.trim().isEmpty()) {
+                String typeKey = productType.trim().replace(" ", "_");
+                ActionHelper.waitAndClick(
+                        new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.customizeTypeFloat", typeKey))),
+                        "Select product type from floating screen: " + productType);
+                LoggerHelper.info("Product type selected: " + productType);
+                commonUtils.waitForMilliseconds(500);
+            } else {
+                LoggerHelper.info("Floating screen visible but no productType provided — skipping type selection");
+            }
+            boolean closeButtonVisible2 = ActionHelper.checkForElementVisibility(
+                    new McdLocator(page.getByLocator(prop.getProperty("pos.closeFloatingScreen"))), 2000);
+            if (closeButtonVisible2) {
+                ActionHelper.waitAndClick(
+                        new McdLocator(page.getByLocator(prop.getProperty("pos.closeFloatingScreen"))),
+                        "Close floating screen");
+                LoggerHelper.info("Floating screen closed");
+                commonUtils.waitForMilliseconds(500);
+            } else {
+                LoggerHelper.info("Floating screen close button no longer visible (auto-closed after type selection)");
+            }
+        } else {
+            LoggerHelper.info("No floating screen — proceeding");
+        }
+
+        LoggerHelper.info("makeAMeal complete → evmType=" + evmType
+                + ", product=" + product + ", sideItem=" + sideItem
+                + ", sideChoice=" + sideChoice + ", productType=" + productType);
     }
 
     @Override

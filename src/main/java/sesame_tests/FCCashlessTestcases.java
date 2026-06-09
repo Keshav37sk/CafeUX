@@ -27,8 +27,8 @@ public class FCCashlessTestcases extends BaseTest {
     }
 
     @Test(groups = {"Cashless", "Smoke"})
-    public void CTR_T86920_GATRT_17694_FC_ValidateCardPayment() {
-        LoggerHelper.setTestName("CTR-T86920 GATRT-17694 [SES-24243]-Validate that payment flow through Debit card");
+    public void CTR_T86920_CTR_T86918_GATRT_17694_FC_ValidateCardPayment() {
+        LoggerHelper.setTestName("CTR-T86920 and CTR-T86918 GATRT-17694 [SES-24243]-Validate that payment flow through Debit card");
         navigate.launchURL("FC");
         order.selectProduct("Big Mac");
         order.selectProduct("Quarter Pounder with Cheese");

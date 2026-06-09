@@ -55,13 +55,14 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         nodeDTP = prop.getProperty("data.nodeDTP");
     }
 
-    @Test(groups = {"FlexDT"})
+    @Test(timeOut = 300000, groups = { "FlexDT" })
     public void Flex_Sample_Test() {
         LoggerHelper.setTestName("Legacy DT- Flex Packaging Sample Test");
         launch.launchPos(nodeOT);
         order.selectProduct("", "1", "_BIG_MAC", "", "");
-        screen.validateFlexPackagingSalesPanel("1", "Reusable", "TAKEOUT", "Big Mac", "6.60", "Box RU", "Sandwich");
         payment.takeOutTotalAmount();
+        screen.generateExpectedProdWithPackaging("1", "Big Mac", "6.60", "Reusable", "TAKEOUT", "Box RU", "Sandwich");
+        screen.validateSalesPanel();
         screen.handleReceiptPopup("No");
         screen.storeOrder();
         launch.launchPos(nodeCS);
@@ -70,10 +71,10 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         payment.exactCash();
         kvs.validateMFYOrder("Big Mac", "REUSABLE", "MFY1", "OT");
         kvs.serveKVSNextOrder();
-        launch.launchPos("DTR");
+        launch.launchPos(nodeDTR);
         kvs.validateKVSNextOrder("Big Mac", "Reusable", "DTR");
         kvs.serveOrder("DTR");
-        launch.launchPos("DTP");
+        launch.launchPos(nodeDTP);
         kvs.validateKVSNextOrder("Big Mac", "Reusable", "DTP");
         kvs.serveOrder("DTP");
 
