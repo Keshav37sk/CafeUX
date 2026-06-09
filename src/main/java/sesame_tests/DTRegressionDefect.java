@@ -49,7 +49,7 @@ public class DTRegressionDefect extends BaseTest {
         LoggerHelper.setTestName("GATRT-17756 [SES-32302] [SesameNext][32410] On DT after adding customizations for McCafe products also asking to select the lane again");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectCategory("McCafé");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Latte");
         order.selectTempType("Hot");
         order.selectFlavor("Caramel Syrup");
@@ -69,7 +69,7 @@ public class DTRegressionDefect extends BaseTest {
         order.productQuantity("3");
         order.selectBigMac();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         order.selectProductFromOrderItemList("Big Mac");
         screen.validatePreselectedQuantityCleared(false);
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
@@ -120,7 +120,7 @@ public class DTRegressionDefect extends BaseTest {
         LoggerHelper.setTestName("CTR-T104863 GATRT-17720 [SES-29993] - DT - When crew add a two cookies item and complete required chocolate chips still alert message should not display.");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("2 Cookies");
+        order.selectProduct("2 Cookies","Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
