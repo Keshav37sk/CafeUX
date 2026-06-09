@@ -313,10 +313,10 @@ public class CustomizationActionBase implements ICustomizationAction {
         String custPanelLocator = commonUtils.replaceParamValues("sesameUX.customizationItemCheck", customizationItem);
         boolean itemVisibleInCustomizationPanel = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(custPanelLocator)), 2000);
 
-        if (itemVisibleInCustomizationPanel) {
-            LoggerHelper.info("✅ Product IS visible in Customization Panel");
+        if (!itemVisibleInCustomizationPanel) {
+            LoggerHelper.info("✅ Product NOT visible in Customization Panel");
         } else {
-            LoggerHelper.error("❌ Product NOT visible in Customization Panel");
+            LoggerHelper.error("❌ Product IS visible in Customization Panel");
         }
 
         LoggerHelper.info("Decrement validation completed for: " + customizationItem);
