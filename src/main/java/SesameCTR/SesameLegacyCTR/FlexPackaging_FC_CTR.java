@@ -105,7 +105,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateMFYOrder("Hamburger", "REUSABLE", "MFY1", "FC");
 		kvs.serveKVSNextOrder();
 		launch.launchPos(nodeFCX);
-		kvs.validateKVSNextOrder("Hamburger", "REUSABLE", "FCX");
+		kvs.validateKVSNextOrder("Hamburger", "REUSABLE", "FCX", "Paid");
 		kvs.serveKVSNextOrder();
 	}
 
@@ -124,7 +124,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateMFYOrder("Apple Pie", "SINGLEUSE", "MFY1", "FC");
 		kvs.serveKVSNextOrder();
 		launch.launchPos(nodeFCX);
-		kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "FCX");
+		kvs.validateKVSNextOrder("Apple Pie", "SINGLEUSE", "FCX", "Paid");
 		kvs.serveKVSNextOrder();
 	}
 
@@ -142,7 +142,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateMFYOrder("Crisp Chk Salad", "BYO", "MFY1", "FC");
 		kvs.serveKVSNextOrder();
 		launch.launchPos(nodeFCX);
-		kvs.validateKVSNextOrder("Crisp Chk Salad", "BYO", "FCX");
+		kvs.validateKVSNextOrder("Crisp Chk Salad", "BYO", "FCX", "Paid");
 		kvs.serveKVSNextOrder();
 	}
 
@@ -158,7 +158,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		screen.handleReceiptPopup("No");
 		payment.exactCash();
 		launch.launchPos(nodeDLV);
-		kvs.validateKVSNextOrder("M Fanta", "SINGLEUSE", "DLV");
+		kvs.validateKVSNextOrder("M Fanta", "SINGLEUSE", "DLV", "Paid");
 		kvs.serveKVSNextOrder();
 	}
 
@@ -178,7 +178,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateMFYOrder("Big Mac,Only Big Mac Sauce", "BYO", "MFY1", "FC");
 		kvs.serveKVSNextOrder();
 		launch.launchPos(nodeFCX);
-		kvs.validateKVSNextOrder("Big Mac,Only Big Mac Sauce", "BYO", "FCX");
+		kvs.validateKVSNextOrder("Big Mac,Only Big Mac Sauce", "BYO", "FCX", "Paid");
 		kvs.serveKVSNextOrder();
 	}
 
@@ -198,7 +198,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateMFYOrder("Big Mac,Extra Onion", "BYO", "MFY1", "FC");
 		kvs.serveKVSNextOrder();
 		launch.launchPos(nodeFCX);
-		kvs.validateKVSNextOrder("Big Mac,Extra Onion", "BYO", "FCX");
+		kvs.validateKVSNextOrder("Big Mac,Extra Onion", "BYO", "FCX", "Paid");
 		kvs.serveKVSNextOrder();
 	}
 
@@ -217,7 +217,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateMFYOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "MFY1","FC");
 		kvs.serveKVSNextOrder();
 		launch.launchPos(nodeFCX);
-		kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX");
+		kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX", "Paid");
 		kvs.serveKVSNextOrder();
 	}
 
@@ -239,7 +239,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateMFYOrder("x6 Nuggets", "SINGLEUSE", "MFY1", "FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("x6 Nuggets", "SINGLEUSE", "FCX");
+        kvs.validateKVSNextOrder("x6 Nuggets", "SINGLEUSE", "FCX","Paid");
         kvs.serveKVSNextOrder();
     }
 
@@ -258,7 +258,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateMFYOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "MFY1","FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX");
+        kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX", "Paid");
         kvs.serveKVSNextOrder();
     }
 
@@ -278,7 +278,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateMFYOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "MFY1", "FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "FCX");
+        kvs.validateKVSNextOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "FCX", "Paid");
         kvs.serveKVSNextOrder();
     }
 

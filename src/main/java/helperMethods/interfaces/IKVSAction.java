@@ -69,7 +69,7 @@ public interface IKVSAction {
 
     default void serveKVSNext() {}
 
-    default void validateKVSNext(String expectedProducts, String expectedPackaging, String monitorName) {}
+    default void validateKVSNext(String expectedProducts, String expectedPackaging, String monitorName, String status) {}
 
     default void validateMFYOrderWithLoadBalancing(String expectedProducts, String expectedPackaging, String monitorName, String sourceNodeName){}
 
