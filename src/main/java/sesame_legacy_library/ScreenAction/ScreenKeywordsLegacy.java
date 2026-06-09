@@ -47,7 +47,7 @@ public class ScreenKeywordsLegacy {
      * Reads actual sales panel, compares with expectations, and clears the internal list.
      */
     public void validateSalesPanel() {
-        LoggerHelper.info("Validating accumulated sales panel items...");
+        LoggerHelper.info("Validating sales panel items...");
          screen.validateAccumulatedSalesPanelItems();
         LoggerHelper.pass("Sales panel validated successfully");
     }
@@ -75,5 +75,30 @@ public class ScreenKeywordsLegacy {
         screen.storeOrderOT();
         LoggerHelper.pass("Store Order OT validated successfully");
     }
+
+    public void reprintReceipt(){
+        LoggerHelper.info("Starting: Reprint Receipt (Legacy)");
+        screen.generateReprintReceipt();
+        LoggerHelper.pass("Reprint Receipt generated successfully");
+    }
+
+    /**
+     * Calculates and stores the expected tax for validation.
+     */
+    public void calculateTaxWithPackaging(String productName, String packagingType, String tenderType, String category) {
+        LoggerHelper.info("Starting: Calculate Tax (Legacy)");
+        screen.calculateTaxWithPackaging(productName, packagingType, tenderType, category);
+    }
+
+    /**
+     * Validates the expected tax against actual tax from receipt.
+     */
+    public void validateTax() {
+        LoggerHelper.info("Starting: Validate Tax (Legacy)");
+        screen.validateTax();
+        LoggerHelper.pass("Tax validated successfully");
+    }
+
+
 }
 

@@ -43,7 +43,7 @@
             transactionKind="0"
             totalAmount="0"
             totalTax="0.00"
-            storeId="5153"
+            storeId="99059"
             businessDate="{currentDate}"
             saleDate="{currentDate}"
             saleTime="145038"
@@ -65,16 +65,16 @@
             <product
                     unitPrice="0.00"
                     upCharge="0.00"
-                    basePrice="1.19"
+                    basePrice="1.49"
                     code="451"
                     qty="1"/>
             <PromotionApplied
                     promotionId="15074409"
-                    discountAmount="1.19"
+                    discountAmount="1.49"
                     offerId="1518331742"
                     promotionCounter="1"
                     eligible="true"
-                    originalPrice="1.19"
+                    originalPrice="1.49"
                     discountType="PROMO">
                 <Actions>
                     <Action
