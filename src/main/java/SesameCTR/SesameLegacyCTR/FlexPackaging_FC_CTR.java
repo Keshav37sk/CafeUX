@@ -62,7 +62,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		nodeORB = prop.getProperty("data.nodeORB");
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void Flex_Sample_Test_Salad() {
 		LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test");
 		launch.launchPos(nodeFC);
@@ -89,7 +89,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 //		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98683_GATRT_18018_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_Hamburger_with_TAX_configured() {
 		LoggerHelper.setTestName(
 				"CTR_T98683_GATRT_18018_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_Hamburger_with_TAX_configured");
@@ -109,7 +109,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98684_GATRT_18019_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_dessert_with_Tax() {
 		LoggerHelper.setTestName(
 				"CTR_T98684_GATRT_18019_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_dessert_with_Tax");
@@ -128,7 +128,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98682_GATRT_18017_Validate_end_to_end_scenario_for_BYO_packaging_fee_for_Salad() {
 		LoggerHelper.setTestName("CTR_T98682_GATRT_18017_Validate_end_to_end_scenario_for_BYO_packaging_fee_for_Salad");
 		launch.launchPos(nodeFC);
@@ -146,7 +146,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98676_GATRT_18011_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_Medium_Latte_with_Tax_Configuration() {
 		LoggerHelper.setTestName(
 				"CTR_T98676_GATRT_18011_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_Medium_Latte_with_Tax_Configuration");
@@ -162,7 +162,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98673_GATRT_18008_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_Medium_Bigmac_with_Tax_Configuration() {
 		LoggerHelper.setTestName(
 				"CTR_T98673_GATRT_18008_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_Medium_Bigmac_with_Tax_Configuration");
@@ -182,7 +182,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98661_GATRT_17995_Validate_end_to_end_scenario_on_Front_Counter_when_packaging_fee_is_enabled_for_the_product() {
 		LoggerHelper.setTestName(
 				"CTR_T98661_GATRT_17995_Validate_end_to_end_scenario_on_Front_Counter_when_packaging_fee_is_enabled_for_the_product");
@@ -202,7 +202,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = {"Flex"})
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98678_GATRT_18017_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_CheesBurger() {
 		LoggerHelper.setTestName("CTR_T98678_GATRT_18017_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_CheesBurger");
 		launch.launchPos(nodeFC);
@@ -221,7 +221,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-    @Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
     public void CTR_T98692_GATRT_18027_Validate_end_to_end_scenario_for_single_packaging_fee_validate_UI_STLD_Cash_xml_customer_receipt_KVS() {
         LoggerHelper.setTestName(
                 "CTR_T98692_GATRT_18027_Validate_end_to_end_scenario_for_single_packaging_fee_validate_UI_STLD_Cash_xml_customer_receipt_KVS");
