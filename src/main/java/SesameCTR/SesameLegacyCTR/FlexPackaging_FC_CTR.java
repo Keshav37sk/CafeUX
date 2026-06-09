@@ -281,4 +281,24 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateKVSNextOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "FCX");
         kvs.serveKVSNextOrder();
     }
+
+	@Test(timeOut = 300000, groups = { "Flex" })
+	public void CTR_T98677_GATRT_18012_Validate_end_to_end_scenario_for_BYO_packaging_fee_for_Large_Coffee_with_Tax_Configuration() {
+		LoggerHelper.setTestName("CTR_T98677_GATRT_18012_Validate_end_to_end_scenario_for_BYO_packaging_fee_(CUP)_for_Large_Coffee_with_Tax_Configuration");
+		launch.launchPos(nodeFC);
+		order.selectProduct("", "1", "_BIG_MAC", "", "");
+		customization.selectGrillItem("Cheese","ONLY");
+		screen.generateExpectedProdWithPackaging("1", "Big Mac, Only Cheese", "6.60,", "BYO", "TAKEOUT", "Box BYO", "Sandwich");
+		screen.validateSalesPanel();
+		screen.calculateTaxWithPackaging("Big Mac", "BYO", "TAKEOUT", "Sandwich");
+		payment.takeOutTotalAmount();
+		screen.handleReceiptPopup("Yes");
+		payment.exactCash();
+		launch.launchPos(nodeMFY1);
+		kvs.validateMFYOrder("Big Mac, Only Cheese", "BYO", "MFY1", "FC");
+		kvs.serveKVSNextOrder();
+		launch.launchPos(nodeFCX);
+		kvs.validateKVSNextOrder("Big Mac, Only Cheese", "BYO", "FCX");
+		kvs.serveKVSNextOrder();
+	}
 }
