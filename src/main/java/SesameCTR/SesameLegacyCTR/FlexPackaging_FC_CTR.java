@@ -258,7 +258,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateMFYOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "MFY1","FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX");
+        kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX", "Paid");
         kvs.serveKVSNextOrder();
     }
 
@@ -278,7 +278,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateMFYOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "MFY1", "FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "FCX");
+        kvs.validateKVSNextOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "FCX", "Paid");
         kvs.serveKVSNextOrder();
     }
 }
