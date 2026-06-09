@@ -298,7 +298,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateMFYOrder("Big Mac, Only Cheese", "BYO", "MFY1", "FC");
 		kvs.serveKVSNextOrder();
 		launch.launchPos(nodeFCX);
-		kvs.validateKVSNextOrder("Big Mac, Only Cheese", "BYO", "FCX");
+		kvs.validateKVSNextOrder("Big Mac, Only Cheese", "BYO", "FCX", "Paid");
 		kvs.serveKVSNextOrder();
 	}
 }
