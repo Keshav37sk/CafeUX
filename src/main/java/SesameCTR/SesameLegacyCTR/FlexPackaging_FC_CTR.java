@@ -261,4 +261,24 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX");
         kvs.serveKVSNextOrder();
     }
+
+    @Test(timeOut = 300000, groups = {"Flex"})
+    public void CTR_T98675_GATRT_18010_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_fries_with_customization() {
+        LoggerHelper.setTestName("CTR_T98675_GATRT_18010_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_fries_with_customization");
+        launch.launchPos(nodeFC);
+        screen.clickOnEatInToggleButton();
+        order.selectProduct("", "1", "_SALAD", "", "Chk_Salad_Cri");
+        order.selectSaladChoice("No_Dressing");
+        screen.generateExpectedProdWithPackaging("1", "Crisp Chk Salad, No Dressing", "6.20,", "Reusable", "TAKEOUT", "Box RU", "Sandwich");
+        customization.selectGrillItem("Lettuce", "ONLY");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "MFY1", "FC");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "FCX");
+        kvs.serveKVSNextOrder();
+    }
 }
