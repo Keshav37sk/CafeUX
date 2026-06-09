@@ -82,7 +82,7 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
 
     }
 
-    @Test(groups = {"FlexDT"})
+    @Test(timeOut = 300000,groups = {"FlexDT"})
     public void CTR_T98662_GATRT_17996_Validate_end_to_end_scenario_on_Drive_Thru_when_packaging_fee_is_enabled_for_the_product() {
         LoggerHelper.setTestName("CTR_T98666_GATRT_17992_Validate_end_to_end_scenario_on_Drive_Thru_when_packaging_fee_is_enabled_for_the_product");
             launch.launchPos(nodeOT);
