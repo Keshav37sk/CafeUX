@@ -148,10 +148,11 @@ public class KVSKeywordsLegacy {
      * @param expectedProducts Comma-separated list of expected product names (e.g., "Big Mac,Fries")
      * @param expectedPackaging Expected packaging type: "BYO" (Bring Your Own), "REUSABLE", or "SINGLE_USE"
      * @param monitorName KVS monitor name (e.g., "MFY", "MFY1", "FCX", "FCX1")
+     * @param status Expected order status (e.g., "Paid") - applicable for FCX, DTR, DTP, DLV monitors only. Pass null or empty string for MFY monitors.
      */
-    public void validateKVSNextOrder(String expectedProducts, String expectedPackaging, String monitorName){
-        LoggerHelper.info("Validating KVS Next Order - Products: " + expectedProducts + ", Packaging: " + expectedPackaging + ", Monitor: " + monitorName);
-        kvsAction.validateKVSNext(expectedProducts, expectedPackaging, monitorName);
+    public void validateKVSNextOrder(String expectedProducts, String expectedPackaging, String monitorName, String status){
+        LoggerHelper.info("Validating KVS Next Order - Products: " + expectedProducts + ", Packaging: " + expectedPackaging + ", Monitor: " + monitorName + ", Status: " + status);
+        kvsAction.validateKVSNext(expectedProducts, expectedPackaging, monitorName, status);
         LoggerHelper.pass("Validated KVS Next order successfully");
     }
 
