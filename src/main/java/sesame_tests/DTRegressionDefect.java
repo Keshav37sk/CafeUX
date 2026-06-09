@@ -159,4 +159,15 @@ public class DTRegressionDefect extends BaseTest {
         payment.payWithExactCash();
     }
 
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Screen"})
+    public void SES_32299_GATRT_17758_On_Tender_Screen_Blank_Discount_Screen_Is_Showing_When_Continue_Payment_Is_Selected() {
+        LoggerHelper.setTestName("SES_32299_GATRT_17758 Validate on tender screen blank discount screen is showing when continue payment is selected");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("McChicken", "Sandwiches");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
 }
