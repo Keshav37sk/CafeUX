@@ -62,7 +62,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		nodeORB = prop.getProperty("data.nodeORB");
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void Flex_Sample_Test_Salad() {
 		LoggerHelper.setTestName("Legacy FC- Flex Packaging Sample Test");
 		launch.launchPos(nodeFC);
@@ -89,7 +89,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 //		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98683_GATRT_18018_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_Hamburger_with_TAX_configured() {
 		LoggerHelper.setTestName(
 				"CTR_T98683_GATRT_18018_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_Hamburger_with_TAX_configured");
@@ -109,7 +109,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98684_GATRT_18019_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_dessert_with_Tax() {
 		LoggerHelper.setTestName(
 				"CTR_T98684_GATRT_18019_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_dessert_with_Tax");
@@ -128,7 +128,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98682_GATRT_18017_Validate_end_to_end_scenario_for_BYO_packaging_fee_for_Salad() {
 		LoggerHelper.setTestName("CTR_T98682_GATRT_18017_Validate_end_to_end_scenario_for_BYO_packaging_fee_for_Salad");
 		launch.launchPos(nodeFC);
@@ -146,7 +146,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98676_GATRT_18011_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_Medium_Latte_with_Tax_Configuration() {
 		LoggerHelper.setTestName(
 				"CTR_T98676_GATRT_18011_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_Medium_Latte_with_Tax_Configuration");
@@ -162,7 +162,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98673_GATRT_18008_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_Medium_Bigmac_with_Tax_Configuration() {
 		LoggerHelper.setTestName(
 				"CTR_T98673_GATRT_18008_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_Medium_Bigmac_with_Tax_Configuration");
@@ -182,7 +182,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = { "Flex" })
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98661_GATRT_17995_Validate_end_to_end_scenario_on_Front_Counter_when_packaging_fee_is_enabled_for_the_product() {
 		LoggerHelper.setTestName(
 				"CTR_T98661_GATRT_17995_Validate_end_to_end_scenario_on_Front_Counter_when_packaging_fee_is_enabled_for_the_product");
@@ -202,7 +202,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.serveKVSNextOrder();
 	}
 
-	@Test(groups = {"Flex"})
+    @Test(timeOut = 300000, groups = { "Flex" })
 	public void CTR_T98678_GATRT_18017_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_CheesBurger() {
 		LoggerHelper.setTestName("CTR_T98678_GATRT_18017_Validate_end_to_end_scenario_for_SINGLEUSE_packaging_fee_for_CheesBurger");
 		launch.launchPos(nodeFC);
@@ -220,4 +220,65 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
 		kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX");
 		kvs.serveKVSNextOrder();
 	}
+
+    @Test(timeOut = 300000, groups = { "Flex" })
+    public void CTR_T98692_GATRT_18027_Validate_end_to_end_scenario_for_single_packaging_fee_validate_UI_STLD_Cash_xml_customer_receipt_KVS() {
+        LoggerHelper.setTestName(
+                "CTR_T98692_GATRT_18027_Validate_end_to_end_scenario_for_single_packaging_fee_validate_UI_STLD_Cash_xml_customer_receipt_KVS");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "Nuggets_Range", "", "_6_NUGGETS_");
+        order.selectSaladChoice("Mayo_Free");
+        order.selectProduct("", "1", "Latte", "", "");
+        payment.takeOutTotalAmount();
+        screen.generateExpectedProdWithPackaging("1", "x6 Nuggets, Mayo Dip", "4.00,", "SINGLEUSE", "TAKEOUT", "Box SU", "Sandwich");
+        screen.generateExpectedProdWithPackaging("1", "Reg Latte", "3.40,", "SINGLEUSE", "TAKEOUT", "M Drink SU", "Drinks");
+        screen.validateSalesPanel();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("x6 Nuggets", "SINGLEUSE", "MFY1", "FC");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("x6 Nuggets", "SINGLEUSE", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(timeOut = 300000, groups = {"Flex"})
+    public void CTR_T98674_GATRT_18009_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_cheeseburger_with_Tax_Configuration() {
+        LoggerHelper.setTestName("CTR_T98674_GATRT_18009_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_cheeseburger_with_Tax_Configuration");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "CHEESE_BURGER_", "", "");
+        customization.selectGrillItem("Ketchup", "ONLY");
+        payment.takeOutTotalAmount();
+        screen.generateExpectedProdWithPackaging("1", "cheeseburger,ONLY Ketchup ", "2.30,", "SingleUse", "TakeOut", "box su", "Sandwich");
+        screen.validateSalesPanel();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "MFY1","FC");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(timeOut = 300000, groups = {"Flex"})
+    public void CTR_T98675_GATRT_18010_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_fries_with_customization() {
+        LoggerHelper.setTestName("CTR_T98675_GATRT_18010_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_fries_with_customization");
+        launch.launchPos(nodeFC);
+        screen.clickOnEatInToggleButton();
+        order.selectProduct("", "1", "_SALAD", "", "Chk_Salad_Cri");
+        order.selectSaladChoice("No_Dressing");
+        screen.generateExpectedProdWithPackaging("1", "Crisp Chk Salad, No Dressing", "6.20,", "Reusable", "TAKEOUT", "Box RU", "Sandwich");
+        customization.selectGrillItem("Lettuce", "ONLY");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "MFY1", "FC");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "FCX");
+        kvs.serveKVSNextOrder();
+    }
 }
