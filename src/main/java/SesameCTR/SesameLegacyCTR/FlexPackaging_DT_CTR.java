@@ -55,7 +55,7 @@ public class FlexPackaging_DT_CTR extends BaseTestController {
         nodeDTP = prop.getProperty("data.nodeDTP");
     }
 
-    @Test(groups = {"FlexDT"})
+    @Test(timeOut = 300000, groups = { "FlexDT" })
     public void Flex_Sample_Test() {
         LoggerHelper.setTestName("Legacy DT- Flex Packaging Sample Test");
         launch.launchPos(nodeOT);
