@@ -239,7 +239,7 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateMFYOrder("x6 Nuggets", "SINGLEUSE", "MFY1", "FC");
         kvs.serveKVSNextOrder();
         launch.launchPos(nodeFCX);
-        kvs.validateKVSNextOrder("x6 Nuggets", "SINGLEUSE", "FCX");
+        kvs.validateKVSNextOrder("x6 Nuggets", "SINGLEUSE", "FCX","Paid");
         kvs.serveKVSNextOrder();
     }
 
