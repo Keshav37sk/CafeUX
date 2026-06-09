@@ -242,4 +242,43 @@ public class FlexPackaging_FC_CTR extends BaseTestController {
         kvs.validateKVSNextOrder("x6 Nuggets", "SINGLEUSE", "FCX","Paid");
         kvs.serveKVSNextOrder();
     }
+
+    @Test(timeOut = 300000, groups = {"Flex"})
+    public void CTR_T98674_GATRT_18009_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_cheeseburger_with_Tax_Configuration() {
+        LoggerHelper.setTestName("CTR_T98674_GATRT_18009_Validate_end_to_end_scenario_for_singleUse_packaging_fee_for_cheeseburger_with_Tax_Configuration");
+        launch.launchPos(nodeFC);
+        order.selectProduct("", "1", "CHEESE_BURGER_", "", "");
+        customization.selectGrillItem("Ketchup", "ONLY");
+        payment.takeOutTotalAmount();
+        screen.generateExpectedProdWithPackaging("1", "cheeseburger,ONLY Ketchup ", "2.30,", "SingleUse", "TakeOut", "box su", "Sandwich");
+        screen.validateSalesPanel();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "MFY1","FC");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Cheeseburger,ONLY Ketchup", "SINGLEUSE", "FCX", "Paid");
+        kvs.serveKVSNextOrder();
+    }
+
+    @Test(timeOut = 300000, groups = {"Flex"})
+    public void CTR_T98675_GATRT_18010_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_fries_with_customization() {
+        LoggerHelper.setTestName("CTR_T98675_GATRT_18010_Validate_end_to_end_scenario_for_REUSABLE_packaging_fee_for_fries_with_customization");
+        launch.launchPos(nodeFC);
+        screen.clickOnEatInToggleButton();
+        order.selectProduct("", "1", "_SALAD", "", "Chk_Salad_Cri");
+        order.selectSaladChoice("No_Dressing");
+        screen.generateExpectedProdWithPackaging("1", "Crisp Chk Salad, No Dressing", "6.20,", "Reusable", "TAKEOUT", "Box RU", "Sandwich");
+        customization.selectGrillItem("Lettuce", "ONLY");
+        payment.takeOutTotalAmount();
+        screen.handleReceiptPopup("No");
+        payment.exactCash();
+        launch.launchPos(nodeMFY1);
+        kvs.validateMFYOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "MFY1", "FC");
+        kvs.serveKVSNextOrder();
+        launch.launchPos(nodeFCX);
+        kvs.validateKVSNextOrder("Crisp Chk Salad,ONLY Lettuce", "REUSABLE", "FCX", "Paid");
+        kvs.serveKVSNextOrder();
+    }
 }
