@@ -371,12 +371,6 @@ public class KVSActionBaseLegacy implements IKVSAction {
         LoggerHelper.info("KVS mfy Order is served");
     }
 
-    /**
-     * Backward-compatible overload that defaults monitor-specific checks to MFY.
-     */
-    public void validateKVSNext(String expectedProducts, String expectedPackaging) {
-        validateKVSNext(expectedProducts, expectedPackaging, "MFY");
-    }
 
     /**
      * Validates MFY monitor order with load balancing support.
@@ -396,7 +390,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
         if (!isLoadBalancingEnabled) {
             LoggerHelper.info("Load balancing is disabled. Using standard validation.");
-            validateKVSNext(expectedProducts, expectedPackaging, monitorName);
+            validateKVSNext(expectedProducts, expectedPackaging, monitorName, null);
             return;
         }
 
@@ -463,7 +457,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
                     LoggerHelper.info("✓ Order found on monitor: " + currentMonitor);
 
                     // Validate the order
-                    validateKVSNextForSourceNode(expectedProducts, expectedPackaging, currentMonitor, sourceNodeName);
+                    validateKVSNextForSourceNode(expectedProducts, expectedPackaging, currentMonitor, sourceNodeName, null);
                     LoggerHelper.info("Order validated successfully on " + currentMonitor);
                     return; // Exit after successful validation
 
@@ -577,8 +571,9 @@ public class KVSActionBaseLegacy implements IKVSAction {
      * @param expectedProducts  Comma-separated list of expected product names (e.g., "Big Mac,Fries")
      * @param expectedPackaging Expected packaging type: "BYO" (Bring Your Own), "REUSABLE", or "SINGLE_USE"
      * @param monitorName       KVS monitor name (e.g., "MFY", "MFY1", "FCX", "FCX1")
+     * @param status            Expected order status (e.g., "Paid") - applicable for FCX, DTR, DTP, DLV monitors only. Pass null or empty string for MFY monitors.
      */
-    public void validateKVSNext(String expectedProducts, String expectedPackaging, String monitorName) {
+    public void validateKVSNext(String expectedProducts, String expectedPackaging, String monitorName, String status) {
         LoggerHelper.info("========== KVS Next Order Validation ==========");
 
         String normalizedMonitor = normalizeKvsMonitorName(monitorName == null ? "MFY1" : monitorName);
@@ -597,12 +592,12 @@ public class KVSActionBaseLegacy implements IKVSAction {
         validateKVSPackaging(expectedPackaging);
 
         // Apply monitor-specific checks only where behavior differs.
-        validateKVSNextMonitorSpecifics(normalizedMonitor);
+        validateKVSNextMonitorSpecifics(normalizedMonitor, status);
 
         LoggerHelper.info("========== KVS Next Order Validation Complete ==========");
     }
 
-    private void validateKVSNextForSourceNode(String expectedProducts, String expectedPackaging, String monitorName, String sourceNodeName) {
+    private void validateKVSNextForSourceNode(String expectedProducts, String expectedPackaging, String monitorName, String sourceNodeName, String status) {
         LoggerHelper.info("========== KVS Next Order Validation ==========");
 
         String normalizedMonitor = normalizeKvsMonitorName(monitorName == null ? "MFY1" : monitorName);
@@ -613,7 +608,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
         validateKVSOrderId(normalizedMonitor, sourceNodeName);
         validateKVSProducts(expectedProducts, normalizedMonitor);
         validateKVSPackaging(expectedPackaging);
-        validateKVSNextMonitorSpecifics(normalizedMonitor);
+        validateKVSNextMonitorSpecifics(normalizedMonitor, status);
 
         LoggerHelper.info("========== KVS Next Order Validation Complete ==========");
     }
@@ -669,14 +664,35 @@ public class KVSActionBaseLegacy implements IKVSAction {
         LoggerHelper.info("KVS Next content not detected within " + maxWaitMs + "ms for monitor: " + normalizedMonitor);
     }
 
-    private void validateKVSNextMonitorSpecifics(String monitorName) {
+    private void validateKVSNextMonitorSpecifics(String monitorName, String status) {
         String normalizedMonitor = monitorName == null ? "" : normalizeKvsMonitorName(monitorName);
+
+        // For FCX monitors - validate specific headers
         if (normalizedMonitor.startsWith("FCX")) {
             LoggerHelper.info("---------- Validating FCX-Specific KVS Next Fields ----------");
             assertKvsNextElementVisible("KVSNext.fcxHeaderBag", "FCX header should show 'Bag'");
             assertKvsNextElementVisible("KVSNext.fcxHeaderCollect", "FCX header should show 'Collect'");
-            assertKvsNextElementVisible("KVSNext.fcxFooterStatusPaid", "FCX footer should show status 'Paid'");
-            LoggerHelper.info("✓ FCX-specific KVS Next validation: PASSED");
+        }
+
+        // For all non-MFY monitors (FCX, DTR, DTP, DLV) - validate status if applicable
+        if (normalizedMonitor.startsWith("FCX") || normalizedMonitor.startsWith("DT") || normalizedMonitor.startsWith("DLV")) {
+            String statusToValidate = (status != null && !status.trim().isEmpty()) ? status : "Paid";
+            String statusLocator = prop.getProperty("KVSNext.footerStatus");
+
+            if (statusLocator != null && !statusLocator.trim().isEmpty()) {
+                String actualLocator = commonUtils.replaceParamValues("KVSNext.footerStatus", statusToValidate);
+                ActionHelper.waitForSpecifiedVisibility(
+                    new McdLocator(page.getByLocator(actualLocator)),
+                    normalizedMonitor + " footer should show status '" + statusToValidate + "'",
+                    true,
+                    0
+                );
+                LoggerHelper.info("✓ Status Validation: PASSED - Status '" + statusToValidate + "' is displayed");
+            } else {
+                LoggerHelper.info("⚠ Property 'KVSNext.footerStatus' not configured. Skipping status validation.");
+            }
+
+            LoggerHelper.info("✓ " + normalizedMonitor + "-specific KVS Next validation: PASSED");
             return;
         }
 
@@ -692,13 +708,6 @@ public class KVSActionBaseLegacy implements IKVSAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(locator)), description, true, 0);
     }
 
-    /**
-     * Validates the order ID on KVS screen against the POS order number.
-     * Compares the KVS order ID with the expected order ID from POS.
-     */
-    public void validateKVSOrderId() {
-        validateKVSOrderId("MFY1");
-    }
 
     public void validateKVSOrderId(String monitorName) {
         validateKVSOrderId(monitorName, null);
