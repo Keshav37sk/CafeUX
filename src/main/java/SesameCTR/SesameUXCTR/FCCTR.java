@@ -97,7 +97,7 @@ public class FCCTR extends BaseTestController {
         ORDER.selectSandwichCheeseburger();
         CUSTOMIZATION.increaseQuantityAndCustomizeSecondSandwich(); //BBI-T9461
         PAYMENT.validateTakeOutButton();//BBI-T9000
-        PAYMENT.validateAndSelectContinueToPayment(false);
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
@@ -109,7 +109,7 @@ public class FCCTR extends BaseTestController {
         CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
         ORDER.validateHappyMealOrder(); //BBI-T9323
         PAYMENT.validateTakeOutButton();//BBI-T9000
-        PAYMENT.validateAndSelectContinueToPayment(false);
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
@@ -123,7 +123,7 @@ public class FCCTR extends BaseTestController {
         ORDER.clickMakeAMeal();
         CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
         PAYMENT.validateTakeOutButton();//BBI-T9000
-        PAYMENT.validateAndSelectContinueToPayment(false);
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
@@ -139,7 +139,7 @@ public class FCCTR extends BaseTestController {
         CUSTOMIZATION.validSelectDrinkButtonFromCustomizationPanel(); //BBI-T9322
         SCREEN.validateProductGroupedOnSalesPanel(); //[BBI-T9346] //[BBI-T9345]
         PAYMENT.validateTakeOutButton();//BBI-T9000
-        PAYMENT.validateAndSelectContinueToPayment(false);
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
         SCREEN.validateCustomerReceipt();
     }
@@ -159,7 +159,7 @@ public class FCCTR extends BaseTestController {
         CUSTOMIZATION.validateCustomizationProductOnSalesPanel();
         SCREEN.validateProductGroupedOnSalesPanel(); //[BBI-T9346] //[BBI-T9345]
         PAYMENT.validateTakeOutButton();//BBI-T9000
-        PAYMENT.validateAndSelectContinueToPayment(false);
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
         SCREEN.validateCustomerReceipt();
     }
@@ -172,7 +172,7 @@ public class FCCTR extends BaseTestController {
         CUSTOMIZATION.validateMealCustomizationScreen(); //BBI-T9320
         ORDER.validateHappyMealOrder(); //BBI-T9323
         PAYMENT.validateTakeOutButton();//BBI-T9000
-        PAYMENT.validateAndSelectContinueToPayment(false);
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
@@ -192,7 +192,7 @@ public class FCCTR extends BaseTestController {
         ORDER.orderAnySingleSandwich(); // BBI-T8988
         CUSTOMIZATION.validateQuantityStepperForDecrement(); //BBI-T9474
         PAYMENT.validateTakeOutButton();//BBI-T9000
-        PAYMENT.validateAndSelectContinueToPayment(false);
+        PAYMENT.validateAndSelectContinueToPayment(false); // BBI-T9001
         PAYMENT.validateAndTenderWithExactCash(); // BBI-T9015
     }
 
