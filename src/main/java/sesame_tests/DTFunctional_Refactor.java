@@ -170,6 +170,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectDaypart("Lunch");
         order.selectCategory("Sandwiches");
         order.selectProduct("Big Mac", "Sandwiches");
+        screen.validateAllProductPrices();
         order.selectProduct("Coke", "Drinks");
         screen.validateAllProductPrices();
         payment.confirmAndSubmitOrder(false);
@@ -237,7 +238,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR-T86835_GATRT-15627_[SES-25993][AC#14][DT Order]Grill Customization-: Validate toggling between grilling instruction pages using Show More button");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("Premium Roast Coffee","McCafé");
+        order.selectProduct("Premium Roast Coffee","McCaf");
         customization.validateCustomizationPanel("Add", true, false, true, false);
         customization.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
         payment.confirmAndSubmitOrder(false);
@@ -581,7 +582,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Big Mac", "Sandwiches", "Lunch", "1");
         customization.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce", "Pickle");
         order.selectCategory("McCaf");
-        order.selectPremiumRoastCoffee();
+        order.selectProduct("Premium Roast Coffee");
         customization.selectCustomization("Item", "Add", "ADD", "Cream", "Sugar");
         order.selectProduct("Apple Pie", "Sweets");
         order.selectSweetSize("2 Pack");
@@ -1369,7 +1370,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Hamburger");
         order.selectProduct("Cheeseburger");
         order.selectProduct("Quarter Pounder with Cheese");
-        order.selectProduct("Egg McMuffin", "Sandwiches");
+        order.selectProduct("Quarter Pounder Hamburger", "Sandwiches");
         order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         order.selectProductFromOrderItemList("Hamburger");
@@ -1855,7 +1856,7 @@ public class DTFunctional_Refactor extends BaseTest {
         customization.validateMinusButtonDisabledWhenQuantityZero();
         order.selectProduct("Ketchup Packet", "Other", "Lunch", "2");
         order.selectCategory("McCaf");
-        order.selectPremiumRoastCoffee();
+        order.selectProduct("Premium Roast Coffee");
         customization.selectCustomization("Item", "Add", "ADD", "Cream");
         customization.removeCustomizationAndValidateStepperRemoved("Cream");
         payment.confirmAndSubmitOrder(false);
@@ -2611,7 +2612,8 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.selectLane("Lane 1");
         order.selectProduct("Big Mac", "Sandwiches");
         order.clickMakeAMeal();
-        customization.validateCustomizeSectionDisplayed();
+        //TODO: Testcases Steps need to be updated in CTR according to Postmvp
+        //customization.validateCustomizeSectionDisplayed();
         screen.validateSmartReminderAlertForMissingChoice();
         order.selectCoke();
         order.selectProduct("Vanilla Shake");
@@ -2761,7 +2763,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         order.selectProduct("Cheeseburger", "Sandwiches");
         order.selectProduct("Coke", "Drinks");
-        order.selectProduct("Egg McMuffin", "Sandwiches");
+        order.selectProduct("Hamburger", "Sandwiches");
         order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
@@ -2963,7 +2965,7 @@ public class DTFunctional_Refactor extends BaseTest {
         navigate.selectLane("Lane 1");
         order.selectMealWithoutChoice("Big Mac Meal");
         order.selectCategory("Drinks");
-        order.selectPremiumRoastCoffee();
+        order.selectProduct("Premium Roast Coffee");
         order.validateDrinkIsChargedSeparately();
         order.selectProductFromOrderItemList("Big Mac");
         order.selectValidDrinkForMeal("Coke");

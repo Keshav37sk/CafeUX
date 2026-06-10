@@ -803,7 +803,7 @@ public class ScreenActionBase implements IScreenAction {
         ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.previousOrderCard"))), "Previous Order button is visible", true, 0);
 
         // Get the Previous Order button text
-        String previousOrderText = page.getByLocator(prop.getProperty("sesameUX.previousOrderCard")).innerText();
+        String previousOrderText = page.getByLocator(prop.getProperty("sesameUX.previousOrderCardProductCount")).innerText();
 
         // Handle singular/plural: "1 Total Item" vs "N Total Items"
         String expectedText = "1".equals(expectedCount)
