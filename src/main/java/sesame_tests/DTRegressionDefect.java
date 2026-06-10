@@ -170,4 +170,24 @@ public class DTRegressionDefect extends BaseTest {
         payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
     }
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "PlacingOrder"})
+    public void SES_34562_GATRT_17747_Validate_Customization_Panel_Is_Not_Displaying_For_Any_Product_When_Insert_Multi_Order_Is_Placed_After_Partial_Payment_Order() {
+        LoggerHelper.setTestName("SES-34562 GATRT-17747 [B34386] Customization panel is not displaying for any product when insert multi order is placed after a partial payment order.");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Cheeseburger");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.validateCardPaymentPopupApproved("Approved","CS",false);
+        payment.validateCardPaymentCompletion("CS", false);
+        navigate.launchURL("CS");
+        screen.clickOnInsertOrder("Multi Order");
+        order.selectProduct("Big Mac", "Sandwiches");
+        customization.selectCustomization("Item", "Add", "EXTRA", "Mac Sauce");
+        payment.continueToPaymentCS();
+        payment.payWithExactCash();
+    }
+
+
 }
