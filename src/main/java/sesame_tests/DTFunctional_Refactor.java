@@ -1370,7 +1370,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Hamburger");
         order.selectProduct("Cheeseburger");
         order.selectProduct("Quarter Pounder with Cheese");
-        order.selectProduct("Egg McMuffin", "Sandwiches");
+        order.selectProduct("Quarter Pounder Hamburger", "Sandwiches");
         order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         order.selectProductFromOrderItemList("Hamburger");
@@ -2763,7 +2763,7 @@ public class DTFunctional_Refactor extends BaseTest {
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
         order.selectProduct("Cheeseburger", "Sandwiches");
         order.selectProduct("Coke", "Drinks");
-        order.selectProduct("Egg McMuffin", "Sandwiches");
+        order.selectProduct("Hamburger", "Sandwiches");
         order.selectProductFromOrderItemList("Big Mac");
         order.voidItem("Big Mac");
         order.selectProductFromOrderItemList("Quarter Pounder with Cheese");
