@@ -200,14 +200,34 @@ public class NavigationActionBaseLegacy implements INavigationAction {
 
     }
 
-    public void navigateToOrderRecall(){
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton"))), "Order Recall Button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton"))),
-                "Clicked on order recall button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS"))), "Order Recall Button in CS", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS"))),
-                "Clicked on order recall button in CS");
+    public void clickPackagingTabOnFloatingScreen() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.packageTab"))), "Clicked on Package tab");
+        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.packagingContent"))), "Floating Packaging Content", true, 0);
     }
 
+    public void selectPackaging(String packagingText) {
+        clickPackagingTabOnFloatingScreen();
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.packagingOptionByText", packagingText))), "Selected packaging: " + packagingText);
+        if (ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.packagingOptionSelected"))), 3000)) {
+            LoggerHelper.info("✓ Packaging '" + packagingText + "' selected successfully");
+        } else {
+            LoggerHelper.error("✗ Packaging '" + packagingText + "' not showing as selected");
+        }
+    }
 
+    public void resetPackaging() {
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.packagingResetButton"))), "Clicked packaging Reset button");
+    }
+
+    public void navigateToOrderRecall(){
+        McdLocator orderRecallButton = new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton")));
+        McdLocator recallOrderButtonCS = new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS")));
+
+        if (ActionHelper.checkForElementVisibility(orderRecallButton, 3000)) {
+            ActionHelper.waitForSpecifiedVisibility(orderRecallButton, "Order Recall Button", true, 0);
+            ActionHelper.waitAndClick(orderRecallButton, "Clicked on order recall button");
+        }
+        ActionHelper.waitForSpecifiedVisibility(recallOrderButtonCS, "Order Recall Button in CS", true, 0);
+        ActionHelper.waitAndClick(recallOrderButtonCS, "Clicked on order recall button in CS");
+    }
 }

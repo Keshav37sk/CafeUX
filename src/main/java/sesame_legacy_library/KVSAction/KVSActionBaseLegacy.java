@@ -434,6 +434,10 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
         LoggerHelper.info("Order Number from POS: " + orderNumber);
 
+        // Determine first product (scoped) to improve KVSNext content detection
+        String firstProduct = (expectedProducts != null && !expectedProducts.trim().isEmpty())
+                ? expectedProducts.split(",")[0].trim() : null;
+
         // Loop through monitors to find the order
         for (int i = 0; i < monitors.length; i++) {
             String currentMonitor = monitors[i].trim();
@@ -447,7 +451,8 @@ public class KVSActionBaseLegacy implements IKVSAction {
                 // Switch to the correct page
                 String normalizedMonitor = normalizeKvsMonitorName(currentMonitor);
                 switchToMonitorPage(normalizedMonitor);
-                waitForKvsNextContent(normalizedMonitor);
+                // Pass the first product so waitForKvsNextContent can use a scoped locator (more reliable)
+                waitForKvsNextContent(normalizedMonitor, firstProduct);
                 commonUtils.waitForMilliseconds(2000);
 
                 // Check if order is present on this monitor
@@ -578,7 +583,10 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
         String normalizedMonitor = normalizeKvsMonitorName(monitorName == null ? "MFY1" : monitorName);
         switchToMonitorPage(normalizedMonitor);
-        waitForKvsNextContent(normalizedMonitor);
+        // Pass the first product name so waitForKvsNextContent uses a scoped locator
+        String firstProduct = (expectedProducts != null && !expectedProducts.trim().isEmpty())
+                ? expectedProducts.split(",")[0].trim() : null;
+        waitForKvsNextContent(normalizedMonitor, firstProduct);
 
         // Wait for KVS order cell to be visible
         commonUtils.waitForMilliseconds(2000);
@@ -602,7 +610,9 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
         String normalizedMonitor = normalizeKvsMonitorName(monitorName == null ? "MFY1" : monitorName);
         switchToMonitorPage(normalizedMonitor);
-        waitForKvsNextContent(normalizedMonitor);
+        String firstProduct = (expectedProducts != null && !expectedProducts.trim().isEmpty())
+                ? expectedProducts.split(",")[0].trim() : null;
+        waitForKvsNextContent(normalizedMonitor, firstProduct);
 
         commonUtils.waitForMilliseconds(2000);
         validateKVSOrderId(normalizedMonitor, sourceNodeName);
@@ -640,14 +650,37 @@ public class KVSActionBaseLegacy implements IKVSAction {
     }
 
     private void waitForKvsNextContent(String normalizedMonitor) {
+        waitForKvsNextContent(normalizedMonitor, null);
+    }
+
+    private void waitForKvsNextContent(String normalizedMonitor, String productNameonKVSNext) {
         int maxWaitMs = normalizedMonitor.startsWith("FCX") ? 45000 : 20000;
         // DLV monitors may need extended wait time similar to FCX
         if ("DLV".equals(normalizedMonitor)) {
             maxWaitMs = 30000;
         }
         long start = System.currentTimeMillis();
-        String[] readyLocators = new String[]{prop.getProperty("KVSNext.orderId"), prop.getProperty("KVSNext.productName"), prop.getProperty("KVSNext.fcxHeaderBag"), prop.getProperty("KVSNext.fcxFooterStatusPaid")};
 
+        // Build product name locator — only use parametrized (scoped) locator when a product name is provided.
+        // Calling replaceParamValues with null causes NPE, so guard it explicitly.
+        String productNameLocator;
+        if (productNameonKVSNext != null && !productNameonKVSNext.trim().isEmpty()) {
+            String byTextTemplate = prop.getProperty("KVSNext.productNameByText");
+            productNameLocator = (byTextTemplate != null && !byTextTemplate.trim().isEmpty())
+                    ? commonUtils.replaceParamValues("KVSNext.productNameByText", productNameonKVSNext.trim())
+                    : prop.getProperty("KVSNext.productName");
+            LoggerHelper.info("waitForKvsNextContent: scoped locator for product '" + productNameonKVSNext + "'");
+        } else {
+            productNameLocator = prop.getProperty("KVSNext.productName");
+            LoggerHelper.info("waitForKvsNextContent: using generic product name locator");
+        }
+
+        String[] readyLocators = new String[]{
+                prop.getProperty("KVSNext.orderId"),
+                productNameLocator,
+                prop.getProperty("KVSNext.fcxHeaderBag"),
+                prop.getProperty("KVSNext.footerStatus")
+        };
         while (System.currentTimeMillis() - start < maxWaitMs) {
             for (String locator : readyLocators) {
                 if (locator == null || locator.trim().isEmpty()) {
@@ -829,30 +862,51 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
     /**
      * Validates a regular product (non-grill item) on KVS.
+     * Strategy:
+     *  1. Try the scoped parametrized locator (KVSNext.productNameByText) — finds the specific
+     *     product by text across ALL elements, not just the first one.
+     *  2. Fall back to iterating all elements from KVSNext.productName / KVSNext.fcxProductName
+     *     and checking if any contains the expected text.
      */
     private void validateRegularProduct(String productName) {
-        String[] productLocators = new String[]{prop.getProperty("KVSNext.productName"), prop.getProperty("KVSNext.fcxProductName")};
+        // --- Strategy 1: scoped locator (exact product text match) ---
+        String byTextTemplate = prop.getProperty("KVSNext.productNameByText");
+        if (byTextTemplate != null && !byTextTemplate.trim().isEmpty()) {
+            String scopedLocator = commonUtils.replaceParamValues("KVSNext.productNameByText", productName.trim());
+            McdLocator scopedElement = new McdLocator(page.getByLocator(scopedLocator));
+            if (ActionHelper.checkForElementVisibility(scopedElement, 3000)) {
+                LoggerHelper.info("✓ Product Validation: PASSED - '" + productName + "' found on KVS (scoped locator)");
+                return;
+            }
+            LoggerHelper.info("Scoped locator did not find '" + productName + "' — falling back to full list scan");
+        }
 
-        String actualProductText = null;
+        // --- Strategy 2: scan ALL product elements for any that contain the expected name ---
+        String[] productLocators = new String[]{
+                prop.getProperty("KVSNext.productName"),
+                prop.getProperty("KVSNext.fcxProductName")
+        };
+
         for (String locator : productLocators) {
             if (locator == null || locator.trim().isEmpty()) {
                 continue;
             }
-            McdLocator productElement = new McdLocator(page.getByLocator(locator).first());
-            if (!ActionHelper.checkForElementVisibility(productElement, 3000)) {
-                continue;
-            }
-            actualProductText = ActionHelper.getText(productElement, "Product Name on KVS");
-            if (actualProductText != null && !actualProductText.trim().isEmpty()) {
-                break;
+            try {
+                int count = page.getByLocator(locator).count();
+                LoggerHelper.info("Scanning " + count + " product element(s) using locator: " + locator);
+                for (int i = 0; i < count; i++) {
+                    String text = page.getByLocator(locator).nth(i).textContent();
+                    if (text != null && text.trim().toLowerCase().contains(productName.toLowerCase())) {
+                        LoggerHelper.info("✓ Product Validation: PASSED - '" + productName + "' found at index " + i + " (text: '" + text.trim() + "')");
+                        return;
+                    }
+                }
+            } catch (Exception ex) {
+                LoggerHelper.info("Error scanning locator '" + locator + "': " + ex.getMessage());
             }
         }
 
-        if (actualProductText != null && actualProductText.toLowerCase().contains(productName.toLowerCase())) {
-            LoggerHelper.info("✓ Product Validation: PASSED - " + productName + " found on KVS");
-        } else {
-            LoggerHelper.error("✗ Product Validation: FAILED - Expected '" + productName + "' but found '" + actualProductText + "'");
-        }
+        LoggerHelper.error("✗ Product Validation: FAILED - Expected '" + productName + "' not found in any product element on KVS");
     }
 
     /**

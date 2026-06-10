@@ -187,6 +187,23 @@ public abstract class BaseTestController {
     }
 
     /**
+     * Switches the active POS node and reinitializes all legacy keyword objects
+     * so they pick up the new node's page context automatically.
+     * Use this instead of launch.launchPos(node) whenever you need to switch
+     * between POS nodes within a single test (e.g. OT → CS for recall flow).
+     * @param node The POS node to switch to (e.g. "OT", "CS", "FC")
+     */
+    protected void switchToNode(String node) {
+        launch.launchPos(node);
+        // Reinitialize all action objects so this.page points to the new active node
+        order = new OrderKeywordsLegacy(prop, market);
+        payment = new PaymentKeywordsLegacy(prop, market);
+        screen = new ScreenKeywordsLegacy(prop, market);
+        customization = new CustomizationKeywordsLegacy(prop, market);
+        LoggerHelper.info("Switched to node: " + node + " — all action objects refreshed");
+    }
+
+    /**
      * Get the report name for the test suite
      * Override in subclasses to provide custom report names
      *

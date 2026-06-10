@@ -104,5 +104,12 @@ public interface INavigationAction {
     default void validateLaneNotSelected() {}
 
     default void cleanUp(String cleanupMode){}
+
+    default void clickPackagingTabOnFloatingScreen(){}
+
+    default void selectPackaging(String packagingText){}
+
+    default void resetPackaging(){}
+
 }
 

@@ -287,6 +287,8 @@ public interface IScreenAction {
     default void calculateTaxWithPackaging(String productName, String packagingType, String tenderType, String category){}
 
     default void validateTax(){}
+
+    default void clickModifyOrder(){}
 }
 
 

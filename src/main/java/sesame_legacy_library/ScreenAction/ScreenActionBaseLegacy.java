@@ -661,6 +661,13 @@ public class ScreenActionBaseLegacy implements IScreenAction {
             LoggerHelper.error("Invalid actual tax value format: " + actualTaxValue);
         }
     }
+    public void clickModifyOrder(){
+        McdLocator modifyOrderButton = new McdLocator(page.getByLocator(prop.getProperty("pos.modifyOrderButton")));
+        ActionHelper.waitForSpecifiedVisibility(modifyOrderButton, "Modify Order button is Visible", true, 0);
+        ActionHelper.waitAndClick(modifyOrderButton, "Clicked on Modify Order");
+        LoggerHelper.info("Clicked on Modify Order button");
+    }
+
 
     @Override
     public SalesPanelInfo extractSalesPanelData() {
