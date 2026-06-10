@@ -55,5 +55,17 @@ public class NavigationKeywordsLegacy {
         LoggerHelper.pass("Order recall successful");
 
     }
+    public void selectPackaging(String packagingText) {
+        LoggerHelper.info("Selecting packaging: " + packagingText);
+        navigate.selectPackaging(packagingText);
+        LoggerHelper.pass("✓ Packaging selected: " + packagingText);
+    }
+
+    public void resetPackaging() {
+        LoggerHelper.info("Resetting packaging");
+        navigate.resetPackaging();
+        LoggerHelper.pass("✓ Packaging reset");
+    }
+
 }
 

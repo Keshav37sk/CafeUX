@@ -679,7 +679,7 @@ public class KVSActionBaseLegacy implements IKVSAction {
                 prop.getProperty("KVSNext.orderId"),
                 productNameLocator,
                 prop.getProperty("KVSNext.fcxHeaderBag"),
-                prop.getProperty("KVSNext.fcxFooterStatusPaid")
+                prop.getProperty("KVSNext.footerStatus")
         };
         while (System.currentTimeMillis() - start < maxWaitMs) {
             for (String locator : readyLocators) {
