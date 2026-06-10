@@ -49,7 +49,7 @@ public class DTRegressionDefect extends BaseTest {
         LoggerHelper.setTestName("GATRT-17756 [SES-32302] [SesameNext][32410] On DT after adding customizations for McCafe products also asking to select the lane again");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectCategory("McCafé");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Latte");
         order.selectTempType("Hot");
         order.selectFlavor("Caramel Syrup");
@@ -69,7 +69,7 @@ public class DTRegressionDefect extends BaseTest {
         order.productQuantity("3");
         order.selectBigMac();
         navigate.validateLaneSelectionPopUp();
-        navigate.selectLaneFromPopUpWindow("Lane1");
+        navigate.selectLaneFromPopUpWindow("Lane 1");
         order.selectProductFromOrderItemList("Big Mac");
         screen.validatePreselectedQuantityCleared(false);
         order.selectProduct("Quarter Pounder with Cheese", "Sandwiches");
@@ -120,7 +120,7 @@ public class DTRegressionDefect extends BaseTest {
         LoggerHelper.setTestName("CTR-T104863 GATRT-17720 [SES-29993] - DT - When crew add a two cookies item and complete required chocolate chips still alert message should not display.");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectProduct("2 Cookies");
+        order.selectProduct("2 Cookies","Sweets");
         payment.confirmAndSubmitOrder(false);
         navigate.launchURL("CS");
         payment.selectContinueToPaymentDT();
@@ -159,7 +159,18 @@ public class DTRegressionDefect extends BaseTest {
         payment.payWithExactCash();
     }
 
-    @Test(groups = {"DTRegressionDefect", "PlacingOrder"})
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Screen"})
+    public void SES_32299_GATRT_17758_On_Tender_Screen_Blank_Discount_Screen_Is_Showing_When_Continue_Payment_Is_Selected() {
+        LoggerHelper.setTestName("SES_32299_GATRT_17758 Validate on tender screen blank discount screen is showing when continue payment is selected");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("McChicken", "Sandwiches");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
+        payment.payWithExactCash();
+    }
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "PlacingOrder"})
     public void SES_34562_GATRT_17747_Validate_Customization_Panel_Is_Not_Displaying_For_Any_Product_When_Insert_Multi_Order_Is_Placed_After_Partial_Payment_Order() {
         LoggerHelper.setTestName("SES-34562 GATRT-17747 [B34386] Customization panel is not displaying for any product when insert multi order is placed after a partial payment order.");
         navigate.launchURL("OT");

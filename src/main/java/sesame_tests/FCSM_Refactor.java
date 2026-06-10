@@ -302,7 +302,7 @@ public class FCSM_Refactor extends BaseTest {
         order.selectProduct("Quarter Pounder with Cheese");
 		payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
-		payment.payWithCashAmount("1246");
+		payment.payWithCashAmount("1306");
 		//page.extractSalesPanelData();
 	}
 

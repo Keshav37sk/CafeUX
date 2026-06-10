@@ -252,7 +252,7 @@ public class DTFunctional_Refactor extends BaseTest {
                 "CTR-T86442 GATRT-15602 [SES-24128] Validate that size options are displayed on the customization panel when ordering a McCafe Latte.");
         navigate.launchURL("OT");
         navigate.selectLane("Lane 1");
-        order.selectCategory("McCafe");
+        order.selectCategory("McCaf");
         order.selectProductWithoutSubProductORChoices("Latte");
         order.selectTempType("Hot");
         order.selectFlavor("Caramel Syrup");

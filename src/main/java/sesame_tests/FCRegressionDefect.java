@@ -317,4 +317,29 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "PlacingOrder"})
+    public void GATRT_17752_SES_34361_Validate_Drink_Selection_Is_Displaying_As_A_Default_Action_When_Crew_Member_Selects_Any_Value_Meal() {
+        LoggerHelper.setTestName("GATRT-17752 SES-34361 B33989 Validate Drink selection is displaying as a default action when crew member selects any value meal");
+        navigate.launchURL("FC");
+        order.selectMealWithoutChoice("Big Mac Meal");
+        order.validateDrinkSelectionPanelDisplayed();
+        order.selectValidDrinkForMeal("Coke");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect", "Screen"})
+    public void SES_32299_GATRT_17758_On_Tender_Screen_Blank_Discount_Screen_Is_Showing_When_Continue_Payment_Is_Selected() {
+        LoggerHelper.setTestName("SES_32299_GATRT_17758 Validate on tender screen blank discount screen is showing when continue payment is selected");
+        navigate.launchURL("FC");
+        order.selectProduct("McChicken", "Sandwiches");
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }

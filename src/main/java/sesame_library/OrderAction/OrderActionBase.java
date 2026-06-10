@@ -1595,7 +1595,11 @@ public class OrderActionBase implements IOrderAction {
 
         for (int i = 1; i <= quantity; i++) {
             LoggerHelper.info("Selecting Big Mac Meal count: " + i);
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink for meal count: " + i);
+            commonUtils.waitForMilliseconds(3000);
+            if(!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))).isVisible()) {
+                ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.selectDrinkText"))), "Clicked on Select Drink for meal count: " + i);
+            }
+            commonUtils.waitForMilliseconds(3000);
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.coke"))), "Selected Coke for meal count: " + i);
         }
         LoggerHelper.info("Successfully selected " + quantity + " Big Mac Meals.");
