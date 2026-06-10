@@ -40,7 +40,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
             LoggerHelper.error("Drink must not be null or empty.");
         }
 
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu.trim()))), "Select Menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.menu", menu.trim()))), "Select Menu");
         LoggerHelper.info("Menu selected: " + menu);
         commonUtils.waitForMilliseconds(1000);
 
@@ -72,7 +72,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
     public void productSelection(String menu, String quantity, String product, String choiceQty, String choice) {
         commonUtils.waitForMilliseconds(500);
         if (menu != null && !menu.trim().isEmpty()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu))), "Select Menu");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", menu))), "Select Menu");
             LoggerHelper.info("Menu selected");
         }
 
@@ -97,7 +97,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
         }
 
         if (choice != null && !choice.trim().isEmpty()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.choice", choice))), "Select Choice");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", choice))), "Select Choice");
             LoggerHelper.info("Choice selected successfully");
         }
     }
@@ -111,7 +111,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
     public void selectProduct(String menu, String quantity, String product, String choiceQty, String choice) {
         commonUtils.waitForMilliseconds(500);
         if (menu != null && !menu.trim().isEmpty()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu))), "Select Menu");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.menu", menu))), "Select Menu");
             LoggerHelper.info("Menu selected");
         }
 
@@ -136,7 +136,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
         }
 
         if (choice != null && !choice.trim().isEmpty()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.choice", choice))), "Select Choice");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", choice))), "Select Choice");
             LoggerHelper.info("Choice selected successfully");
         }
     }
@@ -184,25 +184,23 @@ public class OrderActionBaseLegacy implements IOrderAction {
     @Override
     public void makeAMeal(String evmType, String product, String sideItem, String sideChoice, String productType) {
         // Select EVM type
-        String evmKey = evmType.trim().replace(" ", "_");
+        commonUtils.waitForMilliseconds(1000);
         ActionHelper.waitAndClick(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.evmMeal", evmKey))),
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", evmType))),
                 "Select EVM type: " + evmType);
         LoggerHelper.info("EVM type selected: " + evmType);
         commonUtils.waitForMilliseconds(500);
 
         // Select first product
-        String product1Key = product.trim().replace(" ", "_");
         ActionHelper.waitAndClick(
-                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", product1Key))),
+                new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", product))),
                 "Select product: " + product);
         LoggerHelper.info("Product selected: " + product);
         commonUtils.waitForMilliseconds(2000);
 
         if (sideItem != null && !sideItem.trim().isEmpty()) {
-            String dipKey = sideItem.trim().replace(" ", "_");
             ActionHelper.waitAndClick(
-                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.sideItem", dipKey))),
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.sideItem", sideItem))),
                     "Select sideItem: " + sideItem);
             LoggerHelper.info("sideItem selected: " + sideItem);
         } else {
@@ -211,9 +209,8 @@ public class OrderActionBaseLegacy implements IOrderAction {
 
         // Select side choice (second product / drink) — optional
         if (sideChoice != null && !sideChoice.trim().isEmpty()) {
-            String evmSide = sideChoice.trim().replace(" ", "_");
             ActionHelper.waitAndClick(
-                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.evmDrink", evmSide))),
+                    new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.sideItem", sideChoice))),
                     "Select sideChoice: " + sideChoice);
             LoggerHelper.info("sideChoice selected: " + sideChoice);
             commonUtils.waitForMilliseconds(500);
@@ -534,7 +531,7 @@ public class OrderActionBaseLegacy implements IOrderAction {
             LoggerHelper.warning("Salad choice is null/empty; skipping selection.");
             return;
         }
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.choice", choice.trim()))), "Select Choice");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.product", choice))), "Select Choice");
         LoggerHelper.info("Choice for salad selected successfully");
     }
 }

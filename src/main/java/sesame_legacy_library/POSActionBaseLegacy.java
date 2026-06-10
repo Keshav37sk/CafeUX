@@ -177,7 +177,7 @@ public class POSActionBaseLegacy {
             throw new IllegalArgumentException("Drink must not be null or empty.");
         }
 
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu.trim()))), "Select Menu");
+        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.menu", menu.trim()))), "Select Menu");
         LoggerHelper.info("Menu selected: " + menu);
         commonUtils.waitForMilliseconds(1000);
 
@@ -245,7 +245,7 @@ public class POSActionBaseLegacy {
     public void selectProduct(String menu, String quantity, String product, String choiceQty, String choice) {
         commonUtils.waitForMilliseconds(500);
         if (menu != null && !menu.trim().isEmpty()) {
-            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("fc.menu", menu))), "Select Menu");
+            ActionHelper.waitAndClick(new McdLocator(page.getByLocator(commonUtils.replaceParamValues("pos.menu", menu))), "Select Menu");
             LoggerHelper.info("Menu selected");
         }
 
