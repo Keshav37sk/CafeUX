@@ -434,6 +434,10 @@ public class KVSActionBaseLegacy implements IKVSAction {
 
         LoggerHelper.info("Order Number from POS: " + orderNumber);
 
+        // Determine first product (scoped) to improve KVSNext content detection
+        String firstProduct = (expectedProducts != null && !expectedProducts.trim().isEmpty())
+                ? expectedProducts.split(",")[0].trim() : null;
+
         // Loop through monitors to find the order
         for (int i = 0; i < monitors.length; i++) {
             String currentMonitor = monitors[i].trim();
@@ -447,7 +451,8 @@ public class KVSActionBaseLegacy implements IKVSAction {
                 // Switch to the correct page
                 String normalizedMonitor = normalizeKvsMonitorName(currentMonitor);
                 switchToMonitorPage(normalizedMonitor);
-                waitForKvsNextContent(normalizedMonitor);
+                // Pass the first product so waitForKvsNextContent can use a scoped locator (more reliable)
+                waitForKvsNextContent(normalizedMonitor, firstProduct);
                 commonUtils.waitForMilliseconds(2000);
 
                 // Check if order is present on this monitor
