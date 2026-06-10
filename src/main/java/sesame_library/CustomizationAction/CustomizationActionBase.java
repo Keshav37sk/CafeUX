@@ -516,7 +516,7 @@ public class CustomizationActionBase implements ICustomizationAction {
             ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.wellDoneButton"))), "Well Done button is visible", validateWellDone, 3000);
             LoggerHelper.pass("✓ Well Done button is visible");
         } else {
-            LoggerHelper.info("⚠ Well Done button validation skipped (validateShowMore = false)");
+            LoggerHelper.info("⚠ Well Done button validation skipped (validateWellDone = false)");
         }
 
         LoggerHelper.pass("✓ Customization Panel validation completed successfully for tab: " + tabPanel);
