@@ -26,7 +26,7 @@ public class FCCashlessTestcases extends BaseTest {
         return "FC";
     }
 
-    @Test(groups = {"Cashless", "Smoke"})
+    @Test(timeOut = 300000, groups = {"Cashless", "Smoke"})
     public void CTR_T86920_CTR_T86918_GATRT_17694_FC_ValidateCardPayment() {
         LoggerHelper.setTestName("CTR-T86920 and CTR-T86918 GATRT-17694 [SES-24243]-Validate that payment flow through Debit card");
         navigate.launchURL("FC");
@@ -40,7 +40,7 @@ public class FCCashlessTestcases extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Cashless", "Smoke"})
+    @Test(timeOut = 300000, groups = {"Cashless", "Smoke"})
     public void CTR_T86986_GATRT_17696_FC_ValidateNoTaxCardPayment() {
         LoggerHelper.setTestName("CTR-T86986 GATRT-17696 -[SES-24887][AC#3]FC Order]-Validate No Tax with cashless payment flow");
         navigate.launchURL("FC");
@@ -52,7 +52,7 @@ public class FCCashlessTestcases extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Cashless", "Smoke"})
+    @Test(timeOut = 300000, groups = {"Cashless", "Smoke"})
     public void CTR_T111394_GATRT_17708_ValidateCloseDrawerPopupNotDisplayedAfterPartialPayment() {
         LoggerHelper.setTestName("CTR-T111394 GATRT-17708 [SES-34111] - Validate close drawer popup should not be displayed after partial payment");
         navigate.launchURL("FC");
@@ -66,7 +66,7 @@ public class FCCashlessTestcases extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Cashless", "Smoke"})
+    @Test(timeOut = 300000, groups = {"Cashless", "Smoke"})
     public void CTR_T87504_GATRT_17701_Validate_Partial_Payment_Through_Gift_Card() {
         LoggerHelper.setTestName("CTR-T87504 - GATRT-17701: [SES-24367][AC#5,AC#4][FC Gift Card] Validate partial payment flow through gift card -Eat IN");
         navigate.launchURL("FC");
@@ -84,7 +84,7 @@ public class FCCashlessTestcases extends BaseTest {
         screen.validateOrderCompletedMessage();
     }
 
-    @Test(groups = {"Cashless"})
+    @Test(timeOut = 300000, groups = {"Cashless"})
     public void CTR_T86943_GATRT_17704_CashlessPaymentScenario1() {
         LoggerHelper.setTestName("CTR-T86943 GATRT-17704 M2.5 Cashless payment - Scenario 1");
         navigate.launchURL("FC");
@@ -95,7 +95,7 @@ public class FCCashlessTestcases extends BaseTest {
         navigate.navigateToOrderTakingFC();
     }
 
-    @Test(groups = {"Cashless", "Smoke"})
+    @Test(timeOut = 300000, groups = {"Cashless", "Smoke"})
     public void CTR_T87502_GATRT_17699_Validate_Partial_Payment_Through_Gift_Card_Eat_In() {
         LoggerHelper.setTestName("CTR-T87502 - GATRT-17699 : [SES-24367][AC#1,AC#2,Ac#3][FC Gift Card] Validate partial payment flow through gift card -Eat IN");
         navigate.launchURL("FC");
@@ -121,7 +121,7 @@ public class FCCashlessTestcases extends BaseTest {
         payment.payWithExactCash();
     }
 
-    @Test(groups = {"Cashless"})
+    @Test(timeOut = 300000, groups = {"Cashless"})
     public void CTR_T87503_GATRT_17700_Validate_Full_Payment_Though_Gift_Card_Take_Out() {
         LoggerHelper.setTestName("CTR-T87503 - GATRT-17700: [SES-24367][AC#5,AC#4][FC Gift Card] Validate full payment flow through gift card -take out");
         navigate.launchURL("FC");
@@ -140,7 +140,7 @@ public class FCCashlessTestcases extends BaseTest {
         payment.validateCardPaymentCompletion("FC", false);
     }
 
-    @Test(groups = {"Cashless"})
+    @Test(timeOut = 300000, groups = {"Cashless"})
     public void CTR_T87501_GATRT_17698_Validate_Partial_Payment_Through_Gift_Card_Take_Out() {
         LoggerHelper.setTestName("CTR-T87501 - GATRT-17698: [SES-24367][AC#1,AC#2,AC#3][FC Gift Card] Validate partial payment flow through gift card -take out");
         navigate.launchURL("FC");

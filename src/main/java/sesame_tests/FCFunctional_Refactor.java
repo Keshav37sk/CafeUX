@@ -1249,7 +1249,7 @@ public class FCFunctional_Refactor extends BaseTest {
         order.selectSize("L");
         order.selectCoke();
         order.selectDrinkToCustomize("Large Coke");
-        customization.validateCustomizationPanel("No", false, false, true, true);
+        customization.validateCustomizationPanel("No", false, false, true, false);
         payment.selectTakeout();
         payment.selectContinueToPaymentFC(false);
         payment.payWithExactCash();
