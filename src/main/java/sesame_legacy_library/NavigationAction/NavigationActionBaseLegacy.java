@@ -200,20 +200,15 @@ public class NavigationActionBaseLegacy implements INavigationAction {
 
     }
 
-    public void navigateToOrderRecall(){
-        boolean recallOrderOnCS = ActionHelper.checkForElementVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton"))), 3000);
-        if(recallOrderOnCS){
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton"))), "Order Recall Button", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton"))),
-                "Clicked on order recall button");
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS"))), "Order Recall Button in CS", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS"))),
-                    "Clicked on order recall button in CS");
+    public void navigateToOrderRecall() {
+        McdLocator orderRecallButton = new McdLocator(page.getByLocator(prop.getProperty("pos.orderRecallButton")));
+        McdLocator recallOrderButtonCS = new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS")));
+
+        if (ActionHelper.checkForElementVisibility(orderRecallButton, 3000)) {
+            ActionHelper.waitForSpecifiedVisibility(orderRecallButton, "Order Recall Button", true, 0);
+            ActionHelper.waitAndClick(orderRecallButton, "Clicked on order recall button");
         }
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS"))), "Order Recall Button in CS", true, 0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.recallOrderButtonCS"))),
-                "Clicked on order recall button in CS");
+        ActionHelper.waitForSpecifiedVisibility(recallOrderButtonCS, "Order Recall Button in CS", true, 0);
+        ActionHelper.waitAndClick(recallOrderButtonCS, "Clicked on order recall button in CS");
     }
-
-
 }

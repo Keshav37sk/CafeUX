@@ -662,8 +662,9 @@ public class ScreenActionBaseLegacy implements IScreenAction {
         }
     }
     public void clickModifyOrder(){
-        ActionHelper.waitForSpecifiedVisibility(new McdLocator(page.getByLocator(prop.getProperty("pos.modifyOrderButton"))),"Modify Order button is Visible ",true,0);
-        ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("pos.modifyOrderButton"))), "clicked on Modify Order");
+        McdLocator modifyOrderButton = new McdLocator(page.getByLocator(prop.getProperty("pos.modifyOrderButton")));
+        ActionHelper.waitForSpecifiedVisibility(modifyOrderButton, "Modify Order button is Visible", true, 0);
+        ActionHelper.waitAndClick(modifyOrderButton, "Clicked on Modify Order");
         LoggerHelper.info("Clicked on Modify Order button");
     }
 
