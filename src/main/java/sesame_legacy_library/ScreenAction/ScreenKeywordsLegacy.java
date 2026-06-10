@@ -100,5 +100,10 @@ public class ScreenKeywordsLegacy {
     }
 
 
+    public void modifyOrder(){
+        LoggerHelper.info("Starting: Modify Order");
+        screen.clickModifyOrder();
+        LoggerHelper.pass("Modify Order validated successfully");
+    }
 }
 
