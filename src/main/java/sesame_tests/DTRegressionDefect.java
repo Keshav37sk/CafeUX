@@ -3,6 +3,8 @@ package sesame_tests;
 import FOEHelperMethods.FOERequestHelper;
 import helperMethods.LoggerHelper;
 import org.testng.annotations.Test;
+import sesame_library.POSActionsBase;
+import sesame_library.POSActionsFactory;
 
 public class DTRegressionDefect extends BaseTest {
     @Override
@@ -140,6 +142,19 @@ public class DTRegressionDefect extends BaseTest {
         screen.clickEditOrderButton();
         payment.validateRMHCDonationOnSalesPanel();
         payment.continueToPaymentCS();
+        payment.payWithExactCash();
+    }
+
+    @Test(timeOut = 300000, groups = {"DTRegressionDefect", "Screen"})
+    public void SES_34363_GATRT_17751_While_Adding_Customization_Like_ONLY_Lettuce_Then_ONLY_Cheese_Is_Added() {
+        LoggerHelper.setTestName("SES_34363_GATRT_17751_While_Adding_Customization_Like_ONLY_Lettuce_Then_ONLY_Cheese_Is_Added");
+        navigate.launchURL("OT");
+        navigate.selectLane("Lane 1");
+        order.selectProduct("Big Mac", "Sandwiches");
+        customization.selectCustomization("item", "Only", "ONLY", "Shredded Lettuce");
+        payment.confirmAndSubmitOrder(false);
+        navigate.launchURL("CS");
+        payment.selectContinueToPaymentDT();
         payment.payWithExactCash();
     }
 

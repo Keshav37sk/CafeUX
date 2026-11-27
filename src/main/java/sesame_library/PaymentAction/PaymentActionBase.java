@@ -848,7 +848,7 @@ public class PaymentActionBase implements IPaymentAction {
         ActionHelper.booleanAssertEquals(commonUtils.validateCssProperty(page, prop.getProperty("sesameUX.TakeOut"), "background-color", "rgb(41, 41, 41)"),
                 "Validate Take out button highlighted on sales panel");
         //TODO : Need to be removed after Issues Fixes [SES-34193] [SesameNext | B33575] Breakfast and Lunch screens load blank after multiple executions …
-        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible()) {
+        if (!new McdLocator(page.getByLocator(prop.getProperty("sesameUX.bigMac"))).isVisible() && !"us-postmvp".equalsIgnoreCase("us-postmvp")) {
             page.reload();
             ActionHelper.waitAndClick(new McdLocator(page.getByLocator(prop.getProperty("sesameUX.TakeOut"))), "Clicked on TakeOut Tab");
         }

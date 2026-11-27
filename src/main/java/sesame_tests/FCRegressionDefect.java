@@ -342,4 +342,23 @@ public class FCRegressionDefect extends BaseTest {
         payment.payWithExactCash();
         navigate.navigateToOrderTakingFC();
     }
+
+    @Test(timeOut = 300000, groups = {"FCRegressionDefect","Customization"})
+    public void SES_32338_GATRT_17755_Customization_Panel_Is_Not_Showing_All_The_Options() {
+        LoggerHelper.setTestName("SES_32338_GATRT_17755_Customization_Panel_Is_Not_Showing_All_The_Options");
+        navigate.launchURL("FC");
+        order.selectProduct("Big Mac", "Sandwiches");
+        customization.validateCustomizationPanel("No", false, true, true, true);
+        customization.validateCustomizationPanel("Light", true, true, true, true);
+        customization.validateCustomizationPanel("Only", false, true, true, true);
+        customization.validateCustomizationPanel("Add", true, true, true, true);
+        customization.validateCustomizationPanel("Sub", false, true, true, true);
+        customization.validateCustomizationOptionsOnCustomizationPanel();
+        order.selectProduct("Coke", "Drinks");
+        customization.validateCustomizationPanel("No", false, false, true, false);
+        payment.selectTakeout();
+        payment.selectContinueToPaymentFC(false);
+        payment.payWithExactCash();
+        navigate.navigateToOrderTakingFC();
+    }
 }
